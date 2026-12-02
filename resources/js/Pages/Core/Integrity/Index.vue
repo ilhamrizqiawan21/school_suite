@@ -71,7 +71,7 @@ const saveContent = () => {
         service_options: data.servicesText.split(/\r?\n/).map((s) => s.trim()).filter(Boolean),
         questions: data.questions, answer_labels: data.answer_labels, calculation_mode: data.calculation_mode,
         period: { ...data.period, starts_at: data.period.starts_at || null, ends_at: data.period.ends_at || null },
-    })).put('/pengaturan/zona-integritas/konten', {
+    })).put('/situs-publik/zona-integritas/konten', {
         preserveScroll: true,
         onSuccess: () => { contentForm.expected_revision = props.integrityConfig.config_revision; contentForm.defaults(); },
     });
@@ -89,13 +89,13 @@ const removeQuestion = () => {
 };
 
 const moderate = (survey: SurveyItem, approved: boolean) => {
-    router.post(`/pengaturan/zona-integritas/${survey.id}/moderasi`, { approved }, { preserveScroll: true });
+    router.post(`/situs-publik/zona-integritas/${survey.id}/moderasi`, { approved }, { preserveScroll: true });
 };
 
 const confirmDelete = () => {
     if (!pendingDelete.value) return;
     deleting.value = true;
-    router.delete(`/pengaturan/zona-integritas/${pendingDelete.value.id}`, {
+    router.delete(`/situs-publik/zona-integritas/${pendingDelete.value.id}`, {
         preserveScroll: true,
         onFinish: () => {
             deleting.value = false;
@@ -124,7 +124,7 @@ const confirmDelete = () => {
                         <span>Responden Disetujui</span>
                         <strong>{{ summary.total_responses }}</strong>
                     </div>
-                    <AppButton variant="secondary" as="a" href="/pengaturan/zona-integritas/ekspor" icon="excel" icon-only title="Unduh rekap IKM dalam CSV" aria-label="Unduh rekap IKM dalam CSV">Ekspor CSV</AppButton>
+                    <AppButton variant="secondary" as="a" href="/situs-publik/zona-integritas/ekspor" icon="excel" icon-only title="Unduh rekap IKM dalam CSV" aria-label="Unduh rekap IKM dalam CSV">Ekspor CSV</AppButton>
                     <AppButton variant="secondary" as="a" href="/zona-integritas" target="_blank" rel="noreferrer">Lihat halaman publik</AppButton>
                 </div>
             </section>

@@ -18,7 +18,9 @@ use App\Modules\Core\Interface\Http\Controllers\SecurityOperationsController;
 use App\Modules\Core\Interface\Http\Controllers\UnifiedTrackingController;
 use App\Modules\Core\Interface\Http\Controllers\UserController;
 use App\Modules\Core\Interface\Http\Controllers\VerificationController;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use Inertia\Inertia;
 
 Route::get('/branding/sekolah/{school}/{kind}', [BrandMediaController::class, 'school'])->where('kind', 'logo|favicon')->name('branding.school');
 Route::get('/profil-sekolah', [SchoolProfileController::class, 'index'])->name('core.school.public');
@@ -76,6 +78,57 @@ Route::middleware('auth')->group(function (): void {
     Route::post('/profil', [ProfileController::class, 'update'])->middleware('throttle:uploads')->name('core.profile.update');
     Route::get('/profil/avatar', [BrandMediaController::class, 'avatar'])->name('core.profile.avatar');
 
+    Route::prefix('situs-publik')->name('core.')->middleware('role:admin,operator')->group(function (): void {
+        $placeholder = static fn (string $title, string $description) => static fn () => Inertia::render('Core/PublicContent/Placeholder', [
+            'title' => $title,
+            'description' => $description,
+        ]);
+
+        Route::get('/halaman', $placeholder('Halaman & Section', 'Kelola konten section dan SEO untuk setiap halaman situs publik.'))->name('public-pages.index');
+        Route::get('/halaman/{page}', $placeholder('Editor Halaman', 'Kelola section dan SEO halaman situs publik.'))->name('public-pages.show');
+        Route::get('/video', $placeholder('Video', 'Kelola daftar video dan video unggulan untuk situs publik.'))->name('public-videos.index');
+        Route::get('/katalog-layanan', $placeholder('Katalog E-Layanan', 'Kelola ketersediaan dan label katalog layanan publik.'))->name('public-service-catalog.index');
+        Route::get('/riwayat', $placeholder('Riwayat & Jadwal Terbit', 'Pantau revisi terbit, jadwal terbit, dan pemulihan draft konten publik.'))->name('public-history.index');
+
+        // School organization management
+        Route::get('/struktur-organisasi', [SchoolOrganizationController::class, 'index'])->name('organization.index');
+        Route::get('/struktur-organisasi/{member}/file', [SchoolOrganizationController::class, 'adminPhoto'])->whereNumber('member')->name('organization.admin-photo');
+        Route::post('/struktur-organisasi', [SchoolOrganizationController::class, 'store'])->middleware('throttle:sensitive')->name('organization.store');
+        Route::put('/struktur-organisasi/{member}', [SchoolOrganizationController::class, 'update'])->whereNumber('member')->middleware('throttle:sensitive')->name('organization.update');
+        Route::delete('/struktur-organisasi/{member}', [SchoolOrganizationController::class, 'destroy'])->whereNumber('member')->middleware('throttle:sensitive')->name('organization.destroy');
+
+        // Public portfolio gallery & video management
+        Route::get('/galeri', [SchoolGalleryController::class, 'index'])->name('gallery.index');
+        Route::get('/galeri/{photo}/file', [SchoolGalleryController::class, 'adminPhoto'])->whereNumber('photo')->name('gallery.admin-photo');
+        Route::post('/galeri', [SchoolGalleryController::class, 'store'])->middleware('throttle:uploads')->name('gallery.store');
+        Route::put('/galeri/{album}', [SchoolGalleryController::class, 'update'])->whereNumber('album')->middleware('throttle:uploads')->name('gallery.update');
+        Route::delete('/galeri/{album}', [SchoolGalleryController::class, 'destroy'])->whereNumber('album')->middleware('throttle:sensitive')->name('gallery.destroy');
+        Route::post('/galeri/video', [SchoolGalleryController::class, 'storeVideo'])->middleware('throttle:sensitive')->name('gallery.video.store');
+        Route::put('/galeri/video/{videoId}', [SchoolGalleryController::class, 'updateVideo'])->middleware('throttle:sensitive')->name('gallery.video.update');
+        Route::delete('/galeri/video/{videoId}', [SchoolGalleryController::class, 'destroyVideo'])->middleware('throttle:sensitive')->name('gallery.video.destroy');
+
+        // Public school news management
+        Route::get('/berita', [SchoolNewsController::class, 'index'])->name('news.index');
+        Route::post('/berita', [SchoolNewsController::class, 'store'])->middleware('throttle:uploads')->name('news.store');
+        Route::put('/berita/{news}', [SchoolNewsController::class, 'update'])->middleware('throttle:uploads')->name('news.update');
+        Route::delete('/berita/{news}', [SchoolNewsController::class, 'destroy'])->middleware('throttle:sensitive')->name('news.destroy');
+        Route::delete('/berita/{news}/foto/{photo}', [SchoolNewsController::class, 'destroyPhoto'])->whereNumber(['news', 'photo'])->middleware('throttle:sensitive')->name('news.photo.destroy');
+
+        // Public downloads & Zona Integritas / IKM moderation
+        Route::get('/pusat-unduh', [PublicPortalAdminController::class, 'downloadsIndex'])->name('downloads.index');
+        Route::post('/pusat-unduh', [PublicPortalAdminController::class, 'storeDownload'])->middleware('throttle:uploads')->name('downloads.store');
+        Route::put('/pusat-unduh/{download}', [PublicPortalAdminController::class, 'updateDownload'])->whereNumber('download')->middleware('throttle:uploads')->name('downloads.update');
+        Route::post('/pusat-unduh/{download}', [PublicPortalAdminController::class, 'updateDownload'])->whereNumber('download')->middleware('throttle:uploads');
+        Route::post('/pusat-unduh/{download}/publikasi', [PublicPortalAdminController::class, 'toggleDownloadPublish'])->whereNumber('download')->middleware('throttle:sensitive')->name('downloads.toggle');
+        Route::delete('/pusat-unduh/{download}', [PublicPortalAdminController::class, 'destroyDownload'])->whereNumber('download')->middleware('throttle:sensitive')->name('downloads.destroy');
+
+        Route::get('/zona-integritas', [PublicPortalAdminController::class, 'integrityIndex'])->name('integrity.index');
+        Route::put('/zona-integritas/konten', [PublicPortalAdminController::class, 'updateIntegrityContent'])->middleware('throttle:sensitive')->name('integrity.content.update');
+        Route::get('/zona-integritas/ekspor', [PublicPortalAdminController::class, 'exportIkm'])->middleware('throttle:sensitive')->name('ikm.export');
+        Route::post('/zona-integritas/{survey}/moderasi', [PublicPortalAdminController::class, 'moderateIkm'])->whereNumber('survey')->middleware('throttle:sensitive')->name('ikm.moderate');
+        Route::delete('/zona-integritas/{survey}', [PublicPortalAdminController::class, 'destroyIkm'])->whereNumber('survey')->middleware('throttle:sensitive')->name('ikm.destroy');
+    });
+
     Route::prefix('pengaturan')->name('core.')->group(function (): void {
         // User management
         Route::get('/pengguna', [UserController::class, 'index'])->name('users.index');
@@ -85,47 +138,23 @@ Route::middleware('auth')->group(function (): void {
 
         // School profile management
         Route::get('/sekolah', [SchoolController::class, 'edit'])->name('school.edit');
-        Route::get('/portal-publik', [SchoolController::class, 'publicEditor'])->middleware('role:admin,operator')->name('school.public-editor');
         Route::put('/sekolah', [SchoolController::class, 'update'])->name('school.update');
         Route::post('/sekolah', [SchoolController::class, 'update'])->middleware('throttle:uploads')->name('school.upload');
 
-        // School organization management
-        Route::get('/struktur-organisasi', [SchoolOrganizationController::class, 'index'])->middleware('role:admin,operator')->name('organization.index');
-        Route::get('/struktur-organisasi/{member}/file', [SchoolOrganizationController::class, 'adminPhoto'])->whereNumber('member')->middleware('role:admin,operator')->name('organization.admin-photo');
-        Route::post('/struktur-organisasi', [SchoolOrganizationController::class, 'store'])->middleware(['role:admin,operator', 'throttle:sensitive'])->name('organization.store');
-        Route::put('/struktur-organisasi/{member}', [SchoolOrganizationController::class, 'update'])->whereNumber('member')->middleware(['role:admin,operator', 'throttle:sensitive'])->name('organization.update');
-        Route::delete('/struktur-organisasi/{member}', [SchoolOrganizationController::class, 'destroy'])->whereNumber('member')->middleware(['role:admin,operator', 'throttle:sensitive'])->name('organization.destroy');
+        // 301 redirects from old /pengaturan/* public content URIs to /situs-publik/*
+        $redirectToPublicSite = static function (string $targetPath) {
+            return static function (Request $request) use ($targetPath) {
+                $query = $request->getQueryString();
 
-        // Public portfolio gallery & video management
-        Route::get('/galeri', [SchoolGalleryController::class, 'index'])->middleware('role:admin,operator')->name('gallery.index');
-        Route::get('/galeri/{photo}/file', [SchoolGalleryController::class, 'adminPhoto'])->whereNumber('photo')->middleware('role:admin,operator')->name('gallery.admin-photo');
-        Route::post('/galeri', [SchoolGalleryController::class, 'store'])->middleware(['role:admin,operator', 'throttle:uploads'])->name('gallery.store');
-        Route::put('/galeri/{album}', [SchoolGalleryController::class, 'update'])->whereNumber('album')->middleware(['role:admin,operator', 'throttle:uploads'])->name('gallery.update');
-        Route::delete('/galeri/{album}', [SchoolGalleryController::class, 'destroy'])->whereNumber('album')->middleware(['role:admin,operator', 'throttle:sensitive'])->name('gallery.destroy');
-        Route::post('/galeri/video', [SchoolGalleryController::class, 'storeVideo'])->middleware(['role:admin,operator', 'throttle:sensitive'])->name('gallery.video.store');
-        Route::put('/galeri/video/{videoId}', [SchoolGalleryController::class, 'updateVideo'])->middleware(['role:admin,operator', 'throttle:sensitive'])->name('gallery.video.update');
-        Route::delete('/galeri/video/{videoId}', [SchoolGalleryController::class, 'destroyVideo'])->middleware(['role:admin,operator', 'throttle:sensitive'])->name('gallery.video.destroy');
-
-        // Public school news management
-        Route::get('/berita', [SchoolNewsController::class, 'index'])->middleware('role:admin,operator')->name('news.index');
-        Route::post('/berita', [SchoolNewsController::class, 'store'])->middleware(['role:admin,operator', 'throttle:uploads'])->name('news.store');
-        Route::put('/berita/{news}', [SchoolNewsController::class, 'update'])->middleware(['role:admin,operator', 'throttle:uploads'])->name('news.update');
-        Route::delete('/berita/{news}', [SchoolNewsController::class, 'destroy'])->middleware(['role:admin,operator', 'throttle:sensitive'])->name('news.destroy');
-        Route::delete('/berita/{news}/foto/{photo}', [SchoolNewsController::class, 'destroyPhoto'])->whereNumber(['news', 'photo'])->middleware(['role:admin,operator', 'throttle:sensitive'])->name('news.photo.destroy');
-
-        // Public downloads & Zona Integritas / IKM moderation
-        Route::get('/pusat-unduh', [PublicPortalAdminController::class, 'downloadsIndex'])->middleware('role:admin,operator')->name('downloads.index');
-        Route::post('/pusat-unduh', [PublicPortalAdminController::class, 'storeDownload'])->middleware(['role:admin,operator', 'throttle:uploads'])->name('downloads.store');
-        Route::put('/pusat-unduh/{download}', [PublicPortalAdminController::class, 'updateDownload'])->whereNumber('download')->middleware(['role:admin,operator', 'throttle:uploads'])->name('downloads.update');
-        Route::post('/pusat-unduh/{download}', [PublicPortalAdminController::class, 'updateDownload'])->whereNumber('download')->middleware(['role:admin,operator', 'throttle:uploads']);
-        Route::post('/pusat-unduh/{download}/publikasi', [PublicPortalAdminController::class, 'toggleDownloadPublish'])->whereNumber('download')->middleware(['role:admin,operator', 'throttle:sensitive'])->name('downloads.toggle');
-        Route::delete('/pusat-unduh/{download}', [PublicPortalAdminController::class, 'destroyDownload'])->whereNumber('download')->middleware(['role:admin,operator', 'throttle:sensitive'])->name('downloads.destroy');
-
-        Route::get('/zona-integritas', [PublicPortalAdminController::class, 'integrityIndex'])->middleware('role:admin,operator')->name('integrity.index');
-        Route::put('/zona-integritas/konten', [PublicPortalAdminController::class, 'updateIntegrityContent'])->middleware(['role:admin,operator', 'throttle:sensitive'])->name('integrity.content.update');
-        Route::get('/zona-integritas/ekspor', [PublicPortalAdminController::class, 'exportIkm'])->middleware(['role:admin,operator', 'throttle:sensitive'])->name('ikm.export');
-        Route::post('/zona-integritas/{survey}/moderasi', [PublicPortalAdminController::class, 'moderateIkm'])->whereNumber('survey')->middleware(['role:admin,operator', 'throttle:sensitive'])->name('ikm.moderate');
-        Route::delete('/zona-integritas/{survey}', [PublicPortalAdminController::class, 'destroyIkm'])->whereNumber('survey')->middleware(['role:admin,operator', 'throttle:sensitive'])->name('ikm.destroy');
+                return redirect($query ? "{$targetPath}?{$query}" : $targetPath, 301);
+            };
+        };
+        Route::get('/portal-publik', $redirectToPublicSite('/situs-publik/halaman'))->middleware('role:admin,operator')->name('school.public-editor');
+        Route::get('/berita', $redirectToPublicSite('/situs-publik/berita'))->middleware('role:admin,operator');
+        Route::get('/galeri', $redirectToPublicSite('/situs-publik/galeri'))->middleware('role:admin,operator');
+        Route::get('/pusat-unduh', $redirectToPublicSite('/situs-publik/pusat-unduh'))->middleware('role:admin,operator');
+        Route::get('/zona-integritas', $redirectToPublicSite('/situs-publik/zona-integritas'))->middleware('role:admin,operator');
+        Route::get('/struktur-organisasi', $redirectToPublicSite('/situs-publik/struktur-organisasi'))->middleware('role:admin,operator');
 
         Route::get('/keamanan', [SecurityOperationsController::class, 'index'])->name('security.index');
         Route::post('/keamanan/ip', [SecurityOperationsController::class, 'block'])->middleware('throttle:sensitive')->name('security.block');

@@ -32,7 +32,7 @@ class IkmInstrumentSnapshotTest extends TestCase
 
     private function configure(array $overrides = [])
     {
-        return $this->actingAs($this->admin)->put('/pengaturan/zona-integritas/konten', array_replace([
+        return $this->actingAs($this->admin)->put('/situs-publik/zona-integritas/konten', array_replace([
             'declaration' => 'Pelayanan terbuka dan akuntabel.', 'sop_category' => 'sop',
             'areas' => ['Mutu pelayanan'], 'service_options' => ['PTSP & Tata Usaha'],
             'questions' => [['id' => 'quality', 'label' => 'Mutu layanan', 'weight' => 2], ['id' => 'speed', 'label' => 'Kecepatan layanan', 'weight' => 1]],
@@ -149,12 +149,12 @@ class IkmInstrumentSnapshotTest extends TestCase
         $other = School::query()->create(['name' => 'Sekolah lain', 'npsn' => '12340005', 'level' => 'MA']);
         PublicIkmSurvey::query()->create(['school_id' => $other->id, 'respondent_name' => 'PRIVATE_OTHER_SCHOOL',
             'respondent_role' => 'umum', 'service_name' => 'PTSP', 'rating' => 5]);
-        $csv = $this->get('/pengaturan/zona-integritas/ekspor')->assertOk()->streamedContent();
+        $csv = $this->get('/situs-publik/zona-integritas/ekspor')->assertOk()->streamedContent();
         $this->assertStringContainsString("'=HYPERLINK", $csv);
         $this->assertStringContainsString("'+SUM", $csv);
         $this->assertStringNotContainsString('PRIVATE_OTHER_SCHOOL', $csv);
         $this->assertStringContainsString('3.67', $csv);
         $this->app['auth']->forgetGuards();
-        $this->get('/pengaturan/zona-integritas/ekspor')->assertRedirect('/login');
+        $this->get('/situs-publik/zona-integritas/ekspor')->assertRedirect('/login');
     }
 }

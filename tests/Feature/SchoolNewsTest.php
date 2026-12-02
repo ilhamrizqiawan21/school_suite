@@ -43,12 +43,12 @@ class SchoolNewsTest extends TestCase
 
     public function test_admin_can_create_a_draft_news_item(): void
     {
-        $this->actingAs($this->admin)->post('/pengaturan/berita', [
+        $this->actingAs($this->admin)->post('/situs-publik/berita', [
             'title' => 'Prestasi Sekolah di Tingkat Provinsi',
             'excerpt' => 'Siswa sekolah meraih prestasi membanggakan.',
             'body' => 'Berita lengkap tentang prestasi siswa dan pendampingan guru.',
             'status' => 'draft',
-        ])->assertRedirect('/pengaturan/berita')->assertSessionHasNoErrors();
+        ])->assertRedirect('/situs-publik/berita')->assertSessionHasNoErrors();
 
         $this->assertDatabaseHas('school_news', [
             'school_id' => $this->school->id,
@@ -61,28 +61,28 @@ class SchoolNewsTest extends TestCase
     public function test_admin_can_publish_and_recategorize_alumni_opportunities(): void
     {
         $payload = ['title' => 'Peluang Karir Alumni', 'body' => 'Informasi karir dari sekolah.', 'status' => 'published', 'category' => 'karir-alumni'];
-        $this->actingAs($this->admin)->post('/pengaturan/berita', $payload)->assertSessionHasNoErrors();
+        $this->actingAs($this->admin)->post('/situs-publik/berita', $payload)->assertSessionHasNoErrors();
         $news = SchoolNews::query()->where('title', $payload['title'])->firstOrFail();
         $this->assertSame('karir-alumni', $news->category);
         $this->get('/alumni')->assertInertia(fn (Assert $page) => $page->has('opportunities.careers', 1));
-        $this->put('/pengaturan/berita/'.$news->id, [...$payload, 'category' => 'beasiswa-alumni'])->assertSessionHasNoErrors();
+        $this->put('/situs-publik/berita/'.$news->id, [...$payload, 'category' => 'beasiswa-alumni'])->assertSessionHasNoErrors();
         $this->get('/alumni')->assertInertia(fn (Assert $page) => $page->has('opportunities.careers', 0)->has('opportunities.scholarships', 1));
     }
 
     public function test_operator_can_manage_news_but_teacher_cannot(): void
     {
-        $this->actingAs($this->operator)->get('/pengaturan/berita')->assertOk()->assertInertia(fn (Assert $page) => $page
+        $this->actingAs($this->operator)->get('/situs-publik/berita')->assertOk()->assertInertia(fn (Assert $page) => $page
             ->component('Core/News/Index')
             ->where('can_manage', true));
 
-        $this->actingAs($this->operator)->post('/pengaturan/berita', [
+        $this->actingAs($this->operator)->post('/situs-publik/berita', [
             'title' => 'Kegiatan Literasi Sekolah',
             'body' => 'Kegiatan literasi berjalan dengan baik.',
             'status' => 'published',
-        ])->assertRedirect('/pengaturan/berita');
+        ])->assertRedirect('/situs-publik/berita');
 
-        $this->actingAs($this->teacher)->get('/pengaturan/berita')->assertForbidden();
-        $this->actingAs($this->teacher)->post('/pengaturan/berita', [
+        $this->actingAs($this->teacher)->get('/situs-publik/berita')->assertForbidden();
+        $this->actingAs($this->teacher)->post('/situs-publik/berita', [
             'title' => 'Tidak boleh',
             'body' => 'Guru biasa tidak mengelola berita publik.',
             'status' => 'published',
@@ -94,7 +94,7 @@ class SchoolNewsTest extends TestCase
         Storage::fake('local');
         $photoContent = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=', true);
 
-        $this->actingAs($this->operator)->post('/pengaturan/berita', [
+        $this->actingAs($this->operator)->post('/situs-publik/berita', [
             'title' => 'Dokumentasi Kegiatan Sekolah',
             'body' => 'Dokumentasi kegiatan sekolah dengan beberapa foto.',
             'status' => 'published',
@@ -103,7 +103,7 @@ class SchoolNewsTest extends TestCase
                 UploadedFile::fake()->createWithContent('kegiatan-2.png', $photoContent),
                 UploadedFile::fake()->createWithContent('kegiatan-3.png', $photoContent),
             ],
-        ])->assertRedirect('/pengaturan/berita')->assertSessionHasNoErrors();
+        ])->assertRedirect('/situs-publik/berita')->assertSessionHasNoErrors();
 
         $news = SchoolNews::query()->where('title', 'Dokumentasi Kegiatan Sekolah')->firstOrFail();
         $this->assertCount(3, $news->photos);
@@ -115,13 +115,13 @@ class SchoolNewsTest extends TestCase
         Storage::fake('local');
         $photoContent = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=', true);
 
-        $this->actingAs($this->operator)->post('/pengaturan/berita', [
+        $this->actingAs($this->operator)->post('/situs-publik/berita', [
             'title' => 'Dokumentasi Upacara Sekolah',
             'body' => 'Dokumentasi upacara bendera sekolah.',
             'status' => 'draft',
             'photos' => [UploadedFile::fake()->createWithContent('upacara.png', $photoContent)],
             'photo_captions' => ['Upacara bendera memperingati hari pendidikan.'],
-        ])->assertRedirect('/pengaturan/berita')->assertSessionHasNoErrors();
+        ])->assertRedirect('/situs-publik/berita')->assertSessionHasNoErrors();
 
         $news = SchoolNews::query()->where('title', 'Dokumentasi Upacara Sekolah')->firstOrFail();
         $this->assertSame('Upacara bendera memperingati hari pendidikan.', $news->photos->first()->caption);
@@ -244,7 +244,7 @@ class SchoolNewsTest extends TestCase
             'status' => 'draft',
         ]);
 
-        $this->actingAs($this->admin)->put('/pengaturan/berita/'.$foreignNews->id, [
+        $this->actingAs($this->admin)->put('/situs-publik/berita/'.$foreignNews->id, [
             'title' => 'Percobaan lintas sekolah',
             'body' => 'Tidak boleh tersimpan.',
             'status' => 'draft',

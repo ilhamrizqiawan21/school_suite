@@ -67,7 +67,7 @@ class SchoolGalleryTest extends TestCase
         Storage::fake('local');
         $photoContent = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=', true);
 
-        $this->actingAs($this->operator)->post('/pengaturan/galeri', [
+        $this->actingAs($this->operator)->post('/situs-publik/galeri', [
             'photos' => [
                 UploadedFile::fake()->createWithContent('kegiatan-1.png', $photoContent),
                 UploadedFile::fake()->createWithContent('kegiatan-2.png', $photoContent),
@@ -77,13 +77,13 @@ class SchoolGalleryTest extends TestCase
             'title' => 'Pekan kreativitas siswa',
             'caption' => 'Momen karya dan kolaborasi siswa.',
             'is_published' => true,
-        ])->assertRedirect('/pengaturan/galeri')->assertSessionHasNoErrors();
+        ])->assertRedirect('/situs-publik/galeri')->assertSessionHasNoErrors();
 
         $album = SchoolGalleryAlbum::query()->where('title', 'Pekan kreativitas siswa')->with('photos')->firstOrFail();
         $this->assertCount(4, $album->photos);
         Storage::disk('local')->assertExists($album->photos->first()->path);
 
-        $this->actingAs($this->operator)->get('/pengaturan/galeri')->assertOk()->assertInertia(fn (Assert $page) => $page
+        $this->actingAs($this->operator)->get('/situs-publik/galeri')->assertOk()->assertInertia(fn (Assert $page) => $page
             ->component('Core/Gallery/Index')
             ->has('albums', 1)
             ->where('albums.0.title', 'Pekan kreativitas siswa')
@@ -99,7 +99,7 @@ class SchoolGalleryTest extends TestCase
             range(1, 5),
         );
 
-        $this->actingAs($this->operator)->post('/pengaturan/galeri', [
+        $this->actingAs($this->operator)->post('/situs-publik/galeri', [
             'photos' => $photos,
             'title' => 'Terlalu banyak foto',
             'is_published' => true,
@@ -112,7 +112,7 @@ class SchoolGalleryTest extends TestCase
     {
         Storage::fake('local');
 
-        $this->actingAs($this->operator)->post('/pengaturan/galeri', [
+        $this->actingAs($this->operator)->post('/situs-publik/galeri', [
             'photos' => [
                 UploadedFile::fake()->create('foto-1.png', 3000, 'image/png'),
                 UploadedFile::fake()->create('foto-2.png', 3000, 'image/png'),
@@ -150,8 +150,8 @@ class SchoolGalleryTest extends TestCase
         $otherSchool = School::create(['name' => 'Sekolah Lain', 'npsn' => '88990011', 'level' => 'SMA']);
         $album->update(['school_id' => $otherSchool->id]);
 
-        $this->actingAs($this->teacher)->get('/pengaturan/galeri')->assertForbidden();
-        $this->actingAs($this->admin)->put('/pengaturan/galeri/'.$album->id, [
+        $this->actingAs($this->teacher)->get('/situs-publik/galeri')->assertForbidden();
+        $this->actingAs($this->admin)->put('/situs-publik/galeri/'.$album->id, [
             'title' => 'Tidak boleh lintas sekolah',
             'is_published' => true,
         ])->assertNotFound();
@@ -165,10 +165,10 @@ class SchoolGalleryTest extends TestCase
         $this->school->update(['settings' => ['public_content' => ['published' => [
             'home.hero' => ['image_url' => route('core.gallery.photo', $photo->id)],
         ]]]]);
-        $this->actingAs($this->admin)->put('/pengaturan/galeri/'.$album->id, [
+        $this->actingAs($this->admin)->put('/situs-publik/galeri/'.$album->id, [
             'title' => $album->title, 'is_published' => false,
         ])->assertSessionHasErrors('photos');
-        $this->actingAs($this->admin)->delete('/pengaturan/galeri/'.$album->id)->assertSessionHasErrors('photos');
+        $this->actingAs($this->admin)->delete('/situs-publik/galeri/'.$album->id)->assertSessionHasErrors('photos');
         $this->assertTrue($album->fresh()->is_published);
         Storage::disk('local')->assertExists($photo->path);
     }
@@ -181,7 +181,7 @@ class SchoolGalleryTest extends TestCase
         $this->school->update(['settings' => ['public_content' => ['revisions' => [[
             'version' => 1, 'blocks' => ['home.hero' => ['image_url' => route('core.gallery.photo', $photo->id)]],
         ]]]]]);
-        $this->actingAs($this->admin)->delete('/pengaturan/galeri/'.$album->id)->assertSessionHasErrors('photos');
+        $this->actingAs($this->admin)->delete('/situs-publik/galeri/'.$album->id)->assertSessionHasErrors('photos');
         $this->assertNotNull($album->fresh());
         Storage::disk('local')->assertExists($photo->path);
     }
@@ -194,7 +194,7 @@ class SchoolGalleryTest extends TestCase
             'settings' => ['public_content' => ['published' => [
                 'home.hero' => ['image_url' => route('core.gallery.photo', $album->photos->first()->id)],
             ]]]]);
-        $this->actingAs($this->admin)->put('/pengaturan/galeri/'.$album->id, [
+        $this->actingAs($this->admin)->put('/situs-publik/galeri/'.$album->id, [
             'title' => $album->title, 'is_published' => false,
         ])->assertSessionHasNoErrors();
         $this->assertFalse($album->fresh()->is_published);

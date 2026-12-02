@@ -45,31 +45,31 @@ class SchoolOrganizationTest extends TestCase
         Storage::fake('local');
         $photoContent = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=', true);
 
-        $this->actingAs($this->operator)->post('/pengaturan/struktur-organisasi', [
+        $this->actingAs($this->operator)->post('/situs-publik/struktur-organisasi', [
             'name' => 'Drs. Budi Santoso',
             'position' => 'Kepala Sekolah',
             'department' => 'Pimpinan',
             'is_published' => true,
             'sort_order' => 0,
             'photo' => UploadedFile::fake()->createWithContent('budi.png', $photoContent),
-        ])->assertRedirect('/pengaturan/struktur-organisasi')->assertSessionHasNoErrors();
+        ])->assertRedirect('/situs-publik/struktur-organisasi')->assertSessionHasNoErrors();
 
         $principal = $this->school->organizationMembers()->firstOrFail();
         $principalId = (int) $principal->id;
         $this->assertNotNull($principal->photo_path);
         Storage::disk('local')->assertExists($principal->photo_path);
-        $this->actingAs($this->operator)->get('/pengaturan/struktur-organisasi/'.$principal->id.'/file')->assertOk();
+        $this->actingAs($this->operator)->get('/situs-publik/struktur-organisasi/'.$principal->id.'/file')->assertOk();
         $this->get('/struktur-organisasi/foto/'.$principal->id)->assertOk();
-        $this->actingAs($this->operator)->post('/pengaturan/struktur-organisasi', [
+        $this->actingAs($this->operator)->post('/situs-publik/struktur-organisasi', [
             'name' => 'Siti Rahma, S.Pd.',
             'position' => 'Wakil Kepala Sekolah',
             'department' => 'Kurikulum',
             'parent_id' => $principalId,
             'is_published' => true,
             'sort_order' => 1,
-        ])->assertRedirect('/pengaturan/struktur-organisasi')->assertSessionHasNoErrors();
+        ])->assertRedirect('/situs-publik/struktur-organisasi')->assertSessionHasNoErrors();
 
-        $this->actingAs($this->operator)->get('/pengaturan/struktur-organisasi')->assertOk()->assertInertia(fn (Assert $page) => $page
+        $this->actingAs($this->operator)->get('/situs-publik/struktur-organisasi')->assertOk()->assertInertia(fn (Assert $page) => $page
             ->component('Core/Organization/Index')
             ->has('members', 2)
             ->where('members.1.parent_id', $principalId)
@@ -100,7 +100,7 @@ class SchoolOrganizationTest extends TestCase
             'sort_order' => 0,
         ]);
 
-        $this->actingAs($this->operator)->post('/pengaturan/struktur-organisasi', [
+        $this->actingAs($this->operator)->post('/situs-publik/struktur-organisasi', [
             'name' => 'Anggota ilegal',
             'position' => 'Jabatan',
             'parent_id' => $otherMember->id,
@@ -127,13 +127,13 @@ class SchoolOrganizationTest extends TestCase
             'sort_order' => 0,
         ]);
 
-        $this->actingAs($this->operator)->put('/pengaturan/struktur-organisasi/'.$member->id, [
+        $this->actingAs($this->operator)->put('/situs-publik/struktur-organisasi/'.$member->id, [
             'name' => 'Nama Diperbarui',
             'position' => 'Koordinator',
             'department' => 'Administrasi',
             'is_published' => false,
             'sort_order' => 2,
-        ])->assertRedirect('/pengaturan/struktur-organisasi')->assertSessionHasNoErrors();
+        ])->assertRedirect('/situs-publik/struktur-organisasi')->assertSessionHasNoErrors();
 
         $this->assertDatabaseHas('school_organization_members', [
             'id' => $member->id,
@@ -142,15 +142,15 @@ class SchoolOrganizationTest extends TestCase
             'is_published' => false,
         ]);
 
-        $this->actingAs($this->operator)->delete('/pengaturan/struktur-organisasi/'.$member->id)
-            ->assertRedirect('/pengaturan/struktur-organisasi');
+        $this->actingAs($this->operator)->delete('/situs-publik/struktur-organisasi/'.$member->id)
+            ->assertRedirect('/situs-publik/struktur-organisasi');
         $this->assertDatabaseMissing('school_organization_members', ['id' => $member->id]);
     }
 
     public function test_teacher_cannot_access_organization_management(): void
     {
-        $this->actingAs($this->teacher)->get('/pengaturan/struktur-organisasi')->assertForbidden();
-        $this->actingAs($this->teacher)->post('/pengaturan/struktur-organisasi', [
+        $this->actingAs($this->teacher)->get('/situs-publik/struktur-organisasi')->assertForbidden();
+        $this->actingAs($this->teacher)->post('/situs-publik/struktur-organisasi', [
             'name' => 'Tidak boleh',
             'position' => 'Jabatan',
             'is_published' => true,

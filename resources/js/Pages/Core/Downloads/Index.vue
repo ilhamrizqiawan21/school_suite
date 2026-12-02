@@ -95,7 +95,7 @@ const onFileChange = (event: Event) => {
 };
 
 const save = () => {
-    const endpoint = editing.value ? `/pengaturan/pusat-unduh/${editing.value.id}` : '/pengaturan/pusat-unduh';
+    const endpoint = editing.value ? `/situs-publik/pusat-unduh/${editing.value.id}` : '/situs-publik/pusat-unduh';
     form.transform((data) => editing.value ? { ...data, _method: 'put' } : data).post(endpoint, {
         forceFormData: true,
         preserveScroll: true,
@@ -104,13 +104,13 @@ const save = () => {
 };
 
 const togglePublish = (doc: DownloadItem) => {
-    router.post(`/pengaturan/pusat-unduh/${doc.id}/publikasi`, {}, { preserveScroll: true });
+    router.post(`/situs-publik/pusat-unduh/${doc.id}/publikasi`, {}, { preserveScroll: true });
 };
 
 const confirmDelete = () => {
     if (!pendingDelete.value) return;
     deleting.value = true;
-    router.delete(`/pengaturan/pusat-unduh/${pendingDelete.value.id}`, {
+    router.delete(`/situs-publik/pusat-unduh/${pendingDelete.value.id}`, {
         preserveScroll: true,
         onFinish: () => {
             deleting.value = false;

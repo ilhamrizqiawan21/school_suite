@@ -90,7 +90,8 @@ class PublicPortalTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertViewIs('public.madrasah.home')
-            ->assertSee('Olimpiade Bahasa Arab')
+            ->assertSee('Belum ada konten yang diterbitkan.')
+            ->assertDontSee('Olimpiade Bahasa Arab')
             ->assertViewHas('news', []);
 
         $this->get('/e-layanan')->assertInertia(fn (Assert $page) => $page
@@ -207,7 +208,7 @@ class PublicPortalTest extends TestCase
         $pdf = UploadedFile::fake()->create('kalender-2026.pdf', 120, 'application/pdf');
 
         $this->actingAs($this->admin)
-            ->post('/pengaturan/pusat-unduh', [
+            ->post('/situs-publik/pusat-unduh', [
                 'category' => 'kalender',
                 'title' => 'Kalender Akademik 2026/2027',
                 'version' => 1,
@@ -221,7 +222,7 @@ class PublicPortalTest extends TestCase
 
         $unpublishedPdf = UploadedFile::fake()->create('internal.pdf', 40, 'application/pdf');
         $this->actingAs($this->admin)
-            ->post('/pengaturan/pusat-unduh', [
+            ->post('/situs-publik/pusat-unduh', [
                 'category' => 'sop',
                 'title' => 'SOP Internal Draf',
                 'version' => 1,
@@ -272,7 +273,7 @@ class PublicPortalTest extends TestCase
             );
 
         $this->actingAs($this->admin)
-            ->post("/pengaturan/zona-integritas/{$survey->id}/moderasi", ['approved' => true])
+            ->post("/situs-publik/zona-integritas/{$survey->id}/moderasi", ['approved' => true])
             ->assertRedirect();
 
         auth()->logout();
@@ -316,24 +317,24 @@ class PublicPortalTest extends TestCase
         ]);
 
         // Unauthorized role cannot access admin publication settings
-        $this->actingAs($teacher)->get('/pengaturan/pusat-unduh')->assertForbidden();
-        $this->actingAs($teacher)->get('/pengaturan/zona-integritas')->assertForbidden();
-        $this->actingAs($teacher)->post('/pengaturan/galeri/video', [])->assertForbidden();
+        $this->actingAs($teacher)->get('/situs-publik/pusat-unduh')->assertForbidden();
+        $this->actingAs($teacher)->get('/situs-publik/zona-integritas')->assertForbidden();
+        $this->actingAs($teacher)->post('/situs-publik/galeri/video', [])->assertForbidden();
 
         // Admin can open Downloads & Integrity Zone management pages
         $this->actingAs($this->admin)
-            ->get('/pengaturan/pusat-unduh')
+            ->get('/situs-publik/pusat-unduh')
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page->component('Core/Downloads/Index'));
 
         $this->actingAs($this->admin)
-            ->get('/pengaturan/zona-integritas')
+            ->get('/situs-publik/zona-integritas')
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page->component('Core/Integrity/Index'));
 
         // Admin updates Integrity Zone content
         $this->actingAs($this->admin)
-            ->put('/pengaturan/zona-integritas/konten', [
+            ->put('/situs-publik/zona-integritas/konten', [
                 'declaration' => 'Maklumat Pelayanan Terpadu Bebas Gratifikasi 2026.',
                 'sop_category' => 'sop',
                 'areas' => ['Manajemen Perubahan', 'Penataan Tatalaksana', 'Penguatan Pengawasan'],
@@ -351,7 +352,7 @@ class PublicPortalTest extends TestCase
 
         // Admin manages Video Gallery CRUD
         $this->actingAs($this->admin)
-            ->post('/pengaturan/galeri/video', [
+            ->post('/situs-publik/galeri/video', [
                 'title' => 'Liputan Robotik Nasional 2026',
                 'category' => 'Prestasi',
                 'date' => '22 Nov 2026',
@@ -369,7 +370,7 @@ class PublicPortalTest extends TestCase
 
         // Reject unsafe external javascript/traversal video URLs
         $this->actingAs($this->admin)
-            ->post('/pengaturan/galeri/video', [
+            ->post('/situs-publik/galeri/video', [
                 'title' => 'Video Tidak Valid',
                 'category' => 'Profil',
                 'poster' => 'javascript:alert(1)',

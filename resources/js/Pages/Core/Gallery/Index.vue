@@ -94,7 +94,7 @@ const edit = (album: GalleryAlbum) => {
 };
 
 const submit = () => {
-    const endpoint = editing.value ? `/pengaturan/galeri/${editing.value.id}` : '/pengaturan/galeri';
+    const endpoint = editing.value ? `/situs-publik/galeri/${editing.value.id}` : '/situs-publik/galeri';
     form.transform((data) => editing.value ? { ...data, _method: 'put' } : data).post(endpoint, {
         forceFormData: true,
         preserveScroll: true,
@@ -110,7 +110,7 @@ const remove = (album: GalleryAlbum) => {
 const confirmRemoveAlbum = () => {
     if (!pendingDeleteAlbum.value) return;
     deletingAlbum.value = true;
-    router.delete(`/pengaturan/galeri/${pendingDeleteAlbum.value.id}`, {
+    router.delete(`/situs-publik/galeri/${pendingDeleteAlbum.value.id}`, {
         preserveScroll: true,
         onFinish: () => {
             deletingAlbum.value = false;
@@ -166,14 +166,14 @@ const editVideo = (video: GalleryVideo) => {
 
 const submitVideo = () => {
     if (editingVideo.value) {
-        videoForm.put(`/pengaturan/galeri/video/${editingVideo.value.id}`, {
+        videoForm.put(`/situs-publik/galeri/video/${editingVideo.value.id}`, {
             preserveScroll: true,
             onSuccess: resetVideoForm,
         });
         return;
     }
 
-    videoForm.post('/pengaturan/galeri/video', {
+    videoForm.post('/situs-publik/galeri/video', {
         preserveScroll: true,
         onSuccess: resetVideoForm,
     });
@@ -182,7 +182,7 @@ const submitVideo = () => {
 const confirmRemoveVideo = () => {
     if (!pendingDeleteVideo.value) return;
     deletingVideo.value = true;
-    router.delete(`/pengaturan/galeri/video/${pendingDeleteVideo.value.id}`, {
+    router.delete(`/situs-publik/galeri/video/${pendingDeleteVideo.value.id}`, {
         preserveScroll: true,
         onFinish: () => {
             deletingVideo.value = false;

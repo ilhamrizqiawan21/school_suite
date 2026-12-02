@@ -2,6 +2,135 @@
 
 Dokumen kerja ini diisi ulang oleh Gemini untuk perubahan yang diserahkan untuk review.
 
+## Paket P2 — Menu, Route, dan Izin Situs Publik (M1) — Gemini — 2 Desember 2026 — SIAP_REVIEW
+
+Acuan: [MENU_TARGET_SITUS_PUBLIK.md](MENU_TARGET_SITUS_PUBLIK.md) §2–4, §6–8 · [PROMPT_GEMINI_KONTEN_PUBLIK.md](PROMPT_GEMINI_KONTEN_PUBLIK.md).
+
+**Ringkasan perubahan:**
+1. **Sidebar & Breadcrumb:**
+   - Menyusun ulang grup di `resources/js/components/SidebarNavigation.vue`: menggabungkan *Pembelajaran LMS* + *Asesmen & CBT* menjadi **Pembelajaran**; menggabungkan *Perwalian* + *Piket, Pos & BK* menjadi **Kesiswaan** (tanpa `library-manage`); memindahkan `library-manage` ke **Tata Usaha**; menambahkan sub-judul non-interaktif (`role="presentation"`) pada **Akademik**, **Pembelajaran**, **Kesiswaan**, dan **Tata Usaha**; menambahkan grup baru **Situs Publik** dengan 9 item (`/situs-publik/*`); menghapus sub-grup `publication-settings` dan `school-settings` dari **Pengaturan**. Override label/href `principal`, `teacher`, dan `student` tetap dipertahankan.
+   - Memperbarui `resources/js/components/Breadcrumbs.vue` untuk segmen `/situs-publik/*` (induk *Situs Publik*).
+2. **Konfigurasi Navigasi (`config/navigation.php`):**
+   - Mengganti nama `public-site-editor` → `public-pages` (`admin`, `operator`).
+   - Menambahkan `public-videos`, `public-service-catalog`, `public-history` (`admin`, `operator`).
+   - Menghapus `learning` yang tidak memiliki entri di `SidebarNavigation.vue`.
+3. **Route Core & Redirect 301 (`app/Modules/Core/Interface/Routes/web.php`):**
+   - Memindahkan URI `berita`, `galeri`, `pusat-unduh`, `zona-integritas`, dan `struktur-organisasi` ke `/situs-publik/*` tanpa mengubah nama route (`core.news.*`, `core.gallery.*`, `core.downloads.*`, `core.integrity.*`, `core.ikm.*`, `core.organization.*`).
+   - Menambahkan redirect 301 dari 6 URI lama `/pengaturan/{berita,galeri,pusat-unduh,zona-integritas,struktur-organisasi,portal-publik}` dengan mempertahankan query string (`core.school.public-editor` dipertahankan sebagai alias redirect).
+   - Menambahkan route placeholder (`core.public-pages.*`, `core.public-videos.index`, `core.public-service-catalog.index`, `core.public-history.index`) yang me-render `resources/js/Pages/Core/PublicContent/Placeholder.vue` ("Segera hadir"), dilindungi middleware `role:admin,operator`.
+4. **Pembaruan Tautan Hardcode & Tes:**
+   - Memperbarui seluruh tautan `/pengaturan/{berita,galeri,pusat-unduh,zona-integritas,struktur-organisasi}` ke `/situs-publik/*` di 5 halaman Vue (`Organization/Index.vue`, `Integrity/Index.vue`, `Downloads/Index.vue`, `News/Index.vue`, `Gallery/Index.vue`) dan 5 berkas tes fitur terkait.
+   - Menambahkan `tests/Feature/NavigationSitusPublikTest.php` (uji `visibleKeys` per peran, paritas key `SidebarNavigation.vue` vs `config/navigation.php`, redirect 301 + query string, label Kepsek, otorisasi placeholder 200 admin / 403 teacher).
+
+**Berkas diubah / ditambah:**
+- `resources/js/components/SidebarNavigation.vue`, `resources/js/components/Breadcrumbs.vue`
+- `resources/js/Pages/Core/PublicContent/Placeholder.vue` (baru)
+- `resources/js/Pages/Core/{Organization,Integrity,Downloads,News,Gallery}/Index.vue`
+- `config/navigation.php`
+- `app/Modules/Core/Interface/Routes/web.php`
+- `tests/Feature/NavigationSitusPublikTest.php` (baru)
+- `tests/Feature/{IkmInstrumentSnapshotTest,SchoolGalleryTest,SchoolNewsTest,SchoolOrganizationTest,PublicPortalTest}.php`
+
+**Hasil verifikasi:**
+- Grep `/pengaturan/(berita|galeri|pusat-unduh|zona-integritas|struktur-organisasi|portal-publik)` di `resources/js/`, `app/`, `tests/` → **0 temuan**.
+- `php artisan test --filter="NavigationSitusPublikTest|PublicPortalTest|BrandingProfileTest|SchoolNewsTest|SchoolGalleryTest|SchoolOrganizationTest|IkmInstrumentSnapshotTest"` → **59 lulus, 791 assertions**.
+- `vendor/bin/pint --test` pada seluruh berkas PHP P2 → **passed**.
+- `npm run build` → sukses (`1021 modules transformed`).
+- Playwright (`playwright-cli`, admin `admin@pilot.sch.id`): verifikasi 1280×720 (`/situs-publik/halaman`, `/situs-publik/berita`) dan 390×844 (drawer menu) → sidebar menampilkan grup **Situs Publik**, item aktif menyala, breadcrumb `Beranda / Situs Publik / ...` tampil; screenshot di `output/playwright/konten-publik/menu/`.
+
+**Risiko tersisa & Catatan:**
+- Route placeholder di `/situs-publik/{halaman,video,katalog-layanan,riwayat}` masih menampilkan "Segera hadir" hingga P3 diimplementasikan.
+- `resources/js/Pages/Core/School/Edit.vue` belum diubah pada P2 (penghapusan editor `text_NNN` menjadi cakupan P3).
+
+**Rollback:**
+- Kembalikan berkas P2 di atas dan jalankan `npm run build`.
+
+---
+
+## Paket P1 — Skema & Service Konten Publik (ADR-0012 Addendum 1) — Gemini — 2 Desember 2026 — SIAP_REVIEW
+
+Acuan: [ADR-0012 Addendum 1](adr/0012-konten-publik-terstruktur-dan-renderer-tunggal.md#addendum-1--2-desember-2026-accepted-oleh-user) · [Blueprint Revisi 2](BLUEPRINT_REFACTOR_KONTEN_PUBLIK.md#revisi-2--2-desember-2026-mengikat-menang-atas-fase-di-atas-bila-bertentangan) · [PROMPT_GEMINI_KONTEN_PUBLIK.md](PROMPT_GEMINI_KONTEN_PUBLIK.md).
+
+**Ringkasan perubahan:**
+1. **Migrasi & Model (ADR A2):** Memperbarui `2026_12_02_100000_create_public_content_tables.php` dengan kolom `type`, `uuid` unik, `visible_from`/`visible_until`, `media_alt`/`image_alt`, `updated_by`, `deleted_at` (soft delete), `note`/`published_at`/`restored_from_revision_no` pada revisi, serta indeks `(school_id, type)`, `(section_id, visible, sort_order)`, `(school_id, is_featured)`. Memperbarui 5 model `Public*` dengan `SoftDeletes`, auto-UUID saat `creating`, cast datetime, dan `$fillable`.
+2. **Katalog Jenis Section (ADR A3):** Menambahkan `App\Modules\Core\Domain\PublicSectionType` (`hero`, `text`, `cards`, `list`, `notice`, `collection`, `seo`, `config`) beserta `fields()`, `filterSectionAttributes()`, dan `filterItemAttributes()`. `PublicContentService` menolak jenis tak dikenal (`ValidationException`) dan mengabaikan field di luar jenis. Field `required` per jenis divalidasi saat `publish()` / `schedule()` untuk section yang `visible = true`, sedangkan draft (`saveSection()`) boleh belum lengkap.
+3. **Snapshot, Restore, & Hak Akses (ADR A1, A4):**
+   - `workingSnapshot()` menyertakan `uuid` pada section & item (visible maupun tersembunyi, tanpa soft-deleted) dan membatasi `visible_from/until` hanya untuk `notice` dan item `cards`.
+   - `publishedSnapshotOrNull()` membungkus hasil di cache (`['snapshot' => ...]`) agar nilai `null` (sekolah belum pernah terbit) ikut ter-cache dan tidak mengulang query DB di tiap request.
+   - `restore()` kini hanya menyalin snapshot ke tabel kerja (`draft`) memakai pemetaan `uuid` (perbarui yang ada, pulihkan/buat ulang yang hilang, soft-delete yang tidak ada di snapshot) tanpa membuat revisi terbit atau mengubah konten tayang; `restored_from_revision_no` disimpan sementara untuk dicatat saat `publish()` berikutnya.
+   - Menambahkan metode `saveSection`, `deleteSection`, `reorderSections`, `saveItem`, `deleteItem`, `reorderItems`, `unschedule`, `unpublish`, serta metode tulis langsung untuk Video dan Katalog E-Layanan (menjaga satu `is_featured` per sekolah dan membuang cache publik tanpa masuk snapshot).
+   - Menambahkan Gate `public-content.edit` (`admin`, `operator`) dan `public-content.publish` (`admin`) di `CoreServiceProvider`.
+4. **LegacyBlockMap & Prune Media (ADR A5, A6):**
+   - `LegacyBlockMap` memetakan blok `seo.vue_*` / `seo.blade_*` ke `page=<slug>, key=seo, type=seo` lewat `SEO_PAGE_MAP`, memetakan kolom per `type`, dan melaporkan blok tak terpetakan di `public-content:migrate-settings`.
+   - Menambahkan command `php artisan public-content:prune-media {--school=} {--min-age=24} {--force}` (default dry-run, umur minimum berkas 24 jam sebelum dianggap yatim) yang terdaftar di `CoreServiceProvider`.
+
+**Berkas diubah / ditambah:**
+- `app/Modules/Core/Infrastructure/Database/Migrations/2026_12_02_100000_create_public_content_tables.php`
+- `app/Modules/Core/Domain/PublicSectionType.php` (baru)
+- `app/Modules/Core/Infrastructure/Models/PublicSection.php`, `PublicSectionItem.php`, `PublicContentRevision.php`, `PublicVideo.php`, `PublicServiceCatalogEntry.php`
+- `app/Modules/Core/Application/Services/PublicContentService.php`
+- `app/Modules/Core/CoreServiceProvider.php`
+- `app/Modules/Core/Infrastructure/PublicContent/LegacyBlockMap.php`
+- `app/Modules/Core/Interface/Console/MigratePublicContentSettings.php`
+- `app/Modules/Core/Interface/Console/PrunePublicContentMedia.php` (baru)
+- `tests/Feature/PublicContentTablesTest.php`
+
+**Keputusan / Asumsi / Penyesuaian tes lama:**
+- `PublicContentTablesTest::test_stale_revision_conflicts_and_restore_overwrites_draft` dan `test_retention_keeps_15_and_never_reuses_numbers` disesuaikan karena `restore()` kini hanya menyalin ke draft (bukan langsung terbit) dan `PublicSection` memerlukan `type` yang valid.
+- Pelacakan `restored_from_revision_no` antara `restore()` dan `publish()` berikutnya disimpan di cache (`public_content.pending_restore_from.{school_id}`) agar tidak menambah kolom di tabel `schools` maupun mengotori `schools.settings`.
+- Penyesuaian minor tidak menambah file migrasi baru karena migrasi R1 belum pernah di-commit.
+
+**Hasil verifikasi:**
+- `php artisan migrate:fresh` → sukses (exit code 0).
+- `php artisan test --filter="PublicContentTablesTest|PublicContentLifecycleTest"` → **27 lulus, 174 assertions** (catatan: flag `--parallel` tidak tersedia karena `brianium/paratest` tidak terpasang).
+- `vendor/bin/pint --test` pada seluruh berkas P1 → **passed**.
+- Tidak ada perubahan pada `resources/views` maupun `resources/js` oleh paket P1.
+
+**Risiko tersisa & Review manual:**
+- `PublicContentLifecycleTest` masih menguji alur JSON lama melalui `SchoolController`; migrasi pembaca publik ke tabel baru akan dilakukan di P4.
+- Penanda `restored_from_revision_no` antara `restore()` dan `publish()` berikutnya disimpan di cache 7 hari (`public_content.pending_restore_from.{school_id}`); jika cache dibersihkan atau driver tidak persisten, kolom tersebut terisi `null` tanpa merusak data (dapat dipindah ke DB di P3 bila diperlukan).
+
+**Rollback:**
+- Kembalikan berkas P1 ke revisi sebelumnya dan jalankan `php artisan migrate:fresh` (atau rollback migrasi `2026_12_02_100000_create_public_content_tables.php`).
+
+---
+
+## Refactor konten publik ↔ panel admin (ADR-0012) — Claude — 2 Desember 2026 — IN_PROGRESS
+
+Rencana: [ADR-0012](adr/0012-konten-publik-terstruktur-dan-renderer-tunggal.md) · [Blueprint](BLUEPRINT_REFACTOR_KONTEN_PUBLIK.md) · Mockup: `docs/mockup/figcraft-konten-publik/` (KP-00..KP-20, revisi 3 per 2 Des 2026, menunggu tinjauan User).
+
+**Urutan wajib:** netralisasi landing (Gemini) selesai dan di-review → R2 admin panel "Situs Publik" → R3 renderer Blade → R4 pensiun Vue duplikat → R5 pembersihan.
+
+Status fase:
+
+| Fase | Status |
+|---|---|
+| Netralisasi landing | **Sedang dijalankan Gemini (`agy`, headless, `--mode accept-edits`, tanpa commit).** Grep acceptance sudah 0 temuan. Sisa: `parent_agency`/`prayer_location` + form admin, seeder produksi vs demo, empty state, tes `PublicNeutralizationTest`, `npm run build`, dokumen serah terima. Log: scratchpad sesi `agy.log`. **Belum di-review Claude, belum di-commit.** |
+| R0 baseline | Belum. Snapshot netralisasi di `output/playwright/netralisasi/` bisa jadi acuan awal. |
+| R1 skema + migrasi data | **Selesai, belum di-commit.** |
+| R2 panel admin | Belum. Menunggu netralisasi di-review dan persetujuan mockup oleh User. |
+| R3–R5 | Belum. |
+
+**R1 — yang dibuat (Claude):**
+- Migrasi `app/Modules/Core/Infrastructure/Database/Migrations/2026_12_02_100000_create_public_content_tables.php`: `public_sections`, `public_section_items`, `public_content_revisions`, `public_videos`, `public_service_catalog` (additive, JSON lama tidak disentuh).
+- Model: `PublicSection`, `PublicSectionItem`, `PublicContentRevision`, `PublicVideo`, `PublicServiceCatalogEntry`.
+- `Core/Application/Services/PublicContentService.php`: `sectionsFor`, `publish`, `schedule`, `restore`, `publishDue`. Lock per sekolah, konflik revisi, cache snapshot, retensi 15, nomor revisi tidak dipakai ulang.
+- `Core/Infrastructure/PublicContent/LegacyBlockMap.php` dan command `php artisan public-content:migrate-settings {--school=} {--dry-run}` (idempoten, `copy.*` hanya dilaporkan). Command didaftarkan di `CoreServiceProvider`.
+- Tes `tests/Feature/PublicContentTablesTest.php`: **5 lulus, 27 assertions**. `PublicContentLifecycleTest` + `PublicEditableContentTest`: **22 lulus, 208 assertions**.
+
+**Belum dilakukan / batas:**
+- Command migrasi belum dijalankan pada DB dev. Reader publik belum membaca tabel baru (flag `public_content.source` belum dibuat). Penjadwal `school:publish-public-content` di `routes/console.php` masih memakai JSON lama dan belum memanggil `publishDue`.
+- `integrity_zone` dimigrasi lossless ke section `integrity/config` (options). Pemecahan ke section `home/zi` + `integrity/areas` menunggu R2/R3.
+- Pemetaan `LegacyBlockMap` memakai aturan generik (kolom + `options`). Pemetaan per-section yang eksplisit untuk hero/ticker/fasilitas/peminatan ditetapkan bersama R3.
+
+**Langkah berikutnya:**
+1. Cek hasil `agy` (`git status`, `git diff`, baca laporan akhirnya), review terhadap acceptance criteria netralisasi, jalankan ulang tes relevan, lalu commit netralisasi.
+2. Minta persetujuan User atas mockup KP-00..KP-20.
+3. Buat reader dengan flag `public_content.source`, sambungkan penjadwal ke `publishDue`, lalu mulai R2.
+4. R0: ambil snapshot Playwright pembanding sebelum R3.
+
+**Rollback R1:** `php artisan migrate:rollback --path=app/Modules/Core/Infrastructure/Database/Migrations/2026_12_02_100000_create_public_content_tables.php`. Hapus file service, model, command, dan tes di atas.
+
 ## Verifikasi silang Fase 1–5 — Codex — 22 November 2026
 
 Verifikasi terarah lintas seluruh paket berjalan tanpa full suite:
@@ -2070,3 +2199,51 @@ pm run build sukses; AuthenticationTest 7/7 lulus.
 - **Risiko:** teks "Hubungi operator atau wali kelas" adalah panduan statis (belum ada alur reset kata sandi); verifikasi visual manual belum dilakukan.
 - **Review manual:** buka /login desktop & <860px, uji error validasi, tampilkan/sembunyikan sandi, logo kustom.
 - **Rollback:** `git checkout -- resources/js/Pages/Auth/Login.vue`
+
+
+## 2026-12-01 — Netralisasi Landing Page (Instalasi Kosong untuk Klien Baru)
+- **Task:** Netralisasi portal publik tema `madrasah` agar instalasi baru (`migrate --seed` tanpa demo seeder) tampil utuh tanpa identitas MAN 4 Banjar / data acuan.
+- **Ringkasan:**
+  - Menetralkan seluruh string acuan di `config/public_content.php`, Blade views (`resources/views/public/layouts/madrasah.blade.php`, `home.blade.php`, `perpustakaan.blade.php`, `profile.blade.php`, `teachers.blade.php`, `achievements.blade.php`, `gallery.blade.php`, `news.blade.php`, `navigation.blade.php`), Vue publik (`Students/Index.vue`, `Alumni/Portal.vue`, `MutationProcedure.vue`), `School.php` (`defaultPublicContent`), `School/Edit.vue`, dan `ExternalIntegrationService.php`.
+  - Mengubah default `hide_demo_fallbacks` menjadi `true` agar section koleksi kosong (berita, prestasi, galeri, GTK) menampilkan empty state netral, bukan kartu dummy.
+  - Menambahkan setting `settings.parent_agency` (opsional; tersembunyi jika `null`) dan `settings.prayer_location` (tersembunyi bagi pengunjung jika kosong, menampilkan ajakan pengaturan bagi admin berwenang) lengkap dengan validasi di `SchoolController` dan field di `Core/School/Edit.vue`.
+  - Memisahkan seeder produksi minimum (`Database\Seeders\InitialSchoolSeeder`) di `DatabaseSeeder` saat `production` atau `SEED_DEMO=false`.
+- **File yang diubah / dibuat:**
+  - `config/public_content.php`
+  - `app/Modules/Core/Application/Services/PublicPortalService.php`
+  - `app/Modules/Core/Application/Services/SchoolScopeService.php`
+  - `app/Modules/Core/Infrastructure/Models/School.php`
+  - `app/Modules/Core/Interface/Http/Controllers/SchoolController.php`
+  - `app/Modules/Core/Interface/Http/Controllers/SchoolProfileController.php`
+  - `app/Modules/Integration/Application/Services/ExternalIntegrationService.php`
+  - `resources/views/public/layouts/madrasah.blade.php`
+  - `resources/views/public/madrasah/{home,navigation,perpustakaan,profile,teachers,achievements,gallery,news}.blade.php`
+  - `resources/js/Pages/Public/Students/Index.vue`, `resources/js/Pages/Public/Alumni/Portal.vue`, `resources/js/components/MutationProcedure.vue`, `resources/js/Pages/Core/School/Edit.vue`
+  - `database/seeders/InitialSchoolSeeder.php`, `database/seeders/DatabaseSeeder.php`
+  - `tests/Feature/PublicNeutralizationTest.php`, `tests/Feature/PublicPortalTest.php`, `tests/Feature/MadrasahPublicThemeTest.php`, `tests/Feature/BrandingProfileTest.php`
+  - `docs/INSTALLATION.md`, `docs/HANDOFF.md`
+- **Migrasi database:** Tidak ada migrasi baru (menggunakan kolom JSON `schools.settings` yang sudah ada).
+- **Perubahan assertion tes lama:**
+  - `tests/Feature/PublicPortalTest.php` (baris 93): `assertSee('Olimpiade Bahasa Arab')` diubah menjadi `assertSee('Belum ada konten yang diterbitkan.')` + `assertDontSee('Olimpiade Bahasa Arab')` karena `hide_demo_fallbacks` kini default `true`.
+  - `tests/Feature/MadrasahPublicThemeTest.php`: `/direktori-gtk` pada DB kosong kini mengasersi empty state netral (`Belum ada data guru dan tenaga kependidikan yang dipublikasikan.`), dan `test_video_gallery_serves_local_demo_media_without_source_school_links` mengaktifkan `shell.options.hide_demo_fallbacks = false` secara eksplisit.
+  - `tests/Feature/BrandingProfileTest.php` (baris 277): ekspektasi `home.hero.badge_primary` diubah dari `'Madrasah Aliyah Negeri Riset & Adiwiyata Mandiri'` menjadi `'Sekolah Riset & Adiwiyata'` sesuai default `config/public_content.php` yang sudah dinetralkan.
+- **Tes beserta hasil:**
+  - `php artisan test tests/Feature/BrandingProfileTest.php` → **PASS** (14 tests, 117 assertions).
+  - `php artisan test --filter="Public|Madrasah|Neutral|School"` → **PASS** (195 passed, 1 skipped, 2.459 assertions; `--parallel` gagal karena `brianium/paratest` belum terpasang di environment ini).
+  - `php artisan test --filter="PublicNeutralizationTest|MadrasahPublicThemeTest|PublicPortalTest|PublicContentLifecycleTest|PublicEditableContentTest|LibraryReplicaTest"` → **PASS** (43 tests, 883 assertions).
+  - `./vendor/bin/pint --test ...` → **PASS**.
+  - `npm run build` → **PASS** (1.019 modul, 7.71s).
+  - `grep -rniE "man ?4|man4banjar|banjar|martapura|balangan|kalimantan|kemenag ri|rafiq|hafiz|426101|myres|mapk|manpk|turats|olimpiade bahasa arab|kaligrafi|generasi qur|unggul riset" resources/views resources/js/Pages/Public resources/js/components config/public_content.php config/public_portal.php` → **0** temuan.
+  - Playwright (`output/playwright/netralisasi/`): 16 screenshot (`kosong` & `terisi` pada `1280x720` dan `390x844` untuk `beranda`, `perpustakaan`, `legalisir`, `ptsp`).
+- **Risiko tersisa:**
+  - Aset gambar statis bawaan tema di `public/madrasah-theme/` masih dipakai untuk slot ilustrasi/hero bawaan jika admin belum mengunggah media sendiri; admin disarankan mengganti logo & foto hero melalui panel Pengaturan Sekolah.
+- **Langkah review manual:**
+  1. Jalankan `SEED_DEMO=false PUBLIC_PORTAL_THEME=madrasah php artisan migrate:fresh --seed` lalu buka `/`, `/perpustakaan`, `/layanan/legalisir`, `/layanan/ptsp`.
+  2. Login admin, isi identitas sekolah, `parent_agency`, dan `prayer_location` di `/sekolah/edit`, lalu verifikasi perubahan muncul di navbar, hero, dan perpustakaan.
+- **Rollback:** `git checkout -- config/ app/ resources/ database/ tests/ docs/INSTALLATION.md docs/HANDOFF.md && rm -f database/seeders/InitialSchoolSeeder.php tests/Feature/PublicNeutralizationTest.php && npm run build`.
+
+## 2026-12-02 · Claude · Rancangan eksekusi refactor konten publik + menu (siap Gemini)
+- **Dokumen baru/diubah:** ADR-0012 Addendum 1 (keputusan User: Video & Katalog langsung, restore → draft, terbit hanya Admin; kolom skema tambahan; katalog jenis section; SEO; media), `docs/MENU_TARGET_SITUS_PUBLIK.md` (peta menu target, grup Situs Publik, hak akses, topbar), `docs/BLUEPRINT_REFACTOR_KONTEN_PUBLIK.md` (Revisi 2, paket P1–P5), `docs/PROMPT_GEMINI_KONTEN_PUBLIK.md` (prompt P1–P4). `docs/mockup/MENU_MAP.md` ditandai usang.
+- **Urutan:** P1 (skema/service) ∥ P2 (menu/route) → P3 (editor UI) → P4 (renderer). P3/P4 menunggu netralisasi landing merged. P5 (topbar) menunggu artboard KP-00b disetujui User.
+- **Mockup revisi 4 selesai** (25 artboard, termasuk KP-00b topbar 10 grup + overflow; KP-12/13 langsung tayang; KP-01 label; KP-14 di Pengaturan; KP-15 tab). Menunggu tinjauan User; KP-00b harus disetujui sebelum P5.
+- Tidak ada kode aplikasi diubah pada langkah ini; tidak ada tes dijalankan.

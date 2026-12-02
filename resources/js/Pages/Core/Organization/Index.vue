@@ -79,9 +79,9 @@ const edit = (member: OrganizationMember) => {
 const submit = () => {
     const options = { preserveScroll: true, onSuccess: reset };
     if (editing.value) {
-        form.transform((data) => ({ ...data, _method: 'put' })).post('/pengaturan/struktur-organisasi/' + editing.value.id, { ...options, forceFormData: true });
+        form.transform((data) => ({ ...data, _method: 'put' })).post('/situs-publik/struktur-organisasi/' + editing.value.id, { ...options, forceFormData: true });
     } else {
-        form.transform((data) => data).post('/pengaturan/struktur-organisasi', { ...options, forceFormData: true });
+        form.transform((data) => data).post('/situs-publik/struktur-organisasi', { ...options, forceFormData: true });
     }
 };
 const pendingDeleteMember = ref<OrganizationMember | null>(null);
@@ -90,7 +90,7 @@ const remove = (member: OrganizationMember) => {
 };
 const confirmRemoveMember = () => {
     if (!pendingDeleteMember.value) return;
-    form.delete('/pengaturan/struktur-organisasi/' + pendingDeleteMember.value.id, {
+    form.delete('/situs-publik/struktur-organisasi/' + pendingDeleteMember.value.id, {
         preserveScroll: true,
         onFinish: () => { pendingDeleteMember.value = null; },
     });

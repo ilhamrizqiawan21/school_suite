@@ -108,10 +108,15 @@ const segmentLabels: Record<string, string> = {
     'wali-kelas': 'Ruang Wali Kelas',
     whatsapp: 'WhatsApp',
     keamanan: 'Keamanan',
-    berita: 'Berita Sekolah',
-    galeri: 'Galeri Sekolah',
+    berita: 'Berita & Prestasi',
+    galeri: 'Galeri Foto',
+    halaman: 'Halaman & Section',
+    'katalog-layanan': 'Katalog E-Layanan',
+    riwayat: 'Riwayat & Jadwal Terbit',
+    'situs-publik': 'Situs Publik',
     'struktur-organisasi': 'Struktur Organisasi',
     'pusat-unduh': 'Pusat Unduh',
+    video: 'Video',
     'zona-integritas': 'Zona Integritas & IKM',
 };
 
@@ -124,6 +129,7 @@ const rootLinks: Record<string, string> = {
     pembelajaran: '/pembelajaran',
     penilaian: '/penilaian/rapor',
     pengaturan: '/pengaturan/pengguna',
+    'situs-publik': '/situs-publik/halaman',
     spmb: '/spmb',
     tugas: '/pembelajaran/tugas',
     ujian: '/ujian',
@@ -136,6 +142,7 @@ const linkOverrides: Record<string, string> = {
     '/kepsek/laporan': '/laporan',
     '/penilaian': '/penilaian/rapor',
     '/pengaturan': '/pengaturan/pengguna',
+    '/situs-publik': '/situs-publik/halaman',
     '/siswa': '/siswa/materi',
 };
 

@@ -116,7 +116,7 @@ const save = () => {
         return;
     }
 
-    const url = editingId.value ? `/pengaturan/berita/${editingId.value}` : '/pengaturan/berita';
+    const url = editingId.value ? `/situs-publik/berita/${editingId.value}` : '/situs-publik/berita';
     form.transform((data) => ({ ...data, _method: editingId.value ? 'put' : undefined }))
         .post(url, { forceFormData: true, preserveScroll: true, onSuccess: reset });
 };
@@ -130,7 +130,7 @@ const remove = (item: NewsItem) => {
 const confirmRemoveNews = () => {
     if (!pendingDeleteNews.value) return;
     deletingNews.value = true;
-    router.delete(`/pengaturan/berita/${pendingDeleteNews.value.id}`, {
+    router.delete(`/situs-publik/berita/${pendingDeleteNews.value.id}`, {
         preserveScroll: true,
         onFinish: () => {
             deletingNews.value = false;
@@ -145,7 +145,7 @@ const removePhoto = (photo: Photo) => {
 const confirmRemovePhoto = () => {
     if (!editingId.value || !pendingDeletePhoto.value) return;
     deletingNews.value = true;
-    router.delete(`/pengaturan/berita/${editingId.value}/foto/${pendingDeletePhoto.value.id}`, {
+    router.delete(`/situs-publik/berita/${editingId.value}/foto/${pendingDeletePhoto.value.id}`, {
         preserveScroll: true,
         onFinish: () => {
             deletingNews.value = false;
