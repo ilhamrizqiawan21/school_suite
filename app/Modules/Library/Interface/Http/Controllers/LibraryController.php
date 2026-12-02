@@ -8,9 +8,11 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Modules\Academic\Application\Services\AcademicQueryService;
 use App\Modules\Core\Application\Services\AccessScopeService;
+use App\Modules\Core\Application\Services\PublicPortalService;
 use App\Modules\Core\Application\Services\SchoolScopeService;
 use App\Modules\Core\Application\Services\ServiceDocumentService;
 use App\Modules\Core\Domain\RoleEnum;
+use App\Modules\Core\Infrastructure\Models\School;
 use App\Modules\Library\Application\Services\LibraryService;
 use App\Modules\Library\Infrastructure\Models\LibraryClearanceCertificate;
 use App\Modules\Library\Infrastructure\Models\LibraryCollection;
@@ -37,16 +39,22 @@ class LibraryController extends Controller
         private readonly AccessScopeService $accessScope,
         private readonly SchoolScopeService $schoolScope,
         private readonly ServiceDocumentService $documentService,
+        private readonly PublicPortalService $publicPortal,
     ) {}
 
     public function replica(Request $request): \Illuminate\Http\Response
     {
         $school = $this->schoolScope->findPrimaryPublicSnapshot();
         $schoolId = (int) ($school['id'] ?? 0);
+        $schoolModel = $schoolId > 0 ? School::query()->find($schoolId) : null;
+        $shellData = $schoolModel !== null ? $this->publicPortal->madrasahShellData($schoolModel, false) : [];
+        $spotlightSection = ($shellData['usesPublicTables'] ?? false)
+            ? (($shellData['publicSection'])('perpustakaan', 'spotlight') ?? ($shellData['publicSection'])('library', 'spotlight'))
+            : null;
         $legacyCategories = ['1' => 'agama', '2' => 'buku_teks', '3' => 'referensi', '4' => 'fiksi', '6' => 'jurnal'];
         $category = (string) $request->query('kategori', $legacyCategories[(string) $request->query('kat', '')] ?? '');
         $search = (string) $request->query('q', $request->query('kat') === '5' ? 'teknologi' : '');
-        $featuredId = (int) ($school['content_blocks']['library.spotlight']['collection_id'] ?? 0);
+        $featuredId = (int) ($spotlightSection['options']['collection_id'] ?? ($school['content_blocks']['library.spotlight']['collection_id'] ?? 0));
         $featured = $schoolId > 0 ? $this->libraryService->searchCatalog($schoolId, ['id' => $featuredId], $request->user())['items'][0] ?? null : null;
         $catalog = $schoolId > 0 ? $this->libraryService->searchCatalog($schoolId, [
             'search' => $search,
@@ -55,6 +63,7 @@ class LibraryController extends Controller
         ], $request->user()) : ['items' => []];
 
         return response()->view('public.madrasah.perpustakaan', [
+            ...$shellData,
             'school' => $school,
             'stats' => $schoolId > 0 ? $this->libraryService->statistics($schoolId) : [],
             'collections' => $catalog['items'],

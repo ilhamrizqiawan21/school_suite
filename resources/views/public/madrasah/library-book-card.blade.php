@@ -1,6 +1,7 @@
 @php
     $digital = $book['has_ebook_file'] || !empty($book['ebook_url']);
-    $ebookUrl = $book['has_ebook_file'] ? route('library.collections.download', $book['id']) : ($book['ebook_url'] ?? '');
+    $rawEbookUrl = $book['has_ebook_file'] ? route('library.collections.download', $book['id']) : ($book['ebook_url'] ?? '');
+    $ebookUrl = isset($safeUrl) ? $safeUrl($rawEbookUrl, '') : $rawEbookUrl;
 @endphp
 <article class="bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 p-4 flex flex-col justify-between group">
     <div>

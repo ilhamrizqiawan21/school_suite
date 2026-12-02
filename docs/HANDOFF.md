@@ -2,6 +2,64 @@
 
 Dokumen kerja ini diisi ulang oleh Gemini untuk perubahan yang diserahkan untuk review.
 
+## Paket P4 — Renderer Blade Membaca Tabel (R3) — Gemini — 2 Desember 2026 — SIAP_REVIEW
+
+Acuan: [ADR-0012 Addendum 1](adr/0012-konten-publik-terstruktur-dan-renderer-tunggal.md) · [Blueprint Revisi 2](BLUEPRINT_REFACTOR_KONTEN_PUBLIK.md#revisi-2--2-desember-2026-mengikat-menang-atas-fase-di-atas-bila-bertentangan) · [PROMPT_GEMINI_KONTEN_PUBLIK.md](PROMPT_GEMINI_KONTEN_PUBLIK.md).
+
+**Ringkasan perubahan:**
+1. **Service, Helper URL Aman, & Integrasi Lintas Modul:**
+   - `config/public_content.php`: menambahkan flag `'source' => env('PUBLIC_CONTENT_SOURCE', 'tables')`. Mode `tables` aktif otomatis hanya bila sekolah memiliki revisi terbit di `public_content_revisions` (atau `?preview_draft=1` oleh pengguna berizin), bila belum maka fallback ke JSON `settings` lama.
+   - `PublicContentService::visibleSectionsByPage(School $school, bool $draft = false, ?CarbonImmutable $at = null)`: memfilter section `visible`, jadwal `visible_from`/`visible_until` pada `notice` serta item `cards`, dan mengurutkan item berdasarkan `sort_order`.
+   - `SafePublicUrl::isSafe()` & `SafePublicUrl::sanitize()`: mendukung anchor `#...`, menolak `/\` (open redirect browser ke domain luar) selain `//`, dan membersihkan setiap `href` saat render.
+   - `CandidatePortalService::publicPeriodSummary(int $schoolId)`: menyediakan ringkasan status periode SPMB (`open`/`upcoming`/`closed`) untuk banner PPDB di beranda.
+   - `PublicPortalService::madrasahShellData()`: mengekspos `usesPublicTables`, `tableSections`, closure `$publicSection(page, key)`, closure `$safeUrl(url, fallback)`, `seoCurrent`, `gtkCount` (dari `AcademicQueryService`), dan `spmbSummary` (dari `CandidatePortalService`), serta memperbarui `isDraftPreviewRequested()`, `publicVideosForSchool()`, dan `serviceCatalogOverrides()` agar membaca tabel baru saat mode `tables`.
+2. **Renderer Blade (`resources/views/public/`):**
+   - `resources/views/public/layouts/madrasah.blade.php`: membaca SEO per halaman (`$seoCurrent`) dengan fallback ke profil sekolah.
+   - `resources/views/public/madrasah/{home,profile,teachers,news,gallery,videos,achievements,perpustakaan,footer,navigation,library-book-card}.blade.php`: membaca section/item terstruktur dari tabel terbit (serta draft saat `?preview_draft=1`), mengganti slot tetap (`facilities`, `programs`, `services`, `pillars`, `values`) dengan `@foreach`, menampilkan empty state netral tanpa kartu dummy ketika mode `tables`, menyalurkan seluruh `href` konten melalui `$safeUrl(...)`, serta memindahkan microcopy statis ke `lang/id/public.php` (+ fallback `lang/en/public.php`).
+
+   - `LibraryController::replica()`: meneruskan `madrasahShellData()` dan membaca `perpustakaan.spotlight` / `library.spotlight` dari tabel saat mode `tables`.
+   - Menghapus `resources/js/Pages/Core/PublicContent/Placeholder.vue` (sisa P2 yang tidak dipakai).
+
+**Rincian Per Berkas Blade (Tabel vs JSON/Fallback vs R5):**
+- `madrasah.blade.php`: SEO per halaman dari `$seoCurrent` (`page=<slug>, key=seo`), fallback profil sekolah.
+- `home.blade.php`: section `hero`, `welcome`, `zi`, `services`, `notice`, `programs`, `facilities`, `news`, `achievements`, `gallery`, `ppdb`, `contact` + item `@foreach` (`facilities`, `programs`, `services`) + `$gtkCount` + `$spmbSummary` + `$safeUrl` dari tabel; tersisa 272 fallback `copy.blade_home['text_NNN']` untuk microcopy/modal saat mode `settings` (dibersihkan pada R5).
+- `profile.blade.php`: `hero`, `values`, `pillars`, `direction` (`@foreach` values & pillars) dari tabel; tersisa 9 fallback `copy.blade_profile['text_NNN']` untuk mode `settings` (R5).
+- `teachers.blade.php`, `news.blade.php`, `gallery.blade.php`, `videos.blade.php`, `achievements.blade.php`: `hero` & `collection` + empty state netral + `$safeUrl` + `__('public.*')` dari tabel; tersisa 3–14 fallback `copy.blade_*['text_NNN']` per berkas untuk mode `settings` (R5).
+- `perpustakaan.blade.php`: `$seoCurrent`, `perpustakaan.hero`, `perpustakaan.spotlight` (`library.spotlight`), dan 41 `href` melalui `$safeUrl` dari tabel; tersisa 330 fallback `copy.blade_perpustakaan['text_NNN']` untuk microcopy OPAC/modal pada mode `settings` (R5).
+- `navigation.blade.php`: `shell.navigation` (`shell.nav` subtitle) dan 161 `href` melalui `$safeUrl`; tersisa 261 fallback `copy.blade_navigation['text_NNN']` untuk label menu/modal pada mode `settings` (R5).
+- `footer.blade.php`: `shell.footer` (`title`, `body`/`subtitle`, `@foreach items`) dan 62 `href` melalui `$safeUrl`; tersisa 115 fallback `copy.blade_footer['text_NNN']` untuk kolom alamat/modal pada mode `settings` (R5).
+- `library-book-card.blade.php`: `$safeUrl` pada `ebook_url`; tersisa 4 fallback `copy.blade_library_book_card['text_NNN']` untuk mode `settings` (R5).
+- Catatan arsitektur (ADR-0012 butir 4): blok `copy.*` sengaja tidak dipetakan ke `public_sections`; sisa referensi `copy.blade_*['text_NNN']` di Blade hanya bertindak sebagai fallback ketika `PUBLIC_CONTENT_SOURCE=settings` hingga penghapusan JSON lama pada **R5**.
+
+**Berkas diubah / ditambah:**
+- `config/public_content.php`
+- `lang/id/public.php` (baru), `lang/en/public.php` (baru)
+- `app/Modules/Core/Interface/Http/Requests/Rules/SafePublicUrl.php`
+- `app/Modules/Admissions/Application/Services/CandidatePortalService.php`
+- `app/Modules/Core/Application/Services/{PublicContentService,PublicPortalService}.php`
+- `app/Modules/Library/Interface/Http/Controllers/LibraryController.php`
+- `resources/js/Pages/Core/PublicContent/Placeholder.vue` (dihapus)
+- `resources/views/public/layouts/madrasah.blade.php`
+- `resources/views/public/madrasah/{home,profile,teachers,news,gallery,videos,achievements,footer,navigation,library-book-card}.blade.php`
+- `tests/Feature/PublicBladeRendererTest.php` (baru)
+
+**Hasil verifikasi:**
+- `php artisan test --filter="PublicBladeRendererTest|PublicNeutralizationTest|MadrasahPublicThemeTest|PublicPortalTest|PublicEditableContentTest|PublicContentAdminTest|PublicContentTablesTest|Library"` → **89 passed, 1249 assertions** (mencakup golden render 7 rute publik, section tersembunyi & jadwal kedaluwarsa, empty state netral, isolasi `?preview_draft=1` vs publik sebelum terbit, fallback `public_content.source=settings`, sanitasi `javascript:alert(1)` & penolakan `/\evil.com`, SEO kustom, badge SPMB, serta perubahan `shell.navigation`, `shell.footer`, dan `perpustakaan.hero`).
+- `vendor/bin/pint --test` pada seluruh berkas PHP P4 → **passed**.
+- `grep -rnE "text_[0-9]{3}" resources/views/ | wc -l` → **1021** (turun dari **1061** di HEAD `3edf8fc`; nol penambahan `text_NNN` baru).
+- Playwright (`playwright-cli`) pada `PUBLIC_PORTAL_THEME=madrasah` port `8017`:
+  - Baseline R0 disimpan di `output/playwright/baseline-konten/` (8 rute `1280×720`, 3 rute `390×844`).
+  - Hasil renderer P4 disimpan di `output/playwright/konten-publik/renderer/` (8 rute `1280×720`, 3 rute `390×844`) dengan **0 console errors** dan paritas visual terjaga.
+
+**Risiko tersisa & Review manual:**
+- Flag `public_content.source` default ke `'tables'`, dan otomatis fallback ke `'settings'` bila sekolah belum pernah menerbitkan revisi di `public_content_revisions`.
+- Pastikan sekolah produksi menjalankan `php artisan public-content:migrate-settings` + publish revisi sebelum mengedit konten melalui `/situs-publik/*`.
+
+**Rollback:**
+- Set `PUBLIC_CONTENT_SOURCE=settings` di `.env` untuk mengembalikan renderer ke JSON `settings` secara instan tanpa mengubah skema DB, atau revert commit P4.
+
+---
+
 ## Paket P3 — Editor Situs Publik (R2) — Gemini — 2 Desember 2026 — SIAP_REVIEW
 
 Acuan: [ADR-0012 Addendum 1](adr/0012-konten-publik-terstruktur-dan-renderer-tunggal.md) · [Blueprint Revisi 2](BLUEPRINT_REFACTOR_KONTEN_PUBLIK.md#revisi-2--2-desember-2026-mengikat-menang-atas-fase-di-atas-bila-bertentangan) · [Mockup FigCraft](mockup/figcraft-konten-publik/README.md) · [PROMPT_GEMINI_KONTEN_PUBLIK.md](PROMPT_GEMINI_KONTEN_PUBLIK.md).

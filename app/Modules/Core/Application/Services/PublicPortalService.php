@@ -5,11 +5,17 @@ declare(strict_types=1);
 namespace App\Modules\Core\Application\Services;
 
 use App\Models\User;
+use App\Modules\Academic\Application\Services\AcademicQueryService;
+use App\Modules\Admissions\Application\Services\CandidatePortalService;
 use App\Modules\Core\Infrastructure\Models\PublicDownload;
 use App\Modules\Core\Infrastructure\Models\PublicIkmSurvey;
+use App\Modules\Core\Infrastructure\Models\PublicSection;
+use App\Modules\Core\Infrastructure\Models\PublicServiceCatalogEntry;
+use App\Modules\Core\Infrastructure\Models\PublicVideo;
 use App\Modules\Core\Infrastructure\Models\PublicVisitStat;
 use App\Modules\Core\Infrastructure\Models\School;
 use App\Modules\Core\Infrastructure\Models\SchoolNews;
+use App\Modules\Core\Interface\Http\Requests\Rules\SafePublicUrl;
 use App\Shared\Audit\AuditLogger;
 use App\Shared\Files\PrivateStorageService;
 use Carbon\CarbonImmutable;
@@ -81,6 +87,9 @@ class PublicPortalService
         private readonly SchoolScopeService $schoolScope,
         private readonly PrivateStorageService $storage,
         private readonly AuditLogger $auditLogger,
+        private readonly PublicContentService $contentService,
+        private readonly AcademicQueryService $academicQuery,
+        private readonly CandidatePortalService $candidatePortal,
     ) {}
 
     /**
@@ -116,12 +125,24 @@ class PublicPortalService
         ];
 
         $isDraftPreview = $this->isDraftPreviewRequested(request(), $school);
-        $contentRegistry = $school->publicContentRegistry();
         $contentBlocks = $this->schoolScope->publicContentForRequest($school, $isDraftPreview);
+        $sourceFlag = (string) config('public_content.source', 'tables');
+        $hasPublishedRevision = $this->contentService->publishedSnapshotOrNull($school) !== null;
+        $hasDraftTableRows = $isDraftPreview && PublicSection::query()->where('school_id', $school->id)->exists();
+        $usesTables = $sourceFlag === 'tables' && ($hasPublishedRevision || $hasDraftTableRows);
+        $tableSections = $usesTables ? $this->contentService->visibleSectionsByPage($school, $isDraftPreview) : [];
+        $seoFromTable = $usesTables ? $this->resolveSeoFromTable($tableSections, request()->path(), $profile) : [];
 
         return [
             'profile' => $profile,
             'contentBlocks' => $contentBlocks,
+            'usesPublicTables' => $usesTables,
+            'tableSections' => $tableSections,
+            'publicSection' => static fn (string $page, string $key): ?array => $tableSections[$page][$key] ?? null,
+            'safeUrl' => static fn (?string $url, string $fallback = '#'): string => SafePublicUrl::sanitize($url, $fallback),
+            'seoCurrent' => $seoFromTable,
+            'gtkCount' => $this->academicQuery->countPublicDirectoryTeachers($schoolId),
+            'spmbSummary' => $this->candidatePortal->publicPeriodSummary($schoolId),
             'isDraftPreview' => $isDraftPreview,
             'hideDemoFallbacks' => (bool) ($contentBlocks['shell.options']['hide_demo_fallbacks'] ?? true),
             'visits' => $visits,
@@ -143,11 +164,46 @@ class PublicPortalService
         }
 
         $user = $request->user();
-        if ($user === null || ! Gate::forUser($user)->allows('update', $school)) {
+        if ($user === null || (! Gate::forUser($user)->allows('public-content.edit') && ! Gate::forUser($user)->allows('update', $school))) {
             abort(403, 'Pratinjau draf hanya dapat diakses oleh pengelola sekolah yang berwenang.');
         }
 
         return true;
+    }
+
+    /**
+     * @param  array<string, array<string, array<string, mixed>>>  $tableSections
+     * @param  array<string, mixed>  $profile
+     * @return array{title?: string, description?: string, image_url?: string}
+     */
+    private function resolveSeoFromTable(array $tableSections, string $path, array $profile): array
+    {
+        $trimmed = trim($path, '/');
+        $slug = match (true) {
+            $trimmed === '' => 'home',
+            str_starts_with($trimmed, 'profil-sekolah') => 'profile',
+            str_starts_with($trimmed, 'direktori-gtk') => 'teachers',
+            str_starts_with($trimmed, 'berita') => 'news',
+            $trimmed === 'galeri/video' => 'videos',
+            str_starts_with($trimmed, 'galeri') => 'gallery',
+            str_starts_with($trimmed, 'prestasi') => 'achievements',
+            str_starts_with($trimmed, 'perpustakaan') => 'perpustakaan',
+            str_starts_with($trimmed, 'pusat-unduh') => 'downloads',
+            str_starts_with($trimmed, 'zona-integritas') => 'integrity',
+            str_starts_with($trimmed, 'e-layanan') => 'services',
+            default => '',
+        };
+
+        $seo = $slug !== '' ? ($tableSections[$slug]['seo'] ?? null) : null;
+        if (! is_array($seo)) {
+            return [];
+        }
+
+        return array_filter([
+            'title' => is_string($seo['title'] ?? null) && $seo['title'] !== '' ? $seo['title'] : null,
+            'description' => is_string($seo['subtitle'] ?? null) && $seo['subtitle'] !== '' ? $seo['subtitle'] : ($profile['about'] ?? null),
+            'image_url' => is_string($seo['media_path'] ?? null) && $seo['media_path'] !== '' ? $seo['media_path'] : null,
+        ], static fn ($v): bool => $v !== null);
     }
 
     /**
@@ -684,6 +740,27 @@ class PublicPortalService
      */
     public function publicVideosForSchool(School $school, bool $publishedOnly = true): array
     {
+        if (config('public_content.source', 'tables') === 'tables' && PublicVideo::query()->where('school_id', $school->id)->exists()) {
+            return $this->contentService->videosFor($school, $publishedOnly)
+                ->map(static fn (PublicVideo $v): array => [
+                    'id' => (string) $v->id,
+                    'title' => $v->title,
+                    'category' => (string) ($v->meta['category'] ?? 'Kegiatan'),
+                    'category_label' => (string) ($v->meta['category_label'] ?? 'Kegiatan'),
+                    'date' => $v->published_at?->format('d M Y') ?? $v->created_at?->format('d M Y') ?? now()->format('d M Y'),
+                    'description' => (string) ($v->description ?? ''),
+                    'poster' => $v->youtube_id ? "https://i.ytimg.com/vi/{$v->youtube_id}/hqdefault.jpg" : '/madrasah-theme/images/videos/tur-kampus.webp',
+                    'src' => $v->youtube_id ? "https://www.youtube.com/embed/{$v->youtube_id}" : '/madrasah-theme/images/videos/tur-kampus.webm',
+                    'youtube_id' => $v->youtube_id,
+                    'is_featured' => $v->is_featured,
+                    'is_published' => $v->visible,
+                    'is_demo' => false,
+                    'sort_order' => $v->sort_order,
+                ])
+                ->values()
+                ->all();
+        }
+
         $settings = is_array($school->settings) ? $school->settings : [];
         $hasCustomVideos = array_key_exists('public_videos', $settings) && is_array($settings['public_videos']);
         $rawVideos = $hasCustomVideos
@@ -811,6 +888,19 @@ class PublicPortalService
      */
     public function serviceCatalogOverrides(School $school): array
     {
+        if (config('public_content.source', 'tables') === 'tables' && PublicServiceCatalogEntry::query()->where('school_id', $school->id)->exists()) {
+            $overrides = [];
+            foreach ($this->contentService->serviceCatalogFor($school, false) as $entry) {
+                $overrides[$entry->code] = [
+                    'available' => $entry->available,
+                    'badge' => $entry->label_override ?: ($entry->available ? 'Aktif' : 'Pemeliharaan'),
+                    'maintenance_message' => $entry->maintenance_message ?: null,
+                ];
+            }
+
+            return $overrides;
+        }
+
         $raw = data_get($school->settings, 'service_catalog');
         if (! is_array($raw)) {
             return [];

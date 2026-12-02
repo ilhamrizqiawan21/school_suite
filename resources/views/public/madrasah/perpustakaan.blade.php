@@ -1,5 +1,11 @@
 @php
-  $metadata = $contentBlocks['seo.current'] ?? [];
+  $useTables = (bool) ($usesPublicTables ?? false);
+  $metadata = $useTables && ! empty($seoCurrent) ? $seoCurrent : ($contentBlocks['seo.current'] ?? []);
+  $libraryHeroSection = $useTables && isset($publicSection) ? ($publicSection('perpustakaan', 'hero') ?? $publicSection('perpustakaan', 'main')) : null;
+  $librarySpotlightSection = $useTables && isset($publicSection) ? ($publicSection('perpustakaan', 'spotlight') ?? $publicSection('library', 'spotlight')) : null;
+  $showLibrarySpotlight = $useTables
+      ? ($librarySpotlightSection !== null || empty($tableSections['perpustakaan'] ?? []))
+      : ($contentBlocks['library.spotlight']['visible'] ?? true);
 @endphp
 <!DOCTYPE html>
 <!-- saved from url=(0048)/perpustakaan -->
@@ -605,7 +611,7 @@
         </div>
 
         <div class="flex items-center space-x-3 text-emerald-200">
-          <a href="{{ ($contentBlocks['copy.blade_perpustakaan']['href_316'] ?? '/') }}" class="hover:text-accent-yellow transition flex items-center gap-1" title="{{ ($contentBlocks['copy.blade_perpustakaan']['title_317'] ?? 'Kembali ke Portal Madrasah') }}"><i class="fa-solid fa-house text-xs"></i> <span>{{ ($contentBlocks['copy.blade_perpustakaan']['text_008'] ?? 'Beranda Utama') }}</span></a>
+          <a href="{{ isset($safeUrl) ? $safeUrl($contentBlocks['copy.blade_perpustakaan']['href_316'] ?? '/', '/') : ($contentBlocks['copy.blade_perpustakaan']['href_316'] ?? '/') }}" class="hover:text-accent-yellow transition flex items-center gap-1" title="{{ ($contentBlocks['copy.blade_perpustakaan']['title_317'] ?? 'Kembali ke Portal Madrasah') }}"><i class="fa-solid fa-house text-xs"></i> <span>{{ ($contentBlocks['copy.blade_perpustakaan']['text_008'] ?? 'Beranda Utama') }}</span></a>
         </div>
       </div>
     </div>
@@ -666,7 +672,7 @@
     <div class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-2.5 flex items-center justify-between gap-4 library-brand-row">
       
       <!-- Brand Logo -->
-      <a href="{{ ($contentBlocks['copy.blade_perpustakaan']['href_318'] ?? '/perpustakaan') }}" class="flex items-center gap-2.5 sm:gap-3 group">
+      <a href="{{ isset($safeUrl) ? $safeUrl($contentBlocks['copy.blade_perpustakaan']['href_318'] ?? '/perpustakaan', '/perpustakaan') : ($contentBlocks['copy.blade_perpustakaan']['href_318'] ?? '/perpustakaan') }}" class="flex items-center gap-2.5 sm:gap-3 group">
                   <img src="{{ ($school['logo_url'] ?? $contentBlocks['copy.blade_perpustakaan']['src_319'] ?? '/madrasah-theme/images/logo-kemenag.png') }}" alt="Logo {{ $school['name'] ?? 'Perpustakaan Sekolah' }}" class="w-9 h-9 sm:w-10 sm:h-10 object-contain group-hover:scale-105 transition-transform">
                 <div class="flex flex-col justify-center">
           <div class="flex items-center gap-2">
@@ -705,7 +711,7 @@
           </button>
         
         <!-- Tombol Login Admin / Pustakawan -->
-        <a href="{{ ($contentBlocks['copy.blade_perpustakaan']['href_324'] ?? '/login') }}" class="inline-flex items-center gap-1.5 bg-gradient-to-r from-kemenag-700 to-kemenag-800 hover:from-kemenag-800 hover:to-kemenag-900 text-white text-xs sm:text-[13px] font-bold px-3.5 py-2 rounded-xl shadow-md hover:shadow-emerald-900/20 transition-all border border-emerald-600/30" title="{{ ($contentBlocks['copy.blade_perpustakaan']['title_325'] ?? 'Masuk Portal Pustakawan / Admin') }}">
+        <a href="{{ isset($safeUrl) ? $safeUrl($contentBlocks['copy.blade_perpustakaan']['href_324'] ?? '/login', '/login') : ($contentBlocks['copy.blade_perpustakaan']['href_324'] ?? '/login') }}" class="inline-flex items-center gap-1.5 bg-gradient-to-r from-kemenag-700 to-kemenag-800 hover:from-kemenag-800 hover:to-kemenag-900 text-white text-xs sm:text-[13px] font-bold px-3.5 py-2 rounded-xl shadow-md hover:shadow-emerald-900/20 transition-all border border-emerald-600/30" title="{{ ($contentBlocks['copy.blade_perpustakaan']['title_325'] ?? 'Masuk Portal Pustakawan / Admin') }}">
           <i class="fa-solid fa-user-tie text-accent-yellow text-xs"></i>
           <span>{{ ($contentBlocks['copy.blade_perpustakaan']['text_019'] ?? 'Pustakawan') }}</span>
         </a>
@@ -723,24 +729,24 @@
       <div class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-1.5 flex items-center justify-between">
         
         <nav class="flex flex-wrap items-center gap-x-6 gap-y-1 text-[13px] font-semibold text-slate-700">
-          <a href="{{ ($contentBlocks['copy.blade_perpustakaan']['href_318'] ?? '/perpustakaan') }}" class="text-kemenag-700 hover:text-kemenag-800 transition py-1 flex items-center gap-1.5 font-bold">
+          <a href="{{ isset($safeUrl) ? $safeUrl($contentBlocks['copy.blade_perpustakaan']['href_318'] ?? '/perpustakaan', '/perpustakaan') : ($contentBlocks['copy.blade_perpustakaan']['href_318'] ?? '/perpustakaan') }}" class="text-kemenag-700 hover:text-kemenag-800 transition py-1 flex items-center gap-1.5 font-bold">
             <i class="fa-solid fa-house text-xs text-kemenag-600"></i> {{ ($contentBlocks['copy.blade_perpustakaan']['text_020'] ?? 'Beranda Perpus') }}
           </a>
 
-          <a href="{{ ($contentBlocks['copy.blade_perpustakaan']['href_318'] ?? '/perpustakaan') }}" class="hover:text-kemenag-700 transition py-1 flex items-center gap-1">
+          <a href="{{ isset($safeUrl) ? $safeUrl($contentBlocks['copy.blade_perpustakaan']['href_318'] ?? '/perpustakaan', '/perpustakaan') : ($contentBlocks['copy.blade_perpustakaan']['href_318'] ?? '/perpustakaan') }}" class="hover:text-kemenag-700 transition py-1 flex items-center gap-1">
             <i class="fa-solid fa-book-open text-xs text-slate-400"></i> {{ ($contentBlocks['copy.blade_perpustakaan']['text_021'] ?? 'Semua Katalog (OPAC)') }}
           </a>
 
-          <a href="{{ ($contentBlocks['copy.blade_perpustakaan']['href_326'] ?? '/perpustakaan?ebook=1') }}" class="hover:text-kemenag-700 transition py-1 flex items-center gap-1.5 text-amber-700 font-bold">
+          <a href="{{ isset($safeUrl) ? $safeUrl($contentBlocks['copy.blade_perpustakaan']['href_326'] ?? '/perpustakaan?ebook=1', '/perpustakaan?ebook=1') : ($contentBlocks['copy.blade_perpustakaan']['href_326'] ?? '/perpustakaan?ebook=1') }}" class="hover:text-kemenag-700 transition py-1 flex items-center gap-1.5 text-amber-700 font-bold">
             <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
             <i class="fa-solid fa-file-pdf text-xs text-amber-600"></i> {{ ($contentBlocks['copy.blade_perpustakaan']['text_022'] ?? 'E-Book Digital') }}
           </a>
 
-          <a href="{{ ($contentBlocks['copy.blade_perpustakaan']['href_327'] ?? '/perpustakaan?q=Kurikulum+Merdeka') }}" class="hover:text-kemenag-700 transition py-1 flex items-center gap-1">
+          <a href="{{ isset($safeUrl) ? $safeUrl($contentBlocks['copy.blade_perpustakaan']['href_327'] ?? '/perpustakaan?q=Kurikulum+Merdeka', '/perpustakaan?q=Kurikulum+Merdeka') : ($contentBlocks['copy.blade_perpustakaan']['href_327'] ?? '/perpustakaan?q=Kurikulum+Merdeka') }}" class="hover:text-kemenag-700 transition py-1 flex items-center gap-1">
             <i class="fa-solid fa-graduation-cap text-xs text-slate-400"></i> {{ ($contentBlocks['copy.blade_perpustakaan']['text_023'] ?? 'Kurikulum Merdeka') }}
           </a>
 
-          <a href="{{ ($contentBlocks['copy.blade_perpustakaan']['href_328'] ?? '/perpustakaan?q=Agama') }}" class="hover:text-kemenag-700 transition py-1 flex items-center gap-1">
+          <a href="{{ isset($safeUrl) ? $safeUrl($contentBlocks['copy.blade_perpustakaan']['href_328'] ?? '/perpustakaan?q=Agama', '/perpustakaan?q=Agama') : ($contentBlocks['copy.blade_perpustakaan']['href_328'] ?? '/perpustakaan?q=Agama') }}" class="hover:text-kemenag-700 transition py-1 flex items-center gap-1">
             <i class="fa-solid fa-moon text-xs text-slate-400"></i> {{ ($contentBlocks['copy.blade_perpustakaan']['text_024'] ?? 'Referensi Islam') }}
           </a>
 
@@ -768,18 +774,18 @@
             </div>
           </div>
 
-          <a href="{{ ($contentBlocks['copy.blade_perpustakaan']['href_329'] ?? '/perpustakaan#tata-tertib') }}" class="hover:text-kemenag-700 transition py-1">{{ ($contentBlocks['copy.blade_perpustakaan']['text_030'] ?? 'Tata Tertib') }}</a>
-          <a href="{{ ($contentBlocks['copy.blade_perpustakaan']['href_316'] ?? '/') }}" class="hover:text-kemenag-700 transition py-1 text-slate-500"><i class="fa-solid fa-arrow-up-right-from-square text-[10px] mr-1"></i> {{ ($contentBlocks['copy.blade_perpustakaan']['text_031'] ?? 'Portal Madrasah') }}</a>
+          <a href="{{ isset($safeUrl) ? $safeUrl($contentBlocks['copy.blade_perpustakaan']['href_329'] ?? '/perpustakaan#tata-tertib', '/perpustakaan#tata-tertib') : ($contentBlocks['copy.blade_perpustakaan']['href_329'] ?? '/perpustakaan#tata-tertib') }}" class="hover:text-kemenag-700 transition py-1">{{ ($contentBlocks['copy.blade_perpustakaan']['text_030'] ?? 'Tata Tertib') }}</a>
+          <a href="{{ isset($safeUrl) ? $safeUrl($contentBlocks['copy.blade_perpustakaan']['href_316'] ?? '/', '/') : ($contentBlocks['copy.blade_perpustakaan']['href_316'] ?? '/') }}" class="hover:text-kemenag-700 transition py-1 text-slate-500"><i class="fa-solid fa-arrow-up-right-from-square text-[10px] mr-1"></i> {{ ($contentBlocks['copy.blade_perpustakaan']['text_031'] ?? 'Portal Madrasah') }}</a>
         </nav>
 
         <!-- Quick Info Kanan Sub-Navbar -->
         <div class="hidden lg:flex items-center gap-3 text-xs text-slate-500 font-medium">
-          <a href="{{ ($contentBlocks['copy.blade_perpustakaan']['href_330'] ?? '/lacak') }}" class="hover:text-kemenag-700 flex items-center gap-1.5 transition">
+          <a href="{{ isset($safeUrl) ? $safeUrl($contentBlocks['copy.blade_perpustakaan']['href_330'] ?? '/lacak', '/lacak') : ($contentBlocks['copy.blade_perpustakaan']['href_330'] ?? '/lacak') }}" class="hover:text-kemenag-700 flex items-center gap-1.5 transition">
             <i class="fa-solid fa-clock-rotate-left text-emerald-600"></i>
             <span>{{ ($contentBlocks['copy.blade_perpustakaan']['text_032'] ?? 'Tracking Berkas') }}</span>
           </a>
           <span class="text-slate-300">•</span>
-          <a href="{{ ($contentBlocks['copy.blade_perpustakaan']['href_331'] ?? '/login?portal=siswa') }}" class="hover:text-kemenag-700 flex items-center gap-1.5 transition">
+          <a href="{{ isset($safeUrl) ? $safeUrl($contentBlocks['copy.blade_perpustakaan']['href_331'] ?? '/login?portal=siswa', '/login?portal=siswa') : ($contentBlocks['copy.blade_perpustakaan']['href_331'] ?? '/login?portal=siswa') }}" class="hover:text-kemenag-700 flex items-center gap-1.5 transition">
             <i class="fa-solid fa-user-graduate text-amber-500"></i>
             <span>{{ ($contentBlocks['copy.blade_perpustakaan']['text_033'] ?? 'Portal Siswa') }}</span>
           </a>
@@ -804,13 +810,13 @@
         </div>
 
         <nav class="mt-6 flex flex-col space-y-2.5 font-semibold text-slate-700 text-sm">
-          <a href="{{ ($contentBlocks['copy.blade_perpustakaan']['href_318'] ?? '/perpustakaan') }}" onclick="toggleMobileMenu()" class="p-2 hover:bg-emerald-50 rounded-xl hover:text-kemenag-700">{{ ($contentBlocks['copy.blade_perpustakaan']['text_020'] ?? 'Beranda Perpus') }}</a>
+          <a href="{{ isset($safeUrl) ? $safeUrl($contentBlocks['copy.blade_perpustakaan']['href_318'] ?? '/perpustakaan', '/perpustakaan') : ($contentBlocks['copy.blade_perpustakaan']['href_318'] ?? '/perpustakaan') }}" onclick="toggleMobileMenu()" class="p-2 hover:bg-emerald-50 rounded-xl hover:text-kemenag-700">{{ ($contentBlocks['copy.blade_perpustakaan']['text_020'] ?? 'Beranda Perpus') }}</a>
           
           <div class="grid grid-cols-2 gap-2 my-1">
             <a href="javascript:void(0)" onclick="toggleMobileMenu(); $('#modalLoginSiswa').modal('show');" class="p-2.5 bg-amber-50 hover:bg-orange-100 rounded-xl text-orange-900 font-bold flex items-center justify-center gap-1.5 text-xs border border-orange-200">
               <i class="fa-solid fa-user-graduate text-orange-600"></i> {{ ($contentBlocks['copy.blade_perpustakaan']['text_018'] ?? 'Login Siswa') }}
             </a>
-            <a href="{{ ($contentBlocks['copy.blade_perpustakaan']['href_324'] ?? '/login') }}" class="p-2.5 bg-emerald-50 hover:bg-emerald-100 rounded-xl text-kemenag-800 font-bold flex items-center justify-center gap-1.5 text-xs border border-emerald-200">
+            <a href="{{ isset($safeUrl) ? $safeUrl($contentBlocks['copy.blade_perpustakaan']['href_324'] ?? '/login', '/login') : ($contentBlocks['copy.blade_perpustakaan']['href_324'] ?? '/login') }}" class="p-2.5 bg-emerald-50 hover:bg-emerald-100 rounded-xl text-kemenag-800 font-bold flex items-center justify-center gap-1.5 text-xs border border-emerald-200">
               <i class="fa-solid fa-user-tie text-kemenag-600"></i> {{ ($contentBlocks['copy.blade_perpustakaan']['text_019'] ?? 'Pustakawan') }}
             </a>
           </div>
@@ -818,7 +824,7 @@
           <a href="javascript:void(0)" onclick="toggleMobileMenu(); $('#modalBukuTamu').modal('show');" class="p-2 hover:bg-emerald-50 rounded-xl hover:text-kemenag-700 flex items-center gap-2">
             <i class="fa-solid fa-qrcode text-kemenag-600"></i> {{ ($contentBlocks['copy.blade_perpustakaan']['text_026'] ?? 'Presensi Buku Tamu (QR)') }}
           </a>
-          <a href="{{ ($contentBlocks['copy.blade_perpustakaan']['href_326'] ?? '/perpustakaan?ebook=1') }}" onclick="toggleMobileMenu()" class="p-2 hover:bg-emerald-50 rounded-xl hover:text-kemenag-700 flex items-center gap-2">
+          <a href="{{ isset($safeUrl) ? $safeUrl($contentBlocks['copy.blade_perpustakaan']['href_326'] ?? '/perpustakaan?ebook=1', '/perpustakaan?ebook=1') : ($contentBlocks['copy.blade_perpustakaan']['href_326'] ?? '/perpustakaan?ebook=1') }}" onclick="toggleMobileMenu()" class="p-2 hover:bg-emerald-50 rounded-xl hover:text-kemenag-700 flex items-center gap-2">
             <i class="fa-solid fa-file-pdf text-amber-600"></i> {{ ($contentBlocks['copy.blade_perpustakaan']['text_034'] ?? 'Koleksi E-Book Digital') }}
           </a>
           <a href="javascript:void(0)" onclick="toggleMobileMenu(); $('#modalCekBebas').modal('show');" class="p-2 hover:bg-emerald-50 rounded-xl hover:text-kemenag-700 flex items-center gap-2">
@@ -830,14 +836,14 @@
           <a href="javascript:void(0)" onclick="toggleMobileMenu(); $('#modalStatistikKunjungan').modal('show');" class="p-2 hover:bg-emerald-50 rounded-xl hover:text-kemenag-700 flex items-center gap-2">
             <i class="fa-solid fa-chart-line text-purple-600"></i> {{ ($contentBlocks['copy.blade_perpustakaan']['text_029'] ?? 'Grafik Statistik Kunjungan') }}
           </a>
-          <a href="{{ ($contentBlocks['copy.blade_perpustakaan']['href_316'] ?? '/') }}" class="p-2 hover:bg-emerald-50 rounded-xl hover:text-kemenag-700 flex items-center gap-2 border-t border-slate-100 mt-2">
+          <a href="{{ isset($safeUrl) ? $safeUrl($contentBlocks['copy.blade_perpustakaan']['href_316'] ?? '/', '/') : ($contentBlocks['copy.blade_perpustakaan']['href_316'] ?? '/') }}" class="p-2 hover:bg-emerald-50 rounded-xl hover:text-kemenag-700 flex items-center gap-2 border-t border-slate-100 mt-2">
             <i class="fa-solid fa-house text-emerald-600"></i> {{ ($contentBlocks['copy.blade_perpustakaan']['text_036'] ?? 'Beranda Utama Madrasah') }}
           </a>
         </nav>
       </div>
 
       <div class="pt-6 border-t border-slate-100">
-        <a href="{{ ($contentBlocks['copy.blade_perpustakaan']['href_326'] ?? '/perpustakaan?ebook=1') }}" onclick="toggleMobileMenu()" class="w-full bg-accent-gold hover:bg-amber-400 text-slate-950 font-extrabold py-3 rounded-xl shadow-md text-center block">
+        <a href="{{ isset($safeUrl) ? $safeUrl($contentBlocks['copy.blade_perpustakaan']['href_326'] ?? '/perpustakaan?ebook=1', '/perpustakaan?ebook=1') : ($contentBlocks['copy.blade_perpustakaan']['href_326'] ?? '/perpustakaan?ebook=1') }}" onclick="toggleMobileMenu()" class="w-full bg-accent-gold hover:bg-amber-400 text-slate-950 font-extrabold py-3 rounded-xl shadow-md text-center block">
           <i class="fa-solid fa-book-open mr-1"></i> {{ ($contentBlocks['copy.blade_perpustakaan']['text_037'] ?? 'Buka E-Book Reader Digital') }}
         </a>
       </div>
@@ -857,15 +863,19 @@
       <div class="lg:col-span-7 space-y-5">
         <div class="inline-flex items-center gap-2 bg-kemenag-700/80 border border-emerald-400/30 px-3.5 py-1.5 rounded-full text-xs font-semibold text-emerald-200 shadow-sm">
           <span class="w-2 h-2 rounded-full bg-accent-yellow animate-pulse"></span>
-          <span>{{ ($contentBlocks['copy.blade_perpustakaan']['text_038'] ?? 'Pusat Sumber Belajar & Khazanah Literasi Digital Madrasah') }}</span>
+          <span>{{ $libraryHeroSection['eyebrow'] ?? ($contentBlocks['copy.blade_perpustakaan']['text_038'] ?? 'Pusat Sumber Belajar & Khazanah Literasi Digital Madrasah') }}</span>
         </div>
 
         <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-sans leading-tight tracking-tight text-white">
-          {{ ($contentBlocks['copy.blade_perpustakaan']['text_039'] ?? 'Membuka Cakrawala Ilmu,') }} <span class="text-transparent bg-clip-text bg-gradient-to-r from-accent-yellow via-yellow-200 to-emerald-200">{{ ($contentBlocks['copy.blade_perpustakaan']['text_040'] ?? 'Menumbuhkan Karakter Mulia') }}</span> {{ ($contentBlocks['copy.blade_perpustakaan']['text_041'] ?? 'Melalui Literasi') }}
+          @if (!empty($libraryHeroSection['title']))
+            {{ $libraryHeroSection['title'] }}
+          @else
+            {{ ($contentBlocks['copy.blade_perpustakaan']['text_039'] ?? 'Membuka Cakrawala Ilmu,') }} <span class="text-transparent bg-clip-text bg-gradient-to-r from-accent-yellow via-yellow-200 to-emerald-200">{{ ($contentBlocks['copy.blade_perpustakaan']['text_040'] ?? 'Menumbuhkan Karakter Mulia') }}</span> {{ ($contentBlocks['copy.blade_perpustakaan']['text_041'] ?? 'Melalui Literasi') }}
+          @endif
         </h1>
 
         <p class="text-sm sm:text-base text-emerald-100 max-w-2xl leading-relaxed">
-          Selamat datang di E-Perpustakaan Digital {{ $school['name'] ?? 'Perpustakaan Sekolah' }}. Akses ribuan buku teks Kurikulum Merdeka, referensi keislaman, ensiklopedia, dan modul digital dengan fitur baca online interaktif, aman, dan terintegrasi 24 jam.
+          {{ $libraryHeroSection['subtitle'] ?? ($libraryHeroSection['body'] ?? ('Selamat datang di E-Perpustakaan Digital ' . ($school['name'] ?? 'Perpustakaan Sekolah') . '. Akses ribuan buku teks Kurikulum Merdeka, referensi keislaman, ensiklopedia, dan modul digital dengan fitur baca online interaktif, aman, dan terintegrasi 24 jam.')) }}
         </p>
 
         <!-- FLOATING SEARCH HUB & FILTER -->
@@ -895,14 +905,14 @@
         <!-- Quick Tags -->
         <div class="flex flex-wrap items-center gap-2 pt-1 text-xs">
           <span class="text-emerald-200 font-medium">{{ ($contentBlocks['copy.blade_perpustakaan']['text_050'] ?? 'Topik Cepat:') }}</span>
-          <a href="{{ ($contentBlocks['copy.blade_perpustakaan']['href_327'] ?? '/perpustakaan?q=Kurikulum+Merdeka') }}" class="bg-kemenag-800/80 hover:bg-kemenag-700 border border-emerald-500/30 text-emerald-100 px-2.5 py-1 rounded-lg transition">{{ ($contentBlocks['copy.blade_perpustakaan']['text_051'] ?? '#KurikulumMerdeka') }}</a>
-          <a href="{{ ($contentBlocks['copy.blade_perpustakaan']['href_328'] ?? '/perpustakaan?q=Agama') }}" class="bg-kemenag-800/80 hover:bg-kemenag-700 border border-emerald-500/30 text-emerald-100 px-2.5 py-1 rounded-lg transition">{{ ($contentBlocks['copy.blade_perpustakaan']['text_052'] ?? '#PendidikanAgama') }}</a>
-          <a href="{{ ($contentBlocks['copy.blade_perpustakaan']['href_326'] ?? '/perpustakaan?ebook=1') }}" class="bg-accent-gold/20 hover:bg-accent-gold/30 border border-amber-400/40 text-accent-yellow px-2.5 py-1 rounded-lg transition font-bold">{{ ($contentBlocks['copy.blade_perpustakaan']['text_053'] ?? '#E-BookDigital') }}</a>
-          <a href="{{ ($contentBlocks['copy.blade_perpustakaan']['href_333'] ?? '/perpustakaan?q=Sains') }}" class="bg-kemenag-800/80 hover:bg-kemenag-700 border border-emerald-500/30 text-emerald-100 px-2.5 py-1 rounded-lg transition">{{ ($contentBlocks['copy.blade_perpustakaan']['text_054'] ?? '#SainsTeknologi') }}</a>
+          <a href="{{ isset($safeUrl) ? $safeUrl($contentBlocks['copy.blade_perpustakaan']['href_327'] ?? '/perpustakaan?q=Kurikulum+Merdeka', '/perpustakaan?q=Kurikulum+Merdeka') : ($contentBlocks['copy.blade_perpustakaan']['href_327'] ?? '/perpustakaan?q=Kurikulum+Merdeka') }}" class="bg-kemenag-800/80 hover:bg-kemenag-700 border border-emerald-500/30 text-emerald-100 px-2.5 py-1 rounded-lg transition">{{ ($contentBlocks['copy.blade_perpustakaan']['text_051'] ?? '#KurikulumMerdeka') }}</a>
+          <a href="{{ isset($safeUrl) ? $safeUrl($contentBlocks['copy.blade_perpustakaan']['href_328'] ?? '/perpustakaan?q=Agama', '/perpustakaan?q=Agama') : ($contentBlocks['copy.blade_perpustakaan']['href_328'] ?? '/perpustakaan?q=Agama') }}" class="bg-kemenag-800/80 hover:bg-kemenag-700 border border-emerald-500/30 text-emerald-100 px-2.5 py-1 rounded-lg transition">{{ ($contentBlocks['copy.blade_perpustakaan']['text_052'] ?? '#PendidikanAgama') }}</a>
+          <a href="{{ isset($safeUrl) ? $safeUrl($contentBlocks['copy.blade_perpustakaan']['href_326'] ?? '/perpustakaan?ebook=1', '/perpustakaan?ebook=1') : ($contentBlocks['copy.blade_perpustakaan']['href_326'] ?? '/perpustakaan?ebook=1') }}" class="bg-accent-gold/20 hover:bg-accent-gold/30 border border-amber-400/40 text-accent-yellow px-2.5 py-1 rounded-lg transition font-bold">{{ ($contentBlocks['copy.blade_perpustakaan']['text_053'] ?? '#E-BookDigital') }}</a>
+          <a href="{{ isset($safeUrl) ? $safeUrl($contentBlocks['copy.blade_perpustakaan']['href_333'] ?? '/perpustakaan?q=Sains', '/perpustakaan?q=Sains') : ($contentBlocks['copy.blade_perpustakaan']['href_333'] ?? '/perpustakaan?q=Sains') }}" class="bg-kemenag-800/80 hover:bg-kemenag-700 border border-emerald-500/30 text-emerald-100 px-2.5 py-1 rounded-lg transition">{{ ($contentBlocks['copy.blade_perpustakaan']['text_054'] ?? '#SainsTeknologi') }}</a>
         </div>
 
         <div class="pt-2 flex flex-wrap items-center gap-3">
-          <a href="{{ ($contentBlocks['copy.blade_perpustakaan']['href_326'] ?? '/perpustakaan?ebook=1') }}" class="bg-accent-gold hover:bg-amber-400 text-slate-900 font-extrabold px-5 py-2.5 rounded-xl shadow-lg shadow-amber-500/20 hover:scale-105 transition-all flex items-center gap-2 text-xs sm:text-sm">
+          <a href="{{ isset($safeUrl) ? $safeUrl($contentBlocks['copy.blade_perpustakaan']['href_326'] ?? '/perpustakaan?ebook=1', '/perpustakaan?ebook=1') : ($contentBlocks['copy.blade_perpustakaan']['href_326'] ?? '/perpustakaan?ebook=1') }}" class="bg-accent-gold hover:bg-amber-400 text-slate-900 font-extrabold px-5 py-2.5 rounded-xl shadow-lg shadow-amber-500/20 hover:scale-105 transition-all flex items-center gap-2 text-xs sm:text-sm">
             <i class="fa-solid fa-file-pdf"></i>
             <span>{{ ($contentBlocks['copy.blade_perpustakaan']['text_055'] ?? 'Buka E-Book Reader') }}</span>
           </a>
@@ -1083,7 +1093,7 @@
   </section>
 
   <!-- ================= 6. SPOTLIGHT BUKU PILIHAN REDAKSI (EDITORIAL PICK) ================= -->
-  @if ($featuredCollection && ($contentBlocks['library.spotlight']['visible'] ?? true))
+  @if ($featuredCollection && $showLibrarySpotlight)
     <section class="py-10 bg-slate-50 border-b border-slate-200">
     <div class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12">
       
@@ -1102,7 +1112,7 @@
           <div class="lg:col-span-6 space-y-3">
             <div class="flex flex-wrap items-center gap-2">
               <span class="bg-amber-100 text-amber-800 text-[11px] font-extrabold px-3 py-1 rounded-full uppercase flex items-center gap-1.5">
-                <i class="fa-solid fa-star text-amber-500"></i> {{ ($contentBlocks['copy.blade_perpustakaan']['text_081'] ?? 'Rekomendasi Pustakawan Pekan Ini') }}
+                <i class="fa-solid fa-star text-amber-500"></i> {{ $librarySpotlightSection['eyebrow'] ?? ($librarySpotlightSection['title'] ?? ($contentBlocks['copy.blade_perpustakaan']['text_081'] ?? 'Rekomendasi Pustakawan Pekan Ini')) }}
               </span>
               <span class="bg-slate-100 text-slate-700 text-[11px] font-bold px-2.5 py-1 rounded-full border border-slate-200">
                 {{ $featuredCollection['category_label'] }}              </span>
@@ -1164,14 +1174,14 @@
             {{ ($contentBlocks['copy.blade_perpustakaan']['text_094'] ?? 'Jelajahi Kategori Koleksi') }}
           </h2>
         </div>
-        <a href="{{ ($contentBlocks['copy.blade_perpustakaan']['href_318'] ?? '/perpustakaan') }}" class="text-xs font-bold text-kemenag-700 hover:text-kemenag-800 flex items-center gap-1">
+        <a href="{{ isset($safeUrl) ? $safeUrl($contentBlocks['copy.blade_perpustakaan']['href_318'] ?? '/perpustakaan', '/perpustakaan') : ($contentBlocks['copy.blade_perpustakaan']['href_318'] ?? '/perpustakaan') }}" class="text-xs font-bold text-kemenag-700 hover:text-kemenag-800 flex items-center gap-1">
           <span>{{ ($contentBlocks['copy.blade_perpustakaan']['text_042'] ?? 'Semua Kategori') }}</span>
           <i class="fa-solid fa-chevron-right text-[10px]"></i>
         </a>
       </div>
 
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-                <a href="{{ ($contentBlocks['copy.blade_perpustakaan']['href_338'] ?? '/perpustakaan?kat=1') }}" class="bg-slate-50 hover:bg-white p-4 rounded-2xl border border-slate-200 hover:border-emerald-300 hover:shadow-md transition group text-center flex flex-col items-center">
+                <a href="{{ isset($safeUrl) ? $safeUrl($contentBlocks['copy.blade_perpustakaan']['href_338'] ?? '/perpustakaan?kat=1', '/perpustakaan?kat=1') : ($contentBlocks['copy.blade_perpustakaan']['href_338'] ?? '/perpustakaan?kat=1') }}" class="bg-slate-50 hover:bg-white p-4 rounded-2xl border border-slate-200 hover:border-emerald-300 hover:shadow-md transition group text-center flex flex-col items-center">
           <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-lg mb-2.5 bg-slate-50 text-slate-700 border-slate-200 border group-hover:scale-110 transition-transform">
             <i class="fa-solid fa-folder-open"></i>
           </div>
@@ -1179,7 +1189,7 @@
             {{ ($contentBlocks['copy.blade_perpustakaan']['text_043'] ?? 'AGAMA') }}          </h4>
           <span class="text-[11px] text-slate-500 font-medium mt-0.5">{{ ($contentBlocks['copy.blade_perpustakaan']['text_095'] ?? '9 Judul') }}</span>
         </a>
-                <a href="{{ ($contentBlocks['copy.blade_perpustakaan']['href_339'] ?? '/perpustakaan?kat=4') }}" class="bg-slate-50 hover:bg-white p-4 rounded-2xl border border-slate-200 hover:border-emerald-300 hover:shadow-md transition group text-center flex flex-col items-center">
+                <a href="{{ isset($safeUrl) ? $safeUrl($contentBlocks['copy.blade_perpustakaan']['href_339'] ?? '/perpustakaan?kat=4', '/perpustakaan?kat=4') : ($contentBlocks['copy.blade_perpustakaan']['href_339'] ?? '/perpustakaan?kat=4') }}" class="bg-slate-50 hover:bg-white p-4 rounded-2xl border border-slate-200 hover:border-emerald-300 hover:shadow-md transition group text-center flex flex-col items-center">
           <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-lg mb-2.5 bg-orange-50 text-orange-700 border-orange-200 border group-hover:scale-110 transition-transform">
             <i class="fa-solid fa-pen-nib"></i>
           </div>
@@ -1187,7 +1197,7 @@
             {{ ($contentBlocks['copy.blade_perpustakaan']['text_045'] ?? 'Fiksi & Sastra') }}          </h4>
           <span class="text-[11px] text-slate-500 font-medium mt-0.5">{{ ($contentBlocks['copy.blade_perpustakaan']['text_096'] ?? '6 Judul') }}</span>
         </a>
-                <a href="{{ ($contentBlocks['copy.blade_perpustakaan']['href_340'] ?? '/perpustakaan?kat=2') }}" class="bg-slate-50 hover:bg-white p-4 rounded-2xl border border-slate-200 hover:border-emerald-300 hover:shadow-md transition group text-center flex flex-col items-center">
+                <a href="{{ isset($safeUrl) ? $safeUrl($contentBlocks['copy.blade_perpustakaan']['href_340'] ?? '/perpustakaan?kat=2', '/perpustakaan?kat=2') : ($contentBlocks['copy.blade_perpustakaan']['href_340'] ?? '/perpustakaan?kat=2') }}" class="bg-slate-50 hover:bg-white p-4 rounded-2xl border border-slate-200 hover:border-emerald-300 hover:shadow-md transition group text-center flex flex-col items-center">
           <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-lg mb-2.5 bg-blue-50 text-blue-700 border-blue-200 border group-hover:scale-110 transition-transform">
             <i class="fa-solid fa-graduation-cap"></i>
           </div>
@@ -1195,7 +1205,7 @@
             {{ ($contentBlocks['copy.blade_perpustakaan']['text_044'] ?? 'Buku Pelajaran Umum') }}          </h4>
           <span class="text-[11px] text-slate-500 font-medium mt-0.5">{{ ($contentBlocks['copy.blade_perpustakaan']['text_096'] ?? '6 Judul') }}</span>
         </a>
-                <a href="{{ ($contentBlocks['copy.blade_perpustakaan']['href_341'] ?? '/perpustakaan?kat=5') }}" class="bg-slate-50 hover:bg-white p-4 rounded-2xl border border-slate-200 hover:border-emerald-300 hover:shadow-md transition group text-center flex flex-col items-center">
+                <a href="{{ isset($safeUrl) ? $safeUrl($contentBlocks['copy.blade_perpustakaan']['href_341'] ?? '/perpustakaan?kat=5', '/perpustakaan?kat=5') : ($contentBlocks['copy.blade_perpustakaan']['href_341'] ?? '/perpustakaan?kat=5') }}" class="bg-slate-50 hover:bg-white p-4 rounded-2xl border border-slate-200 hover:border-emerald-300 hover:shadow-md transition group text-center flex flex-col items-center">
           <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-lg mb-2.5 bg-teal-50 text-teal-700 border-teal-200 border group-hover:scale-110 transition-transform">
             <i class="fa-solid fa-laptop-code"></i>
           </div>
@@ -1203,7 +1213,7 @@
             {{ ($contentBlocks['copy.blade_perpustakaan']['text_048'] ?? 'Teknologi & Komputer') }}          </h4>
           <span class="text-[11px] text-slate-500 font-medium mt-0.5">{{ ($contentBlocks['copy.blade_perpustakaan']['text_097'] ?? '4 Judul') }}</span>
         </a>
-                <a href="{{ ($contentBlocks['copy.blade_perpustakaan']['href_342'] ?? '/perpustakaan?kat=6') }}" class="bg-slate-50 hover:bg-white p-4 rounded-2xl border border-slate-200 hover:border-emerald-300 hover:shadow-md transition group text-center flex flex-col items-center">
+                <a href="{{ isset($safeUrl) ? $safeUrl($contentBlocks['copy.blade_perpustakaan']['href_342'] ?? '/perpustakaan?kat=6', '/perpustakaan?kat=6') : ($contentBlocks['copy.blade_perpustakaan']['href_342'] ?? '/perpustakaan?kat=6') }}" class="bg-slate-50 hover:bg-white p-4 rounded-2xl border border-slate-200 hover:border-emerald-300 hover:shadow-md transition group text-center flex flex-col items-center">
           <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-lg mb-2.5 bg-rose-50 text-rose-700 border-rose-200 border group-hover:scale-110 transition-transform">
             <i class="fa-solid fa-newspaper"></i>
           </div>
@@ -1211,7 +1221,7 @@
             {{ ($contentBlocks['copy.blade_perpustakaan']['text_047'] ?? 'Karya Tulis & Majalah') }}          </h4>
           <span class="text-[11px] text-slate-500 font-medium mt-0.5">{{ ($contentBlocks['copy.blade_perpustakaan']['text_098'] ?? '3 Judul') }}</span>
         </a>
-                <a href="{{ ($contentBlocks['copy.blade_perpustakaan']['href_343'] ?? '/perpustakaan?kat=3') }}" class="bg-slate-50 hover:bg-white p-4 rounded-2xl border border-slate-200 hover:border-emerald-300 hover:shadow-md transition group text-center flex flex-col items-center">
+                <a href="{{ isset($safeUrl) ? $safeUrl($contentBlocks['copy.blade_perpustakaan']['href_343'] ?? '/perpustakaan?kat=3', '/perpustakaan?kat=3') : ($contentBlocks['copy.blade_perpustakaan']['href_343'] ?? '/perpustakaan?kat=3') }}" class="bg-slate-50 hover:bg-white p-4 rounded-2xl border border-slate-200 hover:border-emerald-300 hover:shadow-md transition group text-center flex flex-col items-center">
           <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-lg mb-2.5 bg-purple-50 text-purple-700 border-purple-200 border group-hover:scale-110 transition-transform">
             <i class="fa-solid fa-book"></i>
           </div>
@@ -1328,7 +1338,7 @@
             <button type="button" onclick="$('#modalBukuTamu').modal('show')" class="px-5 py-2.5 rounded-xl bg-kemenag-700 hover:bg-kemenag-800 text-white font-bold text-xs transition flex items-center gap-2 shadow-sm">
               <i class="fa-solid fa-qrcode text-accent-yellow"></i> {{ ($contentBlocks['copy.blade_perpustakaan']['text_114'] ?? 'Presensi Tamu Hari Ini') }}
             </button>
-            <a href="{{ ($contentBlocks['copy.blade_perpustakaan']['href_326'] ?? '/perpustakaan?ebook=1') }}" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition flex items-center gap-2 border border-slate-200">
+            <a href="{{ isset($safeUrl) ? $safeUrl($contentBlocks['copy.blade_perpustakaan']['href_326'] ?? '/perpustakaan?ebook=1', '/perpustakaan?ebook=1') : ($contentBlocks['copy.blade_perpustakaan']['href_326'] ?? '/perpustakaan?ebook=1') }}" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition flex items-center gap-2 border border-slate-200">
               <i class="fa-solid fa-book-open"></i> {{ ($contentBlocks['copy.blade_perpustakaan']['text_115'] ?? 'Jelajah Modul Digital') }}
             </a>
           </div>
@@ -1347,7 +1357,7 @@
         <p class="text-xs text-emerald-200">{{ ($contentBlocks['copy.blade_perpustakaan']['text_118'] ?? 'Perpustakaan Digital Terakreditasi siap mendampingi perjalanan akademik Anda.') }}</p>
       </div>
       <div class="shrink-0 flex items-center gap-3">
-        <a href="{{ ($contentBlocks['copy.blade_perpustakaan']['href_326'] ?? '/perpustakaan?ebook=1') }}" class="bg-accent-gold hover:bg-amber-400 text-slate-950 font-extrabold px-6 py-3 rounded-xl shadow-lg transition text-xs sm:text-sm flex items-center gap-2">
+        <a href="{{ isset($safeUrl) ? $safeUrl($contentBlocks['copy.blade_perpustakaan']['href_326'] ?? '/perpustakaan?ebook=1', '/perpustakaan?ebook=1') : ($contentBlocks['copy.blade_perpustakaan']['href_326'] ?? '/perpustakaan?ebook=1') }}" class="bg-accent-gold hover:bg-amber-400 text-slate-950 font-extrabold px-6 py-3 rounded-xl shadow-lg transition text-xs sm:text-sm flex items-center gap-2">
           <i class="fa-solid fa-book"></i> {{ ($contentBlocks['copy.blade_perpustakaan']['text_119'] ?? 'Baca E-Book Hari Ini') }}
         </a>
       </div>
@@ -1390,8 +1400,8 @@
       <div class="lg:col-span-3 space-y-3">
         <h4 class="font-bold text-white text-sm uppercase tracking-wider border-b border-slate-800 pb-2">{{ ($contentBlocks['copy.blade_perpustakaan']['text_123'] ?? 'Layanan Pustaka') }}</h4>
         <ul class="space-y-2">
-          <li><a href="{{ ($contentBlocks['copy.blade_perpustakaan']['href_318'] ?? '/perpustakaan') }}" class="hover:text-accent-yellow transition flex items-center gap-1.5"><i class="fa-solid fa-angle-right text-[10px] text-emerald-500"></i> {{ ($contentBlocks['copy.blade_perpustakaan']['text_124'] ?? 'Katalog Buku (OPAC)') }}</a></li>
-          <li><a href="{{ ($contentBlocks['copy.blade_perpustakaan']['href_326'] ?? '/perpustakaan?ebook=1') }}" class="hover:text-accent-yellow transition flex items-center gap-1.5"><i class="fa-solid fa-angle-right text-[10px] text-emerald-500"></i> {{ ($contentBlocks['copy.blade_perpustakaan']['text_034'] ?? 'Koleksi E-Book Digital') }}</a></li>
+          <li><a href="{{ isset($safeUrl) ? $safeUrl($contentBlocks['copy.blade_perpustakaan']['href_318'] ?? '/perpustakaan', '/perpustakaan') : ($contentBlocks['copy.blade_perpustakaan']['href_318'] ?? '/perpustakaan') }}" class="hover:text-accent-yellow transition flex items-center gap-1.5"><i class="fa-solid fa-angle-right text-[10px] text-emerald-500"></i> {{ ($contentBlocks['copy.blade_perpustakaan']['text_124'] ?? 'Katalog Buku (OPAC)') }}</a></li>
+          <li><a href="{{ isset($safeUrl) ? $safeUrl($contentBlocks['copy.blade_perpustakaan']['href_326'] ?? '/perpustakaan?ebook=1', '/perpustakaan?ebook=1') : ($contentBlocks['copy.blade_perpustakaan']['href_326'] ?? '/perpustakaan?ebook=1') }}" class="hover:text-accent-yellow transition flex items-center gap-1.5"><i class="fa-solid fa-angle-right text-[10px] text-emerald-500"></i> {{ ($contentBlocks['copy.blade_perpustakaan']['text_034'] ?? 'Koleksi E-Book Digital') }}</a></li>
           <li><a href="javascript:void(0)" onclick="$('#modalBukuTamu').modal('show')" class="hover:text-accent-yellow transition flex items-center gap-1.5"><i class="fa-solid fa-angle-right text-[10px] text-emerald-500"></i> {{ ($contentBlocks['copy.blade_perpustakaan']['text_125'] ?? 'Presensi Tamu (Scan QR)') }}</a></li>
           <li><a href="javascript:void(0)" onclick="$('#modalCekBebas').modal('show')" class="hover:text-accent-yellow transition flex items-center gap-1.5"><i class="fa-solid fa-angle-right text-[10px] text-emerald-500"></i> {{ ($contentBlocks['copy.blade_perpustakaan']['text_027'] ?? 'Cek Bebas Pustaka Online') }}</a></li>
           <li><a href="javascript:void(0)" onclick="$('#modalUsulanBuku').modal('show')" class="hover:text-accent-yellow transition flex items-center gap-1.5"><i class="fa-solid fa-angle-right text-[10px] text-emerald-500"></i> {{ ($contentBlocks['copy.blade_perpustakaan']['text_035'] ?? 'Usulan Pengadaan Buku') }}</a></li>
@@ -1404,10 +1414,10 @@
         <h4 class="font-bold text-white text-sm uppercase tracking-wider border-b border-slate-800 pb-2">{{ ($contentBlocks['copy.blade_perpustakaan']['text_126'] ?? 'Akses Siswa') }}</h4>
         <ul class="space-y-2">
                       <li><a href="javascript:void(0)" onclick="$('#modalLoginSiswa').modal('show')" class="hover:text-accent-yellow transition flex items-center gap-1.5"><i class="fa-solid fa-angle-right text-[10px] text-emerald-500"></i> {{ ($contentBlocks['copy.blade_perpustakaan']['text_127'] ?? 'Masuk Siswa') }}</a></li>
-            <li><a href="{{ ($contentBlocks['copy.blade_perpustakaan']['href_331'] ?? '/login?portal=siswa') }}" class="hover:text-accent-yellow transition flex items-center gap-1.5"><i class="fa-solid fa-angle-right text-[10px] text-emerald-500"></i> {{ ($contentBlocks['copy.blade_perpustakaan']['text_033'] ?? 'Portal Siswa') }}</a></li>
-                    <li><a href="{{ ($contentBlocks['copy.blade_perpustakaan']['href_346'] ?? '/layanan/ptsp') }}" class="hover:text-accent-yellow transition flex items-center gap-1.5"><i class="fa-solid fa-angle-right text-[10px] text-emerald-500"></i> {{ ($contentBlocks['copy.blade_perpustakaan']['text_128'] ?? 'Layanan PTSP') }}</a></li>
-          <li><a href="{{ ($contentBlocks['copy.blade_perpustakaan']['href_330'] ?? '/lacak') }}" class="hover:text-accent-yellow transition flex items-center gap-1.5"><i class="fa-solid fa-angle-right text-[10px] text-emerald-500"></i> {{ ($contentBlocks['copy.blade_perpustakaan']['text_129'] ?? 'Lacak Berkas') }}</a></li>
-          <li><a href="{{ ($contentBlocks['copy.blade_perpustakaan']['href_316'] ?? '/') }}" class="hover:text-accent-yellow transition flex items-center gap-1.5"><i class="fa-solid fa-angle-right text-[10px] text-emerald-500"></i> {{ ($contentBlocks['copy.blade_perpustakaan']['text_008'] ?? 'Beranda Utama') }}</a></li>
+            <li><a href="{{ isset($safeUrl) ? $safeUrl($contentBlocks['copy.blade_perpustakaan']['href_331'] ?? '/login?portal=siswa', '/login?portal=siswa') : ($contentBlocks['copy.blade_perpustakaan']['href_331'] ?? '/login?portal=siswa') }}" class="hover:text-accent-yellow transition flex items-center gap-1.5"><i class="fa-solid fa-angle-right text-[10px] text-emerald-500"></i> {{ ($contentBlocks['copy.blade_perpustakaan']['text_033'] ?? 'Portal Siswa') }}</a></li>
+                    <li><a href="{{ isset($safeUrl) ? $safeUrl($contentBlocks['copy.blade_perpustakaan']['href_346'] ?? '/layanan/ptsp', '/layanan/ptsp') : ($contentBlocks['copy.blade_perpustakaan']['href_346'] ?? '/layanan/ptsp') }}" class="hover:text-accent-yellow transition flex items-center gap-1.5"><i class="fa-solid fa-angle-right text-[10px] text-emerald-500"></i> {{ ($contentBlocks['copy.blade_perpustakaan']['text_128'] ?? 'Layanan PTSP') }}</a></li>
+          <li><a href="{{ isset($safeUrl) ? $safeUrl($contentBlocks['copy.blade_perpustakaan']['href_330'] ?? '/lacak', '/lacak') : ($contentBlocks['copy.blade_perpustakaan']['href_330'] ?? '/lacak') }}" class="hover:text-accent-yellow transition flex items-center gap-1.5"><i class="fa-solid fa-angle-right text-[10px] text-emerald-500"></i> {{ ($contentBlocks['copy.blade_perpustakaan']['text_129'] ?? 'Lacak Berkas') }}</a></li>
+          <li><a href="{{ isset($safeUrl) ? $safeUrl($contentBlocks['copy.blade_perpustakaan']['href_316'] ?? '/', '/') : ($contentBlocks['copy.blade_perpustakaan']['href_316'] ?? '/') }}" class="hover:text-accent-yellow transition flex items-center gap-1.5"><i class="fa-solid fa-angle-right text-[10px] text-emerald-500"></i> {{ ($contentBlocks['copy.blade_perpustakaan']['text_008'] ?? 'Beranda Utama') }}</a></li>
         </ul>
       </div>
 
@@ -1460,10 +1470,10 @@
       <div class="pt-3 text-xs text-slate-500 space-y-1">
         <span class="block font-bold text-slate-700">{{ ($contentBlocks['copy.blade_perpustakaan']['text_141'] ?? 'Pintasan Cepat:') }}</span>
         <div class="flex flex-wrap gap-1.5 pt-1">
-          <a href="{{ ($contentBlocks['copy.blade_perpustakaan']['href_318'] ?? '/perpustakaan') }}" class="px-2 py-1 rounded bg-slate-100 hover:bg-emerald-100 hover:text-kemenag-800">{{ ($contentBlocks['copy.blade_perpustakaan']['text_142'] ?? 'Semua Katalog') }}</a>
-          <a href="{{ ($contentBlocks['copy.blade_perpustakaan']['href_326'] ?? '/perpustakaan?ebook=1') }}" class="px-2 py-1 rounded bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold">{{ ($contentBlocks['copy.blade_perpustakaan']['text_022'] ?? 'E-Book Digital') }}</a>
-          <a href="{{ ($contentBlocks['copy.blade_perpustakaan']['href_327'] ?? '/perpustakaan?q=Kurikulum+Merdeka') }}" class="px-2 py-1 rounded bg-slate-100 hover:bg-emerald-100 hover:text-kemenag-800">{{ ($contentBlocks['copy.blade_perpustakaan']['text_023'] ?? 'Kurikulum Merdeka') }}</a>
-          <a href="{{ ($contentBlocks['copy.blade_perpustakaan']['href_328'] ?? '/perpustakaan?q=Agama') }}" class="px-2 py-1 rounded bg-slate-100 hover:bg-emerald-100 hover:text-kemenag-800">{{ ($contentBlocks['copy.blade_perpustakaan']['text_143'] ?? 'Pendidikan Agama') }}</a>
+          <a href="{{ isset($safeUrl) ? $safeUrl($contentBlocks['copy.blade_perpustakaan']['href_318'] ?? '/perpustakaan', '/perpustakaan') : ($contentBlocks['copy.blade_perpustakaan']['href_318'] ?? '/perpustakaan') }}" class="px-2 py-1 rounded bg-slate-100 hover:bg-emerald-100 hover:text-kemenag-800">{{ ($contentBlocks['copy.blade_perpustakaan']['text_142'] ?? 'Semua Katalog') }}</a>
+          <a href="{{ isset($safeUrl) ? $safeUrl($contentBlocks['copy.blade_perpustakaan']['href_326'] ?? '/perpustakaan?ebook=1', '/perpustakaan?ebook=1') : ($contentBlocks['copy.blade_perpustakaan']['href_326'] ?? '/perpustakaan?ebook=1') }}" class="px-2 py-1 rounded bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold">{{ ($contentBlocks['copy.blade_perpustakaan']['text_022'] ?? 'E-Book Digital') }}</a>
+          <a href="{{ isset($safeUrl) ? $safeUrl($contentBlocks['copy.blade_perpustakaan']['href_327'] ?? '/perpustakaan?q=Kurikulum+Merdeka', '/perpustakaan?q=Kurikulum+Merdeka') : ($contentBlocks['copy.blade_perpustakaan']['href_327'] ?? '/perpustakaan?q=Kurikulum+Merdeka') }}" class="px-2 py-1 rounded bg-slate-100 hover:bg-emerald-100 hover:text-kemenag-800">{{ ($contentBlocks['copy.blade_perpustakaan']['text_023'] ?? 'Kurikulum Merdeka') }}</a>
+          <a href="{{ isset($safeUrl) ? $safeUrl($contentBlocks['copy.blade_perpustakaan']['href_328'] ?? '/perpustakaan?q=Agama', '/perpustakaan?q=Agama') : ($contentBlocks['copy.blade_perpustakaan']['href_328'] ?? '/perpustakaan?q=Agama') }}" class="px-2 py-1 rounded bg-slate-100 hover:bg-emerald-100 hover:text-kemenag-800">{{ ($contentBlocks['copy.blade_perpustakaan']['text_143'] ?? 'Pendidikan Agama') }}</a>
           <a href="javascript:void(0)" onclick="closeSearchModal(); $('#modalBukuTamu').modal('show');" class="px-2 py-1 rounded bg-emerald-50 text-kemenag-800 font-bold">{{ ($contentBlocks['copy.blade_perpustakaan']['text_144'] ?? 'Buku Tamu QR') }}</a>
         </div>
       </div>

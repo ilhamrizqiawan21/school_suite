@@ -4,7 +4,7 @@
   $schoolPhone = ($profile["phone"] ?? null) ?: "Belum tersedia";
   $schoolEmail = ($profile["email"] ?? null) ?: "Email belum tersedia";
   $schoolLogo = ($profile["logo_url"] ?? null) ?: "/madrasah-theme/images/logo-kemenag.png";
-  $metadata = $contentBlocks['seo.current'] ?? [];
+  $metadata = !empty($seoCurrent) ? $seoCurrent : ($contentBlocks['seo.current'] ?? []);
 @endphp
 <!doctype html>
 <html lang="id" class="scroll-smooth">

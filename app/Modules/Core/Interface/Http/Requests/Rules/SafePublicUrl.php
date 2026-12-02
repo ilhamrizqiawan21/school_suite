@@ -35,11 +35,29 @@ class SafePublicUrl implements ValidationRule
             return false;
         }
 
+        if (str_starts_with($trimmed, '#')) {
+            return true;
+        }
+
         if (str_starts_with($trimmed, '/')) {
-            return ! str_starts_with($trimmed, '//');
+            return ! str_starts_with($trimmed, '//') && ! str_starts_with($trimmed, '/\\');
         }
 
         return preg_match('/^(https?:\/\/|mailto:|tel:)/i', $trimmed) === 1;
+    }
+
+    public static function sanitize(?string $url, string $fallback = '#'): string
+    {
+        if (! is_string($url)) {
+            return $fallback;
+        }
+
+        $trimmed = trim($url);
+        if ($trimmed === '' || ! self::isSafe($trimmed)) {
+            return $fallback;
+        }
+
+        return $trimmed;
     }
 
     /**

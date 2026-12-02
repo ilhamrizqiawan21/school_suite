@@ -44,6 +44,16 @@
 
 @section('title', 'Rekam Jejak Prestasi & Tradisi Juara | ' . $schoolName)
 
+@php
+  $useTables = (bool) ($usesPublicTables ?? false);
+  $heroSection = $useTables ? ($publicSection('achievements', 'hero') ?? $publicSection('achievements', 'main')) : null;
+  $collectionSection = $useTables ? ($publicSection('achievements', 'collection') ?? $publicSection('achievements', 'items')) : null;
+  $heroBadge = $heroSection['eyebrow'] ?? ($useTables ? __('public.achievements.badge') : ($contentBlocks['copy.blade_achievements']['text_001'] ?? __('public.achievements.badge')));
+  $heroTitle = $heroSection['title'] ?? ($useTables ? __('public.achievements.title') : ($contentBlocks['copy.blade_achievements']['text_002'] ?? __('public.achievements.title')));
+  $emptyText = $collectionSection['options']['empty_message'] ?? ($useTables ? __('public.achievements.empty') : ($contentBlocks['copy.blade_achievements']['text_008'] ?? __('public.achievements.empty')));
+  $resetHref = $useTables ? $safeUrl('/prestasi', '/prestasi') : $safeUrl($contentBlocks['copy.blade_achievements']['href_012'] ?? '/prestasi', '/prestasi');
+@endphp
+
 @section('content')
   <!-- ================= HERO BANNER ================= -->
   <section class="bg-gradient-to-br from-slate-900 via-kemenag-900 to-slate-950 text-white py-12 lg:py-16 relative overflow-hidden">
@@ -51,10 +61,10 @@
     <div class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 relative z-10">
       <div class="max-w-3xl">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/20 text-accent-yellow text-xs font-bold uppercase tracking-wider mb-3 border border-amber-400/30">
-          <i class="fa-solid fa-trophy"></i> {{ ($contentBlocks['copy.blade_achievements']['text_001'] ?? 'Hall of Fame Siswa') }}
+          <i class="fa-solid fa-trophy"></i> {{ $heroBadge }}
         </div>
         <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white mb-3">
-          {{ ($contentBlocks['copy.blade_achievements']['text_002'] ?? 'Prestasi & Tradisi Juara') }}
+          {{ $heroTitle }}
         </h1>
         <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
           Koleksi piala, medali, dan penghargaan yang diraih santri dan siswa {{ $schoolName }} dalam ajang riset sains, keagamaan, seni, dan olahraga.
@@ -87,7 +97,7 @@
   <main id="main-content" class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-10 flex-1 w-full">
     <div class="flex items-center justify-between flex-wrap gap-4 mb-8 pb-4 border-b border-slate-200">
       <div class="madrasah-catalog-filters">
-        <a href="{{ ($contentBlocks['copy.blade_achievements']['href_012'] ?? '/prestasi') }}" class="px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition {{ $selectedLevel === '' ? 'bg-kemenag-700 text-white shadow-md' : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200' }}">
+        <a href="{{ $resetHref }}" class="px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition {{ $selectedLevel === '' ? 'bg-kemenag-700 text-white shadow-md' : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200' }}">
           Semua Tingkat ({{ count($list) }})
         </a>
         @foreach ($levels as $lvl)
@@ -138,7 +148,7 @@
         </div>
       @empty
         <div class="col-span-full rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">
-          {{ ($contentBlocks['copy.blade_achievements']['text_008'] ?? 'Belum ada catatan prestasi pada filter yang dipilih.') }}
+          {{ $emptyText }}
         </div>
       @endforelse
     </div>

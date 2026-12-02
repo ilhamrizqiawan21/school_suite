@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 return [
+    'source' => env('PUBLIC_CONTENT_SOURCE', 'tables'),
     'blocks' => [
         'copy.vue_tracking_index' => [
             'id' => 'copy.vue_tracking_index',

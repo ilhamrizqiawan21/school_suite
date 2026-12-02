@@ -2,6 +2,8 @@
 
 @php
   $schoolName = ($profile['name'] ?? null) ?: 'Sekolah';
+  $useTables = $usesPublicTables ?? false;
+  $heroSection = isset($publicSection) ? $publicSection('videos', 'hero') : null;
   $q = trim((string) request()->query('q', ''));
   $selectedCategory = trim((string) request()->query('kategori', ''));
 
@@ -104,13 +106,13 @@
     <div class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 relative z-10">
       <div class="max-w-3xl">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/20 text-red-300 text-xs font-bold uppercase tracking-wider mb-3 border border-red-500/30">
-          <i class="fa-solid fa-video text-red-400" aria-hidden="true"></i> {{ ($contentBlocks['copy.blade_videos']['text_001'] ?? 'Kanal Multimedia & Video Resmi') }}
+          <i class="fa-solid fa-video text-red-400" aria-hidden="true"></i> {{ $heroSection['eyebrow'] ?? ($contentBlocks['copy.blade_videos']['text_001'] ?? __('public.videos.eyebrow')) }}
         </div>
         <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white mb-3">
-          {{ ($contentBlocks['copy.blade_videos']['text_002'] ?? 'Galeri Video & Dokumentasi') }}
+          {{ $heroSection['title'] ?? ($contentBlocks['copy.blade_videos']['text_002'] ?? __('public.videos.title')) }}
         </h1>
         <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
-          Saksikan tayangan profil madrasah, liputan kegiatan santri, karya riset sains, kejuaraan, serta pembelajaran digital {{ $schoolName }}.
+          {{ $heroSection['subtitle'] ?? ($heroSection['body'] ?? ('Saksikan tayangan profil madrasah, liputan kegiatan santri, karya riset sains, kejuaraan, serta pembelajaran digital ' . $schoolName . '.')) }}
         </p>
 
         <!-- Search Bar -->
@@ -124,14 +126,14 @@
               type="search"
               name="q"
               value="{{ $q }}"
-              aria-label="{{ ($contentBlocks['copy.blade_videos']['aria_label_015'] ?? 'Cari judul video atau topik kegiatan') }}"
-              placeholder="{{ ($contentBlocks['copy.blade_videos']['placeholder_016'] ?? 'Cari judul video atau topik kegiatan...') }}"
+              aria-label="{{ ($contentBlocks['copy.blade_videos']['aria_label_015'] ?? __('public.videos.search_label')) }}"
+              placeholder="{{ ($contentBlocks['copy.blade_videos']['placeholder_016'] ?? __('public.videos.search_placeholder')) }}"
               class="w-full pl-11 pr-4 py-3 rounded-2xl bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-400 shadow-lg text-sm"
             >
           </div>
           <button type="submit" class="px-6 py-3 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-2xl transition shadow-lg flex items-center justify-center gap-2 text-sm">
             <i class="fa-solid fa-play text-xs" aria-hidden="true"></i>
-            <span>{{ ($contentBlocks['copy.blade_videos']['text_003'] ?? 'Cari Video') }}</span>
+            <span>{{ ($contentBlocks['copy.blade_videos']['text_003'] ?? __('public.videos.search_button')) }}</span>
           </button>
         </form>
       </div>
@@ -234,7 +236,7 @@
         </p>
       </div>
       @if ($q !== '' || $selectedCategory !== '')
-        <a href="{{ ($contentBlocks['copy.blade_videos']['href_017'] ?? '/galeri/video') }}" class="text-xs font-bold text-kemenag-700 hover:underline">{{ ($contentBlocks['copy.blade_videos']['text_008'] ?? 'Reset Filter Video') }}</a>
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_videos']['href_017'] ?? '/galeri/video', '/galeri/video') }}" class="text-xs font-bold text-kemenag-700 hover:underline">{{ ($contentBlocks['copy.blade_videos']['text_008'] ?? __('public.videos.reset_filter')) }}</a>
       @endif
     </div>
 
@@ -305,13 +307,13 @@
         </div>
       </div>
       <div class="flex flex-wrap items-center gap-3 shrink-0">
-        <a href="{{ ($contentBlocks['copy.blade_videos']['href_018'] ?? '/galeri') }}" class="px-5 py-3 bg-white hover:bg-slate-100 text-kemenag-800 font-extrabold text-xs sm:text-sm rounded-2xl shadow-lg transition flex items-center gap-2">
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_videos']['href_018'] ?? '/galeri', '/galeri') }}" class="px-5 py-3 bg-white hover:bg-slate-100 text-kemenag-800 font-extrabold text-xs sm:text-sm rounded-2xl shadow-lg transition flex items-center gap-2">
           <i class="fa-solid fa-images" aria-hidden="true"></i>
-          <span>{{ ($contentBlocks['copy.blade_videos']['text_012'] ?? 'Galeri Foto') }}</span>
+          <span>{{ ($contentBlocks['copy.blade_videos']['text_012'] ?? __('public.videos.photo_gallery')) }}</span>
         </a>
-        <a href="{{ ($contentBlocks['copy.blade_videos']['href_019'] ?? '/berita') }}" class="px-5 py-3 bg-accent-gold hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm rounded-2xl shadow-lg transition flex items-center gap-2">
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_videos']['href_019'] ?? '/berita', '/berita') }}" class="px-5 py-3 bg-accent-gold hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm rounded-2xl shadow-lg transition flex items-center gap-2">
           <i class="fa-solid fa-newspaper" aria-hidden="true"></i>
-          <span>{{ ($contentBlocks['copy.blade_videos']['text_013'] ?? 'Warta Madrasah') }}</span>
+          <span>{{ ($contentBlocks['copy.blade_videos']['text_013'] ?? __('public.videos.news_link')) }}</span>
         </a>
       </div>
     </div>

@@ -1,4 +1,4 @@
-  <a class="portal-skip-link bg-white rounded-xl px-4 py-2 font-bold" href="{{ ($contentBlocks['copy.blade_navigation']['href_205'] ?? '#main-content') }}">{{ ($contentBlocks['copy.blade_navigation']['text_001'] ?? 'Lewati ke konten utama') }}</a>
+  <a class="portal-skip-link bg-white rounded-xl px-4 py-2 font-bold" href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_205'] ?? '#main-content', '#main-content') }}">{{ ($contentBlocks['copy.blade_navigation']['text_001'] ?? 'Lewati ke konten utama') }}</a>
 
 @if (request()->is('profil-sekolah', 'direktori-gtk'))
   <!-- ================= TOP BAR INFO ================= -->
@@ -15,12 +15,12 @@
       </div>
       <div class="flex items-center space-x-4 text-emerald-200">
         @if (request()->is('direktori-gtk'))
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_206'] ?? '/profil-sekolah') }}" class="hover:text-accent-yellow transition">{{ ($contentBlocks['copy.blade_navigation']['text_006'] ?? 'Visi & Misi') }}</a>
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_206'] ?? '/profil-sekolah', '/profil-sekolah') }}" class="hover:text-accent-yellow transition">{{ ($contentBlocks['copy.blade_navigation']['text_006'] ?? 'Visi & Misi') }}</a>
         @else
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_207'] ?? '/direktori-gtk') }}" class="hover:text-accent-yellow transition">{{ ($contentBlocks['copy.blade_navigation']['text_007'] ?? 'Dewan Guru & GTK') }}</a>
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_207'] ?? '/direktori-gtk', '/direktori-gtk') }}" class="hover:text-accent-yellow transition">{{ ($contentBlocks['copy.blade_navigation']['text_007'] ?? 'Dewan Guru & GTK') }}</a>
         @endif
         <span>•</span>
-        <a href="{{ ($contentBlocks['copy.blade_navigation']['href_208'] ?? '/#zona-integritas') }}" class="hover:text-accent-yellow transition flex items-center gap-1">
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_208'] ?? '/#zona-integritas', '/#zona-integritas') }}" class="hover:text-accent-yellow transition flex items-center gap-1">
           <i class="fa-solid fa-shield-heart text-accent-yellow"></i> {{ ($contentBlocks['copy.blade_navigation']['text_008'] ?? 'Zona Integritas (WBK)') }}
         </a>
       </div>
@@ -31,7 +31,7 @@
   <header data-madrasah-navigation class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
     <div class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12">
       <div class="flex items-center justify-between h-20 gap-4">
-        <a href="{{ ($contentBlocks['copy.blade_navigation']['href_209'] ?? '/') }}" class="flex items-center gap-3 min-w-0 flex-1 xl:flex-initial">
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_209'] ?? '/', '/') }}" class="flex items-center gap-3 min-w-0 flex-1 xl:flex-initial">
           <img src="{{ $schoolLogo }}" alt="Logo {{ $schoolName }}" class="w-11 h-11 object-contain shrink-0">
           <div class="min-w-0">
             <span class="block font-extrabold text-base sm:text-lg text-slate-900 tracking-tight leading-none truncate">{{ $schoolName }}</span>
@@ -40,22 +40,22 @@
         </a>
 
         <nav class="hidden xl:flex items-center gap-6 text-sm font-semibold text-slate-600">
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_209'] ?? '/') }}" class="hover:text-kemenag-700 transition">{{ ($contentBlocks['copy.blade_navigation']['text_010'] ?? 'Beranda') }}</a>
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_206'] ?? '/profil-sekolah') }}" class="{{ request()->is('profil-sekolah') ? 'text-kemenag-700 font-extrabold border-b-2 border-kemenag-700 pb-1' : 'hover:text-kemenag-700 transition' }}" @if (request()->is('profil-sekolah')) aria-current="page" @endif>{{ ($contentBlocks['copy.blade_navigation']['text_006'] ?? 'Visi & Misi') }}</a>
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_207'] ?? '/direktori-gtk') }}" class="{{ request()->is('direktori-gtk') ? 'text-kemenag-700 font-extrabold border-b-2 border-kemenag-700 pb-1' : 'hover:text-kemenag-700 transition' }}" @if (request()->is('direktori-gtk')) aria-current="page" @endif>{{ ($contentBlocks['copy.blade_navigation']['text_011'] ?? 'Guru & GTK') }}</a>
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_208'] ?? '/#zona-integritas') }}" class="hover:text-kemenag-700 transition flex items-center gap-1">
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_209'] ?? '/', '/') }}" class="hover:text-kemenag-700 transition">{{ ($contentBlocks['copy.blade_navigation']['text_010'] ?? 'Beranda') }}</a>
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_206'] ?? '/profil-sekolah', '/profil-sekolah') }}" class="{{ request()->is('profil-sekolah') ? 'text-kemenag-700 font-extrabold border-b-2 border-kemenag-700 pb-1' : 'hover:text-kemenag-700 transition' }}" @if (request()->is('profil-sekolah')) aria-current="page" @endif>{{ ($contentBlocks['copy.blade_navigation']['text_006'] ?? 'Visi & Misi') }}</a>
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_207'] ?? '/direktori-gtk', '/direktori-gtk') }}" class="{{ request()->is('direktori-gtk') ? 'text-kemenag-700 font-extrabold border-b-2 border-kemenag-700 pb-1' : 'hover:text-kemenag-700 transition' }}" @if (request()->is('direktori-gtk')) aria-current="page" @endif>{{ ($contentBlocks['copy.blade_navigation']['text_011'] ?? 'Guru & GTK') }}</a>
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_208'] ?? '/#zona-integritas', '/#zona-integritas') }}" class="hover:text-kemenag-700 transition flex items-center gap-1">
             <i class="fa-solid fa-shield-heart text-amber-500 text-xs"></i> {{ ($contentBlocks['copy.blade_navigation']['text_012'] ?? 'ZI-WBK') }}
           </a>
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_210'] ?? '/layanan/ptsp') }}" class="hover:text-kemenag-700 transition">{{ ($contentBlocks['copy.blade_navigation']['text_013'] ?? 'PTSP Digital') }}</a>
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_211'] ?? '/perpustakaan') }}" class="hover:text-kemenag-700 transition">{{ ($contentBlocks['copy.blade_navigation']['text_014'] ?? 'Perpustakaan') }}</a>
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_212'] ?? '/alumni') }}" class="hover:text-kemenag-700 transition">{{ ($contentBlocks['copy.blade_navigation']['text_015'] ?? 'Alumni') }}</a>
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_213'] ?? '/berita') }}" class="hover:text-kemenag-700 transition">{{ ($contentBlocks['copy.blade_navigation']['text_016'] ?? 'Berita') }}</a>
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_214'] ?? '/prestasi') }}" class="hover:text-kemenag-700 transition">{{ ($contentBlocks['copy.blade_navigation']['text_017'] ?? 'Prestasi') }}</a>
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_215'] ?? '/#kontak') }}" class="hover:text-kemenag-700 transition">{{ ($contentBlocks['copy.blade_navigation']['text_018'] ?? 'Kontak') }}</a>
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_210'] ?? '/layanan/ptsp', '/layanan/ptsp') }}" class="hover:text-kemenag-700 transition">{{ ($contentBlocks['copy.blade_navigation']['text_013'] ?? 'PTSP Digital') }}</a>
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_211'] ?? '/perpustakaan', '/perpustakaan') }}" class="hover:text-kemenag-700 transition">{{ ($contentBlocks['copy.blade_navigation']['text_014'] ?? 'Perpustakaan') }}</a>
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_212'] ?? '/alumni', '/alumni') }}" class="hover:text-kemenag-700 transition">{{ ($contentBlocks['copy.blade_navigation']['text_015'] ?? 'Alumni') }}</a>
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_213'] ?? '/berita', '/berita') }}" class="hover:text-kemenag-700 transition">{{ ($contentBlocks['copy.blade_navigation']['text_016'] ?? 'Berita') }}</a>
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_214'] ?? '/prestasi', '/prestasi') }}" class="hover:text-kemenag-700 transition">{{ ($contentBlocks['copy.blade_navigation']['text_017'] ?? 'Prestasi') }}</a>
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_215'] ?? '/#kontak', '/#kontak') }}" class="hover:text-kemenag-700 transition">{{ ($contentBlocks['copy.blade_navigation']['text_018'] ?? 'Kontak') }}</a>
         </nav>
 
         <div class="flex items-center gap-2 shrink-0">
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_216'] ?? '/login') }}" class="bg-kemenag-700 hover:bg-kemenag-800 text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow-md transition flex items-center gap-1.5">
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_216'] ?? '/login', '/login') }}" class="bg-kemenag-700 hover:bg-kemenag-800 text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow-md transition flex items-center gap-1.5">
             <i class="fa-solid fa-user-shield text-accent-yellow"></i>
             <span>{{ ($contentBlocks['copy.blade_navigation']['text_019'] ?? 'Login Sistem') }}</span>
           </a>
@@ -68,13 +68,13 @@
   <div data-portal-identity class="ptsp-topbar">
     <div class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-1.5 flex items-center justify-between flex-wrap gap-3 text-xs">
       <div class="flex items-center flex-wrap gap-4">
-        <a href="{{ ($contentBlocks['copy.blade_navigation']['href_209'] ?? '/') }}" class="font-bold text-accent-yellow hover:underline flex items-center gap-1.5">
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_209'] ?? '/', '/') }}" class="font-bold text-accent-yellow hover:underline flex items-center gap-1.5">
           <i class="fa-solid fa-circle-arrow-left"></i> {{ ($contentBlocks['copy.blade_navigation']['text_021'] ?? 'Web Madrasah') }}
         </a>
-        <a href="{{ ($contentBlocks['copy.blade_navigation']['href_215'] ?? '/#kontak') }}" class="text-emerald-100 hover:text-accent-yellow flex items-center gap-1.5">
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_215'] ?? '/#kontak', '/#kontak') }}" class="text-emerald-100 hover:text-accent-yellow flex items-center gap-1.5">
           <i class="fa-solid fa-envelope"></i> {{ ($contentBlocks['copy.blade_navigation']['text_018'] ?? 'Kontak') }}
         </a>
-        <a href="{{ ($contentBlocks['copy.blade_navigation']['href_215'] ?? '/#kontak') }}" class="text-emerald-300 font-semibold hover:text-accent-yellow flex items-center gap-1.5">
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_215'] ?? '/#kontak', '/#kontak') }}" class="text-emerald-300 font-semibold hover:text-accent-yellow flex items-center gap-1.5">
           <i class="fa-solid fa-comments"></i> {{ ($contentBlocks['copy.blade_navigation']['text_022'] ?? 'Live Chat') }}
         </a>
         <span class="hidden lg:inline text-emerald-100">
@@ -94,20 +94,20 @@
   <!-- ================= NAVBAR HIJAU PTSP ================= -->
   <header data-madrasah-navigation class="ptsp-header sticky top-0 z-40 shadow-md">
     <div class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-4">
-      <a href="{{ ($contentBlocks['copy.blade_navigation']['href_210'] ?? '/layanan/ptsp') }}" class="flex items-center gap-2.5 text-white min-w-0 flex-1 md:flex-initial">
+      <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_210'] ?? '/layanan/ptsp', '/layanan/ptsp') }}" class="flex items-center gap-2.5 text-white min-w-0 flex-1 md:flex-initial">
         <img src="{{ $schoolLogo }}" alt="Logo {{ $schoolName }}" class="w-9 h-9 object-contain shrink-0">
         <span class="font-extrabold text-sm sm:text-base tracking-tight uppercase truncate">{{ $schoolName }}</span>
         <span class="ptsp-badge shrink-0">{{ ($contentBlocks['copy.blade_navigation']['text_026'] ?? 'PTSP DIGITAL') }}</span>
       </a>
 
       <nav class="hidden lg:flex items-center gap-5 text-xs font-semibold text-emerald-50">
-        <a href="{{ ($contentBlocks['copy.blade_navigation']['href_210'] ?? '/layanan/ptsp') }}" class="text-white font-bold flex items-center gap-1.5" aria-current="page"><i class="fa-solid fa-house"></i> {{ ($contentBlocks['copy.blade_navigation']['text_027'] ?? 'Home') }}</a>
-        <a href="{{ ($contentBlocks['copy.blade_navigation']['href_217'] ?? '#tentang-ptsp') }}" class="hover:text-accent-yellow transition">{{ ($contentBlocks['copy.blade_navigation']['text_028'] ?? 'Tentang PTSP') }}</a>
-        <a href="{{ ($contentBlocks['copy.blade_navigation']['href_218'] ?? '/lacak?category=ptsp') }}" class="hover:text-accent-yellow transition">{{ ($contentBlocks['copy.blade_navigation']['text_029'] ?? 'Cek Permohonan') }}</a>
-        <a href="{{ ($contentBlocks['copy.blade_navigation']['href_218'] ?? '/lacak?category=ptsp') }}" class="text-accent-yellow font-bold hover:underline flex items-center gap-1"><i class="fa-solid fa-magnifying-glass"></i> {{ ($contentBlocks['copy.blade_navigation']['text_030'] ?? 'Lacak Terpadu') }}</a>
-        <a href="{{ ($contentBlocks['copy.blade_navigation']['href_219'] ?? '#katalog-ptsp') }}" class="hover:text-accent-yellow transition">{{ ($contentBlocks['copy.blade_navigation']['text_031'] ?? 'Jenis Layanan') }}</a>
-        <a href="{{ ($contentBlocks['copy.blade_navigation']['href_215'] ?? '/#kontak') }}" class="hover:text-accent-yellow transition">{{ ($contentBlocks['copy.blade_navigation']['text_018'] ?? 'Kontak') }}</a>
-        <a href="{{ ($contentBlocks['copy.blade_navigation']['href_220'] ?? '/layanan/ptsp/akun') }}" class="text-accent-yellow font-bold hover:underline flex items-center gap-1"><i class="fa-solid fa-circle-user"></i> {{ ($contentBlocks['copy.blade_navigation']['text_032'] ?? 'Masuk') }}</a>
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_210'] ?? '/layanan/ptsp', '/layanan/ptsp') }}" class="text-white font-bold flex items-center gap-1.5" aria-current="page"><i class="fa-solid fa-house"></i> {{ ($contentBlocks['copy.blade_navigation']['text_027'] ?? 'Home') }}</a>
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_217'] ?? '#tentang-ptsp', '#tentang-ptsp') }}" class="hover:text-accent-yellow transition">{{ ($contentBlocks['copy.blade_navigation']['text_028'] ?? 'Tentang PTSP') }}</a>
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_218'] ?? '/lacak?category=ptsp', '/lacak?category=ptsp') }}" class="hover:text-accent-yellow transition">{{ ($contentBlocks['copy.blade_navigation']['text_029'] ?? 'Cek Permohonan') }}</a>
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_218'] ?? '/lacak?category=ptsp', '/lacak?category=ptsp') }}" class="text-accent-yellow font-bold hover:underline flex items-center gap-1"><i class="fa-solid fa-magnifying-glass"></i> {{ ($contentBlocks['copy.blade_navigation']['text_030'] ?? 'Lacak Terpadu') }}</a>
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_219'] ?? '#katalog-ptsp', '#katalog-ptsp') }}" class="hover:text-accent-yellow transition">{{ ($contentBlocks['copy.blade_navigation']['text_031'] ?? 'Jenis Layanan') }}</a>
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_215'] ?? '/#kontak', '/#kontak') }}" class="hover:text-accent-yellow transition">{{ ($contentBlocks['copy.blade_navigation']['text_018'] ?? 'Kontak') }}</a>
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_220'] ?? '/layanan/ptsp/akun', '/layanan/ptsp/akun') }}" class="text-accent-yellow font-bold hover:underline flex items-center gap-1"><i class="fa-solid fa-circle-user"></i> {{ ($contentBlocks['copy.blade_navigation']['text_032'] ?? 'Masuk') }}</a>
       </nav>
 
       <button data-toggle-mobile aria-controls="mobileMenu" aria-expanded="false" aria-label="{{ ($contentBlocks['copy.blade_navigation']['aria_label_221'] ?? 'Menu navigasi') }}" class="ptsp-mobile-toggle shrink-0 w-9 h-9 rounded-lg text-white flex items-center justify-center hover:bg-white/10 transition">
@@ -115,8 +115,8 @@
       </button>
 
       <span class="sr-only">
-        <a href="{{ ($contentBlocks['copy.blade_navigation']['href_222'] ?? '/layanan/buku-tamu') }}">{{ ($contentBlocks['copy.blade_navigation']['text_033'] ?? 'Buku Tamu') }}</a>
-        <a href="{{ ($contentBlocks['copy.blade_navigation']['href_223'] ?? '/galeri/video') }}">{{ ($contentBlocks['copy.blade_navigation']['text_034'] ?? 'Video') }}</a>
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_222'] ?? '/layanan/buku-tamu', '/layanan/buku-tamu') }}">{{ ($contentBlocks['copy.blade_navigation']['text_033'] ?? 'Buku Tamu') }}</a>
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_223'] ?? '/galeri/video', '/galeri/video') }}">{{ ($contentBlocks['copy.blade_navigation']['text_034'] ?? 'Video') }}</a>
       </span>
     </div>
   </header>
@@ -129,10 +129,10 @@
         <span>{{ strtoupper($schoolName) }} • TA 2026/2027</span>
       </div>
       <div class="flex items-center gap-2">
-        <a href="{{ ($contentBlocks['copy.blade_navigation']['href_224'] ?? '/login?portal=siswa') }}" class="inline-flex items-center gap-1.5 bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold px-3 py-1 rounded-full text-[12px] shadow-sm transition">
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_224'] ?? '/login?portal=siswa', '/login?portal=siswa') }}" class="inline-flex items-center gap-1.5 bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold px-3 py-1 rounded-full text-[12px] shadow-sm transition">
           <i class="fa-solid fa-user-graduate"></i> {{ ($contentBlocks['copy.blade_navigation']['text_036'] ?? 'Portal Siswa / Wali') }}
         </a>
-        <a href="{{ ($contentBlocks['copy.blade_navigation']['href_216'] ?? '/login') }}" class="inline-flex items-center gap-1.5 bg-transparent hover:bg-white/10 text-white font-semibold px-3 py-1 rounded-full text-[12px] border border-white/30 transition">
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_216'] ?? '/login', '/login') }}" class="inline-flex items-center gap-1.5 bg-transparent hover:bg-white/10 text-white font-semibold px-3 py-1 rounded-full text-[12px] border border-white/30 transition">
           <i class="fa-solid fa-lock"></i> {{ ($contentBlocks['copy.blade_navigation']['text_037'] ?? 'Login Admin') }}
         </a>
       </div>
@@ -142,7 +142,7 @@
   <!-- ================= NAVBAR APLIKASI DATABASE SISWA ================= -->
   <header data-madrasah-navigation class="db-navbar sticky top-0 z-40 bg-white border-b border-slate-200">
     <div class="db-nav-container db-nav-inner py-1 flex items-center justify-between gap-4">
-      <a href="{{ ($contentBlocks['copy.blade_navigation']['href_209'] ?? '/') }}" class="flex items-center gap-2.5 shrink-0">
+      <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_209'] ?? '/', '/') }}" class="flex items-center gap-2.5 shrink-0">
         <img src="{{ $schoolLogo }}" alt="Logo {{ $schoolName }}" class="db-nav-logo">
         <div>
           <span class="db-nav-title block font-bold text-emerald-700 leading-tight">{{ ($contentBlocks['copy.blade_navigation']['text_038'] ?? 'APLIKASI DATABASE SISWA') }}</span>
@@ -151,20 +151,20 @@
       </a>
 
       <nav id="databaseNavigation" class="db-nav-desktop items-center gap-1" aria-label="{{ ($contentBlocks['copy.blade_navigation']['aria_label_225'] ?? 'Menu aplikasi database siswa') }}">
-        <a href="{{ ($contentBlocks['copy.blade_navigation']['href_209'] ?? '/') }}" class="db-nav-link">{{ ($contentBlocks['copy.blade_navigation']['text_027'] ?? 'Home') }}</a>
-        <a href="{{ ($contentBlocks['copy.blade_navigation']['href_226'] ?? '/data-siswa') }}" class="db-nav-link {{ request()->is('data-siswa') ? 'is-active' : '' }}">{{ ($contentBlocks['copy.blade_navigation']['text_039'] ?? 'Data Siswa') }}</a>
-        <a href="{{ ($contentBlocks['copy.blade_navigation']['href_227'] ?? '/layanan/tracer-alumni') }}" class="db-nav-link {{ request()->is('layanan/tracer-alumni') ? 'is-active' : '' }}">{{ ($contentBlocks['copy.blade_navigation']['text_040'] ?? 'Data Alumni') }}</a>
-        <a href="{{ ($contentBlocks['copy.blade_navigation']['href_228'] ?? '/layanan/legalisir') }}" class="db-nav-link {{ request()->is('layanan/legalisir') ? 'is-active' : '' }}">{{ ($contentBlocks['copy.blade_navigation']['text_041'] ?? 'Legalisir') }}</a>
-        <a href="{{ ($contentBlocks['copy.blade_navigation']['href_229'] ?? '/layanan/izin-siswa') }}" class="db-nav-link {{ request()->is('layanan/izin-siswa') ? 'is-active' : '' }}">{{ ($contentBlocks['copy.blade_navigation']['text_042'] ?? 'Surat Izin') }}</a>
-        <a href="{{ ($contentBlocks['copy.blade_navigation']['href_230'] ?? '/layanan/mutasi') }}" class="db-nav-link {{ request()->is('layanan/mutasi') ? 'is-active' : '' }}">{{ ($contentBlocks['copy.blade_navigation']['text_043'] ?? 'Mutasi') }}</a>
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_209'] ?? '/', '/') }}" class="db-nav-link">{{ ($contentBlocks['copy.blade_navigation']['text_027'] ?? 'Home') }}</a>
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_226'] ?? '/data-siswa', '/data-siswa') }}" class="db-nav-link {{ request()->is('data-siswa') ? 'is-active' : '' }}">{{ ($contentBlocks['copy.blade_navigation']['text_039'] ?? 'Data Siswa') }}</a>
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_227'] ?? '/layanan/tracer-alumni', '/layanan/tracer-alumni') }}" class="db-nav-link {{ request()->is('layanan/tracer-alumni') ? 'is-active' : '' }}">{{ ($contentBlocks['copy.blade_navigation']['text_040'] ?? 'Data Alumni') }}</a>
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_228'] ?? '/layanan/legalisir', '/layanan/legalisir') }}" class="db-nav-link {{ request()->is('layanan/legalisir') ? 'is-active' : '' }}">{{ ($contentBlocks['copy.blade_navigation']['text_041'] ?? 'Legalisir') }}</a>
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_229'] ?? '/layanan/izin-siswa', '/layanan/izin-siswa') }}" class="db-nav-link {{ request()->is('layanan/izin-siswa') ? 'is-active' : '' }}">{{ ($contentBlocks['copy.blade_navigation']['text_042'] ?? 'Surat Izin') }}</a>
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_230'] ?? '/layanan/mutasi', '/layanan/mutasi') }}" class="db-nav-link {{ request()->is('layanan/mutasi') ? 'is-active' : '' }}">{{ ($contentBlocks['copy.blade_navigation']['text_043'] ?? 'Mutasi') }}</a>
         @unless (request()->is('data-siswa', 'alumni'))
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_231'] ?? '/lacak') }}" class="db-nav-link {{ request()->is('lacak') ? 'is-active' : 'is-tracking' }}"><i class="fa-solid fa-magnifying-glass mr-1"></i>{{ ($contentBlocks['copy.blade_navigation']['text_030'] ?? 'Lacak Terpadu') }}</a>
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_231'] ?? '/lacak', '/lacak') }}" class="db-nav-link {{ request()->is('lacak') ? 'is-active' : 'is-tracking' }}"><i class="fa-solid fa-magnifying-glass mr-1"></i>{{ ($contentBlocks['copy.blade_navigation']['text_030'] ?? 'Lacak Terpadu') }}</a>
         @endunless
-        <a href="{{ ($contentBlocks['copy.blade_navigation']['href_232'] ?? '/layanan/lapor') }}" class="db-nav-link">{{ ($contentBlocks['copy.blade_navigation']['text_045'] ?? 'Pengaduan') }}</a>
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_232'] ?? '/layanan/lapor', '/layanan/lapor') }}" class="db-nav-link">{{ ($contentBlocks['copy.blade_navigation']['text_045'] ?? 'Pengaduan') }}</a>
         @if (request()->is('alumni'))
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_211'] ?? '/perpustakaan') }}" class="db-nav-link">{{ ($contentBlocks['copy.blade_navigation']['text_014'] ?? 'Perpustakaan') }}</a>
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_211'] ?? '/perpustakaan', '/perpustakaan') }}" class="db-nav-link">{{ ($contentBlocks['copy.blade_navigation']['text_014'] ?? 'Perpustakaan') }}</a>
         @endif
-        <a href="{{ ($contentBlocks['copy.blade_navigation']['href_233'] ?? '/layanan/kelulusan') }}" class="db-nav-link {{ request()->is('layanan/kelulusan') ? 'is-active' : '' }}">{{ ($contentBlocks['copy.blade_navigation']['text_047'] ?? 'Cek Kelulusan') }}</a>
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_233'] ?? '/layanan/kelulusan', '/layanan/kelulusan') }}" class="db-nav-link {{ request()->is('layanan/kelulusan') ? 'is-active' : '' }}">{{ ($contentBlocks['copy.blade_navigation']['text_047'] ?? 'Cek Kelulusan') }}</a>
       </nav>
 
       <button data-toggle-mobile aria-controls="{{ request()->is('layanan/izin-siswa') ? 'databaseNavigation' : 'mobileMenu' }}" aria-expanded="false" aria-label="{{ ($contentBlocks['copy.blade_navigation']['aria_label_221'] ?? 'Menu navigasi') }}" class="db-nav-mobile-btn w-9 h-9 rounded-lg bg-slate-100 text-slate-700 items-center justify-center">
@@ -172,8 +172,8 @@
       </button>
 
       <span class="sr-only">
-        <a href="{{ ($contentBlocks['copy.blade_navigation']['href_222'] ?? '/layanan/buku-tamu') }}">{{ ($contentBlocks['copy.blade_navigation']['text_033'] ?? 'Buku Tamu') }}</a>
-        <a href="{{ ($contentBlocks['copy.blade_navigation']['href_223'] ?? '/galeri/video') }}">{{ ($contentBlocks['copy.blade_navigation']['text_034'] ?? 'Video') }}</a>
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_222'] ?? '/layanan/buku-tamu', '/layanan/buku-tamu') }}">{{ ($contentBlocks['copy.blade_navigation']['text_033'] ?? 'Buku Tamu') }}</a>
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_223'] ?? '/galeri/video', '/galeri/video') }}">{{ ($contentBlocks['copy.blade_navigation']['text_034'] ?? 'Video') }}</a>
       </span>
     </div>
   </header>
@@ -181,7 +181,7 @@
   <!-- ================= NAVBAR E-SURAT MASUK ================= -->
   <header data-madrasah-navigation class="sticky top-0 z-40 bg-emerald-900/95 backdrop-blur-md text-white border-b border-emerald-700/60 shadow-md">
     <div class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 h-20 flex items-center justify-between gap-4">
-      <a href="{{ ($contentBlocks['copy.blade_navigation']['href_209'] ?? '/') }}" class="flex items-center gap-3 min-w-0 flex-1 md:flex-initial">
+      <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_209'] ?? '/', '/') }}" class="flex items-center gap-3 min-w-0 flex-1 md:flex-initial">
         <img src="{{ $schoolLogo }}" alt="Logo {{ $schoolName }}" class="w-10 h-10 object-contain shrink-0">
         <div class="min-w-0">
           <div class="flex items-center gap-2 min-w-0">
@@ -194,9 +194,9 @@
       </a>
 
       <div class="hidden md:flex items-center gap-2.5 shrink-0">
-        <a href="{{ ($contentBlocks['copy.blade_navigation']['href_209'] ?? '/') }}" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold text-white transition">{{ ($contentBlocks['copy.blade_navigation']['text_052'] ?? 'Portal Utama') }}</a>
-        <a href="{{ ($contentBlocks['copy.blade_navigation']['href_210'] ?? '/layanan/ptsp') }}" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold text-white transition">{{ ($contentBlocks['copy.blade_navigation']['text_053'] ?? 'Layanan PTSP') }}</a>
-        <a href="{{ ($contentBlocks['copy.blade_navigation']['href_216'] ?? '/login') }}" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shadow-md transition">{{ ($contentBlocks['copy.blade_navigation']['text_054'] ?? 'Meja Petugas TU') }}</a>
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_209'] ?? '/', '/') }}" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold text-white transition">{{ ($contentBlocks['copy.blade_navigation']['text_052'] ?? 'Portal Utama') }}</a>
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_210'] ?? '/layanan/ptsp', '/layanan/ptsp') }}" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold text-white transition">{{ ($contentBlocks['copy.blade_navigation']['text_053'] ?? 'Layanan PTSP') }}</a>
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_216'] ?? '/login', '/login') }}" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shadow-md transition">{{ ($contentBlocks['copy.blade_navigation']['text_054'] ?? 'Meja Petugas TU') }}</a>
       </div>
 
       <button data-toggle-mobile aria-controls="mobileMenu" aria-expanded="false" aria-label="{{ ($contentBlocks['copy.blade_navigation']['aria_label_221'] ?? 'Menu navigasi') }}" class="md:hidden shrink-0 w-9 h-9 rounded-lg bg-white/10 text-white flex items-center justify-center">
@@ -204,8 +204,8 @@
       </button>
 
       <span class="sr-only">
-        <a href="{{ ($contentBlocks['copy.blade_navigation']['href_222'] ?? '/layanan/buku-tamu') }}">{{ ($contentBlocks['copy.blade_navigation']['text_033'] ?? 'Buku Tamu') }}</a>
-        <a href="{{ ($contentBlocks['copy.blade_navigation']['href_223'] ?? '/galeri/video') }}">{{ ($contentBlocks['copy.blade_navigation']['text_034'] ?? 'Video') }}</a>
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_222'] ?? '/layanan/buku-tamu', '/layanan/buku-tamu') }}">{{ ($contentBlocks['copy.blade_navigation']['text_033'] ?? 'Buku Tamu') }}</a>
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_223'] ?? '/galeri/video', '/galeri/video') }}">{{ ($contentBlocks['copy.blade_navigation']['text_034'] ?? 'Video') }}</a>
       </span>
     </div>
   </header>
@@ -223,7 +223,7 @@
   </div>
   <header data-madrasah-navigation class="parity-gb-header">
     <div class="parity-gb-container parity-gb-header-inner">
-      <a href="{{ ($contentBlocks['copy.blade_navigation']['href_209'] ?? '/') }}" class="parity-gb-brand">
+      <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_209'] ?? '/', '/') }}" class="parity-gb-brand">
         <img src="{{ $schoolLogo }}" alt="Logo {{ $schoolName }}" class="parity-gb-logo">
         <div class="parity-gb-title">
           <span class="parity-gb-subtitle">{{ ($contentBlocks['copy.blade_navigation']['text_058'] ?? 'SISTEM BUKU TAMU DIGITAL') }}</span>
@@ -235,11 +235,11 @@
           <span class="parity-gb-date">{{ now($schoolTimezone ?? 'Asia/Jakarta')->locale('id')->translatedFormat('l, j F Y') }}</span>
           <span data-guestbook-clock class="parity-gb-clock">{{ now($schoolTimezone ?? 'Asia/Jakarta')->format('H:i:s') }}</span>
         </div>
-        <a href="{{ ($contentBlocks['copy.blade_navigation']['href_234'] ?? '/zona-integritas') }}" class="parity-gb-ikm">{{ ($contentBlocks['copy.blade_navigation']['text_059'] ?? 'IKM') }}</a>
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_234'] ?? '/zona-integritas', '/zona-integritas') }}" class="parity-gb-ikm">{{ ($contentBlocks['copy.blade_navigation']['text_059'] ?? 'IKM') }}</a>
       </div>
       <span class="sr-only">
-        <a href="{{ ($contentBlocks['copy.blade_navigation']['href_222'] ?? '/layanan/buku-tamu') }}">{{ ($contentBlocks['copy.blade_navigation']['text_033'] ?? 'Buku Tamu') }}</a>
-        <a href="{{ ($contentBlocks['copy.blade_navigation']['href_223'] ?? '/galeri/video') }}">{{ ($contentBlocks['copy.blade_navigation']['text_034'] ?? 'Video') }}</a>
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_222'] ?? '/layanan/buku-tamu', '/layanan/buku-tamu') }}">{{ ($contentBlocks['copy.blade_navigation']['text_033'] ?? 'Buku Tamu') }}</a>
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_223'] ?? '/galeri/video', '/galeri/video') }}">{{ ($contentBlocks['copy.blade_navigation']['text_034'] ?? 'Video') }}</a>
       </span>
     </div>
   </header>
@@ -257,7 +257,7 @@
   <!-- ================= NAVBAR SIAP LAPOR ================= -->
   <header data-madrasah-navigation class="parity-lapor-header">
     <div class="parity-lapor-container parity-lapor-header-inner">
-      <a href="{{ ($contentBlocks['copy.blade_navigation']['href_232'] ?? '/layanan/lapor') }}" class="parity-lapor-brand">
+      <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_232'] ?? '/layanan/lapor', '/layanan/lapor') }}" class="parity-lapor-brand">
         <span class="parity-lapor-brand-icon">
           <i class="fa-solid fa-bullhorn" aria-hidden="true"></i>
         </span>
@@ -271,22 +271,22 @@
       </a>
 
       <nav class="parity-lapor-nav" aria-label="{{ ($contentBlocks['copy.blade_navigation']['aria_label_235'] ?? 'Navigasi Siap Lapor') }}">
-        <a href="{{ ($contentBlocks['copy.blade_navigation']['href_232'] ?? '/layanan/lapor') }}" class="parity-lapor-nav-link is-active">{{ ($contentBlocks['copy.blade_navigation']['text_010'] ?? 'Beranda') }}</a>
-        <a href="{{ ($contentBlocks['copy.blade_navigation']['href_236'] ?? '#kategori-kasus') }}" class="parity-lapor-nav-link">{{ ($contentBlocks['copy.blade_navigation']['text_064'] ?? 'Kategori Kasus') }}</a>
-        <a href="{{ ($contentBlocks['copy.blade_navigation']['href_237'] ?? '#alur-jaminan') }}" class="parity-lapor-nav-link">{{ ($contentBlocks['copy.blade_navigation']['text_065'] ?? 'Alur & Jaminan') }}</a>
-        <a href="{{ ($contentBlocks['copy.blade_navigation']['href_238'] ?? '/lapor/transparansi') }}" class="parity-lapor-nav-link">{{ ($contentBlocks['copy.blade_navigation']['text_066'] ?? 'Transparansi Laporan') }}</a>
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_232'] ?? '/layanan/lapor', '/layanan/lapor') }}" class="parity-lapor-nav-link is-active">{{ ($contentBlocks['copy.blade_navigation']['text_010'] ?? 'Beranda') }}</a>
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_236'] ?? '#kategori-kasus', '#kategori-kasus') }}" class="parity-lapor-nav-link">{{ ($contentBlocks['copy.blade_navigation']['text_064'] ?? 'Kategori Kasus') }}</a>
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_237'] ?? '#alur-jaminan', '#alur-jaminan') }}" class="parity-lapor-nav-link">{{ ($contentBlocks['copy.blade_navigation']['text_065'] ?? 'Alur & Jaminan') }}</a>
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_238'] ?? '/lapor/transparansi', '/lapor/transparansi') }}" class="parity-lapor-nav-link">{{ ($contentBlocks['copy.blade_navigation']['text_066'] ?? 'Transparansi Laporan') }}</a>
       </nav>
 
       <div class="parity-lapor-cta">
-        <a href="{{ ($contentBlocks['copy.blade_navigation']['href_239'] ?? '/lacak?category=aduan') }}" class="parity-lapor-btn-track">
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_239'] ?? '/lacak?category=aduan', '/lacak?category=aduan') }}" class="parity-lapor-btn-track">
           <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
           <span>{{ ($contentBlocks['copy.blade_navigation']['text_067'] ?? 'Lacak Tiket') }}</span>
         </a>
-        <a href="{{ ($contentBlocks['copy.blade_navigation']['href_240'] ?? '#form-lapor') }}" class="parity-lapor-btn-write">
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_240'] ?? '#form-lapor', '#form-lapor') }}" class="parity-lapor-btn-write">
           <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
           <span>{{ ($contentBlocks['copy.blade_navigation']['text_068'] ?? 'Tulis Laporan') }}</span>
         </a>
-        <a href="{{ ($contentBlocks['copy.blade_navigation']['href_241'] ?? '/satgas/aduan') }}" class="parity-lapor-btn-staff" title="{{ ($contentBlocks['copy.blade_navigation']['title_242'] ?? 'Login Petugas Satgas Madrasah') }}" aria-label="{{ ($contentBlocks['copy.blade_navigation']['aria_label_243'] ?? 'Login Petugas Satgas Madrasah') }}">
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_241'] ?? '/satgas/aduan', '/satgas/aduan') }}" class="parity-lapor-btn-staff" title="{{ ($contentBlocks['copy.blade_navigation']['title_242'] ?? 'Login Petugas Satgas Madrasah') }}" aria-label="{{ ($contentBlocks['copy.blade_navigation']['aria_label_243'] ?? 'Login Petugas Satgas Madrasah') }}">
           <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
           <span class="parity-lapor-staff-label">{{ ($contentBlocks['copy.blade_navigation']['text_069'] ?? 'Petugas') }}</span>
         </a>
@@ -297,8 +297,8 @@
       </button>
 
       <span class="sr-only">
-        <a href="{{ ($contentBlocks['copy.blade_navigation']['href_222'] ?? '/layanan/buku-tamu') }}">{{ ($contentBlocks['copy.blade_navigation']['text_033'] ?? 'Buku Tamu') }}</a>
-        <a href="{{ ($contentBlocks['copy.blade_navigation']['href_223'] ?? '/galeri/video') }}">{{ ($contentBlocks['copy.blade_navigation']['text_034'] ?? 'Video') }}</a>
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_222'] ?? '/layanan/buku-tamu', '/layanan/buku-tamu') }}">{{ ($contentBlocks['copy.blade_navigation']['text_033'] ?? 'Buku Tamu') }}</a>
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_223'] ?? '/galeri/video', '/galeri/video') }}">{{ ($contentBlocks['copy.blade_navigation']['text_034'] ?? 'Video') }}</a>
       </span>
     </div>
   </header>
@@ -385,9 +385,9 @@
         </div>
         <span class="ika-theme-picker"><i class="fa-solid fa-palette"></i> {{ ($contentBlocks['copy.blade_navigation']['text_088'] ?? 'TEMA:') }} <button type="button" data-ika-theme="blue" aria-label="{{ ($contentBlocks['copy.blade_navigation']['aria_label_245'] ?? 'Tema biru') }}" aria-pressed="true"></button><button type="button" data-ika-theme="red" aria-label="{{ ($contentBlocks['copy.blade_navigation']['aria_label_246'] ?? 'Tema merah') }}" aria-pressed="false"></button><button type="button" data-ika-theme="green" aria-label="{{ ($contentBlocks['copy.blade_navigation']['aria_label_247'] ?? 'Tema hijau') }}" aria-pressed="false"></button></span>
         <div class="flex items-center space-x-3 text-slate-300">
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_248'] ?? '/kontak') }}" class="hover:text-accent-yellow transition" title="{{ ($contentBlocks['copy.blade_navigation']['title_249'] ?? 'Instagram Alumni') }}"><i class="fa-brands fa-instagram"></i></a>
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_248'] ?? '/kontak') }}" class="hover:text-accent-yellow transition" title="{{ ($contentBlocks['copy.blade_navigation']['title_250'] ?? 'LinkedIn Alumni') }}"><i class="fa-brands fa-linkedin-in"></i></a>
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_223'] ?? '/galeri/video') }}" class="hover:text-accent-yellow transition" title="{{ ($contentBlocks['copy.blade_navigation']['title_251'] ?? 'YouTube') }}"><i class="fa-brands fa-youtube"></i></a>
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_248'] ?? '/kontak', '/kontak') }}" class="hover:text-accent-yellow transition" title="{{ ($contentBlocks['copy.blade_navigation']['title_249'] ?? 'Instagram Alumni') }}"><i class="fa-brands fa-instagram"></i></a>
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_248'] ?? '/kontak', '/kontak') }}" class="hover:text-accent-yellow transition" title="{{ ($contentBlocks['copy.blade_navigation']['title_250'] ?? 'LinkedIn Alumni') }}"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_223'] ?? '/galeri/video', '/galeri/video') }}" class="hover:text-accent-yellow transition" title="{{ ($contentBlocks['copy.blade_navigation']['title_251'] ?? 'YouTube') }}"><i class="fa-brands fa-youtube"></i></a>
         </div>
       </div>
     </div>
@@ -429,7 +429,7 @@
   </div>
   <header data-madrasah-navigation class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
     <div class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-3 flex items-center justify-between gap-4">
-      <a href="{{ ($contentBlocks['copy.blade_navigation']['href_212'] ?? '/alumni') }}" class="flex items-center gap-3 min-w-0 flex-1 md:flex-initial group">
+      <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_212'] ?? '/alumni', '/alumni') }}" class="flex items-center gap-3 min-w-0 flex-1 md:flex-initial group">
         <img src="{{ $schoolLogo }}" alt="Logo {{ $schoolName }}" class="w-11 h-11 sm:w-12 sm:h-12 object-contain shrink-0 drop-shadow-sm">
         <div class="min-w-0">
           <div class="flex items-center gap-1.5 min-w-0">
@@ -443,19 +443,19 @@
         <button type="button" data-open-dialog="searchModal" aria-haspopup="dialog" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-slate-100 text-slate-600 hover:bg-blue-50 hover:text-blue-700 flex items-center justify-center transition shadow-sm" aria-label="{{ ($contentBlocks['copy.blade_navigation']['aria_label_252'] ?? 'Cari alumni') }}" title="{{ ($contentBlocks['copy.blade_navigation']['title_253'] ?? 'Cari Alumni / Info') }}">
           <i class="fa-solid fa-magnifying-glass text-xs sm:text-sm"></i>
         </button>
-        <a href="{{ ($contentBlocks['copy.blade_navigation']['href_254'] ?? '/layanan/tracer-alumni#tracer-form') }}" data-ika-tab="tracer" class="inline-flex items-center gap-1.5 bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-600 hover:to-orange-600 text-white text-xs sm:text-[13px] font-bold px-3.5 py-2 rounded-xl shadow-md transition-all border border-amber-300/30">
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_254'] ?? '/layanan/tracer-alumni#tracer-form', '/layanan/tracer-alumni#tracer-form') }}" data-ika-tab="tracer" class="inline-flex items-center gap-1.5 bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-600 hover:to-orange-600 text-white text-xs sm:text-[13px] font-bold px-3.5 py-2 rounded-xl shadow-md transition-all border border-amber-300/30">
           <i class="fa-solid fa-pen-to-square text-amber-100 text-xs"></i>
           <span>{{ ($contentBlocks['copy.blade_navigation']['text_096'] ?? 'Isi Tracer Study') }}</span>
         </a>
-        <a href="{{ ($contentBlocks['copy.blade_navigation']['href_255'] ?? '/layanan/tracer-alumni#alumni-kta') }}" data-ika-tab="kta" class="hidden sm:inline-flex items-center gap-1.5 ika-btn-theme text-white text-xs sm:text-[13px] font-bold px-3.5 py-2 rounded-xl shadow-md transition-all">
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_255'] ?? '/layanan/tracer-alumni#alumni-kta', '/layanan/tracer-alumni#alumni-kta') }}" data-ika-tab="kta" class="hidden sm:inline-flex items-center gap-1.5 ika-btn-theme text-white text-xs sm:text-[13px] font-bold px-3.5 py-2 rounded-xl shadow-md transition-all">
           <i class="fa-solid fa-id-card text-amber-300 text-xs"></i>
           <span>{{ ($contentBlocks['copy.blade_navigation']['text_097'] ?? 'KTA Digital') }}</span>
         </a>
-        <a href="{{ ($contentBlocks['copy.blade_navigation']['href_228'] ?? '/layanan/legalisir') }}" class="hidden lg:inline-flex items-center gap-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs sm:text-[13px] font-bold px-3.5 py-2 rounded-xl transition">
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_228'] ?? '/layanan/legalisir', '/layanan/legalisir') }}" class="hidden lg:inline-flex items-center gap-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs sm:text-[13px] font-bold px-3.5 py-2 rounded-xl transition">
           <i class="fa-solid fa-certificate text-rose-600"></i>
           <span>{{ ($contentBlocks['copy.blade_navigation']['text_098'] ?? 'Legalisir Ijazah ↗') }}</span>
         </a>
-        <a href="{{ ($contentBlocks['copy.blade_navigation']['href_209'] ?? '/') }}" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 flex items-center justify-center transition" aria-label="{{ ($contentBlocks['copy.blade_navigation']['aria_label_256'] ?? 'Website sekolah') }}" title="{{ ($contentBlocks['copy.blade_navigation']['title_257'] ?? 'Kembali ke Beranda Website Sekolah') }}">
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_209'] ?? '/', '/') }}" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 flex items-center justify-center transition" aria-label="{{ ($contentBlocks['copy.blade_navigation']['aria_label_256'] ?? 'Website sekolah') }}" title="{{ ($contentBlocks['copy.blade_navigation']['title_257'] ?? 'Kembali ke Beranda Website Sekolah') }}">
           <i class="fa-solid fa-house text-xs sm:text-sm"></i>
         </a>
         <button data-toggle-mobile aria-controls="mobileMenu" aria-expanded="false" aria-label="{{ ($contentBlocks['copy.blade_navigation']['aria_label_221'] ?? 'Menu navigasi') }}" class="md:hidden shrink-0 w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center hover:bg-slate-200 transition">
@@ -466,16 +466,16 @@
     <div class="hidden md:block bg-slate-50/90 border-t border-slate-200/80">
       <div class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-1.5 flex items-center justify-between text-[13px] font-semibold text-slate-700">
         <nav class="flex flex-wrap items-center gap-x-6 gap-y-1">
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_212'] ?? '/alumni') }}" aria-current="page" class="text-blue-700 hover:text-blue-800 transition py-1 flex items-center gap-1.5 font-bold"><i class="fa-solid fa-house text-xs text-blue-600"></i> {{ ($contentBlocks['copy.blade_navigation']['text_010'] ?? 'Beranda') }}</a>
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_258'] ?? '/alumni#direktori-alumni') }}" data-ika-tab="directory" class="hover:text-blue-700 transition py-1 flex items-center gap-1"><i class="fa-solid fa-users text-xs text-blue-600"></i> {{ ($contentBlocks['copy.blade_navigation']['text_099'] ?? 'Direktori Alumni') }}</a>
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_254'] ?? '/layanan/tracer-alumni#tracer-form') }}" data-ika-tab="tracer" class="hover:text-blue-700 transition py-1 flex items-center gap-1"><i class="fa-solid fa-pen-nib text-xs text-amber-500"></i> {{ ($contentBlocks['copy.blade_navigation']['text_100'] ?? 'Tracer Study') }}</a>
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_259'] ?? '/alumni?section=careers#ika-portal-tabs') }}" data-ika-tab="careers" class="hover:text-blue-700 transition py-1 flex items-center gap-1"><i class="fa-solid fa-briefcase text-xs text-emerald-600"></i> {{ ($contentBlocks['copy.blade_navigation']['text_101'] ?? 'Bursa Karir') }}</a>
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_260'] ?? '/alumni?section=scholarships#ika-portal-tabs') }}" data-ika-tab="scholarships" class="hover:text-blue-700 transition py-1 flex items-center gap-1"><i class="fa-solid fa-graduation-cap text-xs text-purple-600"></i> {{ ($contentBlocks['copy.blade_navigation']['text_102'] ?? 'Beasiswa') }}</a>
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_255'] ?? '/layanan/tracer-alumni#alumni-kta') }}" data-ika-tab="kta" class="hover:text-blue-700 transition py-1 flex items-center gap-1"><i class="fa-solid fa-id-card text-xs text-amber-500"></i> {{ ($contentBlocks['copy.blade_navigation']['text_097'] ?? 'KTA Digital') }}</a>
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_228'] ?? '/layanan/legalisir') }}" class="hover:text-rose-600 text-rose-700 transition py-1 flex items-center gap-1 font-bold"><i class="fa-solid fa-certificate text-xs text-rose-500"></i> {{ ($contentBlocks['copy.blade_navigation']['text_103'] ?? 'Legalisir Online ↗') }}</a>
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_261'] ?? '#program-ika') }}" class="hover:text-blue-700 transition py-1">{{ ($contentBlocks['copy.blade_navigation']['text_104'] ?? 'Program IKA') }}</a>
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_262'] ?? '/alumni#statistik-alumni') }}" data-ika-modal="stats" class="hover:text-blue-700 transition py-1 flex items-center gap-1"><i class="fa-solid fa-chart-pie text-xs text-blue-500"></i> {{ ($contentBlocks['copy.blade_navigation']['text_105'] ?? 'Statistik') }}</a>
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_263'] ?? '#faq-alumni') }}" class="hover:text-blue-700 transition py-1">{{ ($contentBlocks['copy.blade_navigation']['text_106'] ?? 'FAQ') }}</a>
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_212'] ?? '/alumni', '/alumni') }}" aria-current="page" class="text-blue-700 hover:text-blue-800 transition py-1 flex items-center gap-1.5 font-bold"><i class="fa-solid fa-house text-xs text-blue-600"></i> {{ ($contentBlocks['copy.blade_navigation']['text_010'] ?? 'Beranda') }}</a>
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_258'] ?? '/alumni#direktori-alumni', '/alumni#direktori-alumni') }}" data-ika-tab="directory" class="hover:text-blue-700 transition py-1 flex items-center gap-1"><i class="fa-solid fa-users text-xs text-blue-600"></i> {{ ($contentBlocks['copy.blade_navigation']['text_099'] ?? 'Direktori Alumni') }}</a>
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_254'] ?? '/layanan/tracer-alumni#tracer-form', '/layanan/tracer-alumni#tracer-form') }}" data-ika-tab="tracer" class="hover:text-blue-700 transition py-1 flex items-center gap-1"><i class="fa-solid fa-pen-nib text-xs text-amber-500"></i> {{ ($contentBlocks['copy.blade_navigation']['text_100'] ?? 'Tracer Study') }}</a>
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_259'] ?? '/alumni?section=careers#ika-portal-tabs', '/alumni?section=careers#ika-portal-tabs') }}" data-ika-tab="careers" class="hover:text-blue-700 transition py-1 flex items-center gap-1"><i class="fa-solid fa-briefcase text-xs text-emerald-600"></i> {{ ($contentBlocks['copy.blade_navigation']['text_101'] ?? 'Bursa Karir') }}</a>
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_260'] ?? '/alumni?section=scholarships#ika-portal-tabs', '/alumni?section=scholarships#ika-portal-tabs') }}" data-ika-tab="scholarships" class="hover:text-blue-700 transition py-1 flex items-center gap-1"><i class="fa-solid fa-graduation-cap text-xs text-purple-600"></i> {{ ($contentBlocks['copy.blade_navigation']['text_102'] ?? 'Beasiswa') }}</a>
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_255'] ?? '/layanan/tracer-alumni#alumni-kta', '/layanan/tracer-alumni#alumni-kta') }}" data-ika-tab="kta" class="hover:text-blue-700 transition py-1 flex items-center gap-1"><i class="fa-solid fa-id-card text-xs text-amber-500"></i> {{ ($contentBlocks['copy.blade_navigation']['text_097'] ?? 'KTA Digital') }}</a>
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_228'] ?? '/layanan/legalisir', '/layanan/legalisir') }}" class="hover:text-rose-600 text-rose-700 transition py-1 flex items-center gap-1 font-bold"><i class="fa-solid fa-certificate text-xs text-rose-500"></i> {{ ($contentBlocks['copy.blade_navigation']['text_103'] ?? 'Legalisir Online ↗') }}</a>
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_261'] ?? '#program-ika', '#program-ika') }}" class="hover:text-blue-700 transition py-1">{{ ($contentBlocks['copy.blade_navigation']['text_104'] ?? 'Program IKA') }}</a>
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_262'] ?? '/alumni#statistik-alumni', '/alumni#statistik-alumni') }}" data-ika-modal="stats" class="hover:text-blue-700 transition py-1 flex items-center gap-1"><i class="fa-solid fa-chart-pie text-xs text-blue-500"></i> {{ ($contentBlocks['copy.blade_navigation']['text_105'] ?? 'Statistik') }}</a>
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_263'] ?? '#faq-alumni', '#faq-alumni') }}" class="hover:text-blue-700 transition py-1">{{ ($contentBlocks['copy.blade_navigation']['text_106'] ?? 'FAQ') }}</a>
         </nav>
         <div class="hidden lg:flex items-center gap-3 text-xs text-slate-500 font-medium">
           <span class="inline-flex items-center gap-1.5 text-emerald-700 font-bold">
@@ -486,8 +486,8 @@
       </div>
     </div>
     <span class="sr-only">
-      <a href="{{ ($contentBlocks['copy.blade_navigation']['href_222'] ?? '/layanan/buku-tamu') }}">{{ ($contentBlocks['copy.blade_navigation']['text_033'] ?? 'Buku Tamu') }}</a>
-      <a href="{{ ($contentBlocks['copy.blade_navigation']['href_223'] ?? '/galeri/video') }}">{{ ($contentBlocks['copy.blade_navigation']['text_034'] ?? 'Video') }}</a>
+      <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_222'] ?? '/layanan/buku-tamu', '/layanan/buku-tamu') }}">{{ ($contentBlocks['copy.blade_navigation']['text_033'] ?? 'Buku Tamu') }}</a>
+      <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_223'] ?? '/galeri/video', '/galeri/video') }}">{{ ($contentBlocks['copy.blade_navigation']['text_034'] ?? 'Video') }}</a>
     </span>
   </header>
 @elseif (request()->is('perpustakaan*'))
@@ -501,7 +501,7 @@
       </div>
       <div class="flex items-center gap-4">
         <span>{{ ($contentBlocks['copy.blade_navigation']['text_109'] ?? 'Waktu Sholat:') }} <strong class="text-accent-yellow">{{ $prayer['next_prayer']['name'] }} {{ $prayer['next_prayer']['time'] }}</strong></span>
-        <a href="{{ ($contentBlocks['copy.blade_navigation']['href_209'] ?? '/') }}" class="hover:text-accent-yellow transition">{{ ($contentBlocks['copy.blade_navigation']['text_110'] ?? 'Beranda Utama') }}</a>
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_209'] ?? '/', '/') }}" class="hover:text-accent-yellow transition">{{ ($contentBlocks['copy.blade_navigation']['text_110'] ?? 'Beranda Utama') }}</a>
       </div>
     </div>
   </div>
@@ -513,7 +513,7 @@
   </div>
   <header data-madrasah-navigation class="sticky top-0 z-40 bg-white border-b border-slate-200 shadow-sm">
     <div class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-2.5 flex items-center justify-between gap-4">
-      <a href="{{ ($contentBlocks['copy.blade_navigation']['href_211'] ?? '/perpustakaan') }}" class="flex items-center gap-3 min-w-0 flex-1 md:flex-initial">
+      <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_211'] ?? '/perpustakaan', '/perpustakaan') }}" class="flex items-center gap-3 min-w-0 flex-1 md:flex-initial">
         <img src="{{ $schoolLogo }}" alt="Logo {{ $schoolName }}" class="w-9 h-9 object-contain shrink-0">
         <div class="min-w-0">
           <div class="flex items-center gap-2 min-w-0">
@@ -524,9 +524,9 @@
         </div>
       </a>
       <div class="hidden md:flex items-center gap-2">
-        <a href="{{ ($contentBlocks['copy.blade_navigation']['href_264'] ?? '#kunjungan-pustaka') }}" class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold">{{ ($contentBlocks['copy.blade_navigation']['text_033'] ?? 'Buku Tamu') }}</a>
-        <a href="{{ ($contentBlocks['copy.blade_navigation']['href_224'] ?? '/login?portal=siswa') }}" class="px-3.5 py-1.5 rounded-xl bg-amber-500 text-white text-xs font-extrabold">{{ ($contentBlocks['copy.blade_navigation']['text_115'] ?? 'Login Siswa') }}</a>
-        <a href="{{ ($contentBlocks['copy.blade_navigation']['href_265'] ?? '/perpustakaan/kelola') }}" class="px-3.5 py-1.5 rounded-xl bg-kemenag-700 text-white text-xs font-extrabold">{{ ($contentBlocks['copy.blade_navigation']['text_116'] ?? 'Pustakawan') }}</a>
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_264'] ?? '#kunjungan-pustaka', '#kunjungan-pustaka') }}" class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold">{{ ($contentBlocks['copy.blade_navigation']['text_033'] ?? 'Buku Tamu') }}</a>
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_224'] ?? '/login?portal=siswa', '/login?portal=siswa') }}" class="px-3.5 py-1.5 rounded-xl bg-amber-500 text-white text-xs font-extrabold">{{ ($contentBlocks['copy.blade_navigation']['text_115'] ?? 'Login Siswa') }}</a>
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_265'] ?? '/perpustakaan/kelola', '/perpustakaan/kelola') }}" class="px-3.5 py-1.5 rounded-xl bg-kemenag-700 text-white text-xs font-extrabold">{{ ($contentBlocks['copy.blade_navigation']['text_116'] ?? 'Pustakawan') }}</a>
       </div>
       <button data-toggle-mobile aria-controls="mobileMenu" aria-expanded="false" aria-label="{{ ($contentBlocks['copy.blade_navigation']['aria_label_221'] ?? 'Menu navigasi') }}" class="md:hidden shrink-0 w-9 h-9 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center">
         <i class="fa-solid fa-bars"></i>
@@ -535,18 +535,18 @@
     <div class="hidden md:block bg-slate-50 border-t border-slate-200">
       <div class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-2 flex items-center justify-between text-xs font-semibold text-slate-700">
         <nav class="flex flex-wrap items-center gap-5">
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_211'] ?? '/perpustakaan') }}" class="text-emerald-700 font-bold">{{ ($contentBlocks['copy.blade_navigation']['text_117'] ?? 'Beranda Perpus') }}</a>
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_266'] ?? '#katalog-pustaka') }}" class="hover:text-emerald-700">{{ ($contentBlocks['copy.blade_navigation']['text_118'] ?? 'Semua Katalog (OPAC)') }}</a>
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_266'] ?? '#katalog-pustaka') }}" class="text-amber-600 font-bold">{{ ($contentBlocks['copy.blade_navigation']['text_119'] ?? 'E-Book Digital') }}</a>
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_264'] ?? '#kunjungan-pustaka') }}" class="hover:text-emerald-700">{{ ($contentBlocks['copy.blade_navigation']['text_120'] ?? 'Layanan Mandiri') }}</a>
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_231'] ?? '/lacak') }}" class="hover:text-emerald-700">{{ ($contentBlocks['copy.blade_navigation']['text_121'] ?? 'Tracking Berkas') }}</a>
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_209'] ?? '/') }}" class="hover:text-emerald-700">{{ ($contentBlocks['copy.blade_navigation']['text_122'] ?? 'Portal Madrasah') }}</a>
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_211'] ?? '/perpustakaan', '/perpustakaan') }}" class="text-emerald-700 font-bold">{{ ($contentBlocks['copy.blade_navigation']['text_117'] ?? 'Beranda Perpus') }}</a>
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_266'] ?? '#katalog-pustaka', '#katalog-pustaka') }}" class="hover:text-emerald-700">{{ ($contentBlocks['copy.blade_navigation']['text_118'] ?? 'Semua Katalog (OPAC)') }}</a>
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_266'] ?? '#katalog-pustaka', '#katalog-pustaka') }}" class="text-amber-600 font-bold">{{ ($contentBlocks['copy.blade_navigation']['text_119'] ?? 'E-Book Digital') }}</a>
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_264'] ?? '#kunjungan-pustaka', '#kunjungan-pustaka') }}" class="hover:text-emerald-700">{{ ($contentBlocks['copy.blade_navigation']['text_120'] ?? 'Layanan Mandiri') }}</a>
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_231'] ?? '/lacak', '/lacak') }}" class="hover:text-emerald-700">{{ ($contentBlocks['copy.blade_navigation']['text_121'] ?? 'Tracking Berkas') }}</a>
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_209'] ?? '/', '/') }}" class="hover:text-emerald-700">{{ ($contentBlocks['copy.blade_navigation']['text_122'] ?? 'Portal Madrasah') }}</a>
         </nav>
       </div>
     </div>
     <span class="sr-only">
-      <a href="{{ ($contentBlocks['copy.blade_navigation']['href_222'] ?? '/layanan/buku-tamu') }}">{{ ($contentBlocks['copy.blade_navigation']['text_033'] ?? 'Buku Tamu') }}</a>
-      <a href="{{ ($contentBlocks['copy.blade_navigation']['href_223'] ?? '/galeri/video') }}">{{ ($contentBlocks['copy.blade_navigation']['text_034'] ?? 'Video') }}</a>
+      <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_222'] ?? '/layanan/buku-tamu', '/layanan/buku-tamu') }}">{{ ($contentBlocks['copy.blade_navigation']['text_033'] ?? 'Buku Tamu') }}</a>
+      <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_223'] ?? '/galeri/video', '/galeri/video') }}">{{ ($contentBlocks['copy.blade_navigation']['text_034'] ?? 'Video') }}</a>
     </span>
   </header>
 @else
@@ -588,10 +588,10 @@
         @endif
 
         <div class="flex items-center space-x-3 text-emerald-200">
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_248'] ?? '/kontak') }}" class="hover:text-accent-yellow transition" title="{{ ($contentBlocks['copy.blade_navigation']['title_269'] ?? 'Facebook') }}"><i class="fa-brands fa-facebook"></i></a>
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_248'] ?? '/kontak') }}" class="hover:text-accent-yellow transition" title="{{ ($contentBlocks['copy.blade_navigation']['title_270'] ?? 'Instagram') }}"><i class="fa-brands fa-instagram"></i></a>
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_223'] ?? '/galeri/video') }}" class="hover:text-accent-yellow transition" aria-label="{{ ($contentBlocks['copy.blade_navigation']['aria_label_271'] ?? 'Galeri video') }}"><i class="fa-brands fa-youtube"></i></a>
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_248'] ?? '/kontak') }}" class="hover:text-accent-yellow transition" title="{{ ($contentBlocks['copy.blade_navigation']['title_272'] ?? 'TikTok') }}"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_248'] ?? '/kontak', '/kontak') }}" class="hover:text-accent-yellow transition" title="{{ ($contentBlocks['copy.blade_navigation']['title_269'] ?? 'Facebook') }}"><i class="fa-brands fa-facebook"></i></a>
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_248'] ?? '/kontak', '/kontak') }}" class="hover:text-accent-yellow transition" title="{{ ($contentBlocks['copy.blade_navigation']['title_270'] ?? 'Instagram') }}"><i class="fa-brands fa-instagram"></i></a>
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_223'] ?? '/galeri/video', '/galeri/video') }}" class="hover:text-accent-yellow transition" aria-label="{{ ($contentBlocks['copy.blade_navigation']['aria_label_271'] ?? 'Galeri video') }}"><i class="fa-brands fa-youtube"></i></a>
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_248'] ?? '/kontak', '/kontak') }}" class="hover:text-accent-yellow transition" title="{{ ($contentBlocks['copy.blade_navigation']['title_272'] ?? 'TikTok') }}"><i class="fa-brands fa-tiktok"></i></a>
         </div>
       </div>
     </div>
@@ -728,15 +728,19 @@
   <!-- ================= MAIN NAVIGATION BAR (2 BARIS ELEGAN) ================= -->
   <header data-madrasah-navigation class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-200">
     <!-- Baris 1: Brand Logo & Tombol Aksi Utama -->
+    @php
+      $navSection = ($usesPublicTables ?? false) && isset($publicSection) ? ($publicSection('shell', 'navigation') ?? $publicSection('shell', 'nav')) : null;
+      $navSubtitle = $navSection['subtitle'] ?? ($contentBlocks['copy.blade_navigation']['text_009'] ?? 'Portal Informasi & Akademik Terpadu');
+    @endphp
     <div class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-2.5 flex items-center justify-between gap-4 portal-header-row">
 
       <!-- Brand Logo -->
-      <a href="{{ ($contentBlocks['copy.blade_navigation']['href_209'] ?? '/') }}" class="portal-brand flex items-center gap-2.5 sm:gap-3 group">
+      <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_209'] ?? '/', '/') }}" class="portal-brand flex items-center gap-2.5 sm:gap-3 group">
                   <img src="{{ $schoolLogo }}" alt="Logo {{ $schoolName }}" class="w-9 h-9 sm:w-10 sm:h-10 object-contain group-hover:scale-105 transition-transform">
                 <div class="flex flex-col justify-center">
           <p class="text-sm sm:text-base lg:text-lg font-bold font-sans text-slate-900 tracking-tight leading-tight group-hover:text-kemenag-700 transition-colors">
             {{ $schoolName }}          </p>
-          <span class="text-[10px] text-slate-500 font-medium -mt-0.5 block">{{ ($contentBlocks['copy.blade_navigation']['text_009'] ?? 'Portal Informasi & Akademik Terpadu') }}</span>
+          <span class="text-[10px] text-slate-500 font-medium -mt-0.5 block">{{ $navSubtitle }}</span>
         </div>
       </a>
 
@@ -747,15 +751,15 @@
           <i class="fa-solid fa-magnifying-glass text-xs sm:text-sm"></i>
         </button>
 
-        <a href="{{ ($contentBlocks['copy.blade_navigation']['href_216'] ?? '/login') }}" class="portal-catalogue-login"><i class="fa-solid fa-user-shield" aria-hidden="true"></i> {{ ($contentBlocks['copy.blade_navigation']['text_019'] ?? 'Login Sistem') }}</a>
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_216'] ?? '/login', '/login') }}" class="portal-catalogue-login"><i class="fa-solid fa-user-shield" aria-hidden="true"></i> {{ ($contentBlocks['copy.blade_navigation']['text_019'] ?? 'Login Sistem') }}</a>
         <!-- Tombol Login Siswa (Nuansa Oranye-Emas Landing Page) -->
-        <a href="{{ ($contentBlocks['copy.blade_navigation']['href_224'] ?? '/login?portal=siswa') }}" class="portal-login-action inline-flex items-center gap-1.5 bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-600 hover:to-orange-600 text-white text-xs sm:text-[13px] font-bold px-3.5 py-2 rounded-xl shadow-md hover:shadow-orange-500/30 transition-all border border-amber-300/30" title="{{ ($contentBlocks['copy.blade_navigation']['title_274'] ?? 'Masuk Portal Siswa') }}">
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_224'] ?? '/login?portal=siswa', '/login?portal=siswa') }}" class="portal-login-action inline-flex items-center gap-1.5 bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-600 hover:to-orange-600 text-white text-xs sm:text-[13px] font-bold px-3.5 py-2 rounded-xl shadow-md hover:shadow-orange-500/30 transition-all border border-amber-300/30" title="{{ ($contentBlocks['copy.blade_navigation']['title_274'] ?? 'Masuk Portal Siswa') }}">
           <i class="fa-solid fa-user-graduate text-amber-100 text-xs"></i>
           <span>{{ ($contentBlocks['copy.blade_navigation']['text_115'] ?? 'Login Siswa') }}</span>
         </a>
 
         <!-- Tombol Login Admin (Nuansa Hijau Kemenag Tegas Berbeda) -->
-        <a href="{{ ($contentBlocks['copy.blade_navigation']['href_216'] ?? '/login') }}" class="portal-login-action inline-flex items-center gap-1.5 bg-gradient-to-r from-kemenag-700 to-kemenag-800 hover:from-kemenag-800 hover:to-kemenag-900 text-white text-xs sm:text-[13px] font-bold px-3.5 py-2 rounded-xl shadow-md hover:shadow-emerald-900/20 transition-all border border-emerald-600/30" title="{{ ($contentBlocks['copy.blade_navigation']['title_275'] ?? 'Masuk Portal Admin / Guru / Tendik') }}">
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_216'] ?? '/login', '/login') }}" class="portal-login-action inline-flex items-center gap-1.5 bg-gradient-to-r from-kemenag-700 to-kemenag-800 hover:from-kemenag-800 hover:to-kemenag-900 text-white text-xs sm:text-[13px] font-bold px-3.5 py-2 rounded-xl shadow-md hover:shadow-emerald-900/20 transition-all border border-emerald-600/30" title="{{ ($contentBlocks['copy.blade_navigation']['title_275'] ?? 'Masuk Portal Admin / Guru / Tendik') }}">
           <i class="fa-solid fa-user-tie text-accent-yellow text-xs"></i>
           <span>{{ ($contentBlocks['copy.blade_navigation']['text_136'] ?? 'Login') }}</span>
         </a>
@@ -773,7 +777,7 @@
       <div class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-1.5 flex items-center justify-between">
 
         <nav class="portal-primary-navigation flex flex-wrap items-center gap-x-6 gap-y-1 text-[13px] font-semibold text-slate-700">
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_209'] ?? '/') }}" class="hover:text-kemenag-700 transition py-1 flex items-center gap-1.5" @if (request()->routeIs('public.home')) aria-current="page" @endif>
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_209'] ?? '/', '/') }}" class="hover:text-kemenag-700 transition py-1 flex items-center gap-1.5" @if (request()->routeIs('public.home')) aria-current="page" @endif>
             <i class="fa-solid fa-house text-xs text-kemenag-600"></i> {{ ($contentBlocks['copy.blade_navigation']['text_010'] ?? 'Beranda') }}
           </a>
 
@@ -794,11 +798,11 @@
             </div>
           </div>
 
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_208'] ?? '/#zona-integritas') }}" class="hover:text-kemenag-700 transition py-1 flex items-center gap-1 font-semibold text-emerald-800">
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_208'] ?? '/#zona-integritas', '/#zona-integritas') }}" class="hover:text-kemenag-700 transition py-1 flex items-center gap-1 font-semibold text-emerald-800">
             <i class="fa-solid fa-shield-heart text-amber-500 text-xs"></i>
             <span>{{ ($contentBlocks['copy.blade_navigation']['text_138'] ?? 'Zona Integritas') }}</span>
           </a>
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_210'] ?? '/layanan/ptsp') }}" class="hover:text-kemenag-700 transition py-1 flex items-center gap-1">
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_210'] ?? '/layanan/ptsp', '/layanan/ptsp') }}" class="hover:text-kemenag-700 transition py-1 flex items-center gap-1">
             <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
             {{ ($contentBlocks['copy.blade_navigation']['text_013'] ?? 'PTSP Digital') }}
           </a>
@@ -842,7 +846,7 @@
                     </div>
 
                     <!-- Kirim Surat Dinas (Unggulan Baru) -->
-                    <a href="{{ ($contentBlocks['copy.blade_navigation']['href_276'] ?? '/layanan/surat-dinas') }}" class="p-2 rounded-xl bg-emerald-50/90 hover:bg-emerald-100 text-slate-800 transition flex items-start gap-2.5 border border-emerald-300/80 group/item">
+                    <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_276'] ?? '/layanan/surat-dinas', '/layanan/surat-dinas') }}" class="p-2 rounded-xl bg-emerald-50/90 hover:bg-emerald-100 text-slate-800 transition flex items-start gap-2.5 border border-emerald-300/80 group/item">
                       <span class="w-7 h-7 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-xs shrink-0 mt-0.5 group-hover/item:scale-105 transition-transform">
                         <i class="fa-solid fa-paper-plane"></i>
                       </span>
@@ -856,7 +860,7 @@
                     </a>
 
                     <!-- PTSP Terpadu -->
-                    <a href="{{ ($contentBlocks['copy.blade_navigation']['href_210'] ?? '/layanan/ptsp') }}" class="p-2 rounded-xl hover:bg-white text-slate-800 transition flex items-start gap-2.5 group/item">
+                    <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_210'] ?? '/layanan/ptsp', '/layanan/ptsp') }}" class="p-2 rounded-xl hover:bg-white text-slate-800 transition flex items-start gap-2.5 group/item">
                       <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs shrink-0 mt-0.5 group-hover/item:scale-105 transition-transform">
                         <i class="fa-solid fa-stamp"></i>
                       </span>
@@ -867,7 +871,7 @@
                     </a>
 
                     <!-- Buku Tamu Digital -->
-                    <a href="{{ ($contentBlocks['copy.blade_navigation']['href_222'] ?? '/layanan/buku-tamu') }}" class="p-2 rounded-xl hover:bg-white text-slate-800 transition flex items-start gap-2.5 group/item">
+                    <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_222'] ?? '/layanan/buku-tamu', '/layanan/buku-tamu') }}" class="p-2 rounded-xl hover:bg-white text-slate-800 transition flex items-start gap-2.5 group/item">
                       <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center text-xs shrink-0 mt-0.5 group-hover/item:scale-105 transition-transform">
                         <i class="fa-solid fa-address-book"></i>
                       </span>
@@ -878,7 +882,7 @@
                     </a>
 
                     <!-- Layanan Pengaduan (Lapor) -->
-                    <a href="{{ ($contentBlocks['copy.blade_navigation']['href_232'] ?? '/layanan/lapor') }}" class="p-2 rounded-xl hover:bg-white text-slate-800 transition flex items-start gap-2.5 group/item">
+                    <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_232'] ?? '/layanan/lapor', '/layanan/lapor') }}" class="p-2 rounded-xl hover:bg-white text-slate-800 transition flex items-start gap-2.5 group/item">
                       <span class="w-7 h-7 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center text-xs shrink-0 mt-0.5 group-hover/item:scale-105 transition-transform">
                         <i class="fa-solid fa-bullhorn"></i>
                       </span>
@@ -897,7 +901,7 @@
                     </div>
 
                     <!-- Presensi Siswa Mandiri (RFID TAP) -->
-                    <a href="{{ ($contentBlocks['copy.blade_navigation']['href_277'] ?? '/kios-presensi') }}" class="p-2 rounded-xl bg-emerald-50/90 hover:bg-emerald-100 text-slate-800 transition flex items-start gap-2.5 border border-emerald-300/80 group/item">
+                    <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_277'] ?? '/kios-presensi', '/kios-presensi') }}" class="p-2 rounded-xl bg-emerald-50/90 hover:bg-emerald-100 text-slate-800 transition flex items-start gap-2.5 border border-emerald-300/80 group/item">
                       <span class="w-7 h-7 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-xs shrink-0 mt-0.5 group-hover/item:scale-105 transition-transform">
                         <i class="fa-solid fa-id-card-clip"></i>
                       </span>
@@ -911,7 +915,7 @@
                     </a>
 
                     <!-- Legalisir Ijazah -->
-                    <a href="{{ ($contentBlocks['copy.blade_navigation']['href_228'] ?? '/layanan/legalisir') }}" class="p-2 rounded-xl hover:bg-white text-slate-800 transition flex items-start gap-2.5 group/item">
+                    <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_228'] ?? '/layanan/legalisir', '/layanan/legalisir') }}" class="p-2 rounded-xl hover:bg-white text-slate-800 transition flex items-start gap-2.5 group/item">
                       <span class="w-7 h-7 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center text-xs shrink-0 mt-0.5 group-hover/item:scale-105 transition-transform">
                         <i class="fa-solid fa-certificate"></i>
                       </span>
@@ -922,7 +926,7 @@
                     </a>
 
                     <!-- Mutasi Siswa -->
-                    <a href="{{ ($contentBlocks['copy.blade_navigation']['href_230'] ?? '/layanan/mutasi') }}" class="p-2 rounded-xl hover:bg-white text-slate-800 transition flex items-start gap-2.5 group/item">
+                    <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_230'] ?? '/layanan/mutasi', '/layanan/mutasi') }}" class="p-2 rounded-xl hover:bg-white text-slate-800 transition flex items-start gap-2.5 group/item">
                       <span class="w-7 h-7 rounded-lg bg-teal-100 text-teal-700 flex items-center justify-center text-xs shrink-0 mt-0.5 group-hover/item:scale-105 transition-transform">
                         <i class="fa-solid fa-people-arrows"></i>
                       </span>
@@ -933,7 +937,7 @@
                     </a>
 
                     <!-- Surat Izin Siswa -->
-                    <a href="{{ ($contentBlocks['copy.blade_navigation']['href_229'] ?? '/layanan/izin-siswa') }}" class="p-2 rounded-xl hover:bg-white text-slate-800 transition flex items-start gap-2.5 group/item">
+                    <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_229'] ?? '/layanan/izin-siswa', '/layanan/izin-siswa') }}" class="p-2 rounded-xl hover:bg-white text-slate-800 transition flex items-start gap-2.5 group/item">
                       <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center text-xs shrink-0 mt-0.5 group-hover/item:scale-105 transition-transform">
                         <i class="fa-solid fa-file-signature"></i>
                       </span>
@@ -944,7 +948,7 @@
                     </a>
 
                     <!-- Pengumuman Kelulusan -->
-                    <a href="{{ ($contentBlocks['copy.blade_navigation']['href_233'] ?? '/layanan/kelulusan') }}" class="p-2 rounded-xl hover:bg-white text-slate-800 transition flex items-start gap-2.5 group/item">
+                    <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_233'] ?? '/layanan/kelulusan', '/layanan/kelulusan') }}" class="p-2 rounded-xl hover:bg-white text-slate-800 transition flex items-start gap-2.5 group/item">
                       <span class="w-7 h-7 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center text-xs shrink-0 mt-0.5 group-hover/item:scale-105 transition-transform">
                         <i class="fa-solid fa-award"></i>
                       </span>
@@ -963,7 +967,7 @@
                     </div>
 
                     <!-- Izin Keluar-Masuk (Piket) -->
-                    <a href="{{ ($contentBlocks['copy.blade_navigation']['href_278'] ?? '/piket/izin-keluar') }}" class="p-2 rounded-xl hover:bg-white text-slate-800 transition flex items-start gap-2.5 group/item">
+                    <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_278'] ?? '/piket/izin-keluar', '/piket/izin-keluar') }}" class="p-2 rounded-xl hover:bg-white text-slate-800 transition flex items-start gap-2.5 group/item">
                       <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs shrink-0 mt-0.5 group-hover/item:scale-105 transition-transform">
                         <i class="fa-solid fa-door-open"></i>
                       </span>
@@ -974,7 +978,7 @@
                     </a>
 
                     <!-- Scan Pos Satpam -->
-                    <a href="{{ ($contentBlocks['copy.blade_navigation']['href_279'] ?? '/pos-jaga') }}" class="p-2 rounded-xl hover:bg-white text-slate-800 transition flex items-start gap-2.5 group/item">
+                    <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_279'] ?? '/pos-jaga', '/pos-jaga') }}" class="p-2 rounded-xl hover:bg-white text-slate-800 transition flex items-start gap-2.5 group/item">
                       <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center text-xs shrink-0 mt-0.5 group-hover/item:scale-105 transition-transform">
                         <i class="fa-solid fa-shield-halved"></i>
                       </span>
@@ -985,7 +989,7 @@
                     </a>
 
                     <!-- Scan Pelanggaran Disiplin -->
-                    <a href="{{ ($contentBlocks['copy.blade_navigation']['href_280'] ?? '/bk/kasus') }}" class="p-2 rounded-xl hover:bg-white text-slate-800 transition flex items-start gap-2.5 group/item">
+                    <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_280'] ?? '/bk/kasus', '/bk/kasus') }}" class="p-2 rounded-xl hover:bg-white text-slate-800 transition flex items-start gap-2.5 group/item">
                       <span class="w-7 h-7 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center text-xs shrink-0 mt-0.5 group-hover/item:scale-105 transition-transform">
                         <i class="fa-solid fa-qrcode"></i>
                       </span>
@@ -996,7 +1000,7 @@
                     </a>
 
                     <!-- Tracking Permohonan -->
-                    <a href="{{ ($contentBlocks['copy.blade_navigation']['href_231'] ?? '/lacak') }}" class="p-2 rounded-xl hover:bg-white text-slate-800 transition flex items-start gap-2.5 group/item">
+                    <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_231'] ?? '/lacak', '/lacak') }}" class="p-2 rounded-xl hover:bg-white text-slate-800 transition flex items-start gap-2.5 group/item">
                       <span class="w-7 h-7 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center text-xs shrink-0 mt-0.5 group-hover/item:scale-105 transition-transform">
                         <i class="fa-solid fa-magnifying-glass-location"></i>
                       </span>
@@ -1020,7 +1024,7 @@
                       <i class="fa-solid fa-shield-heart text-amber-500"></i> {{ ($contentBlocks['copy.blade_navigation']['text_174'] ?? 'Zona Integritas & IKM') }}
                     </button>
                   </div>
-                  <a href="{{ ($contentBlocks['copy.blade_navigation']['href_211'] ?? '/perpustakaan') }}" class="text-emerald-700 hover:text-emerald-800 font-bold transition flex items-center gap-1 text-[11px]">
+                  <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_211'] ?? '/perpustakaan', '/perpustakaan') }}" class="text-emerald-700 hover:text-emerald-800 font-bold transition flex items-center gap-1 text-[11px]">
                     <i class="fa-solid fa-book-bookmark"></i> {{ ($contentBlocks['copy.blade_navigation']['text_175'] ?? 'Perpustakaan Digital →') }}
                   </a>
                 </div>
@@ -1029,28 +1033,28 @@
             </div>
           </div>
 
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_281'] ?? '/#akademik') }}" class="hover:text-kemenag-700 transition py-1">{{ ($contentBlocks['copy.blade_navigation']['text_176'] ?? 'Peminatan') }}</a>
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_211'] ?? '/perpustakaan') }}" class="hover:text-kemenag-700 transition py-1">{{ ($contentBlocks['copy.blade_navigation']['text_014'] ?? 'Perpustakaan') }}</a>
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_212'] ?? '/alumni') }}" class="hover:text-kemenag-700 transition py-1">{{ ($contentBlocks['copy.blade_navigation']['text_015'] ?? 'Alumni') }}</a>
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_213'] ?? '/berita') }}" class="hover:text-kemenag-700 transition py-1">{{ ($contentBlocks['copy.blade_navigation']['text_016'] ?? 'Berita') }}</a>
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_214'] ?? '/prestasi') }}" class="hover:text-kemenag-700 transition py-1">{{ ($contentBlocks['copy.blade_navigation']['text_017'] ?? 'Prestasi') }}</a>
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_282'] ?? '/galeri') }}" class="hover:text-kemenag-700 transition py-1">{{ ($contentBlocks['copy.blade_navigation']['text_177'] ?? 'Galeri') }}</a>
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_223'] ?? '/galeri/video') }}" class="hover:text-kemenag-700 transition py-1">{{ ($contentBlocks['copy.blade_navigation']['text_034'] ?? 'Video') }}</a>
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_215'] ?? '/#kontak') }}" class="hover:text-kemenag-700 transition py-1">{{ ($contentBlocks['copy.blade_navigation']['text_018'] ?? 'Kontak') }}</a>
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_281'] ?? '/#akademik', '/#akademik') }}" class="hover:text-kemenag-700 transition py-1">{{ ($contentBlocks['copy.blade_navigation']['text_176'] ?? 'Peminatan') }}</a>
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_211'] ?? '/perpustakaan', '/perpustakaan') }}" class="hover:text-kemenag-700 transition py-1">{{ ($contentBlocks['copy.blade_navigation']['text_014'] ?? 'Perpustakaan') }}</a>
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_212'] ?? '/alumni', '/alumni') }}" class="hover:text-kemenag-700 transition py-1">{{ ($contentBlocks['copy.blade_navigation']['text_015'] ?? 'Alumni') }}</a>
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_213'] ?? '/berita', '/berita') }}" class="hover:text-kemenag-700 transition py-1">{{ ($contentBlocks['copy.blade_navigation']['text_016'] ?? 'Berita') }}</a>
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_214'] ?? '/prestasi', '/prestasi') }}" class="hover:text-kemenag-700 transition py-1">{{ ($contentBlocks['copy.blade_navigation']['text_017'] ?? 'Prestasi') }}</a>
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_282'] ?? '/galeri', '/galeri') }}" class="hover:text-kemenag-700 transition py-1">{{ ($contentBlocks['copy.blade_navigation']['text_177'] ?? 'Galeri') }}</a>
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_223'] ?? '/galeri/video', '/galeri/video') }}" class="hover:text-kemenag-700 transition py-1">{{ ($contentBlocks['copy.blade_navigation']['text_034'] ?? 'Video') }}</a>
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_215'] ?? '/#kontak', '/#kontak') }}" class="hover:text-kemenag-700 transition py-1">{{ ($contentBlocks['copy.blade_navigation']['text_018'] ?? 'Kontak') }}</a>
           @if (request()->is('galeri/video*'))
-            <a href="{{ ($contentBlocks['copy.blade_navigation']['href_283'] ?? '#videoModal') }}" data-open-video-featured class="portal-video-subscribe">{{ ($contentBlocks['copy.blade_navigation']['text_179'] ?? 'Subscribe') }}</a>
+            <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_283'] ?? '#videoModal', '#videoModal') }}" data-open-video-featured class="portal-video-subscribe">{{ ($contentBlocks['copy.blade_navigation']['text_179'] ?? 'Subscribe') }}</a>
           @endif
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_216'] ?? '/login') }}" class="portal-desktop-catalogue-login">{{ ($contentBlocks['copy.blade_navigation']['text_019'] ?? 'Login Sistem') }}</a>
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_216'] ?? '/login', '/login') }}" class="portal-desktop-catalogue-login">{{ ($contentBlocks['copy.blade_navigation']['text_019'] ?? 'Login Sistem') }}</a>
         </nav>
 
         <!-- Quick Info Kanan Sub-Navbar -->
         <div class="portal-subnav-quick hidden lg:flex items-center gap-3 text-xs text-slate-500 font-medium">
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_231'] ?? '/lacak') }}" class="hover:text-kemenag-700 flex items-center gap-1.5 transition">
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_231'] ?? '/lacak', '/lacak') }}" class="hover:text-kemenag-700 flex items-center gap-1.5 transition">
             <i class="fa-solid fa-clock-rotate-left text-emerald-600"></i>
             <span>{{ ($contentBlocks['copy.blade_navigation']['text_121'] ?? 'Tracking Berkas') }}</span>
           </a>
           <span class="text-slate-300">•</span>
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_233'] ?? '/layanan/kelulusan') }}" class="hover:text-kemenag-700 flex items-center gap-1.5 transition">
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_233'] ?? '/layanan/kelulusan', '/layanan/kelulusan') }}" class="hover:text-kemenag-700 flex items-center gap-1.5 transition">
             <i class="fa-solid fa-award text-amber-500"></i>
             <span>{{ ($contentBlocks['copy.blade_navigation']['text_180'] ?? 'Cek SKL') }}</span>
           </a>
@@ -1124,10 +1128,10 @@
       </div>
 
       <div class="pt-5 border-t border-slate-100 grid grid-cols-2 gap-2">
-        <a href="{{ ($contentBlocks['copy.blade_navigation']['href_224'] ?? '/login?portal=siswa') }}" class="py-2.5 px-3 bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold rounded-full text-center text-xs shadow-sm flex items-center justify-center gap-1.5">
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_224'] ?? '/login?portal=siswa', '/login?portal=siswa') }}" class="py-2.5 px-3 bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold rounded-full text-center text-xs shadow-sm flex items-center justify-center gap-1.5">
           <i class="fa-solid fa-user-graduate"></i> {{ ($contentBlocks['copy.blade_navigation']['text_181'] ?? 'Portal Siswa') }}
         </a>
-        <a href="{{ ($contentBlocks['copy.blade_navigation']['href_216'] ?? '/login') }}" class="py-2.5 px-3 bg-slate-900 hover:bg-slate-800 text-white font-semibold rounded-full text-center text-xs flex items-center justify-center gap-1.5">
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_216'] ?? '/login', '/login') }}" class="py-2.5 px-3 bg-slate-900 hover:bg-slate-800 text-white font-semibold rounded-full text-center text-xs flex items-center justify-center gap-1.5">
           <i class="fa-solid fa-lock"></i> {{ ($contentBlocks['copy.blade_navigation']['text_037'] ?? 'Login Admin') }}
         </a>
       </div>
@@ -1144,14 +1148,14 @@
         </div>
 
         <nav class="mt-6 flex flex-col space-y-2.5 font-semibold text-slate-700 text-sm">
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_285'] ?? '/e-layanan') }}" class="p-2 hover:bg-emerald-50 rounded-xl text-kemenag-700 font-bold">{{ ($contentBlocks['copy.blade_navigation']['text_182'] ?? 'Semua E-Layanan') }}</a>
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_209'] ?? '/') }}" class="p-2 hover:bg-emerald-50 rounded-xl hover:text-kemenag-700">{{ ($contentBlocks['copy.blade_navigation']['text_010'] ?? 'Beranda') }}</a>
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_285'] ?? '/e-layanan', '/e-layanan') }}" class="p-2 hover:bg-emerald-50 rounded-xl text-kemenag-700 font-bold">{{ ($contentBlocks['copy.blade_navigation']['text_182'] ?? 'Semua E-Layanan') }}</a>
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_209'] ?? '/', '/') }}" class="p-2 hover:bg-emerald-50 rounded-xl hover:text-kemenag-700">{{ ($contentBlocks['copy.blade_navigation']['text_010'] ?? 'Beranda') }}</a>
 
           <div class="grid grid-cols-2 gap-1.5 my-1">
-                        <a href="{{ ($contentBlocks['copy.blade_navigation']['href_224'] ?? '/login?portal=siswa') }}" class="p-2.5 bg-amber-50 hover:bg-orange-100 rounded-xl text-orange-900 font-bold flex items-center gap-1.5 items-center justify-center text-center text-xs border border-orange-200">
+                        <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_224'] ?? '/login?portal=siswa', '/login?portal=siswa') }}" class="p-2.5 bg-amber-50 hover:bg-orange-100 rounded-xl text-orange-900 font-bold flex items-center gap-1.5 items-center justify-center text-center text-xs border border-orange-200">
               <i class="fa-solid fa-user-graduate text-orange-600 "></i> {{ ($contentBlocks['copy.blade_navigation']['text_115'] ?? 'Login Siswa') }}
             </a>
-            <a href="{{ ($contentBlocks['copy.blade_navigation']['href_216'] ?? '/login') }}" class="p-2.5 bg-emerald-50 hover:bg-emerald-100 rounded-xl text-kemenag-800 font-bold flex items-center gap-1.5 items-center justify-center text-center text-xs border border-emerald-200">
+            <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_216'] ?? '/login', '/login') }}" class="p-2.5 bg-emerald-50 hover:bg-emerald-100 rounded-xl text-kemenag-800 font-bold flex items-center gap-1.5 items-center justify-center text-center text-xs border border-emerald-200">
               <i class="fa-solid fa-user-tie text-kemenag-600 "></i> {{ ($contentBlocks['copy.blade_navigation']['text_037'] ?? 'Login Admin') }}
             </a>
           </div>
@@ -1162,17 +1166,17 @@
               {{ ($contentBlocks['copy.blade_navigation']['text_183'] ?? '🏛️ Persuratan & Tamu') }}
             </span>
             <div class="space-y-1">
-              <a href="{{ ($contentBlocks['copy.blade_navigation']['href_276'] ?? '/layanan/surat-dinas') }}" class="p-2 bg-emerald-50/80 hover:bg-emerald-100 rounded-xl text-kemenag-800 font-bold flex items-center justify-between text-xs border border-emerald-200">
+              <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_276'] ?? '/layanan/surat-dinas', '/layanan/surat-dinas') }}" class="p-2 bg-emerald-50/80 hover:bg-emerald-100 rounded-xl text-kemenag-800 font-bold flex items-center justify-between text-xs border border-emerald-200">
                 <span class="flex items-center gap-2"><i class="fa-solid fa-paper-plane text-emerald-600"></i> {{ ($contentBlocks['copy.blade_navigation']['text_144'] ?? 'Kirim Surat Dinas') }}</span>
                 <span class="bg-amber-400 text-slate-950 text-[9px] font-black px-1.5 py-0.2 rounded-full">{{ ($contentBlocks['copy.blade_navigation']['text_145'] ?? 'BARU') }}</span>
               </a>
-              <a href="{{ ($contentBlocks['copy.blade_navigation']['href_210'] ?? '/layanan/ptsp') }}" class="p-2 hover:bg-emerald-50 rounded-xl hover:text-kemenag-700 flex items-center gap-2 text-xs">
+              <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_210'] ?? '/layanan/ptsp', '/layanan/ptsp') }}" class="p-2 hover:bg-emerald-50 rounded-xl hover:text-kemenag-700 flex items-center gap-2 text-xs">
                 <i class="fa-solid fa-stamp text-kemenag-600"></i> {{ ($contentBlocks['copy.blade_navigation']['text_147'] ?? 'PTSP Terpadu Online') }}
               </a>
-              <a href="{{ ($contentBlocks['copy.blade_navigation']['href_222'] ?? '/layanan/buku-tamu') }}" class="p-2 hover:bg-emerald-50 rounded-xl hover:text-kemenag-700 flex items-center gap-2 text-xs">
+              <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_222'] ?? '/layanan/buku-tamu', '/layanan/buku-tamu') }}" class="p-2 hover:bg-emerald-50 rounded-xl hover:text-kemenag-700 flex items-center gap-2 text-xs">
                 <i class="fa-solid fa-address-book text-emerald-600"></i> {{ ($contentBlocks['copy.blade_navigation']['text_184'] ?? 'Buku Tamu Digital (Resepsionis)') }}
               </a>
-              <a href="{{ ($contentBlocks['copy.blade_navigation']['href_232'] ?? '/layanan/lapor') }}" class="p-2 hover:bg-emerald-50 rounded-xl hover:text-kemenag-700 flex items-center gap-2 text-xs">
+              <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_232'] ?? '/layanan/lapor', '/layanan/lapor') }}" class="p-2 hover:bg-emerald-50 rounded-xl hover:text-kemenag-700 flex items-center gap-2 text-xs">
                 <i class="fa-solid fa-bullhorn text-rose-600"></i> {{ ($contentBlocks['copy.blade_navigation']['text_185'] ?? 'Layanan Pengaduan (Lapor)') }}
               </a>
             </div>
@@ -1184,23 +1188,23 @@
               {{ ($contentBlocks['copy.blade_navigation']['text_186'] ?? '🎓 Layanan Siswa & Alumni') }}
             </span>
             <div class="space-y-1">
-              <a href="{{ ($contentBlocks['copy.blade_navigation']['href_277'] ?? '/kios-presensi') }}" class="p-2 bg-emerald-50/80 hover:bg-emerald-100 rounded-xl text-kemenag-800 font-bold flex items-center justify-between text-xs border border-emerald-200">
+              <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_277'] ?? '/kios-presensi', '/kios-presensi') }}" class="p-2 bg-emerald-50/80 hover:bg-emerald-100 rounded-xl text-kemenag-800 font-bold flex items-center justify-between text-xs border border-emerald-200">
                 <span class="flex items-center gap-2"><i class="fa-solid fa-id-card-clip text-emerald-600"></i> {{ ($contentBlocks['copy.blade_navigation']['text_187'] ?? 'Presensi Mandiri (RFID Tap)') }}</span>
                 <span class="bg-amber-400 text-slate-950 text-[9px] font-black px-1.5 py-0.2 rounded-full">{{ ($contentBlocks['copy.blade_navigation']['text_145'] ?? 'BARU') }}</span>
               </a>
-              <a href="{{ ($contentBlocks['copy.blade_navigation']['href_228'] ?? '/layanan/legalisir') }}" class="p-2 hover:bg-emerald-50 rounded-xl hover:text-kemenag-700 flex items-center gap-2 text-xs">
+              <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_228'] ?? '/layanan/legalisir', '/layanan/legalisir') }}" class="p-2 hover:bg-emerald-50 rounded-xl hover:text-kemenag-700 flex items-center gap-2 text-xs">
                 <i class="fa-solid fa-certificate text-amber-600"></i> {{ ($contentBlocks['copy.blade_navigation']['text_156'] ?? 'Legalisir Ijazah Online') }}
               </a>
-              <a href="{{ ($contentBlocks['copy.blade_navigation']['href_230'] ?? '/layanan/mutasi') }}" class="p-2 hover:bg-emerald-50 rounded-xl hover:text-kemenag-700 flex items-center gap-2 text-xs">
+              <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_230'] ?? '/layanan/mutasi', '/layanan/mutasi') }}" class="p-2 hover:bg-emerald-50 rounded-xl hover:text-kemenag-700 flex items-center gap-2 text-xs">
                 <i class="fa-solid fa-people-arrows text-teal-600"></i> {{ ($contentBlocks['copy.blade_navigation']['text_188'] ?? 'Pengajuan Mutasi Siswa') }}
               </a>
-              <a href="{{ ($contentBlocks['copy.blade_navigation']['href_229'] ?? '/layanan/izin-siswa') }}" class="p-2 hover:bg-emerald-50 rounded-xl hover:text-kemenag-700 flex items-center gap-2 text-xs">
+              <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_229'] ?? '/layanan/izin-siswa', '/layanan/izin-siswa') }}" class="p-2 hover:bg-emerald-50 rounded-xl hover:text-kemenag-700 flex items-center gap-2 text-xs">
                 <i class="fa-solid fa-file-signature text-blue-600"></i> {{ ($contentBlocks['copy.blade_navigation']['text_189'] ?? 'Surat Izin Siswa Online') }}
               </a>
-              <a href="{{ ($contentBlocks['copy.blade_navigation']['href_233'] ?? '/layanan/kelulusan') }}" class="p-2 hover:bg-emerald-50 rounded-xl hover:text-kemenag-700 flex items-center gap-2 text-xs">
+              <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_233'] ?? '/layanan/kelulusan', '/layanan/kelulusan') }}" class="p-2 hover:bg-emerald-50 rounded-xl hover:text-kemenag-700 flex items-center gap-2 text-xs">
                 <i class="fa-solid fa-award text-amber-500"></i> {{ ($contentBlocks['copy.blade_navigation']['text_190'] ?? 'Pengumuman Kelulusan (SKL)') }}
               </a>
-              <a href="{{ ($contentBlocks['copy.blade_navigation']['href_212'] ?? '/alumni') }}" class="p-2 hover:bg-emerald-50 rounded-xl hover:text-kemenag-700 flex items-center gap-2 text-xs">
+              <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_212'] ?? '/alumni', '/alumni') }}" class="p-2 hover:bg-emerald-50 rounded-xl hover:text-kemenag-700 flex items-center gap-2 text-xs">
                 <i class="fa-solid fa-graduation-cap text-accent-gold"></i> {{ ($contentBlocks['copy.blade_navigation']['text_191'] ?? 'Portal Ikatan Alumni & Tracer') }}
               </a>
             </div>
@@ -1212,19 +1216,19 @@
               {{ ($contentBlocks['copy.blade_navigation']['text_192'] ?? '🛡️ Ketertiban & Sarana') }}
             </span>
             <div class="space-y-1">
-              <a href="{{ ($contentBlocks['copy.blade_navigation']['href_278'] ?? '/piket/izin-keluar') }}" class="p-2 hover:bg-emerald-50 rounded-xl hover:text-kemenag-700 flex items-center gap-2 text-xs">
+              <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_278'] ?? '/piket/izin-keluar', '/piket/izin-keluar') }}" class="p-2 hover:bg-emerald-50 rounded-xl hover:text-kemenag-700 flex items-center gap-2 text-xs">
                 <i class="fa-solid fa-door-open text-emerald-600"></i> {{ ($contentBlocks['copy.blade_navigation']['text_165'] ?? 'Izin Keluar-Masuk (Piket)') }}
               </a>
-              <a href="{{ ($contentBlocks['copy.blade_navigation']['href_279'] ?? '/pos-jaga') }}" class="p-2 hover:bg-emerald-50 rounded-xl hover:text-kemenag-700 flex items-center gap-2 text-xs">
+              <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_279'] ?? '/pos-jaga', '/pos-jaga') }}" class="p-2 hover:bg-emerald-50 rounded-xl hover:text-kemenag-700 flex items-center gap-2 text-xs">
                 <i class="fa-solid fa-shield-halved text-emerald-700"></i> {{ ($contentBlocks['copy.blade_navigation']['text_193'] ?? 'Scan Pos Satpam (Gerbang)') }}
               </a>
-              <a href="{{ ($contentBlocks['copy.blade_navigation']['href_280'] ?? '/bk/kasus') }}" class="p-2 hover:bg-emerald-50 rounded-xl hover:text-amber-700 flex items-center gap-2 text-xs">
+              <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_280'] ?? '/bk/kasus', '/bk/kasus') }}" class="p-2 hover:bg-emerald-50 rounded-xl hover:text-amber-700 flex items-center gap-2 text-xs">
                 <i class="fa-solid fa-qrcode text-amber-600"></i> {{ ($contentBlocks['copy.blade_navigation']['text_194'] ?? 'Scan Pelanggaran Siswa (BK)') }}
               </a>
-              <a href="{{ ($contentBlocks['copy.blade_navigation']['href_231'] ?? '/lacak') }}" class="p-2 hover:bg-emerald-50 rounded-xl hover:text-kemenag-700 flex items-center gap-2 text-xs">
+              <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_231'] ?? '/lacak', '/lacak') }}" class="p-2 hover:bg-emerald-50 rounded-xl hover:text-kemenag-700 flex items-center gap-2 text-xs">
                 <i class="fa-solid fa-magnifying-glass-location text-purple-600"></i> {{ ($contentBlocks['copy.blade_navigation']['text_195'] ?? 'Lacak Status Permohonan') }}
               </a>
-              <a href="{{ ($contentBlocks['copy.blade_navigation']['href_211'] ?? '/perpustakaan') }}" class="p-2 hover:bg-emerald-50 rounded-xl hover:text-kemenag-700 flex items-center gap-2 text-xs">
+              <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_211'] ?? '/perpustakaan', '/perpustakaan') }}" class="p-2 hover:bg-emerald-50 rounded-xl hover:text-kemenag-700 flex items-center gap-2 text-xs">
                 <i class="fa-solid fa-book-bookmark text-emerald-600"></i> {{ ($contentBlocks['copy.blade_navigation']['text_196'] ?? 'Perpustakaan Digital') }}
               </a>
               <button data-open-dialog="downloadModal" aria-haspopup="dialog" class="w-full text-left p-2 hover:bg-emerald-50 rounded-xl hover:text-kemenag-700 flex items-center gap-2 text-xs">
@@ -1246,16 +1250,16 @@
               <i class="fa-solid {{ $item['icon'] }} text-kemenag-600 w-4" aria-hidden="true"></i> {{ $item['label'] }}
             </a>
           @endforeach
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_213'] ?? '/berita') }}" class="p-2 hover:bg-emerald-50 rounded-xl hover:text-kemenag-700">{{ ($contentBlocks['copy.blade_navigation']['text_199'] ?? 'Warta Berita') }}</a>
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_214'] ?? '/prestasi') }}" class="p-2 hover:bg-emerald-50 rounded-xl hover:text-kemenag-700">{{ ($contentBlocks['copy.blade_navigation']['text_200'] ?? 'Prestasi Siswa') }}</a>
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_282'] ?? '/galeri') }}" class="p-2 hover:bg-emerald-50 rounded-xl hover:text-kemenag-700">{{ ($contentBlocks['copy.blade_navigation']['text_201'] ?? 'Galeri Foto') }}</a>
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_223'] ?? '/galeri/video') }}" class="p-2 hover:bg-emerald-50 rounded-xl hover:text-kemenag-700">{{ ($contentBlocks['copy.blade_navigation']['text_202'] ?? 'Video Kegiatan') }}</a>
-          <a href="{{ ($contentBlocks['copy.blade_navigation']['href_215'] ?? '/#kontak') }}" class="p-2 hover:bg-emerald-50 rounded-xl hover:text-kemenag-700">{{ ($contentBlocks['copy.blade_navigation']['text_203'] ?? 'Kontak & Lokasi') }}</a>
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_213'] ?? '/berita', '/berita') }}" class="p-2 hover:bg-emerald-50 rounded-xl hover:text-kemenag-700">{{ ($contentBlocks['copy.blade_navigation']['text_199'] ?? 'Warta Berita') }}</a>
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_214'] ?? '/prestasi', '/prestasi') }}" class="p-2 hover:bg-emerald-50 rounded-xl hover:text-kemenag-700">{{ ($contentBlocks['copy.blade_navigation']['text_200'] ?? 'Prestasi Siswa') }}</a>
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_282'] ?? '/galeri', '/galeri') }}" class="p-2 hover:bg-emerald-50 rounded-xl hover:text-kemenag-700">{{ ($contentBlocks['copy.blade_navigation']['text_201'] ?? 'Galeri Foto') }}</a>
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_223'] ?? '/galeri/video', '/galeri/video') }}" class="p-2 hover:bg-emerald-50 rounded-xl hover:text-kemenag-700">{{ ($contentBlocks['copy.blade_navigation']['text_202'] ?? 'Video Kegiatan') }}</a>
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_215'] ?? '/#kontak', '/#kontak') }}" class="p-2 hover:bg-emerald-50 rounded-xl hover:text-kemenag-700">{{ ($contentBlocks['copy.blade_navigation']['text_203'] ?? 'Kontak & Lokasi') }}</a>
         </nav>
       </div>
 
       <div class="pt-6 border-t border-slate-100">
-        <a href="{{ ($contentBlocks['copy.blade_navigation']['href_286'] ?? '/#ppdb') }}" class="w-full bg-kemenag-700 text-white font-bold py-3 rounded-xl shadow-md text-center block">
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_286'] ?? '/#ppdb', '/#ppdb') }}" class="w-full bg-kemenag-700 text-white font-bold py-3 rounded-xl shadow-md text-center block">
           {{ ($contentBlocks['copy.blade_navigation']['text_204'] ?? 'Daftar PPDB') }}        </a>
       </div>
       @endif

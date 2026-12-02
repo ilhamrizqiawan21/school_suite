@@ -522,4 +522,40 @@ class CandidatePortalService
 
         return true;
     }
+
+    /**
+     * Ringkasan status periode SPMB aktif untuk banner publik (ADR-0012 butir 6).
+     *
+     * @return array{status: 'open'|'upcoming'|'closed', title: ?string, registration_start: ?string, registration_end: ?string}
+     */
+    public function publicPeriodSummary(int $schoolId): array
+    {
+        $period = AdmissionPeriod::query()
+            ->where('school_id', $schoolId)
+            ->orderByDesc('id')
+            ->first();
+
+        if ($period === null) {
+            return ['status' => 'closed', 'title' => null, 'registration_start' => null, 'registration_end' => null];
+        }
+
+        $todayLocal = $this->schoolScope->localNow($schoolId)->startOfDay();
+        $start = $period->registration_start ? CarbonImmutable::parse($period->registration_start->toDateString())->startOfDay() : null;
+        $end = $period->registration_end ? CarbonImmutable::parse($period->registration_end->toDateString())->startOfDay() : null;
+
+        $isOpen = $period->status === 'registration_open'
+            && ($start === null || $todayLocal->gte($start))
+            && ($end === null || $todayLocal->lte($end));
+
+        $status = $isOpen
+            ? 'open'
+            : ($start !== null && $todayLocal->lt($start) ? 'upcoming' : 'closed');
+
+        return [
+            'status' => $status,
+            'title' => $period->title ?? $period->name ?? null,
+            'registration_start' => $start?->toDateString(),
+            'registration_end' => $end?->toDateString(),
+        ];
+    }
 }

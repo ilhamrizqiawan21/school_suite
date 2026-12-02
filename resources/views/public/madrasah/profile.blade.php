@@ -3,11 +3,32 @@
 @php
   $schoolName = ($profile['name'] ?? null) ?: 'Sekolah';
   $accreditation = ($profile['accreditation'] ?? null) ?: 'A (Unggul)';
+  $useTables = (bool) ($usesPublicTables ?? false);
+  $heroSection = $useTables ? ($publicSection('profile', 'hero') ?? $publicSection('profile', 'main')) : null;
+  $valuesSection = $useTables ? $publicSection('profile', 'values') : null;
+  $pillarsSection = $useTables ? $publicSection('profile', 'pillars') : null;
   $valuesBlock = $contentBlocks['profile.values'] ?? [];
   $pillarsBlock = $contentBlocks['profile.pillars'] ?? [];
-  $valuesTitle = $valuesBlock['title'] ?? '5 Nilai Budaya Kerja Kementerian Agama';
-  $valuesSubtitle = $valuesBlock['subtitle'] ?? ('Pondasi karakter dan integritas seluruh aparatur, pendidik, dan tenaga kependidikan ' . $schoolName . '.');
-  $pillarsTitle = $pillarsBlock['title'] ?? ('4 Pilar Keunggulan ' . $schoolName);
+  $showValues = $useTables ? ($valuesSection !== null) : (($valuesBlock['visible'] ?? true) !== false);
+  $showPillars = $useTables ? ($pillarsSection !== null) : (($pillarsBlock['visible'] ?? true) !== false);
+  $valuesTitle = $valuesSection['title'] ?? ($valuesBlock['title'] ?? '5 Nilai Budaya Kerja Kementerian Agama');
+  $valuesSubtitle = $valuesSection['subtitle'] ?? ($valuesBlock['subtitle'] ?? ('Pondasi karakter dan integritas seluruh aparatur, pendidik, dan tenaga kependidikan ' . $schoolName . '.'));
+  $pillarsTitle = $pillarsSection['title'] ?? ($pillarsBlock['title'] ?? ('4 Pilar Keunggulan ' . $schoolName));
+  $defaultValueItems = [
+      ['title' => '1. Integritas', 'subtitle' => 'Keselarasan antara hati, pikiran, perkataan, dan perbuatan yang baik dan benar serta anti-gratifikasi.', 'icon' => 'fa-solid fa-shield-heart', 'tone' => 'bg-emerald-100 text-emerald-800'],
+      ['title' => '2. Profesionalitas', 'subtitle' => 'Bekerja secara disiplin, kompeten, tepat waktu, dan memberikan mutu layanan terbaik bagi peserta didik.', 'icon' => 'fa-solid fa-briefcase', 'tone' => 'bg-amber-100 text-amber-800'],
+      ['title' => '3. Inovasi', 'subtitle' => 'Menyempurnakan yang sudah ada dan mengkreasi hal baru demi kemajuan pembelajaran riset & digitalisasi.', 'icon' => 'fa-solid fa-lightbulb', 'tone' => 'bg-teal-100 text-teal-800'],
+      ['title' => '4. Tanggung Jawab', 'subtitle' => 'Bekerja secara tuntas dan konsekuen terhadap seluruh tugas pembinaan akademik dan moral santri.', 'icon' => 'fa-solid fa-scale-balanced', 'tone' => 'bg-blue-100 text-blue-800'],
+      ['title' => '5. Keteladanan', 'subtitle' => 'Menjadi contoh yang baik bagi lingkungan madrasah, masyarakat luas, dan generasi muda penerus bangsa.', 'icon' => 'fa-solid fa-hand-holding-heart', 'tone' => 'bg-purple-100 text-purple-800'],
+  ];
+  $valueItems = ($valuesSection && !empty($valuesSection['items'])) ? $valuesSection['items'] : $defaultValueItems;
+  $defaultPillarItems = [
+      ['title' => 'Program Riset', 'subtitle' => 'Fokus pembimbingan karya tulis ilmiah remaja dan inovasi sains terapan.', 'icon' => 'fa-solid fa-microscope', 'tone' => 'bg-emerald-100 text-emerald-800'],
+      ['title' => 'Program Keagamaan & Literasi', 'subtitle' => 'Pembiasaan sholat berjamaah, tahfidz Al-Qur\'an teruji publik, dan pengkajian kitab kuning.', 'icon' => 'fa-solid fa-book-quran', 'tone' => 'bg-amber-100 text-amber-800'],
+      ['title' => 'Sekolah Adiwiyata', 'subtitle' => 'Ekosistem belajar asri, ramah anak, hijau, bebas asap rokok, serta pembiasaan pilah sampah.', 'icon' => 'fa-solid fa-leaf', 'tone' => 'bg-teal-100 text-teal-800'],
+      ['title' => 'Zona Integritas (WBK)', 'subtitle' => 'Pelayanan terpadu digital tanpa antre, bebas pungli, transparan, dan berakuntabilitas tinggi.', 'icon' => 'fa-solid fa-shield-heart', 'tone' => 'bg-purple-100 text-purple-800'],
+  ];
+  $pillarItems = ($pillarsSection && !empty($pillarsSection['items'])) ? $pillarsSection['items'] : $defaultPillarItems;
   $visionText = ($profile['vision'] ?? null) ?: 'Terwujudnya Generasi yang Berakhlak Mulia, Unggul dalam Prestasi Akademik & Riset, Berwawasan Lingkungan, serta Mandiri Berlandaskan Iman dan Taqwa.';
   $rawMission = trim((string) ($profile['mission'] ?? ''));
   $missionItems = $rawMission !== ''
@@ -30,10 +51,10 @@
     <div class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 relative z-10">
       <div class="max-w-3xl">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/20 text-accent-yellow text-xs font-bold uppercase tracking-wider mb-3 border border-amber-400/30">
-          <i class="fa-solid fa-compass"></i> {{ ($contentBlocks['copy.blade_profile']['text_001'] ?? 'Kompas & Landasan Lembaga') }}
+          <i class="fa-solid fa-compass"></i> {{ $heroSection['eyebrow'] ?? ($contentBlocks['copy.blade_profile']['text_001'] ?? 'Kompas & Landasan Lembaga') }}
         </div>
         <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white mb-3 leading-tight">
-          {{ ($contentBlocks['copy.blade_profile']['text_002'] ?? 'Visi, Misi & Nilai Budaya Madrasah') }}
+          {{ $heroSection['title'] ?? ($contentBlocks['copy.blade_profile']['text_002'] ?? 'Visi, Misi & Nilai Budaya Madrasah') }}
         </h1>
         <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
           Arah strategis dan komitmen kelembagaan {{ $schoolName }} dalam mencetak generasi cendekiawan muslim yang unggul, berakhlak mulia, dan siap memimpin peradaban masa depan.
@@ -106,12 +127,12 @@
 
     </div>
 
-    <!-- Bagian 2: 5 Nilai Budaya Kerja Kemenag -->
-    @if (($valuesBlock['visible'] ?? true) !== false)
+    <!-- Bagian 2: Nilai Budaya Kerja -->
+    @if ($showValues)
     <div class="bg-gradient-to-b from-emerald-50/50 to-white p-8 sm:p-10 rounded-3xl border border-emerald-200/90 shadow-sm">
       <div class="text-center max-w-2xl mx-auto mb-8">
         <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-800 bg-emerald-100 px-3 py-1 rounded-full border border-emerald-200 inline-block mb-2">
-          {{ ($contentBlocks['copy.blade_profile']['text_010'] ?? 'Etika Kerja ASN Kemenag') }}
+          {{ $valuesSection['eyebrow'] ?? 'Etika Kerja ASN Kemenag' }}
         </span>
         <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
           {{ $valuesTitle }}
@@ -122,101 +143,41 @@
       </div>
 
       <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        @foreach ($valueItems as $valItem)
         <div class="bg-white p-5 rounded-2xl border border-slate-200 hover:border-emerald-500 shadow-xs hover:shadow-md transition text-center flex flex-col items-center">
-          <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-xl mb-3 shadow-xs">
-            <i class="fa-solid fa-shield-heart"></i>
+          <div class="w-12 h-12 rounded-2xl {{ $valItem['tone'] ?? 'bg-emerald-100 text-emerald-800' }} flex items-center justify-center text-xl mb-3 shadow-xs">
+            <i class="{{ $valItem['icon'] ?? 'fa-solid fa-star' }}"></i>
           </div>
-          <h4 class="text-sm font-extrabold text-slate-900 mb-1">{{ ($contentBlocks['copy.blade_profile']['text_011'] ?? '1. Integritas') }}</h4>
+          <h4 class="text-sm font-extrabold text-slate-900 mb-1">{{ $valItem['title'] ?? '' }}</h4>
           <p class="text-[11px] text-slate-500 leading-relaxed">
-            {{ ($contentBlocks['copy.blade_profile']['text_012'] ?? 'Keselarasan antara hati, pikiran, perkataan, dan perbuatan yang baik dan benar serta anti-gratifikasi.') }}
+            {{ $valItem['subtitle'] ?? ($valItem['body'] ?? '') }}
           </p>
         </div>
-
-        <div class="bg-white p-5 rounded-2xl border border-slate-200 hover:border-emerald-500 shadow-xs hover:shadow-md transition text-center flex flex-col items-center">
-          <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center text-xl mb-3 shadow-xs">
-            <i class="fa-solid fa-briefcase"></i>
-          </div>
-          <h4 class="text-sm font-extrabold text-slate-900 mb-1">{{ ($contentBlocks['copy.blade_profile']['text_013'] ?? '2. Profesionalitas') }}</h4>
-          <p class="text-[11px] text-slate-500 leading-relaxed">
-            {{ ($contentBlocks['copy.blade_profile']['text_014'] ?? 'Bekerja secara disiplin, kompeten, tepat waktu, dan memberikan mutu layanan terbaik bagi peserta didik.') }}
-          </p>
-        </div>
-
-        <div class="bg-white p-5 rounded-2xl border border-slate-200 hover:border-emerald-500 shadow-xs hover:shadow-md transition text-center flex flex-col items-center">
-          <div class="w-12 h-12 rounded-2xl bg-teal-100 text-teal-800 flex items-center justify-center text-xl mb-3 shadow-xs">
-            <i class="fa-solid fa-lightbulb"></i>
-          </div>
-          <h4 class="text-sm font-extrabold text-slate-900 mb-1">{{ ($contentBlocks['copy.blade_profile']['text_015'] ?? '3. Inovasi') }}</h4>
-          <p class="text-[11px] text-slate-500 leading-relaxed">
-            {{ ($contentBlocks['copy.blade_profile']['text_016'] ?? 'Menyempurnakan yang sudah ada dan mengkreasi hal baru demi kemajuan pembelajaran riset & digitalisasi.') }}
-          </p>
-        </div>
-
-        <div class="bg-white p-5 rounded-2xl border border-slate-200 hover:border-emerald-500 shadow-xs hover:shadow-md transition text-center flex flex-col items-center">
-          <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-800 flex items-center justify-center text-xl mb-3 shadow-xs">
-            <i class="fa-solid fa-scale-balanced"></i>
-          </div>
-          <h4 class="text-sm font-extrabold text-slate-900 mb-1">{{ ($contentBlocks['copy.blade_profile']['text_017'] ?? '4. Tanggung Jawab') }}</h4>
-          <p class="text-[11px] text-slate-500 leading-relaxed">
-            {{ ($contentBlocks['copy.blade_profile']['text_018'] ?? 'Bekerja secara tuntas dan konsekuen terhadap seluruh tugas pembinaan akademik dan moral santri.') }}
-          </p>
-        </div>
-
-        <div class="bg-white p-5 rounded-2xl border border-slate-200 hover:border-emerald-500 shadow-xs hover:shadow-md transition text-center flex flex-col items-center">
-          <div class="w-12 h-12 rounded-2xl bg-purple-100 text-purple-800 flex items-center justify-center text-xl mb-3 shadow-xs">
-            <i class="fa-solid fa-hand-holding-heart"></i>
-          </div>
-          <h4 class="text-sm font-extrabold text-slate-900 mb-1">{{ ($contentBlocks['copy.blade_profile']['text_019'] ?? '5. Keteladanan') }}</h4>
-          <p class="text-[11px] text-slate-500 leading-relaxed">
-            {{ ($contentBlocks['copy.blade_profile']['text_020'] ?? 'Menjadi contoh yang baik bagi lingkungan madrasah, masyarakat luas, dan generasi muda penerus bangsa.') }}
-          </p>
-        </div>
+        @endforeach
       </div>
     </div>
     @endif
 
-    <!-- Bagian 3: 4 Pilar Keunggulan Madrasah -->
-    @if (($pillarsBlock['visible'] ?? true) !== false)
+    <!-- Bagian 3: Pilar Keunggulan -->
+    @if ($showPillars)
     <div>
       <div class="text-center max-w-2xl mx-auto mb-8">
-        <span class="text-xs font-bold text-kemenag-700 uppercase tracking-widest">{{ ($contentBlocks['copy.blade_profile']['text_021'] ?? 'Karakter Khas') }}</span>
+        <span class="text-xs font-bold text-kemenag-700 uppercase tracking-widest">{{ $pillarsSection['eyebrow'] ?? 'Karakter Khas' }}</span>
         <h3 class="text-2xl font-extrabold text-slate-900 mt-1">
           {{ $pillarsTitle }}
         </h3>
       </div>
 
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        @foreach ($pillarItems as $pillarItem)
         <div class="p-6 rounded-3xl bg-white border border-slate-200 shadow-xs hover:border-emerald-500 transition">
-          <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-lg mb-3">
-            <i class="fa-solid fa-microscope"></i>
+          <div class="w-10 h-10 rounded-xl {{ $pillarItem['tone'] ?? 'bg-emerald-100 text-emerald-800' }} flex items-center justify-center text-lg mb-3">
+            <i class="{{ $pillarItem['icon'] ?? 'fa-solid fa-star' }}"></i>
           </div>
-          <h4 class="text-sm font-extrabold text-slate-900 mb-1">{{ ($contentBlocks['copy.blade_profile']['text_022'] ?? 'Program Riset') }}</h4>
-          <p class="text-xs text-slate-600 leading-relaxed">{{ ($contentBlocks['copy.blade_profile']['text_023'] ?? 'Fokus pembimbingan karya tulis ilmiah remaja dan inovasi sains terapan.') }}</p>
+          <h4 class="text-sm font-extrabold text-slate-900 mb-1">{{ $pillarItem['title'] ?? '' }}</h4>
+          <p class="text-xs text-slate-600 leading-relaxed">{{ $pillarItem['subtitle'] ?? ($pillarItem['body'] ?? '') }}</p>
         </div>
-
-        <div class="p-6 rounded-3xl bg-white border border-slate-200 shadow-xs hover:border-amber-500 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-lg mb-3">
-            <i class="fa-solid fa-book-quran"></i>
-          </div>
-          <h4 class="text-sm font-extrabold text-slate-900 mb-1">{{ ($contentBlocks['copy.blade_profile']['text_024'] ?? 'Program Keagamaan & Literasi') }}</h4>
-          <p class="text-xs text-slate-600 leading-relaxed">{{ ($contentBlocks['copy.blade_profile']['text_025'] ?? 'Pembiasaan sholat berjamaah, tahfidz Al-Qur\'an teruji publik, dan pengkajian kitab kuning.') }}</p>
-        </div>
-
-        <div class="p-6 rounded-3xl bg-white border border-slate-200 shadow-xs hover:border-teal-500 transition">
-          <div class="w-10 h-10 rounded-xl bg-teal-100 text-teal-800 flex items-center justify-center text-lg mb-3">
-            <i class="fa-solid fa-leaf"></i>
-          </div>
-          <h4 class="text-sm font-extrabold text-slate-900 mb-1">{{ ($contentBlocks['copy.blade_profile']['text_026'] ?? 'Sekolah Adiwiyata') }}</h4>
-          <p class="text-xs text-slate-600 leading-relaxed">{{ ($contentBlocks['copy.blade_profile']['text_027'] ?? 'Ekosistem belajar asri, ramah anak, hijau, bebas asap rokok, serta pembiasaan pilah sampah.') }}</p>
-        </div>
-
-        <div class="p-6 rounded-3xl bg-white border border-slate-200 shadow-xs hover:border-purple-500 transition">
-          <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-800 flex items-center justify-center text-lg mb-3">
-            <i class="fa-solid fa-shield-heart"></i>
-          </div>
-          <h4 class="text-sm font-extrabold text-slate-900 mb-1">{{ ($contentBlocks['copy.blade_profile']['text_028'] ?? 'Zona Integritas (WBK)') }}</h4>
-          <p class="text-xs text-slate-600 leading-relaxed">{{ ($contentBlocks['copy.blade_profile']['text_029'] ?? 'Pelayanan terpadu digital tanpa antre, bebas pungli, transparan, dan berakuntabilitas tinggi.') }}</p>
-        </div>
+        @endforeach
       </div>
     </div>
     @endif

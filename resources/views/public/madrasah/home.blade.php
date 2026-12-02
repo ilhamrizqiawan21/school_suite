@@ -3,6 +3,20 @@
 @php
   $schoolName = ($profile['name'] ?? null) ?: 'Sekolah';
   $hideDemo = (bool) ($hideDemoFallbacks ?? true);
+  $useTables = (bool) ($usesPublicTables ?? false);
+  $heroSection = $useTables ? $publicSection('home', 'hero') : null;
+  $welcomeSection = $useTables ? $publicSection('home', 'welcome') : null;
+  $ziSection = $useTables ? $publicSection('home', 'zi') : null;
+  $servicesSection = $useTables ? $publicSection('home', 'services') : null;
+  $noticeSection = $useTables ? $publicSection('home', 'notice') : null;
+  $programsSection = $useTables ? $publicSection('home', 'programs') : null;
+  $facilitiesSection = $useTables ? $publicSection('home', 'facilities') : null;
+  $newsSection = $useTables ? $publicSection('home', 'news') : null;
+  $achievementsSection = $useTables ? $publicSection('home', 'achievements') : null;
+  $gallerySection = $useTables ? $publicSection('home', 'gallery') : null;
+  $ppdbSection = $useTables ? $publicSection('home', 'ppdb') : null;
+  $contactSection = $useTables ? $publicSection('home', 'contact') : null;
+
   $heroBlock = $contentBlocks['home.hero'] ?? [];
   $welcomeBlock = $contentBlocks['home.welcome'] ?? [];
   $ziBlock = $contentBlocks['home.zi'] ?? [];
@@ -15,43 +29,65 @@
   $galleryBlock = $contentBlocks['home.gallery'] ?? [];
   $ppdbBlock = $contentBlocks['home.ppdb'] ?? [];
   $contactBlock = $contentBlocks['home.contact'] ?? [];
-  $badgePrimary = $heroBlock['badge_primary'] ?? 'Sekolah Riset & Adiwiyata';
-  $badgeSecondary = $heroBlock['badge_secondary'] ?? 'Zona Integritas';
-  $headlinePrefix = $heroBlock['headline_prefix'] ?? 'Mencetak Generasi';
-  $headlineHighlight = $heroBlock['headline_highlight'] ?? 'Cerdas, Berkarakter';
-  $headlineSuffix = $heroBlock['headline_suffix'] ?? ', dan Berintegritas';
-  $heroPitch = $heroBlock['description'] ?? sprintf(
+
+  $badgePrimary = $heroSection['eyebrow'] ?? ($heroSection['options']['badge_primary'] ?? ($heroBlock['badge_primary'] ?? 'Sekolah Riset & Adiwiyata'));
+  $badgeSecondary = $heroSection['options']['badge_secondary'] ?? ($heroBlock['badge_secondary'] ?? 'Zona Integritas');
+  $headlinePrefix = $heroSection['title'] ?? ($heroSection['options']['headline_prefix'] ?? ($heroBlock['headline_prefix'] ?? 'Mencetak Generasi'));
+  $headlineHighlight = $heroSection['options']['headline_highlight'] ?? ($heroBlock['headline_highlight'] ?? 'Cerdas, Berkarakter');
+  $headlineSuffix = $heroSection['options']['headline_suffix'] ?? ($heroBlock['headline_suffix'] ?? ', dan Berintegritas');
+  $heroPitch = $heroSection['subtitle'] ?? ($heroSection['body'] ?? ($heroBlock['description'] ?? sprintf(
       'Selamat datang di Portal Resmi %s. Lembaga pendidikan Islam modern terakreditasi "%s" yang menghadirkan integrasi kedalaman ilmu syar\'i, sains teknologi abad 21, serta layanan digital terpadu.',
       $schoolName,
       ($profile['accreditation'] ?? null) ?: '—'
-  );
-  $ctaPpdbLabel = $heroBlock['cta_ppdb_label'] ?? 'Daftar PPDB';
+  )));
+  $ctaPpdbLabel = $heroSection['cta_label'] ?? ($heroBlock['cta_ppdb_label'] ?? 'Daftar PPDB');
+  $ctaPpdbHref = isset($safeUrl) ? $safeUrl($heroSection['cta_url'] ?? ($contentBlocks['copy.blade_home']['href_252'] ?? '/ppdb'), '/ppdb') : '/ppdb';
   $ctaPtspLabel = $heroBlock['cta_ptsp_label'] ?? 'PTSP Online';
   $ctaLaporLabel = $heroBlock['cta_lapor_label'] ?? 'Siap Lapor';
   $ctaLacakLabel = $heroBlock['cta_lacak_label'] ?? 'Lacak Berkas';
+  $activeTeacherCount = $useTables ? ($gtkCount ?? ($activeTeacherCount ?? 0)) : ($activeTeacherCount ?? 0);
+
   $today = \Carbon\CarbonImmutable::now($profile['timezone'] ?? config('app.timezone'))->toDateString();
-  $noticeVisible = ($noticeBlock['visible'] ?? false) !== false
-      && (($noticeBlock['starts_at'] ?? '') === '' || $today >= $noticeBlock['starts_at'])
-      && (($noticeBlock['ends_at'] ?? '') === '' || $today <= $noticeBlock['ends_at']);
-  $noticeLink = trim((string) ($noticeBlock['link_url'] ?? ''));
-  $noticeLinkAllowed = str_starts_with($noticeLink, '/') || str_starts_with($noticeLink, 'https://');
+  if ($useTables) {
+      $noticeVisible = $noticeSection !== null;
+      $noticeTitle = $noticeSection['title'] ?? 'Informasi terbaru untuk warga sekolah';
+      $noticeEyebrow = $noticeSection['eyebrow'] ?? 'Pengumuman sekolah';
+      $noticeMessage = $noticeSection['body'] ?? '';
+      $noticeLink = isset($safeUrl) ? $safeUrl($noticeSection['cta_url'] ?? '', '') : '';
+      $noticeLinkLabel = $noticeSection['cta_label'] ?? '';
+      $noticeDismissible = (bool) ($noticeSection['options']['dismissible'] ?? true);
+      $noticeKey = sha1($noticeTitle.'|'.$noticeMessage.'|'.($noticeSection['visible_from'] ?? '').'|'.($noticeSection['visible_until'] ?? ''));
+  } else {
+      $noticeVisible = ($noticeBlock['visible'] ?? false) !== false
+          && (($noticeBlock['starts_at'] ?? '') === '' || $today >= $noticeBlock['starts_at'])
+          && (($noticeBlock['ends_at'] ?? '') === '' || $today <= $noticeBlock['ends_at']);
+      $noticeTitle = $noticeBlock['title'] ?? 'Informasi terbaru untuk warga sekolah';
+      $noticeEyebrow = $noticeBlock['eyebrow'] ?? 'Pengumuman sekolah';
+      $noticeMessage = $noticeBlock['message'] ?? '';
+      $noticeLink = isset($safeUrl) ? $safeUrl($noticeBlock['link_url'] ?? '', '') : trim((string) ($noticeBlock['link_url'] ?? ''));
+      $noticeLinkLabel = $noticeBlock['link_label'] ?? '';
+      $noticeDismissible = ($noticeBlock['dismissible'] ?? true) !== false;
+      $noticeKey = sha1($noticeTitle.'|'.$noticeMessage.'|'.($noticeBlock['starts_at'] ?? '').'|'.($noticeBlock['ends_at'] ?? ''));
+  }
+  $noticeLinkAllowed = $noticeLink !== '' && $noticeLink !== '#';
+  $heroVisible = $useTables ? ($heroSection !== null) : (($heroBlock['visible'] ?? true) !== false);
 @endphp
 
 @section('content')
   <main id="main-content">
   @if ($noticeVisible)
   <aside class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 pt-4" aria-labelledby="home-notice-title">
-    <div data-home-notice data-notice-key="{{ sha1(($noticeBlock['title'] ?? '').'|'.($noticeBlock['message'] ?? '').'|'.($noticeBlock['starts_at'] ?? '').'|'.($noticeBlock['ends_at'] ?? '')) }}" class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-4 text-slate-800 shadow-sm">
+    <div data-home-notice data-notice-key="{{ $noticeKey }}" class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-4 text-slate-800 shadow-sm">
       <div>
-        <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">{{ $noticeBlock['eyebrow'] ?? 'Pengumuman sekolah' }}</p>
-        <h2 id="home-notice-title" class="mt-1 text-lg font-extrabold">{{ $noticeBlock['title'] ?? 'Informasi terbaru untuk warga sekolah' }}</h2>
-        <p class="mt-1 text-sm leading-relaxed text-slate-600">{{ $noticeBlock['message'] ?? '' }}</p>
+        <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">{{ $noticeEyebrow }}</p>
+        <h2 id="home-notice-title" class="mt-1 text-lg font-extrabold">{{ $noticeTitle }}</h2>
+        <p class="mt-1 text-sm leading-relaxed text-slate-600">{{ $noticeMessage }}</p>
       </div>
       <div class="flex shrink-0 items-center gap-3">
-        @if ($noticeLinkAllowed && ($noticeBlock['link_label'] ?? '') !== '')
-          <a href="{{ $noticeLink }}" class="text-sm font-bold text-emerald-700 hover:text-emerald-900">{{ $noticeBlock['link_label'] }} ↗</a>
+        @if ($noticeLinkAllowed && $noticeLinkLabel !== '')
+          <a href="{{ $noticeLink }}" class="text-sm font-bold text-emerald-700 hover:text-emerald-900">{{ $noticeLinkLabel }} ↗</a>
         @endif
-        @if (($noticeBlock['dismissible'] ?? true) !== false)
+        @if ($noticeDismissible)
           <button type="button" data-dismiss-home-notice aria-label="Tutup pengumuman" class="rounded-lg px-2 py-1 text-slate-500 hover:bg-emerald-100 hover:text-slate-800">×</button>
         @endif
       </div>
@@ -59,7 +95,7 @@
   </aside>
   @endif
   <!-- Hero -->
-  @if (($heroBlock['visible'] ?? true) !== false)
+  @if ($heroVisible)
   <section class="relative bg-gradient-to-br from-kemenag-950 via-kemenag-900 to-slate-950 text-white py-12 lg:py-16 overflow-hidden border-b border-emerald-900/60">
     <!-- Ambient Radial Glows & Grid Pattern -->
     <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#34d399_1px,transparent_1px)] [background-size:20px_20px]"></div>
@@ -81,7 +117,7 @@
               </span>
               <span>{{ $badgePrimary }}</span>
             </div>
-            <a href="{{ ($contentBlocks['copy.blade_home']['href_251'] ?? '#zona-integritas') }}" class="inline-flex items-center gap-1.5 bg-gradient-to-r from-emerald-900/90 to-kemenag-950/90 hover:from-emerald-800 hover:to-kemenag-900 border border-emerald-400/40 px-3 py-1.5 rounded-full text-xs font-semibold text-emerald-200 shadow-md transition group">
+            <a href="{{ $safeUrl($contentBlocks['copy.blade_home']['href_251'] ?? '#zona-integritas', '#zona-integritas') }}" class="inline-flex items-center gap-1.5 bg-gradient-to-r from-emerald-900/90 to-kemenag-950/90 hover:from-emerald-800 hover:to-kemenag-900 border border-emerald-400/40 px-3 py-1.5 rounded-full text-xs font-semibold text-emerald-200 shadow-md transition group">
               <i class="fa-solid fa-shield-heart text-amber-400 group-hover:scale-110 transition-transform"></i>
               <span>{{ $badgeSecondary }}</span>
             </a>
@@ -99,22 +135,22 @@
 
           <!-- 4 Direct Action Buttons -->
           <div class="pt-2 flex flex-wrap items-center gap-3">
-            <a href="{{ ($contentBlocks['copy.blade_home']['href_252'] ?? '/ppdb') }}" class="bg-gradient-to-r from-accent-gold via-amber-400 to-accent-gold hover:from-amber-400 hover:to-amber-500 text-slate-950 font-extrabold px-5 py-2.5 rounded-xl shadow-lg shadow-amber-500/20 hover:scale-105 transition-all flex items-center gap-2 text-xs sm:text-sm">
+            <a href="{{ $ctaPpdbHref }}" class="bg-gradient-to-r from-accent-gold via-amber-400 to-accent-gold hover:from-amber-400 hover:to-amber-500 text-slate-950 font-extrabold px-5 py-2.5 rounded-xl shadow-lg shadow-amber-500/20 hover:scale-105 transition-all flex items-center gap-2 text-xs sm:text-sm">
               <i class="{{ $heroBlock['cta_ppdb_icon'] ?? 'fa-solid fa-graduation-cap' }}" aria-hidden="true"></i>
               <span>{{ $ctaPpdbLabel }}</span>
             </a>
 
-            <a href="{{ ($contentBlocks['copy.blade_home']['href_253'] ?? '/layanan/ptsp') }}" class="bg-gradient-to-r from-kemenag-700 to-emerald-700 hover:from-kemenag-600 hover:to-emerald-600 border border-emerald-400/40 text-white font-bold px-5 py-2.5 rounded-xl hover:scale-105 transition-all flex items-center gap-2 text-xs sm:text-sm shadow-md">
+            <a href="{{ $safeUrl($contentBlocks['copy.blade_home']['href_253'] ?? '/layanan/ptsp', '/layanan/ptsp') }}" class="bg-gradient-to-r from-kemenag-700 to-emerald-700 hover:from-kemenag-600 hover:to-emerald-600 border border-emerald-400/40 text-white font-bold px-5 py-2.5 rounded-xl hover:scale-105 transition-all flex items-center gap-2 text-xs sm:text-sm shadow-md">
               <i class="{{ $heroBlock['cta_ptsp_icon'] ?? 'fa-solid fa-stamp' }} text-accent-yellow" aria-hidden="true"></i>
               <span>{{ $ctaPtspLabel }}</span>
             </a>
 
-            <a href="{{ ($contentBlocks['copy.blade_home']['href_254'] ?? '/layanan/lapor') }}" class="bg-gradient-to-r from-rose-600 to-redbright-700 hover:from-rose-700 hover:to-redbright-800 border border-rose-400/40 text-white font-bold px-4 py-2.5 rounded-xl hover:scale-105 transition-all flex items-center gap-2 text-xs sm:text-sm shadow-md">
+            <a href="{{ $safeUrl($contentBlocks['copy.blade_home']['href_254'] ?? '/layanan/lapor', '/layanan/lapor') }}" class="bg-gradient-to-r from-rose-600 to-redbright-700 hover:from-rose-700 hover:to-redbright-800 border border-rose-400/40 text-white font-bold px-4 py-2.5 rounded-xl hover:scale-105 transition-all flex items-center gap-2 text-xs sm:text-sm shadow-md">
               <i class="{{ $heroBlock['cta_lapor_icon'] ?? 'fa-solid fa-shield-heart' }} text-white" aria-hidden="true"></i>
               <span>{{ $ctaLaporLabel }}</span>
             </a>
 
-            <a href="{{ ($contentBlocks['copy.blade_home']['href_255'] ?? '/lacak') }}" class="bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-slate-200 hover:text-white font-bold px-4 py-2.5 rounded-xl hover:scale-105 transition-all flex items-center gap-2 text-xs sm:text-sm shadow-sm">
+            <a href="{{ $safeUrl($contentBlocks['copy.blade_home']['href_255'] ?? '/lacak', '/lacak') }}" class="bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-slate-200 hover:text-white font-bold px-4 py-2.5 rounded-xl hover:scale-105 transition-all flex items-center gap-2 text-xs sm:text-sm shadow-sm">
               <i class="{{ $heroBlock['cta_lacak_icon'] ?? 'fa-solid fa-magnifying-glass' }} text-accent-yellow" aria-hidden="true"></i>
               <span>{{ $ctaLacakLabel }}</span>
             </a>
@@ -126,15 +162,15 @@
               <span class="text-xl lg:text-2xl font-black text-accent-yellow block font-sans">{{ ($profile['accreditation'] ?? null) ?: '—' }}</span>
               <span class="text-[10px] text-emerald-200 uppercase font-medium">{{ ($contentBlocks['copy.blade_home']['text_001'] ?? 'Akreditasi BAN-S/M') }}</span>
             </div>
-            <a href="{{ ($contentBlocks['copy.blade_home']['href_256'] ?? '/direktori-gtk') }}" class="bg-kemenag-900/70 p-2.5 rounded-xl border border-emerald-500/20 backdrop-blur-sm hover:border-accent-yellow/50 transition">
+            <a href="{{ $safeUrl($contentBlocks['copy.blade_home']['href_256'] ?? '/direktori-gtk', '/direktori-gtk') }}" class="bg-kemenag-900/70 p-2.5 rounded-xl border border-emerald-500/20 backdrop-blur-sm hover:border-accent-yellow/50 transition">
               <span class="text-xl lg:text-2xl font-black text-white block font-sans">{{ $activeTeacherCount ?? 0 }}</span>
               <span class="text-[10px] text-emerald-200 uppercase font-medium">{{ ($contentBlocks['copy.blade_home']['text_002'] ?? 'Guru & GTK') }}</span>
             </a>
-            <a href="{{ ($contentBlocks['copy.blade_home']['href_253'] ?? '/layanan/ptsp') }}" class="bg-kemenag-900/70 p-2.5 rounded-xl border border-emerald-500/20 backdrop-blur-sm hover:border-accent-yellow/50 transition">
+            <a href="{{ $safeUrl($contentBlocks['copy.blade_home']['href_253'] ?? '/layanan/ptsp', '/layanan/ptsp') }}" class="bg-kemenag-900/70 p-2.5 rounded-xl border border-emerald-500/20 backdrop-blur-sm hover:border-accent-yellow/50 transition">
               <span class="text-xl lg:text-2xl font-black text-white block font-sans">{{ ($contentBlocks['copy.blade_home']['text_003'] ?? '24 Jam') }}</span>
               <span class="text-[10px] text-emerald-200 uppercase font-medium">{{ ($contentBlocks['copy.blade_home']['text_004'] ?? 'Layanan Digital') }}</span>
             </a>
-            <a href="{{ ($contentBlocks['copy.blade_home']['href_251'] ?? '#zona-integritas') }}" class="bg-kemenag-900/70 p-2.5 rounded-xl border border-emerald-500/20 backdrop-blur-sm hover:border-accent-yellow/50 transition">
+            <a href="{{ $safeUrl($contentBlocks['copy.blade_home']['href_251'] ?? '#zona-integritas', '#zona-integritas') }}" class="bg-kemenag-900/70 p-2.5 rounded-xl border border-emerald-500/20 backdrop-blur-sm hover:border-accent-yellow/50 transition">
               <span class="text-xl lg:text-2xl font-black text-accent-yellow block font-sans">{{ $heroBlock['integrity_commitment'] ?? '100%' }}</span>
               <span class="text-[10px] text-emerald-200 uppercase font-medium">{{ ($contentBlocks['copy.blade_home']['text_005'] ?? 'Bebas Pungli') }}</span>
             </a>
@@ -198,70 +234,70 @@
         <div class="flex animate-marquee-slow hover:pause-on-hover whitespace-nowrap">
 
                     <div class="flex space-x-3.5 px-2">
-            <a href="{{ ($contentBlocks['copy.blade_home']['href_258'] ?? '/layanan/buku-tamu') }}" class="inline-flex items-center gap-3 bg-kemenag-900/90 border border-emerald-500/30 px-3.5 py-2 rounded-xl hover:border-accent-yellow transition text-white shadow-sm">
+            <a href="{{ $safeUrl($contentBlocks['copy.blade_home']['href_258'] ?? '/layanan/buku-tamu', '/layanan/buku-tamu') }}" class="inline-flex items-center gap-3 bg-kemenag-900/90 border border-emerald-500/30 px-3.5 py-2 rounded-xl hover:border-accent-yellow transition text-white shadow-sm">
               <i class="fa-solid fa-address-book text-emerald-400 text-sm"></i>
               <div class="text-left">
                 <span class="text-xs font-bold block">{{ ($contentBlocks['copy.blade_home']['text_013'] ?? 'Buku Tamu Digital') }}</span>
                 <span class="text-[10px] text-emerald-300">{{ ($contentBlocks['copy.blade_home']['text_014'] ?? 'Resepsionis & Kunjungan Tamu') }}</span>
               </div>
             </a>
-            <a href="{{ ($contentBlocks['copy.blade_home']['href_259'] ?? '/layanan/legalisir') }}" class="inline-flex items-center gap-3 bg-kemenag-900/90 border border-emerald-500/30 px-3.5 py-2 rounded-xl hover:border-accent-yellow transition text-white shadow-sm">
+            <a href="{{ $safeUrl($contentBlocks['copy.blade_home']['href_259'] ?? '/layanan/legalisir', '/layanan/legalisir') }}" class="inline-flex items-center gap-3 bg-kemenag-900/90 border border-emerald-500/30 px-3.5 py-2 rounded-xl hover:border-accent-yellow transition text-white shadow-sm">
               <i class="fa-solid fa-certificate text-amber-400 text-sm"></i>
               <div class="text-left">
                 <span class="text-xs font-bold block">{{ ($contentBlocks['copy.blade_home']['text_015'] ?? 'Legalisir Online') }}</span>
                 <span class="text-[10px] text-emerald-300">{{ ($contentBlocks['copy.blade_home']['text_016'] ?? 'Pengesahan Ijazah Siswa') }}</span>
               </div>
             </a>
-            <a href="{{ ($contentBlocks['copy.blade_home']['href_260'] ?? '/layanan/mutasi') }}" class="inline-flex items-center gap-3 bg-kemenag-900/90 border border-emerald-500/30 px-3.5 py-2 rounded-xl hover:border-accent-yellow transition text-white shadow-sm">
+            <a href="{{ $safeUrl($contentBlocks['copy.blade_home']['href_260'] ?? '/layanan/mutasi', '/layanan/mutasi') }}" class="inline-flex items-center gap-3 bg-kemenag-900/90 border border-emerald-500/30 px-3.5 py-2 rounded-xl hover:border-accent-yellow transition text-white shadow-sm">
               <i class="fa-solid fa-people-arrows text-teal-400 text-sm"></i>
               <div class="text-left">
                 <span class="text-xs font-bold block">{{ ($contentBlocks['copy.blade_home']['text_017'] ?? 'Mutasi Siswa') }}</span>
                 <span class="text-[10px] text-emerald-300">{{ ($contentBlocks['copy.blade_home']['text_018'] ?? 'Pindah Masuk / Keluar') }}</span>
               </div>
             </a>
-            <a href="{{ ($contentBlocks['copy.blade_home']['href_261'] ?? '/layanan/izin-siswa') }}" class="inline-flex items-center gap-3 bg-kemenag-900/90 border border-emerald-500/30 px-3.5 py-2 rounded-xl hover:border-accent-yellow transition text-white shadow-sm">
+            <a href="{{ $safeUrl($contentBlocks['copy.blade_home']['href_261'] ?? '/layanan/izin-siswa', '/layanan/izin-siswa') }}" class="inline-flex items-center gap-3 bg-kemenag-900/90 border border-emerald-500/30 px-3.5 py-2 rounded-xl hover:border-accent-yellow transition text-white shadow-sm">
               <i class="fa-solid fa-file-signature text-blue-400 text-sm"></i>
               <div class="text-left">
                 <span class="text-xs font-bold block">{{ ($contentBlocks['copy.blade_home']['text_019'] ?? 'Surat Izin Siswa') }}</span>
                 <span class="text-[10px] text-emerald-300">{{ ($contentBlocks['copy.blade_home']['text_020'] ?? 'Izin Tidak Masuk Sekolah') }}</span>
               </div>
             </a>
-            <a href="{{ ($contentBlocks['copy.blade_home']['href_262'] ?? '/piket/izin-keluar') }}" class="inline-flex items-center gap-3 bg-kemenag-900/90 border border-emerald-500/30 px-3.5 py-2 rounded-xl hover:border-accent-yellow transition text-white shadow-sm">
+            <a href="{{ $safeUrl($contentBlocks['copy.blade_home']['href_262'] ?? '/piket/izin-keluar', '/piket/izin-keluar') }}" class="inline-flex items-center gap-3 bg-kemenag-900/90 border border-emerald-500/30 px-3.5 py-2 rounded-xl hover:border-accent-yellow transition text-white shadow-sm">
               <i class="fa-solid fa-door-open text-emerald-400 text-sm"></i>
               <div class="text-left">
                 <span class="text-xs font-bold block">{{ ($contentBlocks['copy.blade_home']['text_021'] ?? 'Izin Keluar-Masuk') }}</span>
                 <span class="text-[10px] text-emerald-300">{{ ($contentBlocks['copy.blade_home']['text_022'] ?? 'Piket Siswa & Santri') }}</span>
               </div>
             </a>
-            <a href="{{ ($contentBlocks['copy.blade_home']['href_263'] ?? '/pos-jaga') }}" class="inline-flex items-center gap-3 bg-kemenag-900/90 border border-emerald-500/30 px-3.5 py-2 rounded-xl hover:border-accent-yellow transition text-white shadow-sm">
+            <a href="{{ $safeUrl($contentBlocks['copy.blade_home']['href_263'] ?? '/pos-jaga', '/pos-jaga') }}" class="inline-flex items-center gap-3 bg-kemenag-900/90 border border-emerald-500/30 px-3.5 py-2 rounded-xl hover:border-accent-yellow transition text-white shadow-sm">
               <i class="fa-solid fa-shield-halved text-accent-yellow text-sm"></i>
               <div class="text-left">
                 <span class="text-xs font-bold block">{{ ($contentBlocks['copy.blade_home']['text_023'] ?? 'Scan Pos Satpam') }}</span>
                 <span class="text-[10px] text-emerald-300">{{ ($contentBlocks['copy.blade_home']['text_024'] ?? 'Pintu Gerbang Madrasah') }}</span>
               </div>
             </a>
-            <a href="{{ ($contentBlocks['copy.blade_home']['href_264'] ?? '/bk/kasus') }}" class="inline-flex items-center gap-3 bg-kemenag-900/90 border border-emerald-500/30 px-3.5 py-2 rounded-xl hover:border-accent-yellow transition text-white shadow-sm">
+            <a href="{{ $safeUrl($contentBlocks['copy.blade_home']['href_264'] ?? '/bk/kasus', '/bk/kasus') }}" class="inline-flex items-center gap-3 bg-kemenag-900/90 border border-emerald-500/30 px-3.5 py-2 rounded-xl hover:border-accent-yellow transition text-white shadow-sm">
               <i class="fa-solid fa-qrcode text-amber-300 text-sm"></i>
               <div class="text-left">
                 <span class="text-xs font-bold block">{{ ($contentBlocks['copy.blade_home']['text_025'] ?? 'Scan Disiplin BK') }}</span>
                 <span class="text-[10px] text-emerald-300">{{ ($contentBlocks['copy.blade_home']['text_026'] ?? 'Pencatatan Pelanggaran Siswa') }}</span>
               </div>
             </a>
-            <a href="{{ ($contentBlocks['copy.blade_home']['href_265'] ?? '/perpustakaan') }}" class="inline-flex items-center gap-3 bg-kemenag-900/90 border border-emerald-500/30 px-3.5 py-2 rounded-xl hover:border-accent-yellow transition text-white shadow-sm">
+            <a href="{{ $safeUrl($contentBlocks['copy.blade_home']['href_265'] ?? '/perpustakaan', '/perpustakaan') }}" class="inline-flex items-center gap-3 bg-kemenag-900/90 border border-emerald-500/30 px-3.5 py-2 rounded-xl hover:border-accent-yellow transition text-white shadow-sm">
               <i class="fa-solid fa-book-bookmark text-emerald-400 text-sm"></i>
               <div class="text-left">
                 <span class="text-xs font-bold block">{{ ($contentBlocks['copy.blade_home']['text_027'] ?? 'Perpustakaan Digital') }}</span>
                 <span class="text-[10px] text-emerald-300">{{ ($contentBlocks['copy.blade_home']['text_028'] ?? 'Katalog Buku & E-Book') }}</span>
               </div>
             </a>
-            <a href="{{ ($contentBlocks['copy.blade_home']['href_266'] ?? '/alumni') }}" class="inline-flex items-center gap-3 bg-kemenag-900/90 border border-emerald-500/30 px-3.5 py-2 rounded-xl hover:border-accent-yellow transition text-white shadow-sm">
+            <a href="{{ $safeUrl($contentBlocks['copy.blade_home']['href_266'] ?? '/alumni', '/alumni') }}" class="inline-flex items-center gap-3 bg-kemenag-900/90 border border-emerald-500/30 px-3.5 py-2 rounded-xl hover:border-accent-yellow transition text-white shadow-sm">
               <i class="fa-solid fa-user-graduate text-accent-yellow text-sm"></i>
               <div class="text-left">
                 <span class="text-xs font-bold block">{{ ($contentBlocks['copy.blade_home']['text_029'] ?? 'Ikatan Alumni') }}</span>
                 <span class="text-[10px] text-emerald-300">{{ ($contentBlocks['copy.blade_home']['text_030'] ?? 'Tracer Study & Karir') }}</span>
               </div>
             </a>
-            <a href="{{ ($contentBlocks['copy.blade_home']['href_267'] ?? '/layanan/kelulusan') }}" class="inline-flex items-center gap-3 bg-kemenag-900/90 border border-emerald-500/30 px-3.5 py-2 rounded-xl hover:border-accent-yellow transition text-white shadow-sm">
+            <a href="{{ $safeUrl($contentBlocks['copy.blade_home']['href_267'] ?? '/layanan/kelulusan', '/layanan/kelulusan') }}" class="inline-flex items-center gap-3 bg-kemenag-900/90 border border-emerald-500/30 px-3.5 py-2 rounded-xl hover:border-accent-yellow transition text-white shadow-sm">
               <i class="fa-solid fa-award text-amber-300 text-sm"></i>
               <div class="text-left">
                 <span class="text-xs font-bold block">{{ ($contentBlocks['copy.blade_home']['text_031'] ?? 'Kelulusan Siswa') }}</span>
@@ -270,70 +306,70 @@
             </a>
           </div>
                     <div class="flex space-x-3.5 px-2">
-            <a href="{{ ($contentBlocks['copy.blade_home']['href_258'] ?? '/layanan/buku-tamu') }}" class="inline-flex items-center gap-3 bg-kemenag-900/90 border border-emerald-500/30 px-3.5 py-2 rounded-xl hover:border-accent-yellow transition text-white shadow-sm">
+            <a href="{{ $safeUrl($contentBlocks['copy.blade_home']['href_258'] ?? '/layanan/buku-tamu', '/layanan/buku-tamu') }}" class="inline-flex items-center gap-3 bg-kemenag-900/90 border border-emerald-500/30 px-3.5 py-2 rounded-xl hover:border-accent-yellow transition text-white shadow-sm">
               <i class="fa-solid fa-address-book text-emerald-400 text-sm"></i>
               <div class="text-left">
                 <span class="text-xs font-bold block">{{ ($contentBlocks['copy.blade_home']['text_013'] ?? 'Buku Tamu Digital') }}</span>
                 <span class="text-[10px] text-emerald-300">{{ ($contentBlocks['copy.blade_home']['text_014'] ?? 'Resepsionis & Kunjungan Tamu') }}</span>
               </div>
             </a>
-            <a href="{{ ($contentBlocks['copy.blade_home']['href_259'] ?? '/layanan/legalisir') }}" class="inline-flex items-center gap-3 bg-kemenag-900/90 border border-emerald-500/30 px-3.5 py-2 rounded-xl hover:border-accent-yellow transition text-white shadow-sm">
+            <a href="{{ $safeUrl($contentBlocks['copy.blade_home']['href_259'] ?? '/layanan/legalisir', '/layanan/legalisir') }}" class="inline-flex items-center gap-3 bg-kemenag-900/90 border border-emerald-500/30 px-3.5 py-2 rounded-xl hover:border-accent-yellow transition text-white shadow-sm">
               <i class="fa-solid fa-certificate text-amber-400 text-sm"></i>
               <div class="text-left">
                 <span class="text-xs font-bold block">{{ ($contentBlocks['copy.blade_home']['text_015'] ?? 'Legalisir Online') }}</span>
                 <span class="text-[10px] text-emerald-300">{{ ($contentBlocks['copy.blade_home']['text_016'] ?? 'Pengesahan Ijazah Siswa') }}</span>
               </div>
             </a>
-            <a href="{{ ($contentBlocks['copy.blade_home']['href_260'] ?? '/layanan/mutasi') }}" class="inline-flex items-center gap-3 bg-kemenag-900/90 border border-emerald-500/30 px-3.5 py-2 rounded-xl hover:border-accent-yellow transition text-white shadow-sm">
+            <a href="{{ $safeUrl($contentBlocks['copy.blade_home']['href_260'] ?? '/layanan/mutasi', '/layanan/mutasi') }}" class="inline-flex items-center gap-3 bg-kemenag-900/90 border border-emerald-500/30 px-3.5 py-2 rounded-xl hover:border-accent-yellow transition text-white shadow-sm">
               <i class="fa-solid fa-people-arrows text-teal-400 text-sm"></i>
               <div class="text-left">
                 <span class="text-xs font-bold block">{{ ($contentBlocks['copy.blade_home']['text_017'] ?? 'Mutasi Siswa') }}</span>
                 <span class="text-[10px] text-emerald-300">{{ ($contentBlocks['copy.blade_home']['text_018'] ?? 'Pindah Masuk / Keluar') }}</span>
               </div>
             </a>
-            <a href="{{ ($contentBlocks['copy.blade_home']['href_261'] ?? '/layanan/izin-siswa') }}" class="inline-flex items-center gap-3 bg-kemenag-900/90 border border-emerald-500/30 px-3.5 py-2 rounded-xl hover:border-accent-yellow transition text-white shadow-sm">
+            <a href="{{ $safeUrl($contentBlocks['copy.blade_home']['href_261'] ?? '/layanan/izin-siswa', '/layanan/izin-siswa') }}" class="inline-flex items-center gap-3 bg-kemenag-900/90 border border-emerald-500/30 px-3.5 py-2 rounded-xl hover:border-accent-yellow transition text-white shadow-sm">
               <i class="fa-solid fa-file-signature text-blue-400 text-sm"></i>
               <div class="text-left">
                 <span class="text-xs font-bold block">{{ ($contentBlocks['copy.blade_home']['text_019'] ?? 'Surat Izin Siswa') }}</span>
                 <span class="text-[10px] text-emerald-300">{{ ($contentBlocks['copy.blade_home']['text_020'] ?? 'Izin Tidak Masuk Sekolah') }}</span>
               </div>
             </a>
-            <a href="{{ ($contentBlocks['copy.blade_home']['href_262'] ?? '/piket/izin-keluar') }}" class="inline-flex items-center gap-3 bg-kemenag-900/90 border border-emerald-500/30 px-3.5 py-2 rounded-xl hover:border-accent-yellow transition text-white shadow-sm">
+            <a href="{{ $safeUrl($contentBlocks['copy.blade_home']['href_262'] ?? '/piket/izin-keluar', '/piket/izin-keluar') }}" class="inline-flex items-center gap-3 bg-kemenag-900/90 border border-emerald-500/30 px-3.5 py-2 rounded-xl hover:border-accent-yellow transition text-white shadow-sm">
               <i class="fa-solid fa-door-open text-emerald-400 text-sm"></i>
               <div class="text-left">
                 <span class="text-xs font-bold block">{{ ($contentBlocks['copy.blade_home']['text_021'] ?? 'Izin Keluar-Masuk') }}</span>
                 <span class="text-[10px] text-emerald-300">{{ ($contentBlocks['copy.blade_home']['text_022'] ?? 'Piket Siswa & Santri') }}</span>
               </div>
             </a>
-            <a href="{{ ($contentBlocks['copy.blade_home']['href_263'] ?? '/pos-jaga') }}" class="inline-flex items-center gap-3 bg-kemenag-900/90 border border-emerald-500/30 px-3.5 py-2 rounded-xl hover:border-accent-yellow transition text-white shadow-sm">
+            <a href="{{ $safeUrl($contentBlocks['copy.blade_home']['href_263'] ?? '/pos-jaga', '/pos-jaga') }}" class="inline-flex items-center gap-3 bg-kemenag-900/90 border border-emerald-500/30 px-3.5 py-2 rounded-xl hover:border-accent-yellow transition text-white shadow-sm">
               <i class="fa-solid fa-shield-halved text-accent-yellow text-sm"></i>
               <div class="text-left">
                 <span class="text-xs font-bold block">{{ ($contentBlocks['copy.blade_home']['text_023'] ?? 'Scan Pos Satpam') }}</span>
                 <span class="text-[10px] text-emerald-300">{{ ($contentBlocks['copy.blade_home']['text_024'] ?? 'Pintu Gerbang Madrasah') }}</span>
               </div>
             </a>
-            <a href="{{ ($contentBlocks['copy.blade_home']['href_264'] ?? '/bk/kasus') }}" class="inline-flex items-center gap-3 bg-kemenag-900/90 border border-emerald-500/30 px-3.5 py-2 rounded-xl hover:border-accent-yellow transition text-white shadow-sm">
+            <a href="{{ $safeUrl($contentBlocks['copy.blade_home']['href_264'] ?? '/bk/kasus', '/bk/kasus') }}" class="inline-flex items-center gap-3 bg-kemenag-900/90 border border-emerald-500/30 px-3.5 py-2 rounded-xl hover:border-accent-yellow transition text-white shadow-sm">
               <i class="fa-solid fa-qrcode text-amber-300 text-sm"></i>
               <div class="text-left">
                 <span class="text-xs font-bold block">{{ ($contentBlocks['copy.blade_home']['text_025'] ?? 'Scan Disiplin BK') }}</span>
                 <span class="text-[10px] text-emerald-300">{{ ($contentBlocks['copy.blade_home']['text_026'] ?? 'Pencatatan Pelanggaran Siswa') }}</span>
               </div>
             </a>
-            <a href="{{ ($contentBlocks['copy.blade_home']['href_265'] ?? '/perpustakaan') }}" class="inline-flex items-center gap-3 bg-kemenag-900/90 border border-emerald-500/30 px-3.5 py-2 rounded-xl hover:border-accent-yellow transition text-white shadow-sm">
+            <a href="{{ $safeUrl($contentBlocks['copy.blade_home']['href_265'] ?? '/perpustakaan', '/perpustakaan') }}" class="inline-flex items-center gap-3 bg-kemenag-900/90 border border-emerald-500/30 px-3.5 py-2 rounded-xl hover:border-accent-yellow transition text-white shadow-sm">
               <i class="fa-solid fa-book-bookmark text-emerald-400 text-sm"></i>
               <div class="text-left">
                 <span class="text-xs font-bold block">{{ ($contentBlocks['copy.blade_home']['text_027'] ?? 'Perpustakaan Digital') }}</span>
                 <span class="text-[10px] text-emerald-300">{{ ($contentBlocks['copy.blade_home']['text_028'] ?? 'Katalog Buku & E-Book') }}</span>
               </div>
             </a>
-            <a href="{{ ($contentBlocks['copy.blade_home']['href_266'] ?? '/alumni') }}" class="inline-flex items-center gap-3 bg-kemenag-900/90 border border-emerald-500/30 px-3.5 py-2 rounded-xl hover:border-accent-yellow transition text-white shadow-sm">
+            <a href="{{ $safeUrl($contentBlocks['copy.blade_home']['href_266'] ?? '/alumni', '/alumni') }}" class="inline-flex items-center gap-3 bg-kemenag-900/90 border border-emerald-500/30 px-3.5 py-2 rounded-xl hover:border-accent-yellow transition text-white shadow-sm">
               <i class="fa-solid fa-user-graduate text-accent-yellow text-sm"></i>
               <div class="text-left">
                 <span class="text-xs font-bold block">{{ ($contentBlocks['copy.blade_home']['text_029'] ?? 'Ikatan Alumni') }}</span>
                 <span class="text-[10px] text-emerald-300">{{ ($contentBlocks['copy.blade_home']['text_030'] ?? 'Tracer Study & Karir') }}</span>
               </div>
             </a>
-            <a href="{{ ($contentBlocks['copy.blade_home']['href_267'] ?? '/layanan/kelulusan') }}" class="inline-flex items-center gap-3 bg-kemenag-900/90 border border-emerald-500/30 px-3.5 py-2 rounded-xl hover:border-accent-yellow transition text-white shadow-sm">
+            <a href="{{ $safeUrl($contentBlocks['copy.blade_home']['href_267'] ?? '/layanan/kelulusan', '/layanan/kelulusan') }}" class="inline-flex items-center gap-3 bg-kemenag-900/90 border border-emerald-500/30 px-3.5 py-2 rounded-xl hover:border-accent-yellow transition text-white shadow-sm">
               <i class="fa-solid fa-award text-amber-300 text-sm"></i>
               <div class="text-left">
                 <span class="text-xs font-bold block">{{ ($contentBlocks['copy.blade_home']['text_031'] ?? 'Kelulusan Siswa') }}</span>
@@ -379,13 +415,13 @@
 
             <div class="flex flex-wrap items-center gap-3">
 
-              <a href="{{ ($contentBlocks['copy.blade_home']['href_269'] ?? '/profil-sekolah#arah') }}" class="inline-flex items-center gap-2 bg-white hover:bg-emerald-50 text-slate-700 hover:text-kemenag-800 font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow-sm border border-slate-200 hover:border-emerald-300 transition-all">
+              <a href="{{ $safeUrl($contentBlocks['copy.blade_home']['href_269'] ?? '/profil-sekolah#arah', '/profil-sekolah#arah') }}" class="inline-flex items-center gap-2 bg-white hover:bg-emerald-50 text-slate-700 hover:text-kemenag-800 font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow-sm border border-slate-200 hover:border-emerald-300 transition-all">
                 <i class="fa-solid fa-compass text-amber-500"></i>
                 <span>{{ ($contentBlocks['copy.blade_home']['text_033'] ?? 'Visi & Misi Madrasah') }}</span>
                 <i class="fa-solid fa-arrow-right text-[10px] text-slate-400"></i>
               </a>
 
-              <a href="{{ ($contentBlocks['copy.blade_home']['href_256'] ?? '/direktori-gtk') }}" class="inline-flex items-center gap-2 bg-white hover:bg-emerald-50 text-slate-700 hover:text-kemenag-800 font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow-sm border border-slate-200 hover:border-emerald-300 transition-all">
+              <a href="{{ $safeUrl($contentBlocks['copy.blade_home']['href_256'] ?? '/direktori-gtk', '/direktori-gtk') }}" class="inline-flex items-center gap-2 bg-white hover:bg-emerald-50 text-slate-700 hover:text-kemenag-800 font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow-sm border border-slate-200 hover:border-emerald-300 transition-all">
                 <i class="fa-solid fa-chalkboard-user text-emerald-600"></i>
                 <span>{{ ($contentBlocks['copy.blade_home']['text_034'] ?? 'Direktori Guru & Tendik') }}</span>
                 <i class="fa-solid fa-arrow-right text-[10px] text-slate-400"></i>
@@ -400,7 +436,10 @@
   @endif
 
   <!-- ================= ZONA INTEGRITAS & MAKLUMAT PELAYANAN ================= -->
-  @if (($ziBlock['visible'] ?? true) !== false)
+  @php
+    $ziVisible = $useTables ? ($ziSection !== null) : (($ziBlock['visible'] ?? true) !== false);
+  @endphp
+  @if ($ziVisible)
     <section id="zona-integritas" class="py-10 lg:py-14 bg-gradient-to-b from-slate-50 via-white to-slate-50 border-b border-slate-200 relative overflow-hidden">
     <!-- Ambient Blur Glows -->
     <div class="absolute -top-24 -right-24 w-80 h-80 bg-emerald-100/50 rounded-full blur-3xl pointer-events-none"></div>
@@ -412,13 +451,17 @@
       <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
         <div class="inline-flex items-center gap-2 bg-emerald-100 border border-emerald-300/80 px-3.5 py-1 rounded-full text-xs font-extrabold text-emerald-900 mb-2 shadow-xs">
           <i class="fa-solid fa-shield-halved text-amber-500"></i>
-          <span>{{ ($contentBlocks['copy.blade_home']['text_035'] ?? 'MENUJU WILAYAH BEBAS DARI KORUPSI (WBK & WBBM)') }}</span>
+          <span>{{ $ziSection['eyebrow'] ?? ($contentBlocks['copy.blade_home']['text_035'] ?? 'MENUJU WILAYAH BEBAS DARI KORUPSI (WBK & WBBM)') }}</span>
         </div>
         <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-sans text-slate-900 tracking-tight leading-tight">
-          {{ ($contentBlocks['copy.blade_home']['text_036'] ?? 'Komitmen Pelayanan Bersih,') }} <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-700 to-teal-600">{{ ($contentBlocks['copy.blade_home']['text_037'] ?? 'Transparan & Berintegritas') }}</span>
+          @if (!empty($ziSection['title']))
+            {{ $ziSection['title'] }}
+          @else
+            {{ ($contentBlocks['copy.blade_home']['text_036'] ?? 'Komitmen Pelayanan Bersih,') }} <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-700 to-teal-600">{{ ($contentBlocks['copy.blade_home']['text_037'] ?? 'Transparan & Berintegritas') }}</span>
+          @endif
         </h2>
         <p class="text-slate-600 text-xs sm:text-sm mt-2 leading-relaxed">
-          {{ $schoolName }} berkomitmen menyelenggarakan tata kelola madrasah yang bebas dari korupsi, kolusi, nepotisme, dan gratifikasi serta memberikan pelayanan publik yang prima dan ramah bagi seluruh santri, wali murid, dan masyarakat.
+          {{ $ziSection['body'] ?? ($ziSection['subtitle'] ?? ($schoolName . ' berkomitmen menyelenggarakan tata kelola madrasah yang bebas dari korupsi, kolusi, nepotisme, dan gratifikasi serta memberikan pelayanan publik yang prima dan ramah bagi seluruh santri, wali murid, dan masyarakat.')) }}
         </p>
       </div>
 
@@ -505,7 +548,7 @@
                   <span class="bg-emerald-100 text-emerald-800 text-[9px] font-black px-1.5 py-0.2 rounded-full">{{ ($contentBlocks['copy.blade_home']['text_052'] ?? 'GRATIS') }}</span>
                 </div>
                 <p class="text-[11px] text-slate-500 leading-tight mt-0.5">{{ ($contentBlocks['copy.blade_home']['text_053'] ?? 'Izin, mutasi, permohonan surat & legalisir tanpa biaya.') }}</p>
-                <a href="{{ ($contentBlocks['copy.blade_home']['href_253'] ?? '/layanan/ptsp') }}" class="text-[11px] font-bold text-emerald-700 hover:underline mt-1 inline-flex items-center gap-1">
+                <a href="{{ $safeUrl($contentBlocks['copy.blade_home']['href_253'] ?? '/layanan/ptsp', '/layanan/ptsp') }}" class="text-[11px] font-bold text-emerald-700 hover:underline mt-1 inline-flex items-center gap-1">
                   <span>{{ ($contentBlocks['copy.blade_home']['text_054'] ?? 'Akses PTSP Daring') }}</span> <i class="fa-solid fa-arrow-right text-[9px]"></i>
                 </a>
               </div>
@@ -522,7 +565,7 @@
                   <span class="bg-amber-100 text-amber-800 text-[9px] font-black px-1.5 py-0.2 rounded-full">{{ ($contentBlocks['copy.blade_home']['text_056'] ?? 'ALUMNI') }}</span>
                 </div>
                 <p class="text-[11px] text-slate-500 leading-tight mt-0.5">{{ ($contentBlocks['copy.blade_home']['text_057'] ?? 'Pengesahan ijazah alumni terverifikasi dengan barcode tiket.') }}</p>
-                <a href="{{ ($contentBlocks['copy.blade_home']['href_259'] ?? '/layanan/legalisir') }}" class="text-[11px] font-bold text-amber-700 hover:underline mt-1 inline-flex items-center gap-1">
+                <a href="{{ $safeUrl($contentBlocks['copy.blade_home']['href_259'] ?? '/layanan/legalisir', '/layanan/legalisir') }}" class="text-[11px] font-bold text-amber-700 hover:underline mt-1 inline-flex items-center gap-1">
                   <span>{{ ($contentBlocks['copy.blade_home']['text_058'] ?? 'Layanan Alumni') }}</span> <i class="fa-solid fa-arrow-right text-[9px]"></i>
                 </a>
               </div>
@@ -539,7 +582,7 @@
                   <span class="bg-teal-100 text-teal-800 text-[9px] font-black px-1.5 py-0.2 rounded-full">{{ ($contentBlocks['copy.blade_home']['text_060'] ?? 'AKUNTABEL') }}</span>
                 </div>
                 <p class="text-[11px] text-slate-500 leading-tight mt-0.5">{{ ($contentBlocks['copy.blade_home']['text_061'] ?? 'Seleksi murni berbasis prestasi dan tes terstandar, anti-titipan.') }}</p>
-                <a href="{{ ($contentBlocks['copy.blade_home']['href_252'] ?? '/ppdb') }}" class="text-[11px] font-bold text-teal-700 hover:underline mt-1 inline-flex items-center gap-1">
+                <a href="{{ $safeUrl($contentBlocks['copy.blade_home']['href_252'] ?? '/ppdb', '/ppdb') }}" class="text-[11px] font-bold text-teal-700 hover:underline mt-1 inline-flex items-center gap-1">
                   <span>{{ ($contentBlocks['copy.blade_home']['text_062'] ?? 'Alur PPDB') }}</span> <i class="fa-solid fa-arrow-right text-[9px]"></i>
                 </a>
               </div>
@@ -556,7 +599,7 @@
                   <span class="bg-rose-100 text-rose-800 text-[9px] font-black px-1.5 py-0.2 rounded-full">{{ ($contentBlocks['copy.blade_home']['text_064'] ?? 'ANONIM') }}</span>
                 </div>
                 <p class="text-[11px] text-slate-500 leading-tight mt-0.5">{{ ($contentBlocks['copy.blade_home']['text_065'] ?? 'Laporkan pelanggaran disiplin atau pungli dengan jaminan kerahasiaan identitas.') }}</p>
-                <a href="{{ ($contentBlocks['copy.blade_home']['href_254'] ?? '/layanan/lapor') }}" class="text-[11px] font-bold text-rose-600 hover:underline mt-1 inline-flex items-center gap-1">
+                <a href="{{ $safeUrl($contentBlocks['copy.blade_home']['href_254'] ?? '/layanan/lapor', '/layanan/lapor') }}" class="text-[11px] font-bold text-rose-600 hover:underline mt-1 inline-flex items-center gap-1">
                   <span>{{ ($contentBlocks['copy.blade_home']['text_066'] ?? 'Lapor Kendala') }}</span> <i class="fa-solid fa-arrow-right text-[9px]"></i>
                 </a>
               </div>
@@ -601,7 +644,7 @@
                     <i class="fa-solid fa-shield-heart"></i>
                   </div>
                   <span class="text-[10px] text-emerald-200 block font-medium">{{ ($contentBlocks['copy.blade_home']['text_070'] ?? 'Pengaduan Publik') }}</span>
-                  <div class="text-base sm:text-lg font-black text-white mt-0.5"><a href="{{ ($contentBlocks['copy.blade_home']['href_254'] ?? '/layanan/lapor') }}">{{ ($contentBlocks['copy.blade_home']['text_071'] ?? 'Siap Lapor') }}</a></div>
+                  <div class="text-base sm:text-lg font-black text-white mt-0.5"><a href="{{ $safeUrl($contentBlocks['copy.blade_home']['href_254'] ?? '/layanan/lapor', '/layanan/lapor') }}">{{ ($contentBlocks['copy.blade_home']['text_071'] ?? 'Siap Lapor') }}</a></div>
                   <span class="inline-block mt-1 text-[8.5px] font-extrabold bg-emerald-500/30 text-emerald-300 px-1.5 py-0.2 rounded">{{ ($contentBlocks['copy.blade_home']['text_072'] ?? 'Kanal pengaduan') }}</span>
                 </div>
 
@@ -611,7 +654,7 @@
                     <i class="fa-solid fa-circle-check"></i>
                   </div>
                   <span class="text-[10px] text-emerald-200 block font-medium">{{ ($contentBlocks['copy.blade_home']['text_073'] ?? 'Transparansi Aduan') }}</span>
-                  <div class="text-base sm:text-lg font-black text-white mt-0.5"><a href="{{ ($contentBlocks['copy.blade_home']['href_273'] ?? '/lapor/transparansi') }}">{{ ($contentBlocks['copy.blade_home']['text_074'] ?? 'Lihat Rekap') }}</a></div>
+                  <div class="text-base sm:text-lg font-black text-white mt-0.5"><a href="{{ $safeUrl($contentBlocks['copy.blade_home']['href_273'] ?? '/lapor/transparansi', '/lapor/transparansi') }}">{{ ($contentBlocks['copy.blade_home']['text_074'] ?? 'Lihat Rekap') }}</a></div>
                   <span class="inline-block mt-1 text-[8.5px] font-extrabold bg-emerald-500/30 text-emerald-300 px-1.5 py-0.2 rounded">{{ ($contentBlocks['copy.blade_home']['text_075'] ?? 'Ringkasan publik') }}</span>
                 </div>
 
@@ -745,20 +788,23 @@
   @endif
 
   <!-- ================= PTSP & LAYANAN DIGITAL TERINTEGRASI ================= -->
-  @if (($servicesBlock['visible'] ?? true) !== false)
+  @php
+    $servicesVisible = $useTables ? ($servicesSection !== null) : (($servicesBlock['visible'] ?? true) !== false);
+  @endphp
+  @if ($servicesVisible)
   <section id="layanan" class="py-7 lg:py-8 bg-gradient-to-br from-kemenag-800 via-kemenag-900 to-kemenag-950 text-white border-b border-kemenag-700/60">
     <div class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12">
 
       <!-- Section Header -->
       <div class="text-center max-w-4xl mx-auto mb-5">
         <span class="text-accent-yellow text-xs font-extrabold uppercase tracking-widest block mb-1">
-          {{ ($contentBlocks['copy.blade_home']['text_098'] ?? 'TRANSFORMASI DIGITAL KEMENAG') }}
+          {{ $servicesSection['eyebrow'] ?? ($contentBlocks['copy.blade_home']['text_098'] ?? 'TRANSFORMASI DIGITAL KEMENAG') }}
         </span>
         <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-sans text-white tracking-tight leading-tight">
-          {{ ($contentBlocks['copy.blade_home']['text_099'] ?? 'Layanan Terpadu Satu Pintu (PTSP)') }}
+          {{ $servicesSection['title'] ?? ($contentBlocks['copy.blade_home']['text_099'] ?? 'Layanan Terpadu Satu Pintu (PTSP)') }}
         </h2>
         <p class="text-emerald-100 text-xs sm:text-sm mt-1.5 max-w-2xl mx-auto font-normal">
-          {{ ($contentBlocks['copy.blade_home']['text_100'] ?? 'Permudah pengurusan administrasi siswa, alumni, dan orang tua secara daring tanpa antre.') }}
+          {{ $servicesSection['subtitle'] ?? ($contentBlocks['copy.blade_home']['text_100'] ?? 'Permudah pengurusan administrasi siswa, alumni, dan orang tua secara daring tanpa antre.') }}
         </p>
       </div>
 
@@ -796,12 +842,12 @@
 
           <!-- Tombol Aksi Laporkan & Hotline WA -->
           <div class="flex flex-wrap sm:flex-nowrap items-center justify-center gap-2.5 shrink-0 w-full lg:w-auto pt-2 lg:pt-0 border-t lg:border-t-0 border-emerald-800/80">
-            <a href="{{ ($contentBlocks['copy.blade_home']['href_254'] ?? '/layanan/lapor') }}" class="bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-700 hover:to-red-700 text-white text-xs font-black px-4 py-2.5 rounded-xl shadow-lg shadow-rose-900/30 hover:scale-105 transition-all flex items-center gap-2 border border-rose-300/30">
+            <a href="{{ $safeUrl($contentBlocks['copy.blade_home']['href_254'] ?? '/layanan/lapor', '/layanan/lapor') }}" class="bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-700 hover:to-red-700 text-white text-xs font-black px-4 py-2.5 rounded-xl shadow-lg shadow-rose-900/30 hover:scale-105 transition-all flex items-center gap-2 border border-rose-300/30">
               <i class="fa-solid fa-bullhorn text-amber-300"></i>
               <span>{{ ($contentBlocks['copy.blade_home']['text_105'] ?? 'Lapor Pungli / Gratifikasi') }}</span>
             </a>
 
-            <a href="{{ ($contentBlocks['copy.blade_home']['href_279'] ?? '/kontak') }}" class="bg-emerald-900/90 hover:bg-emerald-800 border border-emerald-400/40 text-emerald-100 hover:text-white text-xs font-bold px-4 py-2.5 rounded-xl hover:scale-105 transition-all flex items-center gap-2 shadow-xs cursor-pointer" title="{{ ($contentBlocks['copy.blade_home']['title_280'] ?? 'Buka Bantuan Bantuan & Layanan Langsung') }}">
+            <a href="{{ $safeUrl($contentBlocks['copy.blade_home']['href_279'] ?? '/kontak', '/kontak') }}" class="bg-emerald-900/90 hover:bg-emerald-800 border border-emerald-400/40 text-emerald-100 hover:text-white text-xs font-bold px-4 py-2.5 rounded-xl hover:scale-105 transition-all flex items-center gap-2 shadow-xs cursor-pointer" title="{{ ($contentBlocks['copy.blade_home']['title_280'] ?? 'Buka Bantuan Bantuan & Layanan Langsung') }}">
               <span class="relative flex h-2 w-2">
                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
@@ -816,6 +862,32 @@
 
       <!-- 6 Service Cards (Terkoneksi Langsung ke Halaman Sistem) -->
       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        @if ($servicesSection && !empty($servicesSection['items']))
+          @foreach ($servicesSection['items'] as $serviceItem)
+            @php
+              $serviceHref = $safeUrl($serviceItem['link_url'] ?? '/layanan/ptsp', '/layanan/ptsp');
+            @endphp
+            <div class="bg-kemenag-900/90 rounded-2xl p-5 border border-emerald-500/40 hover:border-accent-yellow shadow-lg hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
+              <div>
+                <div class="w-10 h-10 rounded-xl bg-kemenag-800 border border-emerald-500/40 flex items-center justify-center text-accent-yellow text-lg mb-3">
+                  <i class="{{ $serviceItem['icon'] ?? 'fa-solid fa-circle-check' }}"></i>
+                </div>
+                <h3 class="text-base font-bold text-white mb-1.5">{{ $serviceItem['title'] ?? '' }}</h3>
+                <p class="text-xs text-emerald-50 leading-relaxed font-normal">
+                  {{ $serviceItem['subtitle'] ?? ($serviceItem['body'] ?? '') }}
+                </p>
+              </div>
+              <div class="pt-4 border-t border-emerald-800/80 mt-4 flex items-center justify-between">
+                <span class="text-[11px] text-accent-yellow font-medium flex items-center gap-1">
+                  {{ $serviceItem['badge'] ?? '' }}
+                </span>
+                <a href="{{ $serviceHref }}" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg shadow transition flex items-center gap-1">
+                  <span>{{ $serviceItem['meta']['cta_label'] ?? __('public.common.open_service') }}</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                </a>
+              </div>
+            </div>
+          @endforeach
+        @else
 
         <!-- Card 1: Legalisir Ijazah Online -->
         <div class="bg-kemenag-900/90 rounded-2xl p-5 border border-emerald-500/40 hover:border-accent-yellow shadow-lg hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
@@ -832,7 +904,7 @@
             <span class="text-[11px] text-accent-yellow font-medium flex items-center gap-1">
               <i class="fa-regular fa-clock"></i> {{ ($contentBlocks['copy.blade_home']['text_108'] ?? 'Estimasi 1-2 Hari Kerja') }}
             </span>
-            <a href="{{ ($contentBlocks['copy.blade_home']['href_259'] ?? '/layanan/legalisir') }}" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg shadow transition flex items-center gap-1">
+            <a href="{{ $safeUrl($contentBlocks['copy.blade_home']['href_259'] ?? '/layanan/legalisir', '/layanan/legalisir') }}" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg shadow transition flex items-center gap-1">
               <span>{{ ($contentBlocks['copy.blade_home']['text_109'] ?? 'Buka Layanan') }}</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
             </a>
           </div>
@@ -853,7 +925,7 @@
             <span class="text-[11px] text-accent-yellow font-medium flex items-center gap-1">
               <i class="fa-solid fa-bolt"></i> {{ ($contentBlocks['copy.blade_home']['text_112'] ?? 'Notifikasi BK & Wali') }}
             </span>
-            <a href="{{ ($contentBlocks['copy.blade_home']['href_261'] ?? '/layanan/izin-siswa') }}" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg shadow transition flex items-center gap-1">
+            <a href="{{ $safeUrl($contentBlocks['copy.blade_home']['href_261'] ?? '/layanan/izin-siswa', '/layanan/izin-siswa') }}" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg shadow transition flex items-center gap-1">
               <span>{{ ($contentBlocks['copy.blade_home']['text_113'] ?? 'Buat Izin') }}</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
             </a>
           </div>
@@ -874,7 +946,7 @@
             <span class="text-[11px] text-accent-yellow font-medium flex items-center gap-1">
               <i class="fa-solid fa-network-wired"></i> {{ ($contentBlocks['copy.blade_home']['text_116'] ?? 'Integrasi EMIS 4.0') }}
             </span>
-            <a href="{{ ($contentBlocks['copy.blade_home']['href_260'] ?? '/layanan/mutasi') }}" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg shadow transition flex items-center gap-1">
+            <a href="{{ $safeUrl($contentBlocks['copy.blade_home']['href_260'] ?? '/layanan/mutasi', '/layanan/mutasi') }}" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg shadow transition flex items-center gap-1">
               <span>{{ ($contentBlocks['copy.blade_home']['text_117'] ?? 'Ajukan Mutasi') }}</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
             </a>
           </div>
@@ -895,7 +967,7 @@
             <span class="text-[11px] text-accent-yellow font-medium flex items-center gap-1">
               <i class="fa-solid fa-timeline"></i> {{ ($contentBlocks['copy.blade_home']['text_120'] ?? 'Realtime Status') }}
             </span>
-            <a href="{{ ($contentBlocks['copy.blade_home']['href_255'] ?? '/lacak') }}" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg shadow transition flex items-center gap-1">
+            <a href="{{ $safeUrl($contentBlocks['copy.blade_home']['href_255'] ?? '/lacak', '/lacak') }}" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg shadow transition flex items-center gap-1">
               <span>{{ ($contentBlocks['copy.blade_home']['text_121'] ?? 'Lacak Berkas') }}</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
             </a>
           </div>
@@ -916,7 +988,7 @@
             <span class="text-[11px] text-accent-yellow font-medium flex items-center gap-1">
               <i class="fa-solid fa-book-open-reader"></i> {{ ($contentBlocks['copy.blade_home']['text_124'] ?? 'E-Koleksi Aktif') }}
             </span>
-            <a href="{{ ($contentBlocks['copy.blade_home']['href_265'] ?? '/perpustakaan') }}" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg shadow transition flex items-center gap-1">
+            <a href="{{ $safeUrl($contentBlocks['copy.blade_home']['href_265'] ?? '/perpustakaan', '/perpustakaan') }}" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg shadow transition flex items-center gap-1">
               <span>{{ ($contentBlocks['copy.blade_home']['text_125'] ?? 'Katalog Buku') }}</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
             </a>
           </div>
@@ -937,7 +1009,7 @@
             <span class="text-[11px] text-accent-yellow font-medium flex items-center gap-1">
               <i class="fa-solid fa-user-shield"></i> {{ ($contentBlocks['copy.blade_home']['text_128'] ?? 'Aman & Terpercaya') }}
             </span>
-            <a href="{{ ($contentBlocks['copy.blade_home']['href_254'] ?? '/layanan/lapor') }}" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg shadow transition flex items-center gap-1">
+            <a href="{{ $safeUrl($contentBlocks['copy.blade_home']['href_254'] ?? '/layanan/lapor', '/layanan/lapor') }}" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg shadow transition flex items-center gap-1">
               <span>{{ ($contentBlocks['copy.blade_home']['text_129'] ?? 'Sampaikan Laporan') }}</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
             </a>
           </div>
@@ -964,11 +1036,12 @@
             <span class="text-[11px] text-accent-yellow font-medium flex items-center gap-1">
               <i class="fa-solid fa-wifi"></i> {{ ($contentBlocks['copy.blade_home']['text_133'] ?? 'Kios Tap 0.2 Detik') }}
             </span>
-            <a href="{{ ($contentBlocks['copy.blade_home']['href_281'] ?? '/kios-presensi') }}" class="bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg shadow transition flex items-center gap-1">
+            <a href="{{ $safeUrl($contentBlocks['copy.blade_home']['href_281'] ?? '/kios-presensi', '/kios-presensi') }}" class="bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg shadow transition flex items-center gap-1">
               <span>{{ ($contentBlocks['copy.blade_home']['text_134'] ?? 'Buka Kios') }}</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
             </a>
           </div>
         </div>
+        @endif
 
       </div>
 
@@ -1000,7 +1073,7 @@
         </div>
 
         <div class="shrink-0 w-full md:w-auto text-center">
-          <a href="{{ ($contentBlocks['copy.blade_home']['href_256'] ?? '/direktori-gtk') }}" class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-accent-gold via-amber-400 to-accent-gold hover:from-amber-400 hover:to-amber-500 text-slate-950 font-extrabold px-5 py-3 rounded-xl shadow-lg hover:scale-105 transition-all text-xs sm:text-sm w-full md:w-auto">
+          <a href="{{ $safeUrl($contentBlocks['copy.blade_home']['href_256'] ?? '/direktori-gtk', '/direktori-gtk') }}" class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-accent-gold via-amber-400 to-accent-gold hover:from-amber-400 hover:to-amber-500 text-slate-950 font-extrabold px-5 py-3 rounded-xl shadow-lg hover:scale-105 transition-all text-xs sm:text-sm w-full md:w-auto">
             <span>{{ ($contentBlocks['copy.blade_home']['text_138'] ?? 'Direktori Lengkap Dewan Guru') }}</span>
             <i class="fa-solid fa-arrow-right"></i>
           </a>
@@ -1010,16 +1083,44 @@
   </section>
 
   <!-- ================= PEMINATAN & KURIKULUM MERDEKA ================= -->
-  @if (($programsBlock['visible'] ?? true) !== false)
+  @php
+    $programsVisible = $useTables ? ($programsSection !== null) : (($programsBlock['visible'] ?? true) !== false);
+  @endphp
+  @if ($programsVisible)
   <section id="akademik" class="py-7 lg:py-8 bg-white border-b border-slate-200">
     <div class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12">
       <div class="text-center max-w-2xl mx-auto mb-5">
-        <span class="text-xs font-bold text-kemenag-700 uppercase tracking-widest">{{ ($contentBlocks['copy.blade_home']['text_139'] ?? 'Pilihan Konsentrasi Belajar') }}</span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">{{ ($contentBlocks['copy.blade_home']['text_140'] ?? 'Peminatan & Kurikulum Merdeka') }}</h2>
-        <p class="text-slate-600 text-xs sm:text-sm mt-1">{{ ($contentBlocks['copy.blade_home']['text_141'] ?? 'Memberikan ruang eksplorasi bakat, minat, dan proyek penguatan profil pelajar rahmatan lil \'alamin.') }}</p>
+        <span class="text-xs font-bold text-kemenag-700 uppercase tracking-widest">{{ $programsSection['eyebrow'] ?? ($contentBlocks['copy.blade_home']['text_139'] ?? 'Pilihan Konsentrasi Belajar') }}</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">{{ $programsSection['title'] ?? ($contentBlocks['copy.blade_home']['text_140'] ?? 'Peminatan & Kurikulum Merdeka') }}</h2>
+        <p class="text-slate-600 text-xs sm:text-sm mt-1">{{ $programsSection['subtitle'] ?? ($contentBlocks['copy.blade_home']['text_141'] ?? 'Memberikan ruang eksplorasi bakat, minat, dan proyek penguatan profil pelajar rahmatan lil \'alamin.') }}</p>
       </div>
 
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        @if ($programsSection && !empty($programsSection['items']))
+          @foreach ($programsSection['items'] as $program)
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 hover:border-emerald-500 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+              <div>
+                <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg mb-3">
+                  <i class="{{ $program['icon'] ?? 'fa-solid fa-graduation-cap' }}"></i>
+                </div>
+                @if (!empty($program['badge']))
+                  <span class="text-[10px] font-bold uppercase text-emerald-700 tracking-wider">{{ $program['badge'] }}</span>
+                @endif
+                <h3 class="text-base font-bold text-slate-900 mt-0.5 mb-2">{{ $program['title'] ?? '' }}</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  {{ $program['subtitle'] ?? ($program['body'] ?? '') }}
+                </p>
+              </div>
+              @if (!empty($program['link_url']))
+                <div class="pt-4 border-t border-slate-100 mt-4 text-[11px] text-slate-700">
+                  <a href="{{ $safeUrl($program['link_url'], '#akademik') }}" class="font-bold text-kemenag-700 hover:text-kemenag-800 inline-flex items-center gap-1">
+                    {{ __('public.common.learn_more') }} <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                  </a>
+                </div>
+              @endif
+            </div>
+          @endforeach
+        @else
 
         <!-- Track 1: MIPA Unggulan -->
         <div class="bg-white rounded-2xl p-5 border border-slate-200 hover:border-emerald-500 shadow-sm hover:shadow-md transition flex flex-col justify-between">
@@ -1092,6 +1193,7 @@
             <span class="flex items-center gap-1.5"><i class="fa-solid fa-check text-emerald-700"></i> {{ ($contentBlocks['copy.blade_home']['text_161'] ?? 'Mentoring Riset Lahan Basah') }}</span>
           </div>
         </div>
+        @endif
 
       </div>
     </div>
@@ -1099,65 +1201,69 @@
   @endif
 
   <!-- ================= SARANA & PRASARANA ================= -->
-  @if (($facilitiesBlock['visible'] ?? true) !== false)
+  @php
+    $facilitiesVisible = $useTables ? ($facilitiesSection !== null) : (($facilitiesBlock['visible'] ?? true) !== false);
+    $defaultFacilityItems = [
+        ['title' => 'Laboratorium Sains Terpadu', 'subtitle' => 'Laboratorium fisika, kimia, dan biologi berstandar riset dengan mikroskop digital dan reagen lengkap.', 'icon' => 'fa-solid fa-flask-vial', 'link_url' => ''],
+        ['title' => 'Perpustakaan Digital', 'subtitle' => 'Akses ke ribuan e-book, jurnal sains, literatur keagamaan, serta ruang baca yang nyaman.', 'icon' => 'fa-solid fa-book-bookmark', 'link_url' => '/perpustakaan'],
+        ['title' => 'Masjid Madrasah', 'subtitle' => 'Pusat pembiasaan sholat berjamaah Dzuhur/Ashar, halaqah Tahfidz, dan kajian kitab kuning santri.', 'icon' => 'fa-solid fa-mosque', 'link_url' => ''],
+        ['title' => 'Lab Komputer & Multimedia', 'subtitle' => 'Dilengkapi puluhan PC modern terkoneksi fiber-optic berkecepatan tinggi untuk CBT, coding, dan riset.', 'icon' => 'fa-solid fa-network-wired', 'link_url' => ''],
+    ];
+    $facilityItems = ($facilitiesSection && !empty($facilitiesSection['items'])) ? $facilitiesSection['items'] : $defaultFacilityItems;
+  @endphp
+  @if ($facilitiesVisible)
   <section id="fasilitas" class="py-7 lg:py-8 bg-white border-b border-slate-200">
     <div class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12">
       <div class="text-center max-w-2xl mx-auto mb-5">
-        <span class="text-xs font-bold text-kemenag-700 uppercase tracking-widest">{{ ($contentBlocks['copy.blade_home']['text_162'] ?? 'Lingkungan Belajar Asri') }}</span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">{{ ($contentBlocks['copy.blade_home']['text_163'] ?? 'Sarana & Prasarana Madrasah') }}</h2>
+        <span class="text-xs font-bold text-kemenag-700 uppercase tracking-widest">{{ $facilitiesSection['eyebrow'] ?? ($contentBlocks['copy.blade_home']['text_162'] ?? 'Lingkungan Belajar Asri') }}</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">{{ $facilitiesSection['title'] ?? ($contentBlocks['copy.blade_home']['text_163'] ?? 'Sarana & Prasarana Madrasah') }}</h2>
       </div>
 
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 hover:border-kemenag-600 transition">
-          <div class="w-10 h-10 rounded-xl bg-emerald-100 text-kemenag-700 flex items-center justify-center text-lg mb-3">
-            <i class="fa-solid fa-flask-vial"></i>
-          </div>
-          <h3 class="font-bold text-slate-900 text-base mb-1">{{ ($contentBlocks['copy.blade_home']['text_164'] ?? 'Laboratorium Sains Terpadu') }}</h3>
-          <p class="text-xs text-slate-600 leading-relaxed">{{ ($contentBlocks['copy.blade_home']['text_165'] ?? 'Laboratorium fisika, kimia, dan biologi berstandar riset dengan mikroskop digital dan reagen lengkap.') }}</p>
-        </div>
-
-        <a href="{{ ($contentBlocks['copy.blade_home']['href_265'] ?? '/perpustakaan') }}" class="bg-slate-50 p-5 rounded-2xl border border-slate-200 hover:border-kemenag-600 transition block group">
-          <div class="w-10 h-10 rounded-xl bg-emerald-100 text-kemenag-700 flex items-center justify-center text-lg mb-3 group-hover:bg-kemenag-700 group-hover:text-white transition">
-            <i class="fa-solid fa-book-bookmark"></i>
-          </div>
-          <h3 class="font-bold text-slate-900 text-base mb-1 group-hover:text-kemenag-700 transition flex items-center justify-between">
-            <span>{{ ($contentBlocks['copy.blade_home']['text_027'] ?? 'Perpustakaan Digital') }}</span>
-            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400"></i>
-          </h3>
-          <p class="text-xs text-slate-600 leading-relaxed">{{ ($contentBlocks['copy.blade_home']['text_166'] ?? 'Akses ke ribuan e-book, jurnal sains, literatur keagamaan, serta ruang baca yang nyaman.') }}</p>
-        </a>
-
-        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 hover:border-kemenag-600 transition">
-          <div class="w-10 h-10 rounded-xl bg-emerald-100 text-kemenag-700 flex items-center justify-center text-lg mb-3">
-            <i class="fa-solid fa-mosque"></i>
-          </div>
-          <h3 class="font-bold text-slate-900 text-base mb-1">{{ ($contentBlocks['copy.blade_home']['text_167'] ?? 'Masjid Madrasah') }}</h3>
-          <p class="text-xs text-slate-600 leading-relaxed">{{ ($contentBlocks['copy.blade_home']['text_168'] ?? 'Pusat pembiasaan sholat berjamaah Dzuhur/Ashar, halaqah Tahfidz, dan kajian kitab kuning santri.') }}</p>
-        </div>
-
-        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 hover:border-kemenag-600 transition">
-          <div class="w-10 h-10 rounded-xl bg-emerald-100 text-kemenag-700 flex items-center justify-center text-lg mb-3">
-            <i class="fa-solid fa-network-wired"></i>
-          </div>
-          <h3 class="font-bold text-slate-900 text-base mb-1">{{ ($contentBlocks['copy.blade_home']['text_169'] ?? 'Lab Komputer & Multimedia') }}</h3>
-          <p class="text-xs text-slate-600 leading-relaxed">{{ ($contentBlocks['copy.blade_home']['text_170'] ?? 'Dilengkapi puluhan PC modern terkoneksi fiber-optic berkecepatan tinggi untuk CBT, coding, dan riset.') }}</p>
-        </div>
+        @foreach ($facilityItems as $facility)
+          @php
+            $facilityUrl = isset($safeUrl) ? $safeUrl($facility['link_url'] ?? '', '') : trim((string) ($facility['link_url'] ?? ''));
+          @endphp
+          @if ($facilityUrl !== '' && $facilityUrl !== '#')
+            <a href="{{ $facilityUrl }}" class="bg-slate-50 p-5 rounded-2xl border border-slate-200 hover:border-kemenag-600 transition block group">
+              <div class="w-10 h-10 rounded-xl bg-emerald-100 text-kemenag-700 flex items-center justify-center text-lg mb-3 group-hover:bg-kemenag-700 group-hover:text-white transition">
+                <i class="{{ $facility['icon'] ?? 'fa-solid fa-building' }}"></i>
+              </div>
+              <h3 class="font-bold text-slate-900 text-base mb-1 group-hover:text-kemenag-700 transition flex items-center justify-between">
+                <span>{{ $facility['title'] ?? '' }}</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400"></i>
+              </h3>
+              <p class="text-xs text-slate-600 leading-relaxed">{{ $facility['subtitle'] ?? ($facility['body'] ?? '') }}</p>
+            </a>
+          @else
+            <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 hover:border-kemenag-600 transition">
+              <div class="w-10 h-10 rounded-xl bg-emerald-100 text-kemenag-700 flex items-center justify-center text-lg mb-3">
+                <i class="{{ $facility['icon'] ?? 'fa-solid fa-building' }}"></i>
+              </div>
+              <h3 class="font-bold text-slate-900 text-base mb-1">{{ $facility['title'] ?? '' }}</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">{{ $facility['subtitle'] ?? ($facility['body'] ?? '') }}</p>
+            </div>
+          @endif
+        @endforeach
       </div>
     </div>
   </section>
   @endif
 
   <!-- ================= WARTA & BERITA TERKINI ================= -->
-  @if (($newsBlock['visible'] ?? true) !== false)
+  @php
+    $newsVisible = $useTables ? ($newsSection !== null) : (($newsBlock['visible'] ?? true) !== false);
+  @endphp
+  @if ($newsVisible)
   <section id="berita" class="py-7 lg:py-8 bg-slate-50 border-b border-slate-200">
     <div class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-5 gap-3">
         <div>
-          <span class="text-xs font-bold text-kemenag-700 uppercase tracking-widest">{{ ($contentBlocks['copy.blade_home']['text_171'] ?? 'Kabar Madrasah') }}</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">{{ ($contentBlocks['copy.blade_home']['text_172'] ?? 'Warta & Agenda Terkini') }}</h2>
+          <span class="text-xs font-bold text-kemenag-700 uppercase tracking-widest">{{ $newsSection['eyebrow'] ?? ($contentBlocks['copy.blade_home']['text_171'] ?? 'Kabar Madrasah') }}</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">{{ $newsSection['title'] ?? ($contentBlocks['copy.blade_home']['text_172'] ?? 'Warta & Agenda Terkini') }}</h2>
         </div>
-        <a href="{{ ($contentBlocks['copy.blade_home']['href_282'] ?? '/berita') }}" class="text-xs font-bold text-kemenag-700 hover:text-kemenag-800 flex items-center gap-1">
-          {{ ($contentBlocks['copy.blade_home']['text_173'] ?? 'Semua Berita') }} <i class="fa-solid fa-arrow-right"></i>
+        <a href="{{ $safeUrl($newsSection['cta_url'] ?? ($contentBlocks['copy.blade_home']['href_282'] ?? '/berita'), '/berita') }}" class="text-xs font-bold text-kemenag-700 hover:text-kemenag-800 flex items-center gap-1">
+          {{ $newsSection['cta_label'] ?? ($contentBlocks['copy.blade_home']['text_173'] ?? 'Semua Berita') }} <i class="fa-solid fa-arrow-right"></i>
         </a>
       </div>
 
@@ -1186,7 +1292,7 @@
             </div>
           </article>
         @empty
-          @if (!$hideDemo)
+          @if (!$hideDemo && !$useTables)
                     <article class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200 hover:border-kemenag-500 hover:shadow-md transition flex flex-col justify-between">
               <div>
                 <div class="h-44 overflow-hidden relative">
@@ -1280,7 +1386,7 @@
               </div>
             </article>
           @else
-            <p class="col-span-full text-sm text-slate-500">{{ $newsBlock['empty_message'] ?? 'Belum ada konten yang diterbitkan.' }}</p>
+            <p class="col-span-full text-sm text-slate-500">{{ $newsSection['options']['empty_message'] ?? ($newsSection['empty_message'] ?? ($newsBlock['empty_message'] ?? __('public.common.empty_news'))) }}</p>
           @endif
         @endforelse
       </div>
@@ -1289,13 +1395,16 @@
   @endif
 
   <!-- ================= PRESTASI SISWA MADRASAH ================= -->
-  @if (($achievementsBlock['visible'] ?? true) !== false)
+  @php
+    $achievementsVisible = $useTables ? ($achievementsSection !== null) : (($achievementsBlock['visible'] ?? true) !== false);
+  @endphp
+  @if ($achievementsVisible)
   <section id="prestasi" class="py-7 lg:py-8 bg-white border-b border-slate-200">
     <div class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12">
       <div class="text-center max-w-2xl mx-auto mb-5">
-        <span class="text-xs font-bold text-kemenag-700 uppercase tracking-widest">{{ ($contentBlocks['copy.blade_home']['text_190'] ?? 'Tradisi Juara Siswa Banua') }}</span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">{{ ($contentBlocks['copy.blade_home']['text_191'] ?? 'Prestasi Gemilang Siswa') }} <span class="text-kemenag-700">{{ ($contentBlocks['copy.blade_home']['text_192'] ?? 'Madrasah') }}</span></h2>
-        <p class="text-slate-600 text-xs sm:text-sm mt-1">{{ ($contentBlocks['copy.blade_home']['text_193'] ?? 'Capaian membanggakan siswa dalam bidang sains riset, seni, literasi, olahraga, dan keagamaan.') }}</p>
+        <span class="text-xs font-bold text-kemenag-700 uppercase tracking-widest">{{ $achievementsSection['eyebrow'] ?? ($contentBlocks['copy.blade_home']['text_190'] ?? 'Tradisi Juara Siswa Banua') }}</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">{{ $achievementsSection['title'] ?? (($contentBlocks['copy.blade_home']['text_191'] ?? 'Prestasi Gemilang Siswa') . ' ' . ($contentBlocks['copy.blade_home']['text_192'] ?? 'Madrasah')) }}</h2>
+        <p class="text-slate-600 text-xs sm:text-sm mt-1">{{ $achievementsSection['subtitle'] ?? ($contentBlocks['copy.blade_home']['text_193'] ?? 'Capaian membanggakan siswa dalam bidang sains riset, seni, literasi, olahraga, dan keagamaan.') }}</p>
       </div>
 
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
@@ -1314,7 +1423,7 @@
             </div>
           </a>
         @empty
-          @if (!$hideDemo)
+          @if (!$hideDemo && !$useTables)
                   <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 hover:border-amber-400 shadow-sm transition flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-3">
@@ -1376,7 +1485,7 @@
           </div>
 
           @else
-            <p class="col-span-full text-sm text-slate-500">{{ $achievementsBlock['empty_message'] ?? 'Belum ada prestasi yang diterbitkan.' }}</p>
+            <p class="col-span-full text-sm text-slate-500">{{ $achievementsSection['options']['empty_message'] ?? ($achievementsSection['empty_message'] ?? ($achievementsBlock['empty_message'] ?? __('public.common.empty_achievements'))) }}</p>
           @endif
         @endforelse
       </div>
@@ -1385,13 +1494,16 @@
   @endif
 
   <!-- ================= GALERI & KEGIATAN MADRASAH ================= -->
-  @if (($galleryBlock['visible'] ?? true) !== false)
+  @php
+    $galleryVisible = $useTables ? ($gallerySection !== null) : (($galleryBlock['visible'] ?? true) !== false);
+  @endphp
+  @if ($galleryVisible)
   <section id="galeri" class="pt-7 lg:pt-8 pb-4 bg-slate-50">
     <div class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12">
       <div class="text-center max-w-2xl mx-auto mb-5">
-        <span class="text-xs font-bold text-kemenag-700 uppercase tracking-widest">{{ ($contentBlocks['copy.blade_home']['text_210'] ?? 'Ilustrasi Aktivitas') }}</span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">{{ ($contentBlocks['copy.blade_home']['text_211'] ?? 'Galeri & Kegiatan Madrasah') }}</h2>
-        <p class="text-slate-600 text-xs sm:text-sm mt-1">{{ ($contentBlocks['copy.blade_home']['text_212'] ?? 'Kilas balik suasana belajar, pembiasaan religius, dan kegiatan kesiswaan santri & siswa.') }}</p>
+        <span class="text-xs font-bold text-kemenag-700 uppercase tracking-widest">{{ $gallerySection['eyebrow'] ?? ($contentBlocks['copy.blade_home']['text_210'] ?? 'Ilustrasi Aktivitas') }}</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">{{ $gallerySection['title'] ?? ($contentBlocks['copy.blade_home']['text_211'] ?? 'Galeri & Kegiatan Madrasah') }}</h2>
+        <p class="text-slate-600 text-xs sm:text-sm mt-1">{{ $gallerySection['subtitle'] ?? ($contentBlocks['copy.blade_home']['text_212'] ?? 'Kilas balik suasana belajar, pembiasaan religius, dan kegiatan kesiswaan santri & siswa.') }}</p>
       </div>
 
       <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -1403,7 +1515,7 @@
             </span>
           </button>
         @empty
-          @if (!$hideDemo)
+          @if (!$hideDemo && !$useTables)
                   <div class="group relative rounded-2xl overflow-hidden shadow-sm h-48 sm:h-56 cursor-pointer" role="button" tabindex="0" data-open-dialog="lightboxModal" data-image="/madrasah-theme/images/robotics.webp" data-caption="Untuk negeri yang kita cintai selalu ada doa agar Indonesia tetap damai">
             <img src="{{ ($contentBlocks['copy.blade_home']['src_288'] ?? '/madrasah-theme/images/robotics.webp') }}" alt="{{ ($contentBlocks['copy.blade_home']['alt_290'] ?? 'Untuk negeri yang kita cintai selalu ada doa agar Indonesia tetap damai') }}" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
             <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3">
@@ -1477,7 +1589,7 @@
             </div>
           </div>
           @else
-            <p class="col-span-full text-sm text-slate-500">{{ $newsBlock['empty_message'] ?? 'Belum ada konten yang diterbitkan.' }}</p>
+            <p class="col-span-full text-sm text-slate-500">{{ $gallerySection['options']['empty_message'] ?? ($gallerySection['empty_message'] ?? ($galleryBlock['empty_message'] ?? __('public.common.empty_gallery'))) }}</p>
           @endif
         @endforelse
       </div>
@@ -1486,7 +1598,11 @@
   @endif
 
   <!-- ================= FORMULIR & PENDAFTARAN PPDB ================= -->
-  @if (($ppdbBlock['visible'] ?? true) !== false)
+  @php
+    $ppdbVisible = $useTables ? ($ppdbSection !== null) : (($ppdbBlock['visible'] ?? true) !== false);
+    $spmbBadgeLabel = __('public.home.spmb_' . ($spmbSummary['status'] ?? 'closed'));
+  @endphp
+  @if ($ppdbVisible)
   <section id="ppdb" class="pt-6 lg:pt-8 pb-10 lg:pb-12 bg-gradient-to-br from-kemenag-950 via-kemenag-900 to-kemenag-950 text-white border-b border-kemenag-800">
     <div class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12">
       <div class="grid lg:grid-cols-12 gap-8 items-center">
@@ -1494,12 +1610,12 @@
         <!-- Info PPDB Left -->
         <div class="lg:col-span-6 space-y-4">
                       <div class="inline-flex items-center gap-2 bg-amber-500 text-slate-950 text-xs font-extrabold px-3.5 py-1.5 rounded-full uppercase tracking-wider shadow-sm">
-              <i class="fa-solid fa-graduation-cap"></i> {{ ($contentBlocks['copy.blade_home']['text_225'] ?? 'Penerimaan Peserta Didik Baru') }}
+              <i class="fa-solid fa-graduation-cap"></i> {{ $ppdbSection['eyebrow'] ?? ($contentBlocks['copy.blade_home']['text_225'] ?? 'Penerimaan Peserta Didik Baru') }} · {{ $spmbBadgeLabel }}
             </div>
             <h2 class="text-lg sm:text-xl md:text-2xl lg:text-[22px] xl:text-[25px] font-extrabold font-sans text-white tracking-tight leading-snug">
-              Terima Kasih atas Antusiasme &amp; Kepercayaan Menuju {{ $schoolName }}            </h2>
+              {{ $ppdbSection['title'] ?? ('Terima Kasih atas Antusiasme & Kepercayaan Menuju ' . $schoolName) }}            </h2>
             <p class="text-emerald-100 text-xs sm:text-sm leading-relaxed">
-              {{ ($contentBlocks['copy.blade_home']['text_226'] ?? 'Lihat jadwal dan jalur pendaftaran, pantau hasil seleksi, atau periksa informasi daftar ulang di portal PPDB.') }}
+              {{ $ppdbSection['subtitle'] ?? ($contentBlocks['copy.blade_home']['text_226'] ?? 'Lihat jadwal dan jalur pendaftaran, pantau hasil seleksi, atau periksa informasi daftar ulang di portal PPDB.') }}
             </p>
 
           <!-- Alumni Success Trust Badge -->
@@ -1513,7 +1629,7 @@
                 <span class="text-[11px] text-emerald-200">{{ ($contentBlocks['copy.blade_home']['text_228'] ?? 'Direktori dan tracer study alumni') }}</span>
               </div>
             </div>
-            <a href="{{ ($contentBlocks['copy.blade_home']['href_266'] ?? '/alumni') }}" class="text-accent-yellow hover:text-white text-xs font-bold underline shrink-0">
+            <a href="{{ $safeUrl($contentBlocks['copy.blade_home']['href_266'] ?? '/alumni', '/alumni') }}" class="text-accent-yellow hover:text-white text-xs font-bold underline shrink-0">
               {{ ($contentBlocks['copy.blade_home']['text_229'] ?? 'Lihat Alumni') }}
             </a>
           </div>
@@ -1543,7 +1659,7 @@
                 <div class="flex items-start gap-2.5">
                   <i class="fa-solid fa-circle-info text-amber-600 text-sm mt-0.5 shrink-0"></i>
                   <p class="text-xs text-amber-950 leading-relaxed font-medium">
-                    {{ ($contentBlocks['copy.blade_home']['text_235'] ?? 'Lihat periode, jalur, kuota, dan status pendaftaran pada') }} <a href="{{ ($contentBlocks['copy.blade_home']['href_252'] ?? '/ppdb') }}" class="font-extrabold underline">{{ ($contentBlocks['copy.blade_home']['text_236'] ?? 'portal PPDB') }}</a>.
+                    {{ ($contentBlocks['copy.blade_home']['text_235'] ?? 'Lihat periode, jalur, kuota, dan status pendaftaran pada') }} <a href="{{ $safeUrl($contentBlocks['copy.blade_home']['href_252'] ?? '/ppdb', '/ppdb') }}" class="font-extrabold underline">{{ ($contentBlocks['copy.blade_home']['text_236'] ?? 'portal PPDB') }}</a>.
                   </p>
                 </div>
               </div>
@@ -1551,7 +1667,7 @@
               <!-- Quick Action Links -->
               <div class="space-y-2.5">
                 <!-- Cek Pengumuman Kelulusan -->
-                <a href="{{ ($contentBlocks['copy.blade_home']['href_267'] ?? '/layanan/kelulusan') }}" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 transition group">
+                <a href="{{ $safeUrl($contentBlocks['copy.blade_home']['href_267'] ?? '/layanan/kelulusan', '/layanan/kelulusan') }}" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 transition group">
                   <div class="flex items-center gap-3">
                     <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-bold group-hover:scale-105 transition">
                       <i class="fa-solid fa-award"></i>
@@ -1565,7 +1681,7 @@
                 </a>
 
                 <!-- Portal Login Siswa Terdaftar -->
-                <a href="{{ ($contentBlocks['copy.blade_home']['href_302'] ?? '/login') }}" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 transition group">
+                <a href="{{ $safeUrl($contentBlocks['copy.blade_home']['href_302'] ?? '/login', '/login') }}" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 transition group">
                   <div class="flex items-center gap-3">
                     <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-bold group-hover:scale-105 transition">
                       <i class="fa-solid fa-right-to-bracket"></i>
@@ -1579,7 +1695,7 @@
                 </a>
 
                 <!-- Helpdesk Bantuan PPDB -->
-                <a href="{{ ($contentBlocks['copy.blade_home']['href_279'] ?? '/kontak') }}" class="flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-emerald-700 to-emerald-800 hover:from-emerald-800 hover:to-emerald-900 text-white font-bold transition shadow-md shadow-emerald-800/20">
+                <a href="{{ $safeUrl($contentBlocks['copy.blade_home']['href_279'] ?? '/kontak', '/kontak') }}" class="flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-emerald-700 to-emerald-800 hover:from-emerald-800 hover:to-emerald-900 text-white font-bold transition shadow-md shadow-emerald-800/20">
                   <div class="flex items-center gap-3">
                     <div class="w-8 h-8 rounded-lg bg-white/20 text-white flex items-center justify-center text-sm font-bold">
                       <i class="fa-solid fa-comments text-base"></i>
@@ -1659,7 +1775,7 @@
           <div class="absolute top-3 left-3 right-3 z-10 flex items-center justify-between pointer-events-none">
             <span class="bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-xl shadow-md text-xs font-bold text-slate-800 border border-slate-200 flex items-center gap-1.5 pointer-events-auto">
               <i class="fa-solid fa-map-pin text-kemenag-600"></i> Lokasi {{ $schoolName }}            </span>
-            <a href="{{ ($contentBlocks['copy.blade_home']['href_279'] ?? '/kontak') }}" class="bg-kemenag-700 hover:bg-kemenag-800 text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow-md transition flex items-center gap-1.5 pointer-events-auto">
+            <a href="{{ $safeUrl($contentBlocks['copy.blade_home']['href_279'] ?? '/kontak', '/kontak') }}" class="bg-kemenag-700 hover:bg-kemenag-800 text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow-md transition flex items-center gap-1.5 pointer-events-auto">
               <span>{{ ($contentBlocks['copy.blade_home']['text_250'] ?? 'Informasi Kontak') }}</span>
               <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
             </a>

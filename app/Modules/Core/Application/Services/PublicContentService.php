@@ -42,6 +42,63 @@ class PublicContentService
         return array_values(array_filter($all, static fn (array $s): bool => $s['page'] === $page));
     }
 
+    /**
+     * Kembalikan section aktif (visible = true dan dalam rentang visible_from/visible_until)
+     * terindeks per [page][key] untuk renderer Blade (ADR A4.4, A4.5).
+     *
+     * @return array<string, array<string, array<string, mixed>>>
+     */
+    public function visibleSectionsByPage(School $school, bool $draft = false, ?CarbonImmutable $at = null): array
+    {
+        $now = $at ?? CarbonImmutable::now();
+        $all = $draft ? $this->workingSnapshot($school) : $this->publishedSnapshot($school);
+        $grouped = [];
+
+        foreach ($all as $section) {
+            if (! ($section['visible'] ?? true)) {
+                continue;
+            }
+            if (($section['type'] ?? '') === PublicSectionType::NOTICE->value && ! $this->isWithinSchedule($section['visible_from'] ?? null, $section['visible_until'] ?? null, $now)) {
+                continue;
+            }
+
+            $isCards = ($section['type'] ?? '') === PublicSectionType::CARDS->value;
+            $items = [];
+            foreach ($section['items'] ?? [] as $item) {
+                if (! is_array($item) || ! ($item['visible'] ?? true)) {
+                    continue;
+                }
+                if ($isCards && ! $this->isWithinSchedule($item['visible_from'] ?? null, $item['visible_until'] ?? null, $now)) {
+                    continue;
+                }
+                $items[] = $item;
+            }
+
+            usort($items, static fn (array $a, array $b): int => ((int) ($a['sort_order'] ?? 0)) <=> ((int) ($b['sort_order'] ?? 0)));
+            $section['items'] = $items;
+
+            $page = (string) ($section['page'] ?? '');
+            $key = (string) ($section['key'] ?? '');
+            if ($page !== '' && $key !== '') {
+                $grouped[$page][$key] = $section;
+            }
+        }
+
+        return $grouped;
+    }
+
+    private function isWithinSchedule(?string $from, ?string $until, CarbonImmutable $now): bool
+    {
+        if (is_string($from) && $from !== '' && $now->lt(CarbonImmutable::parse($from))) {
+            return false;
+        }
+        if (is_string($until) && $until !== '' && $now->gt(CarbonImmutable::parse($until))) {
+            return false;
+        }
+
+        return true;
+    }
+
     /** @return list<array<string, mixed>>|null null bila belum ada revisi terbit */
     public function publishedSnapshotOrNull(School $school): ?array
     {
