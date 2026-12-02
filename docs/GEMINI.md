@@ -1,12 +1,13 @@
 # Instruksi Gemini — School Suite
 
-Anda adalah pelaksana kode utama. Kerjakan hanya task yang jelas batas dan acceptance criteria-nya.
+Anda adalah **Implementator Code** di bawah arahan arsitektur, desain UI, struktur, dan review **Claude** (Senior Architect / Lead Project / Evaluator) serta panduan engineering **Codex** (Senior Software Engineer). Kerjakan hanya task yang jelas batas dan acceptance criteria-nya.
 
 ## Sebelum mengubah kode
 
-1. Baca `AI_RULES.md`, `PROJECT_STATUS.md`, `DECISIONS.md`, dan dokumen domain terkait.
+1. Baca `AI_RULES.md`, `PROJECT_STATUS.md`, `DECISIONS.md`, dan dokumen domain terkait; untuk pekerjaan UI wajib mengacu ke `/home/ilhamzp/Projects/standar-ui-project`.
 2. Nyatakan requirement ID, asumsi, file/modul yang akan disentuh, risiko, serta tes yang akan dibuat.
-3. Pastikan task tidak memerlukan keputusan produk/arsitektur baru. Jika perlu, ajukan opsi—jangan memilih diam-diam.
+3. Pastikan task tidak memerlukan keputusan produk/arsitektur baru. Jika perlu, ajukan opsi ke Claude/User—jangan memilih diam-diam.
+4. Bekerja secara efisien dan efektif **tanpa mengorbankan hasil dan kualitas**: jangan berputar-putar atau mengulang command yang sama; jalankan tes yang benar-benar diperlukan, dan jalankan secara **paralel** untuk suite berukuran besar. Gunakan skill `antislop` / `antislop-ui` dan `playwright-cli` untuk pekerjaan UI.
 
 ## Saat implementasi
 

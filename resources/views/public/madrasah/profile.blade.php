@@ -190,15 +190,15 @@
           <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-lg mb-3">
             <i class="fa-solid fa-microscope"></i>
           </div>
-          <h4 class="text-sm font-extrabold text-slate-900 mb-1">{{ ($contentBlocks['copy.blade_profile']['text_022'] ?? 'Madrasah Riset') }}</h4>
-          <p class="text-xs text-slate-600 leading-relaxed">{{ ($contentBlocks['copy.blade_profile']['text_023'] ?? 'Fokus pembimbingan karya tulis ilmiah remaja (KIR/MYRES) dan inovasi sains lingkungan rawa.') }}</p>
+          <h4 class="text-sm font-extrabold text-slate-900 mb-1">{{ ($contentBlocks['copy.blade_profile']['text_022'] ?? 'Program Riset') }}</h4>
+          <p class="text-xs text-slate-600 leading-relaxed">{{ ($contentBlocks['copy.blade_profile']['text_023'] ?? 'Fokus pembimbingan karya tulis ilmiah remaja dan inovasi sains terapan.') }}</p>
         </div>
 
         <div class="p-6 rounded-3xl bg-white border border-slate-200 shadow-xs hover:border-amber-500 transition">
           <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-lg mb-3">
             <i class="fa-solid fa-book-quran"></i>
           </div>
-          <h4 class="text-sm font-extrabold text-slate-900 mb-1">{{ ($contentBlocks['copy.blade_profile']['text_024'] ?? 'Tahfidz & Turats') }}</h4>
+          <h4 class="text-sm font-extrabold text-slate-900 mb-1">{{ ($contentBlocks['copy.blade_profile']['text_024'] ?? 'Program Keagamaan & Literasi') }}</h4>
           <p class="text-xs text-slate-600 leading-relaxed">{{ ($contentBlocks['copy.blade_profile']['text_025'] ?? 'Pembiasaan sholat berjamaah, tahfidz Al-Qur\'an teruji publik, dan pengkajian kitab kuning.') }}</p>
         </div>
 
@@ -206,7 +206,7 @@
           <div class="w-10 h-10 rounded-xl bg-teal-100 text-teal-800 flex items-center justify-center text-lg mb-3">
             <i class="fa-solid fa-leaf"></i>
           </div>
-          <h4 class="text-sm font-extrabold text-slate-900 mb-1">{{ ($contentBlocks['copy.blade_profile']['text_026'] ?? 'Adiwiyata Mandiri') }}</h4>
+          <h4 class="text-sm font-extrabold text-slate-900 mb-1">{{ ($contentBlocks['copy.blade_profile']['text_026'] ?? 'Sekolah Adiwiyata') }}</h4>
           <p class="text-xs text-slate-600 leading-relaxed">{{ ($contentBlocks['copy.blade_profile']['text_027'] ?? 'Ekosistem belajar asri, ramah anak, hijau, bebas asap rokok, serta pembiasaan pilah sampah.') }}</p>
         </div>
 

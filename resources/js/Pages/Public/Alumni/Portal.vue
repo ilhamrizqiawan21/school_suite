@@ -198,14 +198,14 @@ const publicText = usePublicContentText();
                             <input id="al-pos" v-model="form.position_or_program" type="text" :placeholder="publicText('copy.vue_alumni_portal', 'placeholder_037', 'Contoh: Staff IT / S1 Teknik Informatika')" />
                         </FormField>
                         <FormField id="al-location" :label="publicText('copy.vue_alumni_portal', 'label_10015', 'Kota / Lokasi Tempat Bekerja atau Kuliah')" :error="form.errors.activity_location">
-                            <input id="al-location" v-model="form.activity_location" type="text" maxlength="150" :placeholder="publicText('copy.vue_alumni_portal', 'placeholder_038', 'Contoh: Banjarmasin / Jakarta Selatan')" />
+                            <input id="al-location" v-model="form.activity_location" type="text" maxlength="150" :placeholder="publicText('copy.vue_alumni_portal', 'placeholder_038', 'Contoh: Kota Domisili / Jakarta Selatan')" />
                         </FormField>
                     </div>
 
                     <h3 class="alumni-legend"><i class="fa-solid fa-share-nodes text-cyan-600" aria-hidden="true"></i> {{ publicText("copy.vue_alumni_portal", "text_021", "3. Kontak Tambahan & Media Sosial") }}</h3>
                     <div class="alumni-fields">
                         <FormField class="alumni-field-wide" id="al-residence" :label="publicText('copy.vue_alumni_portal', 'label_10016', 'Kota Domisili / Tempat Tinggal Sekarang')" :error="form.errors.residence_city">
-                            <input id="al-residence" v-model="form.residence_city" type="text" maxlength="150" :placeholder="publicText('copy.vue_alumni_portal', 'placeholder_039', 'Contoh: Banjarmasin, Kalimantan Selatan')" />
+                            <input id="al-residence" v-model="form.residence_city" type="text" maxlength="150" :placeholder="publicText('copy.vue_alumni_portal', 'placeholder_039', 'Contoh: Kota, Provinsi')" />
                         </FormField>
                         <FormField id="al-linkedin" :label="publicText('copy.vue_alumni_portal', 'label_10017', 'Profil LinkedIn')" :error="form.errors.linkedin_url">
                             <input id="al-linkedin" v-model="form.linkedin_url" type="url" maxlength="255" :placeholder="publicText('copy.vue_alumni_portal', 'placeholder_040', 'https://linkedin.com/in/username')" />

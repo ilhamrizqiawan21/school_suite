@@ -125,6 +125,8 @@ class SchoolScopeService
             'favicon_url' => $school->publicBrandingUrl('favicon'),
             'timezone' => $school->timezone ?: config('app.timezone'),
             'service_hours' => data_get($school->settings, 'service_hours'),
+            'parent_agency' => data_get($school->settings, 'parent_agency'),
+            'prayer_location' => data_get($school->settings, 'prayer_location') ?? data_get($school->settings, 'prayer_city'),
             'content_blocks' => $this->publicContentForRequest($school),
             'theme' => $school->publicTheme(),
         ];

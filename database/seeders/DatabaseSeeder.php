@@ -14,6 +14,14 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        if (app()->isProduction() || filter_var(env('SEED_DEMO', true), FILTER_VALIDATE_BOOLEAN) === false) {
+            $this->call([
+                InitialSchoolSeeder::class,
+            ]);
+
+            return;
+        }
+
         $this->call([
             PilotSchoolSeeder::class,
             DemoLandingPageSeeder::class,

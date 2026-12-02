@@ -110,6 +110,8 @@ class PublicPortalService
             'map_url' => data_get($school->settings, 'map_url'),
             'whatsapp_url' => data_get($school->settings, 'whatsapp_url'),
             'social_links' => data_get($school->settings, 'social_links', []),
+            'parent_agency' => data_get($school->settings, 'parent_agency'),
+            'prayer_location' => data_get($school->settings, 'prayer_location') ?? data_get($school->settings, 'prayer_city'),
             'theme' => $school->publicTheme(),
         ];
 
@@ -121,7 +123,7 @@ class PublicPortalService
             'profile' => $profile,
             'contentBlocks' => $contentBlocks,
             'isDraftPreview' => $isDraftPreview,
-            'hideDemoFallbacks' => (bool) ($contentBlocks['shell.options']['hide_demo_fallbacks'] ?? false),
+            'hideDemoFallbacks' => (bool) ($contentBlocks['shell.options']['hide_demo_fallbacks'] ?? true),
             'visits' => $visits,
             'prayer' => $this->prayerTimesForSchool($school),
             'downloads' => $this->publishedDownloads($schoolId),
@@ -261,11 +263,18 @@ class PublicPortalService
             }
         }
 
+        $configuredLocation = trim((string) (
+            data_get($school->settings, 'prayer_location')
+            ?: data_get($school->settings, 'prayer_city')
+            ?: ''
+        ));
+
         return [
             'timezone' => $timezone,
             'date' => $localNow->toDateString(),
+            'has_location' => $configuredLocation !== '',
             'location' => (string) (
-                data_get($school->settings, 'prayer_city')
+                $configuredLocation
                 ?: data_get($school->settings, 'city')
                 ?: data_get($school->settings, 'letterhead.city')
                 ?: $school->address

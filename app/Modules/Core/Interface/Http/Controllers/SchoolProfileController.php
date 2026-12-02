@@ -70,7 +70,7 @@ class SchoolProfileController extends Controller
             return $this->portalService->applyPreviewResponseHeaders(
                 response()->view('public.madrasah.home', [
                     ...$shell,
-                    'profile' => $data['school'] ?? $shell['profile'],
+                    'profile' => [...($data['school'] ?? []), ...($shell['profile'] ?? [])],
                     'news' => $data['news'] ?? [],
                     'gallery' => $data['gallery'] ?? [],
                     'achievements' => $this->portalService->publishedAchievements((int) $school->id, 4),

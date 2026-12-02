@@ -6,15 +6,9 @@
   $selectedLevel = trim((string) request()->query('tingkat', ''));
   $selectedYear = trim((string) request()->query('tahun', ''));
 
-  $dummyAchievements = [
-      ['rank' => 'Medali Emas', 'year' => '2026', 'title' => 'Olimpiade Bahasa Arab (OBA) Tingkat Nasional', 'level' => 'Nasional', 'winner' => 'Tim Bahasa Arab Madrasah', 'image' => '/madrasah-theme/images/award.webp'],
-      ['rank' => 'Juara 1', 'year' => '2026', 'title' => 'Kompetisi Sains Madrasah (KSM) Kimia Terintegrasi', 'level' => 'Provinsi', 'winner' => 'Tim Riset Sains', 'image' => '/madrasah-theme/images/lab.webp'],
-      ['rank' => 'Finalis Nasional', 'year' => '2026', 'title' => 'MYRES Ilmu Keagamaan & Sains Terapan', 'level' => 'Nasional Kemenag RI', 'winner' => 'Tim Peneliti Muda', 'image' => '/madrasah-theme/images/robotics.webp'],
-      ['rank' => 'Juara 1', 'year' => '2026', 'title' => 'Musabaqah Hifdzil Qur\'an 5 Juz & Tilawah', 'level' => 'Kabupaten / Kota', 'winner' => 'Tim Tahfidz Madrasah', 'image' => '/madrasah-theme/images/ceremony.webp'],
-      ['rank' => 'Juara 2', 'year' => '2026', 'title' => 'Turnamen Futsal Pelajar Antar Madrasah', 'level' => 'Provinsi', 'winner' => 'Tim Olahraga Madrasah', 'image' => '/madrasah-theme/images/sports.webp'],
-  ];
+  $dummyAchievements = [];
 
-  $hideDemo = (bool) ($hideDemoFallbacks ?? false);
+  $hideDemo = (bool) ($hideDemoFallbacks ?? true);
   $list = count($items ?? []) > 0
       ? collect($items)->map(function ($item): array {
           $excerpt = trim((string) ($item['excerpt'] ?? ''));

@@ -48,7 +48,7 @@
       ],
   ];
 
-  $hideDemo = (bool) ($hideDemoFallbacks ?? false);
+  $hideDemo = (bool) ($hideDemoFallbacks ?? true);
   $articles = count($news ?? []) > 0
       ? collect($news)->map(fn ($item) => [
           'title' => $item['title'],

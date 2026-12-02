@@ -15,7 +15,7 @@
       ['title' => 'Pekan Olahraga & Kebugaran Santri', 'caption' => 'Kompetisi olahraga antarkelas membangun sportivitas.', 'category' => 'Olahraga', 'url' => '/madrasah-theme/images/sports.webp'],
   ];
 
-  $hideDemo = (bool) ($hideDemoFallbacks ?? false);
+  $hideDemo = (bool) ($hideDemoFallbacks ?? true);
   $items = count($albums ?? []) > 0
       ? collect($albums)->map(fn ($album) => [
           'title' => $album['title'],

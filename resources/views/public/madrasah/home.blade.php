@@ -2,7 +2,7 @@
 
 @php
   $schoolName = ($profile['name'] ?? null) ?: 'Sekolah';
-  $hideDemo = (bool) ($hideDemoFallbacks ?? false);
+  $hideDemo = (bool) ($hideDemoFallbacks ?? true);
   $heroBlock = $contentBlocks['home.hero'] ?? [];
   $welcomeBlock = $contentBlocks['home.welcome'] ?? [];
   $ziBlock = $contentBlocks['home.zi'] ?? [];
@@ -15,10 +15,10 @@
   $galleryBlock = $contentBlocks['home.gallery'] ?? [];
   $ppdbBlock = $contentBlocks['home.ppdb'] ?? [];
   $contactBlock = $contentBlocks['home.contact'] ?? [];
-  $badgePrimary = $heroBlock['badge_primary'] ?? 'Madrasah Aliyah Negeri Riset & Adiwiyata Mandiri';
-  $badgeSecondary = $heroBlock['badge_secondary'] ?? 'Zona Integritas (WBK)';
+  $badgePrimary = $heroBlock['badge_primary'] ?? 'Sekolah Riset & Adiwiyata';
+  $badgeSecondary = $heroBlock['badge_secondary'] ?? 'Zona Integritas';
   $headlinePrefix = $heroBlock['headline_prefix'] ?? 'Mencetak Generasi';
-  $headlineHighlight = $heroBlock['headline_highlight'] ?? 'Qur’ani, Unggul Riset';
+  $headlineHighlight = $heroBlock['headline_highlight'] ?? 'Cerdas, Berkarakter';
   $headlineSuffix = $heroBlock['headline_suffix'] ?? ', dan Berintegritas';
   $heroPitch = $heroBlock['description'] ?? sprintf(
       'Selamat datang di Portal Resmi %s. Lembaga pendidikan Islam modern terakreditasi "%s" yang menghadirkan integrasi kedalaman ilmu syar\'i, sains teknologi abad 21, serta layanan digital terpadu.',
@@ -1063,7 +1063,7 @@
             <div class="w-10 h-10 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center text-lg mb-3">
               <i class="fa-solid fa-book-quran"></i>
             </div>
-            <span class="text-[10px] font-bold uppercase text-teal-700 tracking-wider">{{ ($contentBlocks['copy.blade_home']['text_152'] ?? 'Studi Islam & Turats') }}</span>
+            <span class="text-[10px] font-bold uppercase text-teal-700 tracking-wider">{{ ($contentBlocks['copy.blade_home']['text_152'] ?? 'Studi Keagamaan & Literasi') }}</span>
             <h3 class="text-base font-bold text-slate-900 mt-0.5 mb-2">{{ ($contentBlocks['copy.blade_home']['text_153'] ?? 'Keagamaan (MAK)') }}</h3>
             <p class="text-xs text-slate-600 leading-relaxed">
               {{ ($contentBlocks['copy.blade_home']['text_154'] ?? 'Kajian mendalam kitab kuning, tafsir, hadits, ushul fiqih, bahasa Arab aktif, serta program talaqqi sanad Tahfidzul Qur\'an.') }}
@@ -1084,7 +1084,7 @@
             <span class="text-[10px] font-bold uppercase text-emerald-800 tracking-wider">{{ ($contentBlocks['copy.blade_home']['text_157'] ?? 'Inovasi Terdepan') }}</span>
             <h3 class="text-base font-bold text-slate-900 mt-0.5 mb-2">{{ ($contentBlocks['copy.blade_home']['text_158'] ?? 'Madrasah Sains & Teknologi') }}</h3>
             <p class="text-xs text-slate-600 leading-relaxed">
-              {{ ($contentBlocks['copy.blade_home']['text_159'] ?? 'Pusat pengembangan robotika cerdas, Internet of Things (IoT), kecerdasan buatan terapan, dan riset ilmiah remaja (MYRES Kemenag RI).') }}
+              {{ ($contentBlocks['copy.blade_home']['text_159'] ?? 'Pusat pengembangan robotika cerdas, Internet of Things (IoT), kecerdasan buatan terapan, dan riset ilmiah remaja.') }}
             </p>
           </div>
           <div class="pt-4 border-t border-slate-100 mt-4 text-[11px] text-slate-700 space-y-1">
@@ -1124,7 +1124,7 @@
             <span>{{ ($contentBlocks['copy.blade_home']['text_027'] ?? 'Perpustakaan Digital') }}</span>
             <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400"></i>
           </h3>
-          <p class="text-xs text-slate-600 leading-relaxed">{{ ($contentBlocks['copy.blade_home']['text_166'] ?? 'Akses ke ribuan e-book, jurnal sains, literatur turats Islam, serta ruang baca ber-AC yang nyaman.') }}</p>
+          <p class="text-xs text-slate-600 leading-relaxed">{{ ($contentBlocks['copy.blade_home']['text_166'] ?? 'Akses ke ribuan e-book, jurnal sains, literatur keagamaan, serta ruang baca yang nyaman.') }}</p>
         </a>
 
         <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 hover:border-kemenag-600 transition">
@@ -1190,7 +1190,7 @@
                     <article class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200 hover:border-kemenag-500 hover:shadow-md transition flex flex-col justify-between">
               <div>
                 <div class="h-44 overflow-hidden relative">
-                  <img src="{{ ($contentBlocks['copy.blade_home']['src_283'] ?? '/madrasah-theme/images/award.webp') }}" alt="{{ ($contentBlocks['copy.blade_home']['alt_284'] ?? 'Olimpiade Bahasa Arab (OBA) ke-9 Tingkat Nasional') }}" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                  <img src="{{ ($contentBlocks['copy.blade_home']['src_283'] ?? '/madrasah-theme/images/award.webp') }}" alt="{{ ($contentBlocks['copy.blade_home']['alt_284'] ?? 'Kompetisi Akademik & Bahasa Tingkat Nasional') }}" class="w-full h-full object-cover hover:scale-105 transition duration-500">
                   <span class="absolute top-3 left-3 bg-kemenag-700 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase">{{ ($contentBlocks['copy.blade_home']['text_175'] ?? 'Keagamaan & Tahfidz') }}</span>
                 </div>
                 <div class="p-5">
@@ -1199,13 +1199,13 @@
                     <span><i class="fa-solid fa-user-pen text-slate-400"></i> {{ ($contentBlocks['copy.blade_home']['text_177'] ?? 'Humas Madrasah') }}</span>
                   </div>
                   <h3 class="font-bold text-slate-900 text-base hover:text-kemenag-700 transition leading-snug">
-                    {{ ($contentBlocks['copy.blade_home']['text_178'] ?? 'Olimpiade Bahasa Arab (OBA) ke-9 Tingkat Nasional') }}                  </h3>
+                    {{ ($contentBlocks['copy.blade_home']['text_178'] ?? 'Kompetisi Akademik & Bahasa Tingkat Nasional') }}                  </h3>
                   <p class="text-xs text-slate-600 mt-2 line-clamp-2">
-                    {{ ($contentBlocks['copy.blade_home']['text_179'] ?? 'Salah satu siswi terbaik kita, Tim Bahasa Arab, berhasil meraih Medali Emas pada ajang bergengsi Olimpiade Bahasa Arab (OBA) ke-9 Tingkat Nasional yang diselenggarakan oleh Forum Musyawarah Guru Mata Pelajaran (F-MGMP) Bahasa Arab se-Indonesia.') }}                  </p>
+                    {{ ($contentBlocks['copy.blade_home']['text_179'] ?? 'Peserta didik terbaik sekolah meraih prestasi membanggakan pada ajang kompetisi akademik tingkat nasional.') }}                  </p>
                 </div>
               </div>
               <div class="px-5 pb-5 pt-0">
-                <button type="button" data-open-dialog="beritaModal" data-article="{&quot;category&quot;: &quot;Keagamaan &amp; Tahfidz&quot;, &quot;title&quot;: &quot;Olimpiade Bahasa Arab (OBA) ke-9 Tingkat Nasional&quot;, &quot;date&quot;: &quot;2026-11-13&quot;, &quot;author&quot;: &quot;Humas Madrasah&quot;, &quot;image&quot;: &quot;/madrasah-theme/images/award.webp&quot;, &quot;text&quot;: &quot;Alhamdulillah, rasa syukur dan bangga yang tak terhingga menyelimuti keluarga besar Madrasah. Salah satu siswi terbaik kita, Tim Bahasa Arab, berhasil meraih Medali Emas pada ajang bergengsi Olimpiade Bahasa Arab (OBA) ke-9 Tingkat Nasional yang diselenggarakan oleh Forum Musyawarah Guru Mata Pelajaran (F-MGMP) Bahasa Arab se-Indonesia.\r\n\r\nPencapaian gemilang di tingkat nasional ini merupakan buah dari kerja keras, ketekunan, dan proses seleksi berjenjang yang panjang:\r\n\r\n* Seleksi Tingkat Madrasah (13 April): Perjalanan dimulai dari seleksi internal secara luring (offline) di Madrasah. Dari seleksi ketat ini, terpilih 6 peserta didik terbaik untuk mewakili madrasah.\r\n* Seleksi Tingkat Kabupaten (16 Mei): Keenam delegasi bertanding secara daring (online) dengan fasilitas penuh dari madrasah menggunakan laboratorium komputer. Madrasah sukses mendominasi dengan menyapu bersih Juara 1 hingga 4, di mana Juara 1, 2, dan 3 berhak melaju ke tingkat provinsi.\r\n* Seleksi Tingkat Provinsi tingkat provinsi (29 Agustus): Bertempat di SMAN 1 setempat, para wakil kita bersaing secara luring melawan peserta terbaik se-tingkat provinsi. Dari ajang ini, terpilih 2 orang perwakilan (1 siswa dan 1 siswi) yang sukses lolos mewakili Provinsi tingkat provinsi ke kancah nasional.\r\n* Babak Grand Final Tingkat Nasional (10–12 November): Setelah melalui masa bimbingan yang intensif, kedua delegasi bertanding di Asrama Haji Pondok Gede, Jakarta. Pada pengumuman puncak, ananda Tim Bahasa Arab sukses mengharumkan nama madrasah dan Provinsi tingkat provinsi dengan mempersembahkan Medali Emas.\r\n\r\nSemoga prestasi luar biasa ini menjadi motivasi bagi seluruh siswa-siswi Madrasah untuk terus mencintai Bahasa Arab, berani bermimpi besar, dan mencetak prestasi gemilang di masa depan. Barakallahu fiik!&quot;}" class="text-xs font-bold text-kemenag-700 hover:text-kemenag-800 flex items-center gap-1">
+                <button type="button" data-open-dialog="beritaModal" data-article="{&quot;category&quot;: &quot;Keagamaan &amp; Tahfidz&quot;, &quot;title&quot;: &quot;Kompetisi Akademik & Bahasa Tingkat Nasional&quot;, &quot;date&quot;: &quot;2026-11-13&quot;, &quot;author&quot;: &quot;Humas Madrasah&quot;, &quot;image&quot;: &quot;/madrasah-theme/images/award.webp&quot;, &quot;text&quot;: &quot;Alhamdulillah, rasa syukur dan bangga yang tak terhingga menyelimuti keluarga besar Madrasah. Peserta didik terbaik sekolah meraih prestasi membanggakan pada ajang kompetisi akademik tingkat nasional.\r\n\r\nPencapaian gemilang di tingkat nasional ini merupakan buah dari kerja keras, ketekunan, dan proses seleksi berjenjang yang panjang:\r\n\r\n* Seleksi Tingkat Madrasah (13 April): Perjalanan dimulai dari seleksi internal secara luring (offline) di Madrasah. Dari seleksi ketat ini, terpilih 6 peserta didik terbaik untuk mewakili madrasah.\r\n* Seleksi Tingkat Kabupaten (16 Mei): Keenam delegasi bertanding secara daring (online) dengan fasilitas penuh dari madrasah menggunakan laboratorium komputer. Madrasah sukses mendominasi dengan menyapu bersih Juara 1 hingga 4, di mana Juara 1, 2, dan 3 berhak melaju ke tingkat provinsi.\r\n* Seleksi Tingkat Provinsi tingkat provinsi (29 Agustus): Bertempat di SMAN 1 setempat, para wakil kita bersaing secara luring melawan peserta terbaik se-tingkat provinsi. Dari ajang ini, terpilih 2 orang perwakilan (1 siswa dan 1 siswi) yang sukses lolos mewakili Provinsi tingkat provinsi ke kancah nasional.\r\n* Babak Grand Final Tingkat Nasional (10–12 November): Setelah melalui masa bimbingan yang intensif, kedua delegasi bertanding di Asrama Haji Pondok Gede, Jakarta. Pada pengumuman puncak, ananda Tim Bahasa Arab sukses mengharumkan nama madrasah dan Provinsi tingkat provinsi dengan mempersembahkan Medali Emas.\r\n\r\nSemoga prestasi luar biasa ini menjadi motivasi bagi seluruh siswa-siswi Madrasah untuk terus mencintai Bahasa Arab, berani bermimpi besar, dan mencetak prestasi gemilang di masa depan. Barakallahu fiik!&quot;}" class="text-xs font-bold text-kemenag-700 hover:text-kemenag-800 flex items-center gap-1">
                   {{ ($contentBlocks['copy.blade_home']['text_174'] ?? 'Baca Selengkapnya') }} <i class="fa-solid fa-angle-right text-[10px]"></i>
                 </button>
               </div>
@@ -1259,7 +1259,7 @@
                     <article class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200 hover:border-kemenag-500 hover:shadow-md transition flex flex-col justify-between">
               <div>
                 <div class="h-44 overflow-hidden relative">
-                  <img src="{{ ($contentBlocks['copy.blade_home']['src_288'] ?? '/madrasah-theme/images/robotics.webp') }}" alt="{{ ($contentBlocks['copy.blade_home']['alt_289'] ?? 'Tim Riset Madrasah Lolos Finalis Proposal MYRES Kemenag RI') }}" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                  <img src="{{ ($contentBlocks['copy.blade_home']['src_288'] ?? '/madrasah-theme/images/robotics.webp') }}" alt="{{ ($contentBlocks['copy.blade_home']['alt_289'] ?? 'Tim Riset Sekolah Lolos Finalis Proposal Riset Ilmiah Remaja') }}" class="w-full h-full object-cover hover:scale-105 transition duration-500">
                   <span class="absolute top-3 left-3 bg-blue-600 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase">{{ ($contentBlocks['copy.blade_home']['text_187'] ?? 'Prestasi Sains') }}</span>
                 </div>
                 <div class="p-5">
@@ -1268,13 +1268,13 @@
                     <span><i class="fa-solid fa-user-pen text-slate-400"></i> {{ ($contentBlocks['copy.blade_home']['text_177'] ?? 'Humas Madrasah') }}</span>
                   </div>
                   <h3 class="font-bold text-slate-900 text-base hover:text-kemenag-700 transition leading-snug">
-                    {{ ($contentBlocks['copy.blade_home']['text_188'] ?? 'Tim Riset Madrasah Lolos Finalis Proposal MYRES Kemenag RI') }}                  </h3>
+                    {{ ($contentBlocks['copy.blade_home']['text_188'] ?? 'Tim Riset Sekolah Lolos Finalis Proposal Riset Ilmiah Remaja') }}                  </h3>
                   <p class="text-xs text-slate-600 mt-2 line-clamp-2">
                     {{ ($contentBlocks['copy.blade_home']['text_189'] ?? 'Karya ilmiah pemanfaatan eceng gondok rawa setempat sukses mengantarkan siswa melaju ke babak penjurian nasional.') }}                  </p>
                 </div>
               </div>
               <div class="px-5 pb-5 pt-0">
-                <button type="button" data-open-dialog="beritaModal" data-article="{&quot;category&quot;: &quot;Prestasi Sains&quot;, &quot;title&quot;: &quot;Tim Riset Madrasah Lolos Finalis Proposal MYRES Kemenag RI&quot;, &quot;date&quot;: &quot;2026-09-14&quot;, &quot;author&quot;: &quot;Humas Madrasah&quot;, &quot;image&quot;: &quot;/madrasah-theme/images/robotics.webp&quot;, &quot;text&quot;: &quot;Tim riset siswa madrasah berhasil menembus babak finalis Madrasah Young Researchers Super Camp (MYRES) yang diselenggarakan oleh Direktorat KSKK Madrasah Kemenag RI. Penelitian ini mengangkat inovasi bio-komposit ramah lingkungan dari vegetasi rawa lokal setempat.&quot;}" class="text-xs font-bold text-kemenag-700 hover:text-kemenag-800 flex items-center gap-1">
+                <button type="button" data-open-dialog="beritaModal" data-article="{&quot;category&quot;: &quot;Prestasi Sains&quot;, &quot;title&quot;: &quot;Tim Riset Sekolah Lolos Finalis Proposal Riset Ilmiah Remaja&quot;, &quot;date&quot;: &quot;2026-09-14&quot;, &quot;author&quot;: &quot;Humas Madrasah&quot;, &quot;image&quot;: &quot;/madrasah-theme/images/robotics.webp&quot;, &quot;text&quot;: &quot;Tim riset siswa madrasah berhasil menembus babak finalis kompetisi riset ilmiah remaja tingkat nasional. Penelitian ini mengangkat inovasi bio-komposit ramah lingkungan dari vegetasi rawa lokal setempat.&quot;}" class="text-xs font-bold text-kemenag-700 hover:text-kemenag-800 flex items-center gap-1">
                   {{ ($contentBlocks['copy.blade_home']['text_174'] ?? 'Baca Selengkapnya') }} <i class="fa-solid fa-angle-right text-[10px]"></i>
                 </button>
               </div>
@@ -1295,7 +1295,7 @@
       <div class="text-center max-w-2xl mx-auto mb-5">
         <span class="text-xs font-bold text-kemenag-700 uppercase tracking-widest">{{ ($contentBlocks['copy.blade_home']['text_190'] ?? 'Tradisi Juara Siswa Banua') }}</span>
         <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">{{ ($contentBlocks['copy.blade_home']['text_191'] ?? 'Prestasi Gemilang Siswa') }} <span class="text-kemenag-700">{{ ($contentBlocks['copy.blade_home']['text_192'] ?? 'Madrasah') }}</span></h2>
-        <p class="text-slate-600 text-xs sm:text-sm mt-1">{{ ($contentBlocks['copy.blade_home']['text_193'] ?? 'Capaian membanggakan siswa dalam bidang sains riset, seni kaligrafi, tilawah Al-Qur\'an, olahraga, dan keagamaan.') }}</p>
+        <p class="text-slate-600 text-xs sm:text-sm mt-1">{{ ($contentBlocks['copy.blade_home']['text_193'] ?? 'Capaian membanggakan siswa dalam bidang sains riset, seni, literasi, olahraga, dan keagamaan.') }}</p>
       </div>
 
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
@@ -1323,9 +1323,9 @@
                 <span class="text-[11px] font-bold text-slate-400">2026</span>
               </div>
                             <div class="h-32 rounded-xl overflow-hidden mb-3 border border-slate-200/60 bg-white">
-                <img src="{{ ($contentBlocks['copy.blade_home']['src_283'] ?? '/madrasah-theme/images/award.webp') }}" alt="{{ ($contentBlocks['copy.blade_home']['alt_284'] ?? 'Olimpiade Bahasa Arab (OBA) ke-9 Tingkat Nasional') }}" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                <img src="{{ ($contentBlocks['copy.blade_home']['src_283'] ?? '/madrasah-theme/images/award.webp') }}" alt="{{ ($contentBlocks['copy.blade_home']['alt_284'] ?? 'Kompetisi Akademik & Bahasa Tingkat Nasional') }}" class="w-full h-full object-cover hover:scale-105 transition duration-500">
               </div>
-                            <h3 class="font-bold text-slate-900 text-base">{{ ($contentBlocks['copy.blade_home']['text_178'] ?? 'Olimpiade Bahasa Arab (OBA) ke-9 Tingkat Nasional') }}</h3>
+                            <h3 class="font-bold text-slate-900 text-base">{{ ($contentBlocks['copy.blade_home']['text_178'] ?? 'Kompetisi Akademik & Bahasa Tingkat Nasional') }}</h3>
               <p class="text-xs text-kemenag-700 font-semibold mt-1">{{ ($contentBlocks['copy.blade_home']['text_195'] ?? 'Nasional') }}</p>
             </div>
             <div class="mt-3 pt-3 border-t border-slate-200/80 text-[11px] text-slate-600">
@@ -1339,7 +1339,7 @@
                   <i class="fa-solid fa-medal text-amber-500"></i> {{ ($contentBlocks['copy.blade_home']['text_198'] ?? 'Juara 1') }}                </span>
                 <span class="text-[11px] font-bold text-slate-400">2026</span>
               </div>
-                            <h3 class="font-bold text-slate-900 text-base">{{ ($contentBlocks['copy.blade_home']['text_199'] ?? 'Kaligrafi Dekorasi Islam') }}</h3>
+                            <h3 class="font-bold text-slate-900 text-base">{{ ($contentBlocks['copy.blade_home']['text_199'] ?? 'Seni & Kreativitas Siswa') }}</h3>
               <p class="text-xs text-kemenag-700 font-semibold mt-1">{{ ($contentBlocks['copy.blade_home']['text_200'] ?? 'Porseni Madrasah se-Kalsel') }}</p>
             </div>
             <div class="mt-3 pt-3 border-t border-slate-200/80 text-[11px] text-slate-600">
@@ -1367,8 +1367,8 @@
                   <i class="fa-solid fa-medal text-amber-500"></i> {{ ($contentBlocks['copy.blade_home']['text_206'] ?? 'Finalis Nasional') }}                </span>
                 <span class="text-[11px] font-bold text-slate-400">2026</span>
               </div>
-                            <h3 class="font-bold text-slate-900 text-base">{{ ($contentBlocks['copy.blade_home']['text_207'] ?? 'MYRES Ilmu Keagamaan Islam') }}</h3>
-              <p class="text-xs text-kemenag-700 font-semibold mt-1">{{ ($contentBlocks['copy.blade_home']['text_208'] ?? 'Nasional Kemenag RI') }}</p>
+                            <h3 class="font-bold text-slate-900 text-base">{{ ($contentBlocks['copy.blade_home']['text_207'] ?? 'Riset Ilmiah Remaja') }}</h3>
+              <p class="text-xs text-kemenag-700 font-semibold mt-1">{{ ($contentBlocks['copy.blade_home']['text_208'] ?? 'Tingkat Nasional') }}</p>
             </div>
             <div class="mt-3 pt-3 border-t border-slate-200/80 text-[11px] text-slate-600">
               {{ ($contentBlocks['copy.blade_home']['text_196'] ?? 'Peraih:') }} <strong class="text-slate-800">{{ ($contentBlocks['copy.blade_home']['text_209'] ?? 'Tim Lingkungan') }}</strong>
@@ -1449,12 +1449,12 @@
               </div>
             </div>
           </div>
-                  <div class="group relative rounded-2xl overflow-hidden shadow-sm h-48 sm:h-56 cursor-pointer" role="button" tabindex="0" data-open-dialog="lightboxModal" data-image="/madrasah-theme/images/sports.webp" data-caption="Musabaqah Tilawatil Qur&#x27;an XIX  Putra Tingkat Kabupaten Balangan Tahun 2026">
-            <img src="{{ ($contentBlocks['copy.blade_home']['src_297'] ?? '/madrasah-theme/images/sports.webp') }}" alt="{{ ($contentBlocks['copy.blade_home']['alt_298'] ?? 'Musabaqah Tilawatil Qur\'an XIX  Putra Tingkat Kabupaten Balangan Tahun 2026') }}" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                  <div class="group relative rounded-2xl overflow-hidden shadow-sm h-48 sm:h-56 cursor-pointer" role="button" tabindex="0" data-open-dialog="lightboxModal" data-image="/madrasah-theme/images/sports.webp" data-caption="Dokumentasi Prestasi &amp; Kegiatan Siswa">
+            <img src="{{ ($contentBlocks['copy.blade_home']['src_297'] ?? '/madrasah-theme/images/sports.webp') }}" alt="{{ ($contentBlocks['copy.blade_home']['alt_298'] ?? 'Dokumentasi Prestasi & Kegiatan Siswa') }}" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
             <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3">
               <div>
                 <span class="text-[10px] font-bold text-emerald-300 block uppercase">{{ ($contentBlocks['copy.blade_home']['text_175'] ?? 'Keagamaan & Tahfidz') }}</span>
-                <span class="text-white text-xs font-semibold line-clamp-1">{{ ($contentBlocks['copy.blade_home']['text_222'] ?? 'Musabaqah Tilawatil Qur\'an XIX  Putra Tingkat Kabupaten Balangan Tahun 2026') }}</span>
+                <span class="text-white text-xs font-semibold line-clamp-1">{{ ($contentBlocks['copy.blade_home']['text_222'] ?? 'Dokumentasi Prestasi & Kegiatan Siswa') }}</span>
               </div>
             </div>
           </div>

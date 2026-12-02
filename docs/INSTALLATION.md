@@ -178,3 +178,31 @@ Jalankan restore drill pada environment terisolasi sebelum mengandalkan backup s
 ## Batas instalasi
 
 Setiap instalasi hanya memiliki satu sekolah. Menjalankan `school:install` kedua kali akan ditolak untuk mencegah pembuatan sekolah atau Admin yang tidak sengaja.
+
+## Instalasi kosong untuk sekolah baru (klien mandiri)
+
+Untuk menyerahkan instalasi kosong tanpa data acuan / demo ke klien baru:
+
+1. **Siapkan `.env` klien:**
+   - `APP_ENV=production`
+   - `PUBLIC_PORTAL_THEME=madrasah`
+   - `INITIAL_SCHOOL_NAME="Nama Sekolah Klien"` (atau biarkan default `"Nama Sekolah"` untuk diisi di admin)
+   - `INITIAL_SCHOOL_NPSN="00000000"`
+   - `INITIAL_SCHOOL_LEVEL="MA"` (`SD`/`SMP`/`SMA`/`SMK`/`MI`/`MTs`/`MA`)
+   - `INITIAL_ADMIN_EMAIL="admin@sekolah-klien.sch.id"`
+   - `INITIAL_ADMIN_PASSWORD="..."` (minimal 12 karakter)
+2. **Jalankan migrasi dan seeder produksi:**
+   - Di `APP_ENV=production`, `php artisan migrate --seed` otomatis hanya menjalankan `InitialSchoolSeeder` (1 record `School` minimal + 1 akun admin, tanpa seeder demo).
+   - Untuk menguji mode instalasi kosong di `local`:
+     ```bash
+     SEED_DEMO=false PUBLIC_PORTAL_THEME=madrasah php artisan migrate:fresh --seed
+     ```
+   - Untuk menjalankan seeder demo secara eksplisit di `local`/`testing`:
+     ```bash
+     PILOT_DEFAULT_PASSWORD='PilotSchool2026!' php artisan db:seed
+     ```
+3. **Urutan pengisian data oleh admin sekolah:**
+   1. Login ke `/login` menggunakan akun admin awal (`INITIAL_ADMIN_EMAIL` / `INITIAL_ADMIN_PASSWORD`) dan ganti kata sandi saat diminta.
+   2. Buka **Pengaturan Sekolah** (`/sekolah/edit`): isi Nama Sekolah, NPSN, Jenjang, Akreditasi, Alamat, Telepon, Email, Kepala Sekolah, **Instansi induk (opsional)** (`parent_agency`), **Lokasi jadwal salat** (`prayer_location`) beserta jam salat, serta unggah Logo & Favicon resmi sekolah.
+   3. Buka **Konten Publik** untuk menyesuaikan teks hero, sambutan kepala sekolah, visi-misi, serta syarat mutasi (`services.mutation.regional_eligibility_rule`) bila diperlukan.
+   4. Tambahkan data GTK, berita, prestasi, galeri, dan katalog perpustakaan melalui modul admin masing-masing.

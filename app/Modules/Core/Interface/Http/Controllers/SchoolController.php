@@ -137,6 +137,8 @@ class SchoolController extends Controller
                 'social_youtube' => ['nullable', 'url:http,https', 'max:255'],
                 'social_tiktok' => ['nullable', 'url:http,https', 'max:255'],
                 'prayer_city' => ['nullable', 'string', 'max:120'],
+                'prayer_location' => ['nullable', 'string', 'max:120'],
+                'parent_agency' => ['nullable', 'string', 'max:120'],
                 'prayer_times' => ['nullable', 'array'],
                 'prayer_times.*.name' => ['required_with:prayer_times', 'string', Rule::in(['Subuh', 'Dzuhur', 'Ashar', 'Maghrib', 'Isya'])],
                 'prayer_times.*.time' => ['required_with:prayer_times', 'string', 'regex:/^(?:[01]\d|2[0-3]):[0-5]\d$/'],
@@ -223,10 +225,15 @@ class SchoolController extends Controller
                 $settings['admin_theme'] = $adminTheme;
             }
 
-            foreach (['service_hours', 'holiday_notice', 'emergency_contact', 'map_url', 'whatsapp_url', 'prayer_city'] as $settingKey) {
+            foreach (['service_hours', 'holiday_notice', 'emergency_contact', 'map_url', 'whatsapp_url', 'prayer_city', 'prayer_location', 'parent_agency'] as $settingKey) {
                 if (array_key_exists($settingKey, $validated)) {
                     $settings[$settingKey] = $validated[$settingKey] !== null ? trim((string) $validated[$settingKey]) ?: null : null;
                 }
+            }
+            if (array_key_exists('prayer_location', $validated) && ! array_key_exists('prayer_city', $validated)) {
+                $settings['prayer_city'] = $settings['prayer_location'];
+            } elseif (array_key_exists('prayer_city', $validated) && ! array_key_exists('prayer_location', $validated)) {
+                $settings['prayer_location'] = $settings['prayer_city'];
             }
 
             if (array_key_exists('prayer_times', $validated)) {

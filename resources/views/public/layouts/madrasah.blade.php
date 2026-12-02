@@ -11,7 +11,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>@if (!empty($metadata['title'])){{ $metadata['title'] }}@else @yield("title", $schoolName . " - Madrasah Mandiri Berprestasi & Unggul Riset")@endif</title>
+  <title>@if (!empty($metadata['title'])){{ $metadata['title'] }}@else @yield("title", $schoolName . " - Portal Resmi Sekolah")@endif</title>
   @if (!empty($metadata['description']))<meta name="description" content="{{ $metadata['description'] }}"><meta property="og:description" content="{{ $metadata['description'] }}">@endif
   @if (!empty($metadata['title']))<meta property="og:title" content="{{ $metadata['title'] }}">@endif
   @if (!empty($metadata['image_url']))<meta property="og:image" content="{{ $metadata['image_url'] }}">@endif

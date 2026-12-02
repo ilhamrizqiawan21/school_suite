@@ -6,7 +6,7 @@
     <div class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-2 flex items-center justify-between">
       <div class="flex items-center space-x-6">
         <span class="flex items-center gap-1.5 font-semibold text-emerald-100">
-          <i class="fa-solid fa-id-card text-accent-yellow"></i> NPSN: {{ ($profile['npsn'] ?? null) ?: 'Belum tersedia' }}
+          <i class="fa-solid fa-id-card text-accent-yellow"></i> NPSN: {{ ($profile['npsn'] ?? null) ?: 'Belum tersedia' }}@if (!empty($profile['parent_agency'])) · {{ $profile['parent_agency'] }}@endif
         </span>
         <span class="flex items-center gap-1.5 text-emerald-100">
           <i class="fa-solid fa-location-dot text-accent-yellow"></i> {{ $schoolAddress }}
@@ -362,7 +362,7 @@
     <div class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-2 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center space-x-6">
         <span class="flex items-center gap-1.5 font-semibold text-theme-100">
-          <i class="fa-solid fa-graduation-cap text-accent-yellow"></i> NPSN: {{ ($profile['npsn'] ?? null) ?: 'Belum tersedia' }}
+          <i class="fa-solid fa-graduation-cap text-accent-yellow"></i> NPSN: {{ ($profile['npsn'] ?? null) ?: 'Belum tersedia' }}@if (!empty($profile['parent_agency'])) · {{ $profile['parent_agency'] }}@endif
         </span>
         <span class="flex items-center gap-1.5 text-theme-100">
           <i class="fa-solid fa-location-dot text-accent-yellow"></i> {{ $schoolAddress }}
@@ -555,7 +555,7 @@
     <div class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-2 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center space-x-6">
         <span class="flex items-center gap-1.5 font-semibold text-emerald-100">
-          <i class="fa-solid fa-id-card text-accent-yellow"></i> NPSN: {{ ($profile['npsn'] ?? null) ?: 'Belum tersedia' }}        </span>
+          <i class="fa-solid fa-id-card text-accent-yellow"></i> NPSN: {{ ($profile['npsn'] ?? null) ?: 'Belum tersedia' }}@if (!empty($profile['parent_agency'])) · {{ $profile['parent_agency'] }}@endif        </span>
         <span class="flex items-center gap-1.5 text-emerald-100">
           <i class="fa-solid fa-location-dot text-accent-yellow"></i> {{ $schoolAddress }}        </span>
         <span class="flex items-center gap-1.5 text-emerald-100">
@@ -573,12 +573,19 @@
 
       <div class="flex items-center space-x-4">
         <!-- Widget Sholat Dinamis setempat -->
+        @if ($prayer['has_location'] ?? false)
         <div class="flex items-center gap-2 bg-kemenag-800/90 px-3 py-1 rounded-full border border-kemenag-600/50 cursor-pointer hover:bg-kemenag-700 transition" role="button" tabindex="0" data-open-dialog="prayerModal" aria-haspopup="dialog" title="{{ ($contentBlocks['copy.blade_navigation']['title_268'] ?? 'Klik untuk lihat jadwal lengkap hari ini') }}">
           <i class="fa-solid fa-mosque text-accent-yellow"></i>
           <span class="text-emerald-100">{{ ($contentBlocks['copy.blade_navigation']['text_109'] ?? 'Waktu Sholat:') }}</span>
           <span id="activePrayerDisplay" class="font-bold text-accent-yellow">{{ $prayer['next_prayer']['name'] }} {{ $prayer['next_prayer']['time'] }}</span>
           <i class="fa-solid fa-chevron-down text-[10px] text-emerald-300"></i>
         </div>
+        @elseif (auth()->check() && auth()->user()?->can('manage-school-settings'))
+        <a href="/sekolah/edit" class="flex items-center gap-2 bg-kemenag-800/90 px-3 py-1 rounded-full border border-amber-400/50 text-amber-200 hover:bg-kemenag-700 transition">
+          <i class="fa-solid fa-mosque text-accent-yellow"></i>
+          <span>Atur lokasi jadwal sholat di pengaturan</span>
+        </a>
+        @endif
 
         <div class="flex items-center space-x-3 text-emerald-200">
           <a href="{{ ($contentBlocks['copy.blade_navigation']['href_248'] ?? '/kontak') }}" class="hover:text-accent-yellow transition" title="{{ ($contentBlocks['copy.blade_navigation']['title_269'] ?? 'Facebook') }}"><i class="fa-brands fa-facebook"></i></a>
@@ -647,7 +654,7 @@
               <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-[10px] sm:text-[11px] font-bold uppercase tracking-wider shrink-0 shadow-xs bg-purple-200 text-slate-950">
                 <i class="fa-solid fa-calendar-check text-[10px]"></i>
                 {{ ($contentBlocks['copy.blade_navigation']['text_132'] ?? 'AGENDA') }}              </span>
-              <span class="text-white font-normal tracking-wide">{{ ($contentBlocks['copy.blade_navigation']['text_133'] ?? 'Madrasah Aliyah Negeri Riset & Adiwiyata Mandiri: Meneguhkan Tradisi Prestasi & Akhlakul Karimah') }}</span>
+              <span class="text-white font-normal tracking-wide">{{ ($contentBlocks['copy.blade_navigation']['text_133'] ?? 'Sekolah Unggul & Berintegritas: Meneguhkan Tradisi Prestasi & Akhlakul Karimah') }}</span>
               <span class="text-emerald-400/50 font-medium ml-4 text-xs select-none">◆</span>
             </div>
                       <div class="inline-flex items-center gap-2.5 mx-6 text-[13px] sm:text-[14px] text-white cursor-default">
@@ -696,7 +703,7 @@
               <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-[10px] sm:text-[11px] font-bold uppercase tracking-wider shrink-0 shadow-xs bg-purple-200 text-slate-950">
                 <i class="fa-solid fa-calendar-check text-[10px]"></i>
                 {{ ($contentBlocks['copy.blade_navigation']['text_132'] ?? 'AGENDA') }}              </span>
-              <span class="text-white font-normal tracking-wide">{{ ($contentBlocks['copy.blade_navigation']['text_133'] ?? 'Madrasah Aliyah Negeri Riset & Adiwiyata Mandiri: Meneguhkan Tradisi Prestasi & Akhlakul Karimah') }}</span>
+              <span class="text-white font-normal tracking-wide">{{ ($contentBlocks['copy.blade_navigation']['text_133'] ?? 'Sekolah Unggul & Berintegritas: Meneguhkan Tradisi Prestasi & Akhlakul Karimah') }}</span>
               <span class="text-emerald-400/50 font-medium ml-4 text-xs select-none">◆</span>
             </div>
                       <div class="inline-flex items-center gap-2.5 mx-6 text-[13px] sm:text-[14px] text-white cursor-default">

@@ -1,3 +1,5 @@
+> **USANG — digantikan oleh [../MENU_TARGET_SITUS_PUBLIK.md](../MENU_TARGET_SITUS_PUBLIK.md) (2 Des 2026).** Berkas ini hanya mencatat menu aktual per Okt 2026.
+
 # Peta Menu School Suite 2026
 
 Peta ini disusun dari navigasi aktual pada `resources/js/components/SidebarNavigation.vue`.

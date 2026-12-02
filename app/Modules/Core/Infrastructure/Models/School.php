@@ -253,10 +253,10 @@ class School extends Model
             'home.hero' => [
                 'id' => 'home.hero',
                 'visible' => true,
-                'badge_primary' => 'Madrasah Aliyah Negeri Riset & Adiwiyata Mandiri',
-                'badge_secondary' => 'Zona Integritas (WBK)',
+                'badge_primary' => 'Sekolah Riset & Adiwiyata',
+                'badge_secondary' => 'Zona Integritas',
                 'headline_prefix' => 'Mencetak Generasi',
-                'headline_highlight' => 'Qur’ani, Unggul Riset',
+                'headline_highlight' => 'Cerdas, Berkarakter',
                 'headline_suffix' => ', dan Berintegritas',
                 'description' => sprintf(
                     'Selamat datang di Portal Resmi %s. Lembaga pendidikan Islam modern terakreditasi "%s" yang menghadirkan integrasi kedalaman ilmu syar\'i, sains teknologi abad 21, serta layanan digital terpadu.',
@@ -389,7 +389,7 @@ class School extends Model
             'shell.options' => [
                 'id' => 'shell.options',
                 'visible' => true,
-                'hide_demo_fallbacks' => ! app()->environment(['local', 'testing']),
+                'hide_demo_fallbacks' => true,
                 'ptsp_ticker_text' => 'Kini pengurusan permohonan surat keterangan aktif, legalisir, mutasi siswa, dan rekomendasi beasiswa dapat diajukan secara online melalui portal PTSP.',
             ],
             'shell.footer' => [

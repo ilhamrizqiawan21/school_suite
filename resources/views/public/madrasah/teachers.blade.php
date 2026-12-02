@@ -13,14 +13,15 @@
       ['name' => 'Dewi Lestari, S.Psi.', 'position' => 'Guru Bimbingan Konseling (BK)', 'badge' => 'Guru Ahli Pertama', 'avatar' => '/madrasah-theme/images/library.webp'],
   ];
 
+  $hideDemo = (bool) ($hideDemoFallbacks ?? true);
   $displayTeachers = ! $usesDemoTeachers
       ? collect($teachers)->map(fn ($t) => [
           'name' => $t['name'] ?? 'Tenaga Pendidik',
           'position' => $t['position'] ?? ($t['subject_name'] ?? 'Guru Mata Pelajaran'),
-          'badge' => $t['employment_status'] ?? 'GTK Madrasah',
+          'badge' => $t['employment_status'] ?? 'GTK',
           'avatar' => '/madrasah-theme/images/portrait.webp',
       ])->all()
-      : $dummyTeachers;
+      : ($hideDemo ? [] : $dummyTeachers);
 
   $q = trim((string) ($filters['q'] ?? ''));
   $selectedPosition = trim((string) ($filters['mapel'] ?? request()->query('mapel', '')));
@@ -58,7 +59,7 @@
             {{ ($contentBlocks['copy.blade_teachers']['text_002'] ?? 'Direktori Guru & Tenaga Kependidikan') }}
           </h1>
           <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
-            Mengenal lebih dekat tenaga pendidik dan kependidikan profesional {{ $schoolName }} yang berdedikasi membimbing santri berakhlak mulia, unggul riset sains, dan berprestasi nasional.
+            Mengenal lebih dekat tenaga pendidik dan kependidikan profesional {{ $schoolName }} yang berdedikasi membimbing peserta didik berakhlak mulia, berprestasi, dan siap menghadapi masa depan.
           </p>
 
           <form action="/direktori-gtk" method="GET" class="mt-6 flex flex-col sm:flex-row gap-2 max-w-2xl">
@@ -145,7 +146,11 @@
         </div>
       @empty
         <div class="col-span-full rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">
-          Tidak ditemukan GTK dengan kata kunci "{{ $q }}".
+          @if ($q !== '')
+            Tidak ditemukan GTK dengan kata kunci "{{ $q }}".
+          @else
+            Belum ada data guru dan tenaga kependidikan yang dipublikasikan.
+          @endif
         </div>
       @endforelse
     </div>

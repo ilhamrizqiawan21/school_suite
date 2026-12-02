@@ -152,7 +152,7 @@ const publicText = usePublicContentText();
                                 <td><span class="demo-student-avatar">{{ student.initials }}</span></td>
                                 <th scope="row">{{ student.name }}</th>
                                 <td><span class="demo-student-gender">{{ student.gender }}</span></td>
-                                <td>{{ publicText("copy.vue_students_index", "text_016", "Martapura · 16 thn") }}</td>
+                                <td>{{ publicText("copy.vue_students_index", "text_016", "Domisili · 16 thn") }}</td>
                                 <td>{{ publicText("copy.vue_students_index", "text_017", "DEMO***") }}</td>
                                 <td>{{ publicText("copy.vue_students_index", "text_018", "DEMO****") }}</td>
                                 <td><span class="demo-student-class">{{ student.className }}</span></td>

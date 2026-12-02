@@ -57,7 +57,7 @@ class MadrasahPublicThemeTest extends TestCase
 
         $this->get('/direktori-gtk')
             ->assertSee('Direktori Guru &amp; Tenaga Kependidikan', false)
-            ->assertSee('Drs. H. Ahmad Hidayat, M.Pd.');
+            ->assertSee('Belum ada data guru dan tenaga kependidikan yang dipublikasikan.');
 
         $this->get('/berita')
             ->assertSee('Warta &amp; Kabar Madrasah', false);
@@ -97,6 +97,16 @@ class MadrasahPublicThemeTest extends TestCase
 
     public function test_video_gallery_serves_local_demo_media_without_source_school_links(): void
     {
+        $this->school->update([
+            'settings' => [
+                'public_content' => [
+                    'published' => [
+                        'shell.options' => ['hide_demo_fallbacks' => false],
+                    ],
+                ],
+            ],
+        ]);
+
         $this->get('/galeri/video')
             ->assertOk()
             ->assertSee('Video Contoh')

@@ -576,7 +576,8 @@
     <div class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-2 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center space-x-6">
         <span class="flex items-center gap-1.5 font-semibold text-emerald-100">
-          <i class="fa-solid fa-graduation-cap text-accent-yellow"></i> {{ $school['name'] ?? 'Perpustakaan Sekolah' }} • KEMENAG RI
+          @php $parentAgency = $school['parent_agency'] ?? data_get($school, 'settings.parent_agency') ?? ($profile['parent_agency'] ?? null); @endphp
+          <i class="fa-solid fa-graduation-cap text-accent-yellow"></i> {{ $school['name'] ?? 'Perpustakaan Sekolah' }}@if (!empty($parentAgency)) • {{ $parentAgency }}@endif
         </span>
         <span class="flex items-center gap-1.5 text-emerald-100 border-l border-kemenag-700/80 pl-5">
           <i class="fa-solid fa-clock text-accent-yellow"></i> {{ ($contentBlocks['copy.blade_perpustakaan']['text_001'] ?? 'Layanan Hari Ini:') }} <b class="text-white">{{ ($contentBlocks['copy.blade_perpustakaan']['text_002'] ?? 'TUTUP (Buka Besok 07.30 WITA)') }}</b>
@@ -595,7 +596,7 @@
       </div>
       
       <div class="flex items-center space-x-4">
-        <!-- Widget Sholat Dinamis Martapura -->
+        <!-- Widget Sholat Dinamis Sekolah -->
         <div class="flex items-center gap-2 bg-kemenag-800/90 px-3 py-1 rounded-full border border-kemenag-600/50 cursor-pointer hover:bg-kemenag-700 transition" onclick="openPrayerModal()" title="{{ ($contentBlocks['copy.blade_perpustakaan']['title_315'] ?? 'Klik untuk lihat jadwal lengkap hari ini') }}">
           <i class="fa-solid fa-mosque text-accent-yellow"></i>
           <span class="text-emerald-100">{{ ($contentBlocks['copy.blade_perpustakaan']['text_006'] ?? 'Waktu Sholat:') }}</span>
@@ -860,7 +861,7 @@
         </div>
 
         <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-sans leading-tight tracking-tight text-white">
-          {{ ($contentBlocks['copy.blade_perpustakaan']['text_039'] ?? 'Membuka Cakrawala Ilmu,') }} <span class="text-transparent bg-clip-text bg-gradient-to-r from-accent-yellow via-yellow-200 to-emerald-200">{{ ($contentBlocks['copy.blade_perpustakaan']['text_040'] ?? 'Menumbuhkan Karakter Qur’ani') }}</span> {{ ($contentBlocks['copy.blade_perpustakaan']['text_041'] ?? 'Melalui Literasi') }}
+          {{ ($contentBlocks['copy.blade_perpustakaan']['text_039'] ?? 'Membuka Cakrawala Ilmu,') }} <span class="text-transparent bg-clip-text bg-gradient-to-r from-accent-yellow via-yellow-200 to-emerald-200">{{ ($contentBlocks['copy.blade_perpustakaan']['text_040'] ?? 'Menumbuhkan Karakter Mulia') }}</span> {{ ($contentBlocks['copy.blade_perpustakaan']['text_041'] ?? 'Melalui Literasi') }}
         </h1>
 
         <p class="text-sm sm:text-base text-emerald-100 max-w-2xl leading-relaxed">
@@ -1343,7 +1344,7 @@
       <div class="space-y-1 text-center md:text-left">
         <span class="text-accent-yellow text-xs font-extrabold uppercase tracking-wider block">{{ ($contentBlocks['copy.blade_perpustakaan']['text_116'] ?? 'Gerakan Literasi Madrasah (GLM)') }}</span>
         <h3 class="text-xl sm:text-2xl font-extrabold font-sans text-white">{{ ($contentBlocks['copy.blade_perpustakaan']['text_117'] ?? '"Iqra\' — Membaca untuk Berakhlak, Berkarya, dan Memimpin"') }}</h3>
-        <p class="text-xs text-emerald-200">{{ ($contentBlocks['copy.blade_perpustakaan']['text_118'] ?? 'Perpustakaan Digital Terakreditasi MAN 4 Banjar siap mendampingi perjalanan akademik Anda.') }}</p>
+        <p class="text-xs text-emerald-200">{{ ($contentBlocks['copy.blade_perpustakaan']['text_118'] ?? 'Perpustakaan Digital Terakreditasi siap mendampingi perjalanan akademik Anda.') }}</p>
       </div>
       <div class="shrink-0 flex items-center gap-3">
         <a href="{{ ($contentBlocks['copy.blade_perpustakaan']['href_326'] ?? '/perpustakaan?ebook=1') }}" class="bg-accent-gold hover:bg-amber-400 text-slate-950 font-extrabold px-6 py-3 rounded-xl shadow-lg transition text-xs sm:text-sm flex items-center gap-2">
@@ -1367,20 +1368,20 @@
           </div>
         </div>
         <p class="text-slate-400 text-xs leading-relaxed">
-          {{ ($contentBlocks['copy.blade_perpustakaan']['text_121'] ?? 'Pusat sumber belajar digital, katalog buku OPAC, dan layanan literasi terpadu madrasah mandiri berprestasi & unggul riset Kabupaten Banjar.') }}
+          {{ ($contentBlocks['copy.blade_perpustakaan']['text_121'] ?? 'Pusat sumber belajar digital, katalog buku OPAC, dan layanan literasi terpadu untuk warga sekolah.') }}
         </p>
         <div class="space-y-1.5 pt-1 text-slate-400">
           <div class="flex items-start gap-2">
             <i class="fa-solid fa-location-dot text-accent-yellow mt-0.5"></i>
-            <span>{{ ($contentBlocks['copy.blade_perpustakaan']['text_122'] ?? 'Jln. Pendidikan No. 1  Martapura') }}</span>
+            <span>{{ $school['address'] ?? ($contentBlocks['copy.blade_perpustakaan']['text_122'] ?? 'Alamat sekolah belum diisi') }}</span>
           </div>
           <div class="flex items-center gap-2">
             <i class="fa-solid fa-phone text-accent-yellow"></i>
-            <span>081528205667</span>
+            <span>{{ $school['phone'] ?? 'Telepon sekolah belum diisi' }}</span>
           </div>
           <div class="flex items-center gap-2">
             <i class="fa-solid fa-envelope text-accent-yellow"></i>
-            <span>man4banjar426101@gmail.com</span>
+            <span>{{ $school['email'] ?? 'Email sekolah belum diisi' }}</span>
           </div>
         </div>
       </div>
@@ -1481,7 +1482,7 @@
         </div>
         <div>
           <h3 class="font-extrabold text-slate-900 text-base">{{ ($contentBlocks['copy.blade_perpustakaan']['text_145'] ?? 'Jadwal Sholat Hari Ini') }}</h3>
-          <span class="text-xs text-slate-500 font-medium">{{ ($contentBlocks['copy.blade_perpustakaan']['text_146'] ?? 'Martapura, Kab. Banjar • WITA') }}</span>
+          <span class="text-xs text-slate-500 font-medium">{{ $school['prayer_location'] ?? data_get($school, 'settings.prayer_location') ?? data_get($school, 'settings.prayer_city') ?? ($contentBlocks['copy.blade_perpustakaan']['text_146'] ?? 'Lokasi sekolah belum diatur') }}</span>
         </div>
       </div>
       <div class="py-4 space-y-2 text-xs">
@@ -2979,7 +2980,7 @@
                 var pageHtml = `
                     <div class="chrome-page-container" data-page="${i}" id="chrome-page-container-${i}">
                         <canvas class="chrome-page-canvas" id="pdf-page-canvas-${i}"></canvas>
-                        <div class="chrome-watermark-stamp">MAN 4 BANJAR &bull; PERPUSTAKAAN DIGITAL</div>
+                        <div class="chrome-watermark-stamp">{{ strtoupper($school['name'] ?? 'SEKOLAH') }} &bull; PERPUSTAKAAN DIGITAL</div>
                     </div>
                 `;
                 $pages.append(pageHtml);

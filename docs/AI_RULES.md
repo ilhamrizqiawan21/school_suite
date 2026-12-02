@@ -17,9 +17,17 @@ Urutan: instruksi pengguna saat ini → keputusan aktif/ADR → PRD dan requirem
 9. Jangan commit secret, token, database nyata, hasil export siswa, atau file build besar.
 10. Bila task tidak memenuhi definition of ready, hentikan implementasi spekulatif dan tulis pertanyaan/blocker.
 
-## Pembagian kerja
+## Pembagian kerja & Hierarki AI
 
-- Gemini mengimplementasikan task yang siap dan membuat bukti.
-- Codex menilai arsitektur, keamanan, konsistensi data, tes, dan risiko regresi.
-- Pemilik produk memutuskan prioritas, trade-off produk, dan penerimaan.
+- **Pemilik produk (User):** Menentukan prioritas, trade-off produk, dan keputusan akhir.
+- **Claude:** Senior Architect, Shadow Decision Maker (selain User), Desainer UI & Structure, Lead Project di belakang Gemini dan Codex, serta Evaluator & Reviewer wajib untuk setiap pekerjaan Gemini dan Codex.
+- **Codex:** Senior Software Engineer di bawah Claude (menangani engineering kompleks, keamanan, reliabilitas, dan optimasi sesuai arsitektur Claude).
+- **Gemini:** Implementator Code (mengimplementasikan task yang siap, membuat bukti verifikasi, dan tidak mengubah arsitektur sepihak).
+
+## Standar UI, Skill & Efisiensi Eksekusi
+
+- **Standar UI:** Seluruh pekerjaan UI wajib mengacu ke `/home/ilhamzp/Projects/standar-ui-project` (`admin-panel-standards/`, `components/`, `themes/`) yang diselaraskan dengan aturan project ini. Gunakan skill `antislop` / `antislop-ui` dan `playwright-cli` untuk menjaga kualitas UI dan verifikasi browser.
+- **Efisien & Anti-Looping (Tanpa Mengorbankan Hasil & Kualitas):** Dilarang bekerja berputar-putar; efisiensi tidak boleh menurunkan ketepatan, keamanan, maupun kualitas hasil. Ulangi diagnosa/command hanya jika ada hipotesis baru; maksimal 2 kali gagal pada masalah yang sama lalu laporkan ke Claude/User.
+- **Testing Tepat Sasaran & Paralel:** Jalankan test yang benar-benar diperlukan untuk membuktikan perubahan; untuk test suite besar pada project ini, jalankan secara **paralel** (mis. `--parallel` / multi-worker) agar efisien.
+
 

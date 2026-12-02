@@ -274,7 +274,7 @@ class BrandingProfileTest extends TestCase
         $registryAfterDraft = $this->school->publicContentRegistry();
         // Script tag is stripped; draft is updated while published remains unchanged
         $this->assertSame('Draf Badge Baru alert(1)', $registryAfterDraft['draft']['home.hero']['badge_primary']);
-        $this->assertSame('Madrasah Aliyah Negeri Riset & Adiwiyata Mandiri', $registryAfterDraft['published']['home.hero']['badge_primary']);
+        $this->assertSame('Sekolah Riset & Adiwiyata', $registryAfterDraft['published']['home.hero']['badge_primary']);
         $this->assertCount(0, $registryAfterDraft['revisions']);
 
         // 2. Publish content blocks -> creates revision v1 and updates published

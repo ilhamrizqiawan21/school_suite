@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { usePublicContentText } from '@/composables/usePublicContentText';
 import { computed, ref } from 'vue';
 
 const props = withDefaults(
@@ -10,8 +11,16 @@ const props = withDefaults(
     },
 );
 
+const { publicText } = usePublicContentText();
 const direction = ref<'incoming' | 'outgoing'>('incoming');
 const displaySchoolName = computed(() => (props.schoolName || 'Sekolah').toUpperCase());
+const regionalEligibilityRule = computed(() =>
+    publicText(
+        'services.mutation',
+        'regional_eligibility_rule',
+        'Memenuhi ketentuan asal sekolah dan wilayah sesuai kebijakan instansi setempat.',
+    ).trim(),
+);
 </script>
 <template>
 <section class="reference-mutasi">
@@ -81,7 +90,7 @@ const displaySchoolName = computed(() => (props.schoolName || 'Sekolah').toUpper
                             <div class="sop-content-wrap">
                                 <ul>
                                     <li>Murid yang dapat mengajukan mutasi adalah murid yang sedang menempuh pendidikan di <strong>kelas X semester 2 / XI semester 1 / XI semester 2</strong> pada tahun pelajaran yang dijalani, dengan akreditasi sekolah/madrasah <strong>A</strong>, <span class="text-success font-weight-bold">jika kuota masih tersedia</span>.</li>
-                                    <li>Murid yang berencana mutasi <strong>bukan berasal dari madrasah swasta di kota Martapura</strong>.</li>
+                                    <li v-if="regionalEligibilityRule">{{ regionalEligibilityRule }}</li>
                                 </ul>
                             </div>
                         </div>

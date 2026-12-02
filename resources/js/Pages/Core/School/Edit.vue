@@ -45,6 +45,8 @@ interface SchoolData {
             tiktok?: string | null;
         };
         prayer_city?: string | null;
+        prayer_location?: string | null;
+        parent_agency?: string | null;
         prayer_times?: Array<{ name: string; time: string }>;
         service_catalog?: Record<string, { available?: boolean; badge?: string | null; maintenance_message?: string | null }>;
         operations?: {
@@ -199,6 +201,8 @@ const form = useForm({
     social_youtube: props.school.settings?.social_links?.youtube ?? '',
     social_tiktok: props.school.settings?.social_links?.tiktok ?? '',
     prayer_city: props.school.settings?.prayer_city ?? props.school.settings?.letterhead?.city ?? '',
+    prayer_location: props.school.settings?.prayer_location ?? props.school.settings?.prayer_city ?? '',
+    parent_agency: props.school.settings?.parent_agency ?? '',
     prayer_times: (props.school.settings?.prayer_times?.length ? props.school.settings.prayer_times : [
         { name: 'Subuh', time: '04:45' },
         { name: 'Dzuhur', time: '12:10' },
@@ -430,6 +434,7 @@ const submit = () => {
                             <label><span>Status sekolah</span><select v-model="form.school_status"><option value="">Belum diisi</option><option>Negeri</option><option>Swasta</option></select><em v-if="form.errors.school_status">{{ form.errors.school_status }}</em></label>
                             <label><span>Akreditasi</span><select v-model="form.accreditation" :aria-invalid="!!form.errors.accreditation"><option value="">Belum diisi</option><option v-for="option in accreditationOptions" :key="option" :value="option">{{ option }}</option></select><em v-if="form.errors.accreditation">{{ form.errors.accreditation }}</em></label>
                             <label><span>Zona waktu sekolah</span><select v-model="form.timezone"><option v-for="tz in timezones" :key="tz" :value="tz">{{ tz }}</option></select><em v-if="form.errors.timezone">{{ form.errors.timezone }}</em></label>
+                            <label><span>Instansi induk (opsional)</span><input v-model="form.parent_agency" maxlength="120" placeholder="Contoh: Kementerian Agama RI / Dinas Pendidikan" /><em v-if="form.errors.parent_agency">{{ form.errors.parent_agency }}</em></label>
                             <label class="wide"><span>Alamat lengkap</span><textarea v-model="form.address" rows="3" placeholder="Jalan, kelurahan, kecamatan, kota/kabupaten, dan kode pos"></textarea><em v-if="form.errors.address">{{ form.errors.address }}</em></label>
                         </div>
                     </section>
@@ -450,7 +455,7 @@ const submit = () => {
                     <section v-if="!isPublicEditor" class="panel settings-section">
                         <div class="section-heading"><h2>Wilayah & jadwal salat sekolah</h2><p>Digunakan pada widget jadwal salat publik (`/jadwal-salat` dan modal beranda) sesuai zona waktu sekolah.</p></div>
                         <div class="fields">
-                            <label class="wide"><span>Kota / wilayah jadwal salat</span><input v-model="form.prayer_city" maxlength="120" placeholder="Kabupaten Banjar, Kalimantan Selatan" /><em v-if="form.errors.prayer_city">{{ form.errors.prayer_city }}</em></label>
+                            <label class="wide"><span>Lokasi jadwal salat</span><input v-model="form.prayer_location" maxlength="120" placeholder="Contoh: Kota/Kabupaten, Provinsi" @input="form.prayer_city = form.prayer_location" /><em v-if="form.errors.prayer_location || form.errors.prayer_city">{{ form.errors.prayer_location || form.errors.prayer_city }}</em></label>
                             <label v-for="(slot, idx) in form.prayer_times" :key="slot.name">
                                 <span>Waktu {{ slot.name }} (JJ:MM)</span>
                                 <input v-model="form.prayer_times[idx].time" type="time" required />

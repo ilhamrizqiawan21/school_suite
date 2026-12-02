@@ -17,5 +17,5 @@ Dokumen ini merangkum keputusan aktif. Keputusan sulit dibalik memperoleh ADR te
 
 ## Cara mengubah keputusan
 
-Gemini tidak boleh mengubah keputusan ini diam-diam. Ajukan proposal berisi konteks, opsi, dampak data/migrasi, keamanan, pengujian, dan rollback. Codex menilai arsitekturnya; pemilik produk mengesahkan perubahan produk.
+Gemini dan Codex tidak boleh mengubah keputusan ini diam-diam. Ajukan proposal berisi konteks, opsi, dampak data/migrasi, keamanan, pengujian, dan rollback. Claude (Senior Architect / Shadow Decision Maker / Evaluator) mengevaluasi dan menilai arsitekturnya bersama Codex sebagai Senior Software Engineer; pemilik produk mengesahkan perubahan produk.
 

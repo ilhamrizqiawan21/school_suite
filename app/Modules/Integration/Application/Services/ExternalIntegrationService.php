@@ -63,7 +63,7 @@ class ExternalIntegrationService
         'prayer' => [
             'label' => 'Penyedia Jadwal Salat',
             'category_hint' => 'Ibadah & Jadwal Harian',
-            'default_config' => ['provider_name' => 'Kemenag / Lokal', 'city_code' => '6303', 'city_name' => 'Kab. Banjar', 'calculation_method' => 'KEMENAG'],
+            'default_config' => ['provider_name' => 'Kemenag / Lokal', 'city_code' => '', 'city_name' => '', 'calculation_method' => 'KEMENAG'],
             'fallback_message' => 'Menggunakan jadwal lokal sekolah (WITA/WIB) bila penyedia jadwal salat eksternal tidak tersedia.',
         ],
         'map' => [
