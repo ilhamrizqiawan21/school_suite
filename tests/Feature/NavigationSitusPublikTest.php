@@ -139,14 +139,14 @@ class NavigationSitusPublikTest extends TestCase
         $teacher = $this->makeUser('teacher');
 
         foreach ([
-            '/situs-publik/halaman',
-            '/situs-publik/video',
-            '/situs-publik/katalog-layanan',
-            '/situs-publik/riwayat',
-        ] as $uri) {
+            '/situs-publik/halaman' => 'Core/PublicContent/PagesIndex',
+            '/situs-publik/video' => 'Core/PublicContent/Videos',
+            '/situs-publik/katalog-layanan' => 'Core/PublicContent/ServiceCatalog',
+            '/situs-publik/riwayat' => 'Core/PublicContent/History',
+        ] as $uri => $component) {
             $this->actingAs($admin)->get($uri)
                 ->assertOk()
-                ->assertInertia(fn (Assert $page) => $page->component('Core/PublicContent/Placeholder'));
+                ->assertInertia(fn (Assert $page) => $page->component($component));
 
             $this->actingAs($teacher)->get($uri)->assertForbidden();
         }

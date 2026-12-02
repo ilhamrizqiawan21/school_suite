@@ -2,6 +2,58 @@
 
 Dokumen kerja ini diisi ulang oleh Gemini untuk perubahan yang diserahkan untuk review.
 
+## Paket P3 — Editor Situs Publik (R2) — Gemini — 2 Desember 2026 — SIAP_REVIEW
+
+Acuan: [ADR-0012 Addendum 1](adr/0012-konten-publik-terstruktur-dan-renderer-tunggal.md) · [Blueprint Revisi 2](BLUEPRINT_REFACTOR_KONTEN_PUBLIK.md#revisi-2--2-desember-2026-mengikat-menang-atas-fase-di-atas-bila-bertentangan) · [Mockup FigCraft](mockup/figcraft-konten-publik/README.md) · [PROMPT_GEMINI_KONTEN_PUBLIK.md](PROMPT_GEMINI_KONTEN_PUBLIK.md).
+
+**Ringkasan perubahan:**
+1. **Backend & Otorisasi Server:**
+   - Menambahkan `App\Modules\Core\Domain\PublicPageCatalog` (katalog halaman publik, kategori sumber section `manual`/`auto`/`identity`, dan daftar kode layanan default).
+   - Menambahkan rule `App\Modules\Core\Interface\Http\Requests\Rules\SafePublicUrl` (hanya mengizinkan skema `https://`, `http://`, `mailto:`, `tel:`, atau path relatif `/...` bukan `//...`; menolak `javascript:`, `data:`, dan karakter kontrol) pada `cta_url`, `link_url`, serta kunci URL di dalam `options`/`meta`.
+   - Menambahkan 6 `FormRequest` (`StorePublicSectionRequest` dengan validasi unique `(school_id, page, key)`, `UpdatePublicSectionRequest`, `SavePublicSectionItemRequest`, `PublishPublicContentRequest`, `SavePublicVideoRequest`, `UpdatePublicServiceCatalogRequest`).
+   - Menambahkan `PublicPageAdminController` (perbandingan snapshot penuh untuk `is_dirty` di `show()`, validasi `Rule::exists` pada `reorderSections`/`reorderItems`, dan otorisasi `public-content.edit` di `destroySection`), `PublicVideoAdminController`, dan `PublicServiceCatalogAdminController` beserta route `/situs-publik/*`.
+   - Memperbarui `SchoolScopeService::publicContentForRequest()` agar pengguna berizin `public-content.edit` (admin & operator) dapat mengakses `?preview_draft=1` dengan header `no-store`.
+2. **Komponen & Halaman UI (`resources/js/`):**
+   - Komponen terpecah di `resources/js/components/public-content/`: `types.ts`, `DraftStatusBar.vue`, `SectionEditorDialog.vue`, dan `SectionItemDialog.vue`.
+   - Halaman Inertia: `PagesIndex.vue` (`KP-01`), `PageEditor.vue` (`KP-02..`, tab Section & SEO, switch `role="switch"` dengan label `Ditampilkan`/`Disembunyikan`, grip handle `⋮⋮` + drag-and-drop section + tombol naik/turun keyboard `↑`/`↓`, padding `.panel` `18px 20px`), `Videos.vue`, `ServiceCatalog.vue`, dan `History.vue`.
+   - Menghapus editor `text_NNN` (`PublicContentFields`) dari `resources/js/Pages/Core/School/Edit.vue` sambil mempertahankan seluruh field identitas, tema, kontak, sosial, `parent_agency`, dan `prayer_location`.
+
+**Berkas diubah / ditambah:**
+- `app/Modules/Core/Domain/PublicPageCatalog.php` (baru)
+- `app/Modules/Core/Interface/Http/Requests/Rules/SafePublicUrl.php` (baru)
+- `app/Modules/Core/Interface/Http/Requests/{StorePublicSectionRequest,UpdatePublicSectionRequest,SavePublicSectionItemRequest,PublishPublicContentRequest,SavePublicVideoRequest,UpdatePublicServiceCatalogRequest}.php` (baru)
+- `app/Modules/Core/Interface/Http/Controllers/{PublicPageAdminController,PublicVideoAdminController,PublicServiceCatalogAdminController}.php` (baru)
+- `app/Modules/Core/Application/Services/SchoolScopeService.php`
+- `app/Modules/Core/Interface/Routes/web.php`
+- `resources/js/components/public-content/{types.ts,DraftStatusBar.vue,SectionEditorDialog.vue,SectionItemDialog.vue}` (baru)
+- `resources/js/Pages/Core/PublicContent/{PagesIndex,PageEditor,Videos,ServiceCatalog,History}.vue` (baru)
+- `resources/js/Pages/Core/School/Edit.vue`
+- `tests/Feature/PublicContentAdminTest.php` (baru), `tests/Feature/NavigationSitusPublikTest.php`
+
+**Override / Keputusan:**
+- `NavigationSitusPublikTest::test_placeholder_routes_return_200_for_admin_and_403_for_teacher` diperbarui agar memeriksa komponen halaman P3 yang menggantikan `Placeholder`.
+- `SchoolController::edit()`/`update()` dipertahankan sementara agar tes lama (`PublicContentLifecycleTest`, `PublicEditableContentTest`) tetap hijau hingga P4/R5.
+- Drag-and-drop pada level item (`SectionItem`) ditunda; pengurutan item memakai tombol naik/turun keyboard `↑`/`↓`, sementara section mendukung drag-and-drop dan tombol keyboard `↑`/`↓`.
+
+**Hasil verifikasi:**
+- `php artisan test --filter="PublicContentAdminTest|PublicContentTablesTest|PublicContentLifecycleTest|PublicEditableContentTest|NavigationSitusPublikTest"` → **48 lulus, 532 assertions** (mencakup penolakan URL `javascript:`/`data:`/`//`, gambar >2 MB/mime salah, key duplikat, 404 lintas sekolah, UUID asing saat reorder, dan full dirty check).
+- `vendor/bin/pint --test` pada seluruh berkas PHP P3 → **passed**.
+- `npm run build` → sukses (`1042 modules transformed`, `12.04s`).
+- Playwright (`playwright-cli`):
+  - Admin 1280×720 & 390×844: reorder keyboard (`Enter` pada tombol `↑`/`↓`), ubah hero → simpan draft → buka dialog terbit + `Escape` → terbit → `/situs-publik/riwayat` → pulihkan ke draft → terbit ulang.
+  - Operator 1280×720 (`operator@pilot.sch.id`): tombol `"Terbitkan perubahan"` tidak ada (`hasPublishBtn: false`) dan info `"Menunggu persetujuan admin"` tampil (`hasOperatorNote: true`).
+  - Sidebar sub-judul (Akademik, Kesiswaan, Tata Usaha): terverifikasi visual pada `output/playwright/konten-publik/menu/sidebar-subgroups-1280x720.png`.
+  - Screenshot editor di `output/playwright/konten-publik/editor/` (`pages-1280x720.png`, `editor-home-1280x720.png`, `editor-operator-1280x720.png`, `history-1280x720.png`, `history-after-restore-1280x720.png`, `videos-1280x720.png`, `catalog-1280x720.png`, `editor-home-390x844.png`).
+
+**Risiko tersisa & Review manual:**
+- **Pratinjau & publik Blade:** `SchoolScopeService::publicContentForRequest()` masih membaca `publicContentRegistry()` (JSON lama), bukan tabel `public_sections` P3. Oleh karena itu, langkah pratinjau draft dan perubahan tampilan publik Blade dari data P3 belum aktif sampai paket **P4** selesai (dipindahkan ke acceptance P4).
+- `Placeholder.vue` masih tersimpan di `resources/js/Pages/Core/PublicContent/Placeholder.vue` namun tidak lagi dirujuk oleh route mana pun.
+
+**Rollback:**
+- Kembalikan berkas P3 dan jalankan `npm run build`.
+
+---
+
 ## Paket P2 — Menu, Route, dan Izin Situs Publik (M1) — Gemini — 2 Desember 2026 — SIAP_REVIEW
 
 Acuan: [MENU_TARGET_SITUS_PUBLIK.md](MENU_TARGET_SITUS_PUBLIK.md) §2–4, §6–8 · [PROMPT_GEMINI_KONTEN_PUBLIK.md](PROMPT_GEMINI_KONTEN_PUBLIK.md).

@@ -7,8 +7,11 @@ use App\Modules\Core\Interface\Http\Controllers\BrandMediaController;
 use App\Modules\Core\Interface\Http\Controllers\ExternalApplicantAuthController;
 use App\Modules\Core\Interface\Http\Controllers\PasswordController;
 use App\Modules\Core\Interface\Http\Controllers\ProfileController;
+use App\Modules\Core\Interface\Http\Controllers\PublicPageAdminController;
 use App\Modules\Core\Interface\Http\Controllers\PublicPortalAdminController;
 use App\Modules\Core\Interface\Http\Controllers\PublicPortalController;
+use App\Modules\Core\Interface\Http\Controllers\PublicServiceCatalogAdminController;
+use App\Modules\Core\Interface\Http\Controllers\PublicVideoAdminController;
 use App\Modules\Core\Interface\Http\Controllers\SchoolController;
 use App\Modules\Core\Interface\Http\Controllers\SchoolGalleryController;
 use App\Modules\Core\Interface\Http\Controllers\SchoolNewsController;
@@ -20,7 +23,6 @@ use App\Modules\Core\Interface\Http\Controllers\UserController;
 use App\Modules\Core\Interface\Http\Controllers\VerificationController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use Inertia\Inertia;
 
 Route::get('/branding/sekolah/{school}/{kind}', [BrandMediaController::class, 'school'])->where('kind', 'logo|favicon')->name('branding.school');
 Route::get('/profil-sekolah', [SchoolProfileController::class, 'index'])->name('core.school.public');
@@ -79,16 +81,37 @@ Route::middleware('auth')->group(function (): void {
     Route::get('/profil/avatar', [BrandMediaController::class, 'avatar'])->name('core.profile.avatar');
 
     Route::prefix('situs-publik')->name('core.')->middleware('role:admin,operator')->group(function (): void {
-        $placeholder = static fn (string $title, string $description) => static fn () => Inertia::render('Core/PublicContent/Placeholder', [
-            'title' => $title,
-            'description' => $description,
-        ]);
+        Route::get('/halaman', [PublicPageAdminController::class, 'index'])->name('public-pages.index');
+        Route::get('/halaman/{page}', [PublicPageAdminController::class, 'show'])->name('public-pages.show');
+        Route::post('/halaman/{page}/sections', [PublicPageAdminController::class, 'storeSection'])->middleware('throttle:uploads')->name('public-pages.sections.store');
+        Route::post('/halaman/{page}/sections/reorder', [PublicPageAdminController::class, 'reorderSections'])->middleware('throttle:sensitive')->name('public-pages.sections.reorder');
+        Route::put('/halaman/{page}/sections/{section}', [PublicPageAdminController::class, 'updateSection'])->middleware('throttle:uploads')->name('public-pages.sections.update');
+        Route::post('/halaman/{page}/sections/{section}', [PublicPageAdminController::class, 'updateSection'])->middleware('throttle:uploads');
+        Route::delete('/halaman/{page}/sections/{section}', [PublicPageAdminController::class, 'destroySection'])->middleware('throttle:sensitive')->name('public-pages.sections.destroy');
+        Route::post('/halaman/{page}/sections/{section}/items', [PublicPageAdminController::class, 'storeItem'])->middleware('throttle:uploads')->name('public-pages.items.store');
+        Route::post('/halaman/{page}/sections/{section}/items/reorder', [PublicPageAdminController::class, 'reorderItems'])->middleware('throttle:sensitive')->name('public-pages.items.reorder');
+        Route::put('/halaman/{page}/sections/{section}/items/{item}', [PublicPageAdminController::class, 'updateItem'])->middleware('throttle:uploads')->name('public-pages.items.update');
+        Route::post('/halaman/{page}/sections/{section}/items/{item}', [PublicPageAdminController::class, 'updateItem'])->middleware('throttle:uploads');
+        Route::delete('/halaman/{page}/sections/{section}/items/{item}', [PublicPageAdminController::class, 'destroyItem'])->middleware('throttle:sensitive')->name('public-pages.items.destroy');
 
-        Route::get('/halaman', $placeholder('Halaman & Section', 'Kelola konten section dan SEO untuk setiap halaman situs publik.'))->name('public-pages.index');
-        Route::get('/halaman/{page}', $placeholder('Editor Halaman', 'Kelola section dan SEO halaman situs publik.'))->name('public-pages.show');
-        Route::get('/video', $placeholder('Video', 'Kelola daftar video dan video unggulan untuk situs publik.'))->name('public-videos.index');
-        Route::get('/katalog-layanan', $placeholder('Katalog E-Layanan', 'Kelola ketersediaan dan label katalog layanan publik.'))->name('public-service-catalog.index');
-        Route::get('/riwayat', $placeholder('Riwayat & Jadwal Terbit', 'Pantau revisi terbit, jadwal terbit, dan pemulihan draft konten publik.'))->name('public-history.index');
+        Route::post('/terbitkan', [PublicPageAdminController::class, 'publish'])->middleware('throttle:sensitive')->name('public-content.publish');
+        Route::post('/jadwalkan', [PublicPageAdminController::class, 'schedule'])->middleware('throttle:sensitive')->name('public-content.schedule');
+        Route::post('/batalkan-jadwal', [PublicPageAdminController::class, 'unschedule'])->middleware('throttle:sensitive')->name('public-content.unschedule');
+        Route::post('/tarik-terbit', [PublicPageAdminController::class, 'unpublish'])->middleware('throttle:sensitive')->name('public-content.unpublish');
+
+        Route::get('/riwayat', [PublicPageAdminController::class, 'history'])->name('public-history.index');
+        Route::post('/riwayat/{revisionNo}/pulihkan', [PublicPageAdminController::class, 'restore'])->whereNumber('revisionNo')->middleware('throttle:sensitive')->name('public-history.restore');
+
+        Route::get('/video', [PublicVideoAdminController::class, 'index'])->name('public-videos.index');
+        Route::post('/video', [PublicVideoAdminController::class, 'store'])->middleware('throttle:sensitive')->name('public-videos.store');
+        Route::put('/video/{video}', [PublicVideoAdminController::class, 'update'])->whereNumber('video')->middleware('throttle:sensitive')->name('public-videos.update');
+        Route::delete('/video/{video}', [PublicVideoAdminController::class, 'destroy'])->whereNumber('video')->middleware('throttle:sensitive')->name('public-videos.destroy');
+        Route::post('/video/reorder', [PublicVideoAdminController::class, 'reorder'])->middleware('throttle:sensitive')->name('public-videos.reorder');
+
+        Route::get('/katalog-layanan', [PublicServiceCatalogAdminController::class, 'index'])->name('public-service-catalog.index');
+        Route::post('/katalog-layanan', [PublicServiceCatalogAdminController::class, 'upsert'])->middleware('throttle:sensitive')->name('public-service-catalog.upsert');
+        Route::post('/katalog-layanan/reorder', [PublicServiceCatalogAdminController::class, 'reorder'])->middleware('throttle:sensitive')->name('public-service-catalog.reorder');
+        Route::delete('/katalog-layanan/{entry}', [PublicServiceCatalogAdminController::class, 'destroy'])->whereNumber('entry')->middleware('throttle:sensitive')->name('public-service-catalog.destroy');
 
         // School organization management
         Route::get('/struktur-organisasi', [SchoolOrganizationController::class, 'index'])->name('organization.index');

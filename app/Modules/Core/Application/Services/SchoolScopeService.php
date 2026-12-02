@@ -46,7 +46,11 @@ class SchoolScopeService
     public function publicContentForRequest(School $school, bool $draft = false): array
     {
         if (request()->boolean('preview_draft')) {
-            abort_unless(request()->user() !== null && Gate::forUser(request()->user())->allows('update', $school), 403);
+            $user = request()->user();
+            abort_unless(
+                $user !== null && (Gate::forUser($user)->allows('public-content.edit') || Gate::forUser($user)->allows('update', $school)),
+                403,
+            );
             $draft = true;
         }
         $blocks = $draft ? $school->publicContentRegistry()['draft'] : $school->publishedPublicContentBlocks();

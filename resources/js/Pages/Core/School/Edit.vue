@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import AppButton from '@/components/AppButton.vue';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
-import PublicContentFields from '@/components/PublicContentFields.vue';
 import { applyAdminBranding, defaultAdminTheme, type AdminTheme } from '@/lib/adminBranding';
 import { whiteTextContrastLabel } from '@/lib/colorContrast';
 import { Head, router, useForm, usePage } from '@inertiajs/vue3';
@@ -560,40 +559,12 @@ const submit = () => {
                         <label><span>Misi</span><textarea v-model="form.mission" rows="5" maxlength="10000" placeholder="Tuliskan setiap butir misi pada baris terpisah"></textarea><em v-if="form.errors.mission">{{ form.errors.mission }}</em></label>
                     </section>
                     <p v-if="form.errors.profile_expected_revision" class="field-error" role="alert">{{ form.errors.profile_expected_revision }}</p>
-                    <section v-if="isPublicEditor && form.public_content_blocks?.['home.hero']" class="panel settings-section">
-                        <div class="section-heading">
-                            <h2>Konten halaman publik</h2>
-                            <p>Ubah isi bagian yang tersedia, pratinjau draf, lalu terbitkan sesuai jadwal.</p>
-                        </div>
-                        <PublicContentFields v-model="form.public_content_blocks" :labels="publicContentLabels" :media="publicMedia" :icons="publicIconOptions" />
-                        <p v-if="form.errors.public_content_blocks" class="field-error" role="alert">{{ form.errors.public_content_blocks }}</p>
-                        <div v-if="canUpdate" class="flex flex-wrap items-center justify-between gap-2 pt-2">
-                            <div class="flex flex-wrap gap-2">
-                                <AppButton variant="secondary" size="sm" type="button" :disabled="form.processing" @click="saveContentMode('draft')">Simpan sebagai draf</AppButton>
-                                <AppButton variant="primary" size="sm" type="button" :disabled="form.processing" @click="saveContentMode('publish')">Terbitkan konten publik</AppButton>
-                                <AppButton variant="ghost" size="sm" as="a" href="/?preview_draft=1" target="_blank" rel="noreferrer">Pratinjau draf privat ↗</AppButton>
-                            </div>
-                            <div class="fields wide">
-                                <label><span>Jadwal terbit ({{ form.timezone }})</span><input v-model="scheduleAt" type="datetime-local" /><em v-if="form.errors.public_content_publish_at">{{ form.errors.public_content_publish_at }}</em></label>
-                                <AppButton type="button" variant="secondary" :disabled="form.processing || !scheduleAt" @click="saveContentMode('schedule')">Jadwalkan publikasi</AppButton>
-                                <AppButton v-if="publicContentRegistry?.scheduled" type="button" variant="ghost" :disabled="form.processing" @click="saveContentMode('cancel_schedule')">Batalkan jadwal terbit</AppButton>
-                                <p v-if="publicContentRegistry?.scheduled">Jadwal tersimpan: {{ new Date(publicContentRegistry.scheduled.publish_at).toLocaleString('id-ID', { timeZone: form.timezone }) }}</p>
-                                <AppButton type="button" variant="secondary" :disabled="form.processing" @click="pendingContentAction = 'unpublish'">Tarik publikasi bagian konten</AppButton>
-                                <AppButton type="button" variant="secondary" :disabled="form.processing" @click="pendingContentAction = 'archive'">Arsipkan bagian konten</AppButton>
-                            </div>
-                            <div v-if="publicContentRegistry?.revisions?.length" class="flex items-center gap-2 text-xs">
-                                <label><span>Versi yang dipulihkan</span><select v-model="restoreVersion"><option v-for="revision in publicContentRegistry.revisions" :key="revision.version" :value="revision.version">v{{ revision.version }} — {{ revision.actor }} — {{ revision.published_at }}</option></select></label>
-                                <AppButton variant="ghost" size="sm" type="button" :disabled="form.processing" @click="saveContentMode('restore', restoreVersion)">Pulihkan versi terakhir</AppButton>
-                            </div>
-                        </div>
-                    </section>
                     <div v-if="canUpdate" class="panel save-bar"><span>{{ form.isDirty ? 'Ada perubahan yang belum disimpan' : (isPublicEditor ? 'Halaman publik sudah tersimpan' : 'Profil sekolah sudah tersimpan') }}</span><AppButton variant="primary" type="submit" class="primary-button" :disabled="form.processing || !form.isDirty">{{ form.processing ? 'Menyimpan…' : (isPublicEditor ? 'Simpan perubahan publik' : 'Simpan profil sekolah') }}</AppButton></div>
                 </fieldset>
             </form>
             </div>
             <ConfirmDialog :open="pendingLeaveUrl !== null" title="Tinggalkan perubahan?" message="Perubahan profil dan draf yang belum disimpan akan hilang." confirm-label="Tinggalkan halaman" @confirm="confirmLeave" @cancel="pendingLeaveUrl = null" />
             <ConfirmDialog :open="pendingBrandingRemoval !== null" title="Hapus gambar sekolah?" message="Gambar akan dihapus setelah profil disimpan. Halaman akan menggunakan identitas teks bawaan." confirm-label="Hapus gambar" @confirm="confirmBrandingRemoval" @cancel="pendingBrandingRemoval = null" />
-            <ConfirmDialog :open="pendingContentAction !== null" title="Sembunyikan bagian konten publik?" message="Bagian konten terkelola akan disembunyikan. Draf dan riwayat tetap tersimpan dan dapat diterbitkan kembali. Formulir layanan tetap tersedia." confirm-label="Sembunyikan konten" @confirm="confirmContentAction" @cancel="pendingContentAction = null" />
             <ConfirmDialog
                 :open="showResetThemeConfirm"
                 title="Reset tema dan warna ke bawaan?"
