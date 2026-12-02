@@ -132,7 +132,7 @@ const requestBlockClose = useConfirmedDialogClose(form, () => { show.value = fal
 .security-hero > div, .security-panel { min-width: 0; }
 .security-panel { overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
 .tabs { padding: 1rem; border-bottom: 1px solid var(--line); gap: .4rem; }
-.tabs button { min-height: 44px; padding: .6rem .9rem; border-radius: .7rem; color: var(--ink-soft); font-size: var(--type-control); font-weight: var(--weight-semibold); }
+.tabs button { min-height: 44px; padding: .6rem .9rem; border-radius: 8px; color: var(--ink-soft); font-size: var(--type-control); font-weight: var(--weight-semibold); }
 .tabs button:hover { background: var(--surface-subtle); color: var(--ink); }
 .tabs .active { background: var(--primary-soft); color: var(--primary-strong); }
 .help, .scroll-help { padding: .8rem 1rem 0; color: var(--ink-soft); font-size: var(--type-sm); line-height: 1.6; }
@@ -149,11 +149,11 @@ td { color: var(--ink); }
 .security-page :is(button, a):focus-visible, .table-scroll:focus-visible, .modal-card :is(button, input, textarea):focus-visible { outline: 3px solid color-mix(in srgb, var(--primary) 42%, transparent); outline-offset: 2px; }
 button:disabled { opacity: .5; cursor: not-allowed; }
 .modal-backdrop { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 1rem; background: rgb(15 23 42 / .6); }
-.modal-card { width: min(500px, 100%); max-height: 90vh; overflow: auto; display: grid; gap: 1rem; padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--line); border-radius: 1.25rem; background: var(--surface); box-shadow: 0 22px 60px rgb(15 23 42 / .16); }
-.modal-card h2 { color: var(--ink); font-size: 1.3rem; font-weight: var(--weight-bold); }
+.modal-card { width: min(500px, 100%); max-height: 90vh; overflow: auto; display: grid; gap: 1rem; padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--line); border-radius: 8px; background: var(--surface); box-shadow: 0 22px 60px rgb(15 23 42 / .16); }
+.modal-card h2 { color: var(--ink); font-size: 1.25rem; font-weight: var(--weight-bold); }
 .modal-card p { font-size: var(--type-sm); color: var(--ink-soft); line-height: 1.6; }
 .modal-card label { display: grid; gap: .4rem; color: var(--ink); font-size: var(--type-sm); font-weight: var(--weight-semibold); }
-.modal-card input, .modal-card textarea { width: 100%; min-height: 44px; padding: .65rem; border: 1px solid var(--line-strong); border-radius: .65rem; color: var(--ink); background: var(--surface); }
+.modal-card input, .modal-card textarea { width: 100%; min-height: 44px; padding: .65rem; border: 1px solid var(--line-strong); border-radius: 8px; color: var(--ink); background: var(--surface); }
 .error, .modal-card small { color: var(--delete); }
 .empty-state { text-align: center; padding: 2rem; color: var(--ink-soft); }
 @media (max-width: 640px) { .security-hero .actions, .security-hero .actions > * { width: 100%; justify-content: center; } .tabs { flex-wrap: nowrap; overflow-x: auto; } .tabs button { flex: 0 0 auto; white-space: nowrap; } .pagination .actions { width: 100%; } .pagination .actions button { flex: 1; } }

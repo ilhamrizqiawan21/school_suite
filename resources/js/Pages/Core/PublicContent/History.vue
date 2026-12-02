@@ -170,8 +170,8 @@ const formatDate = (iso: string | null) => {
 .public-history-view .panel { padding: 18px 20px; }
 .page-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
 .page-head h1 { margin: 0; font-size: 1.5rem; font-weight: 600; }
-.page-head p { margin: 4px 0 0; color: var(--ink-soft); font-size: 0.875rem; }
-.status-pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 500; }
+.page-head p { margin: 4px 0 0; color: var(--ink-soft); font-size: .875rem; }
+.status-pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: .75rem; font-weight: 500; }
 .status-pill.is-published { background: #dcfce7; color: #166534; }
 .status-pill.is-scheduled { background: #dbeafe; color: #1d4ed8; }
 .status-pill.is-archived { background: #e2e8f0; color: #475569; }

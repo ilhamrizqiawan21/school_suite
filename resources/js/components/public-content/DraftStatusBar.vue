@@ -169,7 +169,7 @@ const formatDate = (iso: string | null) => {
     min-height: 44px;
     padding: 8px 14px;
     border: 1px solid var(--line);
-    border-radius: 10px;
+    border-radius: 8px;
     background: var(--surface);
     box-shadow: var(--shadow-sm);
 }
@@ -182,7 +182,7 @@ const formatDate = (iso: string | null) => {
     flex-wrap: wrap;
     align-items: center;
     gap: 8px 12px;
-    font-size: 0.875rem;
+    font-size: .875rem;
 }
 .draft-status-bar__badge {
     display: inline-flex;
@@ -191,7 +191,7 @@ const formatDate = (iso: string | null) => {
     color: var(--ink);
 }
 .draft-status-bar.is-dirty .draft-status-bar__badge { color: #854d0e; }
-.draft-status-bar__meta { color: var(--ink-soft); font-size: 0.8125rem; }
+.draft-status-bar__meta { color: var(--ink-soft); font-size: .875rem; }
 .draft-status-bar__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .draft-bar-link {
     display: inline-flex;
@@ -202,7 +202,7 @@ const formatDate = (iso: string | null) => {
     border-radius: 7px;
     background: var(--surface);
     color: var(--ink);
-    font-size: 0.8125rem;
+    font-size: .875rem;
     font-weight: 500;
     text-decoration: none;
 }
@@ -212,7 +212,7 @@ const formatDate = (iso: string | null) => {
     border-radius: 6px;
     background: var(--surface-subtle);
     color: var(--ink-soft);
-    font-size: 0.8125rem;
+    font-size: .875rem;
 }
 .ss-modal-overlay {
     position: fixed;
@@ -228,7 +228,7 @@ const formatDate = (iso: string | null) => {
     width: 100%;
     max-width: 520px;
     border: 1px solid var(--line);
-    border-radius: 12px;
+    border-radius: 8px;
     background: var(--surface);
     box-shadow: var(--shadow-lg, 0 20px 45px rgba(0, 0, 0, 0.2));
 }
@@ -239,7 +239,7 @@ const formatDate = (iso: string | null) => {
     padding: 16px 20px;
     border-bottom: 1px solid var(--line);
 }
-.ss-modal-header h2 { margin: 0; font-size: 1.05rem; font-weight: 600; }
+.ss-modal-header h2 { margin: 0; font-size: 1rem; font-weight: 600; }
 .ss-modal-close {
     width: 32px;
     height: 32px;
@@ -247,7 +247,7 @@ const formatDate = (iso: string | null) => {
     border-radius: 6px;
     background: transparent;
     color: var(--ink-soft);
-    font-size: 1.35rem;
+    font-size: 1.25rem;
     cursor: pointer;
 }
 .ss-modal-close:hover { background: var(--surface-subtle); color: var(--ink); }
@@ -260,8 +260,8 @@ const formatDate = (iso: string | null) => {
     border-top: 1px solid var(--line);
 }
 .mode-toggle { display: flex; flex-wrap: wrap; gap: 14px; }
-.mode-option { display: inline-flex; align-items: center; gap: 6px; font-size: 0.875rem; cursor: pointer; }
-.field-group { display: grid; gap: 6px; font-size: 0.875rem; }
+.mode-option { display: inline-flex; align-items: center; gap: 6px; font-size: .875rem; cursor: pointer; }
+.field-group { display: grid; gap: 6px; font-size: .875rem; }
 .field-group span { font-weight: 500; color: var(--ink); }
 .field-group input {
     width: 100%;
@@ -271,5 +271,5 @@ const formatDate = (iso: string | null) => {
     background: var(--surface);
     color: var(--ink);
 }
-.field-error { color: #b91c1c; font-style: normal; font-size: 0.8125rem; }
+.field-error { color: #b91c1c; font-style: normal; font-size: .875rem; }
 </style>

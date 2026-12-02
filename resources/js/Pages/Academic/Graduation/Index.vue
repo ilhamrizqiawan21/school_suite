@@ -128,14 +128,14 @@ watch(() => studentForm.wasSuccessful, (success) => { if (success) studentForm.d
                 <p class="text-sm text-[var(--ink-soft)]">Siapkan daftar lulusan, atur jadwal rilis pengumuman, sahkan pejabat penandatangan, terbitkan ulang SKL, dan catat pengambilan asli.</p>
             </div>
 
-            <div v-if="issuedPin" class="rounded-xl border border-indigo-200 bg-indigo-50 p-4 text-sm text-indigo-950">
+            <div v-if="issuedPin" class="rounded-lg border border-indigo-200 bg-indigo-50 p-4 text-sm text-indigo-950">
                 PIN Akses Kelulusan untuk Siswa #{{ issuedPin.student_id }}: <strong class="font-mono">{{ issuedPin.pin }}</strong>
             </div>
 
             <div class="grid gap-6 lg:grid-cols-2">
                 <AppButton v-if="canManageRecords" variant="primary" type="button" @click="showBatchEditor = true">Tambah penetapan kelulusan</AppButton>
 <Teleport to="body"><div v-if="showBatchEditor && (canManageRecords)" class="admin-form-overlay" role="dialog" aria-modal="true" aria-label="Tambah penetapan kelulusan" @click.self="requestBatchEditorClose" @keydown.esc.stop.prevent="requestBatchEditorClose"><div class="admin-form-dialog"><header class="admin-form-header"><h2>Tambah penetapan kelulusan</h2><AppButton type="button" icon="close" icon-only aria-label="Tutup tambah penetapan kelulusan" title="Tutup formulir" :disabled="batchForm.processing" @click="requestBatchEditorClose" /></header>
-<form v-if="canManageRecords" @submit.prevent="createBatch" class="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-5 space-y-3">
+<form v-if="canManageRecords" @submit.prevent="createBatch" class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-5 space-y-3">
 
                     <FormField id="grad-year" label="Tahun Ajaran" required>
                         <select id="grad-year" v-model="batchForm.academic_year_id" class="w-full rounded-lg border border-[var(--line)] px-3 py-2 text-sm">
@@ -154,7 +154,7 @@ watch(() => studentForm.wasSuccessful, (success) => { if (success) studentForm.d
 
                 <AppButton v-if="canManageRecords && batches.length" variant="primary" type="button" @click="showGraduationStudentEditor = true">Tambah keputusan siswa</AppButton>
 <Teleport to="body"><div v-if="showGraduationStudentEditor && (canManageRecords && batches.length)" class="admin-form-overlay" role="dialog" aria-modal="true" aria-label="Tambah keputusan siswa" @click.self="requestGraduationStudentEditorClose" @keydown.esc.stop.prevent="requestGraduationStudentEditorClose"><div class="admin-form-dialog"><header class="admin-form-header"><h2>Tambah keputusan siswa</h2><AppButton type="button" icon="close" icon-only aria-label="Tutup tambah keputusan siswa" title="Tutup formulir" :disabled="studentForm.processing" @click="requestGraduationStudentEditorClose" /></header>
-<form v-if="canManageRecords && batches.length" @submit.prevent="addStudent" class="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-5 space-y-3">
+<form v-if="canManageRecords && batches.length" @submit.prevent="addStudent" class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-5 space-y-3">
 
                     <FormField id="grad-rec-batch" label="Pilih Batch" required>
                         <select id="grad-rec-batch" v-model="studentForm.batch_id" class="w-full rounded-lg border border-[var(--line)] px-3 py-2 text-sm">
@@ -184,7 +184,7 @@ watch(() => studentForm.wasSuccessful, (success) => { if (success) studentForm.d
 
             <StateFeedback v-if="batches.length === 0" state="empty" title="Belum ada batch kelulusan" description="Buat batch kelulusan terlebih dahulu untuk menyiapkan SKL." />
 
-            <div v-for="batch in batches" :key="batch.id" class="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-5 space-y-4">
+            <div v-for="batch in batches" :key="batch.id" class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-5 space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-3">
                     <div>
                         <h3 class="text-base font-bold text-[var(--ink)]">{{ batch.title }}</h3>
@@ -201,7 +201,7 @@ watch(() => studentForm.wasSuccessful, (success) => { if (success) studentForm.d
 
                 <div v-if="batch.records.length" class="overflow-x-auto">
                     <table class="min-w-full divide-y divide-slate-200 text-sm">
-                        <thead class="bg-[var(--surface-subtle)] text-center text-xs font-semibold uppercase text-[var(--ink-faint)]">
+                        <thead class="bg-[var(--surface-subtle)] text-center text-xs font-semibold text-[var(--ink-faint)]">
                             <tr>
                                 <th class="px-3 py-2">Siswa</th>
                                 <th class="px-3 py-2">No. SKL &amp; Token</th>
@@ -238,7 +238,7 @@ watch(() => studentForm.wasSuccessful, (success) => { if (success) studentForm.d
         </div>
 
         <div v-if="activeRecordModal" role="dialog" aria-modal="true" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4" @click.self="activeRecordModal = null" @keydown.esc="activeRecordModal = null">
-            <div class="w-full max-w-md rounded-xl bg-[var(--surface)] p-5 shadow-xl space-y-4">
+            <div class="w-full max-w-md rounded-lg bg-[var(--surface)] p-5 shadow-xl space-y-4">
                 <h3 class="text-base font-semibold text-[var(--ink)]">
                     {{ activeRecordModal.mode === 'reissue' ? `Terbitkan Ulang SKL — ${activeRecordModal.student_name}` : `Catat Pengambilan Asli — ${activeRecordModal.student_name}` }}
                 </h3>

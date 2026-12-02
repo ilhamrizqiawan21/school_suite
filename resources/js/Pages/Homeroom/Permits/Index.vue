@@ -224,22 +224,22 @@ watch(() => tokenForm.wasSuccessful, (success) => { if (success) tokenForm.defau
 .permits-workspace { display: grid; gap: 1.25rem; }
 .workspace-head h1 { margin: 0; font-size: 1.5rem; }
 .workspace-head p { margin: .25rem 0 0; color: var(--ink-soft, #536174); }
-.token-banner { padding: .9rem 1rem; border-radius: 12px; background: #eef4ff; border: 1px solid #bfdbfe; color: #1e3a8a; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
-.token-code { font-size: 1.15rem; font-weight: 800; letter-spacing: .08em; }
-.panel-card { background: var(--surface, #fff); border: 1px solid var(--line, #dee4ee); border-radius: 14px; padding: 1.15rem; display: grid; gap: 1rem; }
-.panel-card h2 { margin: 0; font-size: 1.05rem; }
+.token-banner { padding: .9rem 1rem; border-radius: 8px; background: #eef4ff; border: 1px solid #bfdbfe; color: #1e3a8a; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.token-code { font-size: 1.125rem; font-weight: 700; }
+.panel-card { background: var(--surface, #fff); border: 1px solid var(--line, #dee4ee); border-radius: 8px; padding: 1.15rem; display: grid; gap: 1rem; }
+.panel-card h2 { margin: 0; font-size: 1rem; }
 .inline-form, .filter-bar { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
 .inline-form select, .inline-form input, .filter-bar select { min-height: 40px; padding: .4rem .75rem; border: 1px solid var(--line-strong, #c8d1df); border-radius: 8px; font: inherit; background: var(--surface, #fff); }
 .table-wrap { overflow-x: auto; }
 .data-table { width: 100%; border-collapse: collapse; font-size: .875rem; }
 .data-table th, .data-table td { padding: .7rem .65rem; border-bottom: 1px solid var(--line, #dee4ee); text-align: left; vertical-align: top; }
 .data-table th { text-align: center; }
-.sub-text { font-size: .78rem; color: var(--ink-soft, #536174); margin-top: .15rem; }
+.sub-text { font-size: .75rem; color: var(--ink-soft, #536174); margin-top: .15rem; }
 .row-actions { display: flex; gap: .4rem; }
 .modal-backdrop { position: fixed; inset: 0; background: rgb(15 23 42 / 55%); display: grid; place-items: center; padding: 1rem; z-index: 60; }
-.modal-card { width: min(560px, 100%); background: var(--surface, #fff); border-radius: 16px; padding: 1.35rem; display: grid; gap: 1rem; }
+.modal-card { width: min(560px, 100%); background: var(--surface, #fff); border-radius: 8px; padding: 1.35rem; display: grid; gap: 1rem; }
 .modal-head { display: flex; justify-content: space-between; align-items: center; }
-.modal-head h2 { margin: 0; font-size: 1.15rem; }
+.modal-head h2 { margin: 0; font-size: 1.125rem; }
 .close-btn { min-width: 40px; min-height: 40px; border: 0; background: transparent; font-size: 1.5rem; cursor: pointer; }
 .modal-form { display: grid; gap: .85rem; }
 .modal-footer { display: flex; justify-content: flex-end; }

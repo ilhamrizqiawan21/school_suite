@@ -10,6 +10,7 @@ interface NavItem {
     key: string;
     icon: string;
     subGroup?: string;
+    desc?: string;
     activePrefix?: string;
     activePrefixes?: string[];
     exact?: boolean;
@@ -154,15 +155,15 @@ const sections: NavSection[] = [
         title: 'Situs Publik',
         icon: 'M12 2a10 10 0 100 20 10 10 0 000-20zm0 0c2.5 2.7 4 6.2 4 10s-1.5 7.3-4 10m0-20c-2.5 2.7-4 6.2-4 10s1.5 7.3 4 10M2 12h20',
         items: [
-            { name: 'Halaman & Section', href: '/situs-publik/halaman', key: 'public-pages', activePrefix: '/situs-publik/halaman', icon: 'M4 5h16v14H4zM8 9h8M8 13h5M8 17h3' },
-            { name: 'Berita & Prestasi', href: '/situs-publik/berita', key: 'news', activePrefix: '/situs-publik/berita', icon: 'M4 5h16M4 9h16M4 13h10M4 17h8M3 3h18v18H3z' },
-            { name: 'Galeri Foto', href: '/situs-publik/galeri', key: 'gallery', activePrefix: '/situs-publik/galeri', icon: 'M4 5h16v14H4zM4 16l4-4 3 3 3-4 6 5M8 9h.01' },
-            { name: 'Video', href: '/situs-publik/video', key: 'public-videos', activePrefix: '/situs-publik/video', icon: 'M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z' },
-            { name: 'Pusat Unduh', href: '/situs-publik/pusat-unduh', key: 'downloads', activePrefix: '/situs-publik/pusat-unduh', icon: 'M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3' },
-            { name: 'Katalog E-Layanan', href: '/situs-publik/katalog-layanan', key: 'public-service-catalog', activePrefix: '/situs-publik/katalog-layanan', icon: 'M4 6h16M4 12h16M4 18h10' },
-            { name: 'Zona Integritas & IKM', href: '/situs-publik/zona-integritas', key: 'integrity-zone', activePrefix: '/situs-publik/zona-integritas', icon: 'M12 3l8 3v5c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6l8-3zm-3 9 2 2 4-4' },
-            { name: 'Struktur Organisasi', href: '/situs-publik/struktur-organisasi', key: 'organization', activePrefix: '/situs-publik/struktur-organisasi', icon: 'M7 20h10M9 20v-4h6v4M12 16V4m0 0L8 7m4-3 4 3M5 11h4m6 0h4' },
-            { name: 'Riwayat & Jadwal Terbit', href: '/situs-publik/riwayat', key: 'public-history', activePrefix: '/situs-publik/riwayat', icon: 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z' },
+            { subGroup: 'Konten', name: 'Halaman & Section', desc: 'Hero, fasilitas, peminatan, footer, SEO', href: '/situs-publik/halaman', key: 'public-pages', activePrefix: '/situs-publik/halaman', icon: 'M4 5h16v14H4zM8 9h8M8 13h5M8 17h3' },
+            { subGroup: 'Konten', name: 'Berita & Prestasi', desc: 'Tabel berita; filter kategori prestasi', href: '/situs-publik/berita', key: 'news', activePrefix: '/situs-publik/berita', icon: 'M4 5h16M4 9h16M4 13h10M4 17h8M3 3h18v18H3z' },
+            { subGroup: 'Konten', name: 'Galeri Foto', desc: 'Album dan foto', href: '/situs-publik/galeri', key: 'gallery', activePrefix: '/situs-publik/galeri', icon: 'M4 5h16v14H4zM4 16l4-4 3 3 3-4 6 5M8 9h.01' },
+            { subGroup: 'Konten', name: 'Video', desc: 'Video YouTube · langsung tayang', href: '/situs-publik/video', key: 'public-videos', activePrefix: '/situs-publik/video', icon: 'M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z' },
+            { subGroup: 'Konten', name: 'Pusat Unduh', desc: 'Dokumen PDF publik', href: '/situs-publik/pusat-unduh', key: 'downloads', activePrefix: '/situs-publik/pusat-unduh', icon: 'M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3' },
+            { subGroup: 'Layanan & integritas', name: 'Katalog E-Layanan', desc: 'Buka/tutup layanan · langsung tayang', href: '/situs-publik/katalog-layanan', key: 'public-service-catalog', activePrefix: '/situs-publik/katalog-layanan', icon: 'M4 6h16M4 12h16M4 18h10' },
+            { subGroup: 'Layanan & integritas', name: 'Zona Integritas & IKM', desc: 'Area ZI, survei IKM', href: '/situs-publik/zona-integritas', key: 'integrity-zone', activePrefix: '/situs-publik/zona-integritas', icon: 'M12 3l8 3v5c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6l8-3zm-3 9 2 2 4-4' },
+            { subGroup: 'Organisasi & terbit', name: 'Struktur Organisasi', desc: 'Bagan dan anggota', href: '/situs-publik/struktur-organisasi', key: 'organization', activePrefix: '/situs-publik/struktur-organisasi', icon: 'M7 20h10M9 20v-4h6v4M12 16V4m0 0L8 7m4-3 4 3M5 11h4m6 0h4' },
+            { subGroup: 'Organisasi & terbit', name: 'Riwayat & Jadwal Terbit', desc: 'Revisi, pulihkan ke draft, jadwal', href: '/situs-publik/riwayat', key: 'public-history', activePrefix: '/situs-publik/riwayat', icon: 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z' },
         ],
     },
     {
@@ -384,8 +385,45 @@ const toggleGroup = (key: string, active: boolean) => {
     persistExpandedGroups();
 };
 const closeTopbarGroups = () => {
+    activeOverflowGroup.value = null;
     if (props.mode !== 'topbar' || Object.keys(expandedGroups.value).length === 0) return;
     expandedGroups.value = {};
+};
+const viewportWidth = ref(typeof window !== 'undefined' ? window.innerWidth : 1440);
+const activeOverflowGroup = ref<string | null>(null);
+const updateViewportWidth = () => {
+    viewportWidth.value = window.innerWidth;
+};
+const overflowOrder = ['Komunikasi', 'Tata Usaha', 'Kesiswaan', 'Penilaian & Rapor'];
+const overflowTitles = computed<string[]>(() => {
+    if (props.mode !== 'topbar' || visibleSections.value.length <= 6) return [];
+    if (viewportWidth.value >= 1400) return [];
+    const maxMove = viewportWidth.value < 1160 ? 4 : 3;
+    return overflowOrder.filter((title) => visibleSections.value.some((s) => s.title === title)).slice(0, maxMove);
+});
+const primarySections = computed(() =>
+    props.mode === 'topbar'
+        ? visibleSections.value.filter((section) => !overflowTitles.value.includes(section.title))
+        : visibleSections.value,
+);
+const overflowSections = computed(() =>
+    props.mode === 'topbar'
+        ? overflowTitles.value
+              .map((title) => visibleSections.value.find((section) => section.title === title))
+              .filter((section): section is NavSection => Boolean(section))
+        : [],
+);
+const isOverflowActive = computed(() => overflowSections.value.some((section) => isSectionActive(section)));
+const activeOverflowSection = computed(() =>
+    overflowSections.value.find((section) => section.title === activeOverflowGroup.value) ?? null,
+);
+const isRightAlignedDropdown = (title: string) => ['Situs Publik', 'Pengaturan', 'Tata Usaha', 'Komunikasi'].includes(title);
+const isMegaDropdown = (section: NavSection) => props.mode === 'topbar' && section.title === 'Akademik' && section.items.length >= 10;
+const megaColumns = (items: NavItem[]) => {
+    const col1 = items.filter((i) => i.subGroup === 'Data Induk' || i.subGroup === 'Kegiatan Belajar');
+    const col2 = items.filter((i) => i.subGroup === 'Kehadiran');
+    const col3 = items.filter((i) => i.subGroup === 'Siklus Siswa' || !i.subGroup);
+    return [col1, col2, col3].filter((col) => col.length > 0);
 };
 const handleTopbarPointerdown = (event: PointerEvent) => {
     if (props.mode !== 'topbar') return;
@@ -444,6 +482,8 @@ const persistExpandedGroups = () => {
 onMounted(() => {
     loadExpandedGroups();
     if (props.mode === 'topbar') {
+        updateViewportWidth();
+        window.addEventListener('resize', updateViewportWidth);
         document.addEventListener('pointerdown', handleTopbarPointerdown);
         document.addEventListener('keydown', handleTopbarKeydown);
     }
@@ -451,6 +491,7 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
     if (props.mode === 'topbar') {
+        window.removeEventListener('resize', updateViewportWidth);
         document.removeEventListener('pointerdown', handleTopbarPointerdown);
         document.removeEventListener('keydown', handleTopbarKeydown);
     }
@@ -503,7 +544,7 @@ watch([currentUrl, activeSectionKey, visibleSections], () => {
             </template>
         </template>
         <template v-else>
-        <template v-for="section in visibleSections" :key="section.title">
+        <template v-for="section in primarySections" :key="section.title">
             <section class="nav-section">
                 <button
                     type="button"
@@ -531,7 +572,34 @@ watch([currentUrl, activeSectionKey, visibleSections], () => {
                     @leave="props.mode === 'sidebar' ? onAccordionLeave($event) : undefined"
                     @after-leave="props.mode === 'sidebar' ? onAccordionAfterLeave($event) : undefined"
                 >
-                <div :id="groupId(section.title)" v-show="isExpanded(section.title, isSectionActive(section))" class="nav-section-content">
+                <div
+                    :id="groupId(section.title)"
+                    v-show="isExpanded(section.title, isSectionActive(section))"
+                    class="nav-section-content"
+                    :class="{
+                        'is-align-right': props.mode === 'topbar' && isRightAlignedDropdown(section.title),
+                        'is-mega': isMegaDropdown(section),
+                        'is-rich-menu': props.mode === 'topbar' && section.title === 'Situs Publik',
+                    }"
+                >
+                    <template v-if="isMegaDropdown(section)">
+                        <div v-for="(colItems, colIdx) in megaColumns(section.items)" :key="colIdx" class="nav-mega-col">
+                            <template v-for="(item, itemIndex) in colItems" :key="item.key">
+                                <div v-if="shouldShowSubGroup(colItems, itemIndex)" class="nav-sub-heading" role="presentation">{{ item.subGroup }}</div>
+                                <div v-else-if="itemIndex > 0 && !item.subGroup && colItems[itemIndex - 1]?.subGroup" class="nav-sub-heading" role="presentation">Konfigurasi</div>
+                                <Link
+                                    :href="item.href"
+                                    :class="['nav-item', isItemActive(item) ? 'is-active' : '']"
+                                    :aria-current="isItemActive(item) ? 'page' : undefined"
+                                    :aria-label="displayName(item)"
+                                    :title="displayName(item)"
+                                >
+                                    <span>{{ displayName(item) }}</span>
+                                </Link>
+                            </template>
+                        </div>
+                    </template>
+                    <template v-else>
                     <template v-for="(item, itemIndex) in section.items" :key="item.key">
                         <div v-if="shouldShowSubGroup(section.items, itemIndex)" class="nav-sub-heading" role="presentation">{{ item.subGroup }}</div>
                         <template v-if="item.children?.length">
@@ -582,7 +650,7 @@ watch([currentUrl, activeSectionKey, visibleSections], () => {
                         <Link
                             v-else
                             :href="item.href"
-                            :class="['nav-item', isItemActive(item) ? 'is-active' : '']"
+                            :class="['nav-item', isItemActive(item) ? 'is-active' : '', item.desc && props.mode === 'topbar' ? 'is-rich-item' : '']"
                             :aria-current="isItemActive(item) ? 'page' : undefined"
                             :aria-label="displayName(item)"
                             :title="displayName(item)"
@@ -590,13 +658,87 @@ watch([currentUrl, activeSectionKey, visibleSections], () => {
                             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" :d="item.icon" />
                             </svg>
-                            <span>{{ displayName(item) }}</span>
+                            <span class="nav-item-text">
+                                <span>{{ displayName(item) }}</span>
+                                <small v-if="item.desc && props.mode === 'topbar'" class="nav-item-desc">{{ item.desc }}</small>
+                            </span>
                         </Link>
+                    </template>
                     </template>
                 </div>
                 </Transition>
             </section>
         </template>
+
+        <section v-if="props.mode === 'topbar' && overflowSections.length" class="nav-section nav-section--overflow">
+            <button
+                type="button"
+                class="nav-section-trigger"
+                :class="{ 'is-active': isOverflowActive }"
+                :aria-expanded="isExpanded('__overflow__', false)"
+                aria-controls="nav-group-overflow"
+                aria-label="Menu lainnya"
+                @click="activeOverflowGroup = null; toggleGroup('__overflow__', false)"
+            >
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="5" cy="12" r="1.5" fill="currentColor" />
+                    <circle cx="12" cy="12" r="1.5" fill="currentColor" />
+                    <circle cx="19" cy="12" r="1.5" fill="currentColor" />
+                </svg>
+                <span class="nav-label">Lainnya</span>
+                <svg class="nav-group-chevron" :class="{ 'is-expanded': isExpanded('__overflow__', false) }" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="m6 9 6 6 6-6" />
+                </svg>
+            </button>
+            <Transition name="nav-dropdown">
+                <div id="nav-group-overflow" v-show="isExpanded('__overflow__', false)" class="nav-section-content is-align-right is-overflow-panel">
+                    <template v-if="activeOverflowSection">
+                        <button type="button" class="nav-overflow-back" @click="activeOverflowGroup = null">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="m15 18-6-6 6-6" /></svg>
+                            <span>{{ activeOverflowSection.title }}</span>
+                        </button>
+                        <template v-for="(item, itemIndex) in activeOverflowSection.items" :key="item.key">
+                            <div v-if="shouldShowSubGroup(activeOverflowSection.items, itemIndex)" class="nav-sub-heading" role="presentation">{{ item.subGroup }}</div>
+                            <template v-if="item.children?.length">
+                                <Link
+                                    v-for="child in item.children"
+                                    :key="child.key"
+                                    :href="child.href"
+                                    :class="['nav-item', isItemActive(child) ? 'is-active' : '']"
+                                    :aria-current="isItemActive(child) ? 'page' : undefined"
+                                >
+                                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" :d="child.icon" /></svg>
+                                    <span>{{ child.name }}</span>
+                                </Link>
+                            </template>
+                            <Link
+                                v-else
+                                :href="item.href"
+                                :class="['nav-item', isItemActive(item) ? 'is-active' : '']"
+                                :aria-current="isItemActive(item) ? 'page' : undefined"
+                            >
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" :d="item.icon" /></svg>
+                                <span>{{ displayName(item) }}</span>
+                            </Link>
+                        </template>
+                    </template>
+                    <template v-else>
+                        <button
+                            v-for="sec in overflowSections"
+                            :key="sec.title"
+                            type="button"
+                            class="nav-item nav-overflow-group-btn"
+                            :class="{ 'is-active': isSectionActive(sec) }"
+                            @click="activeOverflowGroup = sec.title"
+                        >
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" :d="sec.icon" /></svg>
+                            <span>{{ sec.title }}</span>
+                            <svg class="nav-overflow-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="m9 18 6-6-6-6" /></svg>
+                        </button>
+                    </template>
+                </div>
+            </Transition>
+        </section>
         </template>
     </nav>
 </template>
@@ -605,10 +747,8 @@ watch([currentUrl, activeSectionKey, visibleSections], () => {
 .sidebar-workspace-label { display: block; margin: 12px 11px 7px; color: var(--ink-faint); font-size: var(--type-meta); }
 .nav-sub-heading {
     margin: 8px 9px 2px;
-    font-size: 0.7rem;
+    font-size: .75rem;
     font-weight: var(--weight-semibold, 600);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
     color: var(--ink-faint);
 }
 .nav-sub-heading:first-child { margin-top: 2px; }
@@ -631,7 +771,7 @@ watch([currentUrl, activeSectionKey, visibleSections], () => {
     gap: 11px;
     padding: 7px 11px;
     border: 0;
-    border-radius: 9px;
+    border-radius: 8px;
     color: var(--ink);
     background: transparent;
     font: inherit;
@@ -643,7 +783,7 @@ watch([currentUrl, activeSectionKey, visibleSections], () => {
 .nav-section-trigger.is-active { color: var(--primary-strong); background: var(--primary-soft); box-shadow: inset 3px 0 0 var(--primary); }
 .nav-section-trigger:focus-visible { outline: 2px solid var(--sidebar-focus-token); outline-offset: 2px; }
 .nav-section-trigger > svg:first-child { width: 18px; height: 18px; flex: 0 0 18px; }
-.nav-section-trigger .nav-label { flex: 1; margin: 0; color: inherit; font-size: var(--type-control); font-weight: var(--weight-semibold); letter-spacing: .025em; }
+.nav-section-trigger .nav-label { flex: 1; margin: 0; color: inherit; font-size: var(--type-control); font-weight: var(--weight-semibold); }
 .nav-section-trigger .nav-label,
 .nav-group-trigger > span,
 .nav-subitem > span { min-width: 0; }
@@ -700,9 +840,9 @@ watch([currentUrl, activeSectionKey, visibleSections], () => {
     flex-direction: row;
     align-items: center;
     justify-content: center;
-    gap: 4px;
+    gap: 2px;
     padding: 0;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     overflow: visible;
 }
 .nav-stack.is-topbar > .sidebar-workspace-label { display: none; }
@@ -710,44 +850,94 @@ watch([currentUrl, activeSectionKey, visibleSections], () => {
 .nav-stack.is-topbar > .nav-section { flex: 0 0 auto; }
 .nav-stack.is-topbar > .nav-item {
     width: auto;
-    min-height: 42px;
-    padding: 8px 12px;
-    border-radius: 9px 9px 0 0;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 0;
     white-space: nowrap;
+    font-size: .875rem;
+    font-weight: 500;
+    color: var(--ink);
 }
-.nav-stack.is-topbar > .nav-item.is-active { box-shadow: inset 0 -3px 0 var(--primary); }
+.nav-stack.is-topbar > .nav-item:hover { color: var(--primary); background: var(--primary-soft); }
+.nav-stack.is-topbar > .nav-item.is-active {
+    color: var(--primary);
+    background: transparent;
+    font-weight: 600;
+    box-shadow: inset 0 -3px 0 var(--topbar-accent, #fbc128);
+}
 .nav-stack.is-topbar > .nav-section { position: relative; }
 .nav-stack.is-topbar .nav-section-trigger {
     width: auto;
-    min-height: 42px;
-    padding: 7px 12px;
-    border-radius: 9px 9px 0 0;
+    min-height: 44px;
+    gap: 7px;
+    padding: 0 11px;
+    border-radius: 0;
     white-space: nowrap;
+    font-size: .875rem;
+    font-weight: 500;
+    color: var(--ink);
 }
-.nav-stack.is-topbar .nav-section-trigger.is-active { box-shadow: inset 0 -3px 0 var(--primary); }
+.nav-stack.is-topbar .nav-section-trigger .nav-label { font-size: .875rem; font-weight: 500; letter-spacing: 0; }
+.nav-stack.is-topbar .nav-section-trigger > svg:first-child { width: 16px; height: 16px; flex-basis: 16px; color: var(--ink-soft); }
+.nav-stack.is-topbar .nav-section-trigger:hover { color: var(--primary); background: var(--primary-soft); }
+.nav-stack.is-topbar .nav-section-trigger:hover > svg:first-child,
+.nav-stack.is-topbar .nav-section-trigger.is-active > svg:first-child { color: var(--primary); }
+.nav-stack.is-topbar .nav-section-trigger.is-active {
+    color: var(--primary);
+    background: transparent;
+    box-shadow: inset 0 -3px 0 var(--topbar-accent, #fbc128);
+}
+.nav-stack.is-topbar .nav-section-trigger.is-active .nav-label { font-weight: 600; }
 .nav-stack.is-topbar .nav-section-content {
     position: absolute;
     top: calc(100% + 1px);
     left: 0;
     z-index: 70;
     display: grid;
-    min-width: 245px;
-    max-height: min(70vh, 560px);
+    min-width: 260px;
+    max-height: min(74vh, 580px);
     overflow-y: auto;
-    gap: 3px;
+    gap: 2px;
     margin: 0;
-    padding: 7px;
+    padding: 10px;
     border: 1px solid var(--line);
-    border-radius: 0 10px 10px 10px;
+    border-radius: 8px;
     background: var(--surface);
-    box-shadow: var(--shadow-md);
+    box-shadow: 0 16px 36px rgba(15, 23, 42, 0.12);
 }
+.nav-stack.is-topbar .nav-section-content.is-align-right { left: auto; right: 0; }
+.nav-stack.is-topbar .nav-section-content.is-mega {
+    min-width: 660px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    padding: 16px 18px;
+}
+.nav-mega-col { display: grid; align-content: start; gap: 2px; }
+.nav-stack.is-topbar .nav-section-content.is-rich-menu { min-width: 310px; padding: 12px; }
 .nav-stack.is-topbar .nav-section-content .nav-item {
-    min-height: 38px;
-    padding: 7px 9px;
-    border-radius: 7px;
+    min-height: 36px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    font-size: .875rem;
 }
-.nav-stack.is-topbar .nav-section-content .nav-item.is-active { box-shadow: inset 3px 0 0 var(--primary); }
+.nav-stack.is-topbar .nav-section-content .nav-item.is-rich-item { align-items: flex-start; padding: 8px 10px; gap: 10px; }
+.nav-stack.is-topbar .nav-section-content .nav-item.is-rich-item > svg { margin-top: 2px; }
+.nav-item-text { display: grid; gap: 1px; min-width: 0; }
+.nav-item-desc { font-size: .75rem; font-weight: 400; color: var(--ink-faint); line-height: 1.3; }
+.nav-stack.is-topbar .nav-section-content .nav-item.is-active {
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-weight: 600;
+    box-shadow: none;
+}
+.nav-overflow-group-btn { width: 100%; border: 0; background: transparent; cursor: pointer; font: inherit; color: var(--ink); justify-content: flex-start; }
+.nav-overflow-arrow { width: 14px; height: 14px; margin-left: auto; color: var(--ink-faint); }
+.nav-overflow-back {
+    display: flex; align-items: center; gap: 6px; padding: 6px 8px 8px; margin-bottom: 4px;
+    border: 0; border-bottom: 1px solid var(--line); background: transparent; cursor: pointer;
+    font-size: .875rem; font-weight: 600; color: var(--primary); text-align: left;
+}
+.nav-overflow-back > svg { width: 15px; height: 15px; }
 .nav-stack.is-topbar .nav-nested-block {
     margin-left: 0;
     padding-left: 0;
@@ -769,7 +959,7 @@ watch([currentUrl, activeSectionKey, visibleSections], () => {
         left: 12px;
         min-width: min(290px, calc(100vw - 24px));
         max-height: calc(100vh - var(--topbar) - 24px);
-        border-radius: 10px;
+        border-radius: 8px;
     }
 }
 .nav-dropdown-enter-active {

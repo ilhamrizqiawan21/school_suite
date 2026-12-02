@@ -205,7 +205,7 @@ watch(() => caseForm.wasSuccessful, (success) => { if (success) caseForm.default
 
             <AppButton variant="primary" type="button" @click="showBkCaseEditor = true">Catat kasus BK</AppButton>
 <Teleport to="body"><div v-if="showBkCaseEditor" class="admin-form-overlay" role="dialog" aria-modal="true" aria-label="Catat kasus BK" @click.self="requestBkCaseEditorClose" @keydown.esc.stop.prevent="requestBkCaseEditorClose"><div class="admin-form-dialog"><header class="admin-form-header"><h2>Catat kasus BK</h2><AppButton type="button" icon="close" icon-only aria-label="Tutup catat kasus bk" title="Tutup formulir" :disabled="caseForm.processing" @click="requestBkCaseEditorClose" /></header>
-<form @submit.prevent="submitCase" class="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-5 space-y-4">
+<form @submit.prevent="submitCase" class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-5 space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
 
                 </div>
@@ -299,7 +299,7 @@ watch(() => caseForm.wasSuccessful, (success) => { if (success) caseForm.default
             </form>
 </div></div></Teleport>
 
-            <div class="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-5 space-y-4">
+            <div class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-5 space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-3">
                     <h2 class="text-base font-semibold text-[var(--ink)]">Daftar Kasus BK</h2>
                     <div class="flex flex-wrap gap-2">
@@ -333,7 +333,7 @@ watch(() => caseForm.wasSuccessful, (success) => { if (success) caseForm.default
 
                 <div v-else class="overflow-x-auto">
                     <table class="min-w-full divide-y divide-slate-200 text-sm">
-                        <thead class="bg-[var(--surface-subtle)] text-center text-xs font-semibold uppercase text-[var(--ink-faint)]">
+                        <thead class="bg-[var(--surface-subtle)] text-center text-xs font-semibold text-[var(--ink-faint)]">
                             <tr>
                                 <th class="px-3 py-2.5 text-center">Siswa</th>
                                 <th class="px-3 py-2.5 text-center">Kategori & Kasus</th>
@@ -350,7 +350,7 @@ watch(() => caseForm.wasSuccessful, (success) => { if (success) caseForm.default
                                     <p class="text-xs text-[var(--ink-faint)]">{{ item.student_nis }} • {{ item.class_name }}</p>
                                 </td>
                                 <td class="px-3 py-3">
-                                    <p class="text-xs font-semibold uppercase text-[var(--ink-faint)]">{{ categoryLabel(item.category) }}</p>
+                                    <p class="text-xs font-semibold text-[var(--ink-faint)]">{{ categoryLabel(item.category) }}</p>
                                     <p class="font-medium text-[var(--ink)]">{{ item.title }}</p>
                                     <p class="text-xs text-[var(--ink-soft)] line-clamp-2">{{ item.description }}</p>
                                 </td>

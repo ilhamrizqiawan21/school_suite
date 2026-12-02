@@ -30,9 +30,9 @@ const userInitials = computed(() => {
 
 <template>
     <div class="topbar-user">
-        <div v-if="user" class="flex items-center gap-3">
-            <Link href="/profil" class="profile-button" title="Buka profil saya">
-                <span class="avatar"><img v-if="user.avatar_url" :src="user.avatar_url" alt=""><template v-else>{{ userInitials }}</template></span>
+        <div v-if="user" class="flex items-center gap-2.5">
+            <Link href="/profil" class="profile-button kp-profile-btn" title="Buka profil saya">
+                <span class="avatar kp-avatar"><img v-if="user.avatar_url" :src="user.avatar_url" alt=""><template v-else>{{ userInitials }}</template></span>
                 <div class="profile-copy">
                     <strong>{{ user.name }}</strong>
                     <small>{{ user.role_label }}</small>
@@ -43,7 +43,7 @@ const userInitials = computed(() => {
                 href="/logout"
                 method="post"
                 as="button"
-                class="icon-button ui-button ui-button--secondary ui-button--md ui-button--icon-only"
+                class="kp-logout-btn"
                 title="Keluar / Logout"
                 aria-label="Keluar / Logout"
             >
@@ -57,4 +57,47 @@ const userInitials = computed(() => {
         </div>
     </div>
 </template>
-<style scoped>.avatar{overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover}</style>
+<style scoped>
+.kp-profile-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 8px 4px 4px;
+    border-radius: 8px;
+    background: transparent !important;
+    border: 0 !important;
+    text-decoration: none;
+    color: #ffffff;
+}
+.kp-profile-btn:hover { background: rgba(255, 255, 255, 0.1) !important; }
+.kp-profile-btn .profile-copy strong { color: #ffffff; font-size: .875rem; font-weight: 600; display: block; line-height: 1.2; }
+.kp-profile-btn .profile-copy small { color: var(--topbar-ribbon-muted, rgba(255, 255, 255, 0.72)); font-size: .75rem; display: block; line-height: 1.2; }
+.kp-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    background: var(--topbar-accent, #fbc128) !important;
+    color: #053c2c !important;
+    font-weight: 700;
+    font-size: .75rem;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    flex: 0 0 32px;
+}
+.kp-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.kp-logout-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    cursor: pointer;
+    transition: background-color 140ms ease;
+}
+.kp-logout-btn:hover { background: rgba(255, 255, 255, 0.2); }
+.kp-logout-btn svg { width: 17px; height: 17px; }
+</style>

@@ -115,13 +115,13 @@ const url = (type: string) => classId.value ? `/laporan/${type}?class_group_id=$
 .reporting-hero h1 { margin: .25rem 0; color: var(--ink); font-size: var(--type-3xl); font-weight: var(--weight-bold); letter-spacing: -.035em; }
 .reporting-hero > div > p:last-child { max-width: 62ch; margin: 0; color: var(--ink-soft); font-size: var(--type-sm); line-height: 1.55; }
 .class-picker { display: grid; gap: .35rem; min-width: 210px; color: var(--ink-soft); font-size: var(--type-meta); font-weight: var(--weight-bold); }
-.reporting-hero select { min-height: 42px; min-width: 180px; padding: .55rem .75rem; border: 1px solid var(--line-strong); border-radius: .7rem; background: var(--surface); color: var(--ink); }
+.reporting-hero select { min-height: 42px; min-width: 180px; padding: .55rem .75rem; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); color: var(--ink); }
 .export-panel, .chart, .coverage { padding: 1.25rem; }
 .export-panel h2, .chart h2, .coverage h2, .table-title h2 { font-weight: var(--weight-bold); color: var(--ink); }
 .exports { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1rem; }
 .exports a[aria-disabled='true'] { opacity: .52; cursor: not-allowed; pointer-events: none; }
 .bar { display: grid; grid-template-columns: 75px 1fr 50px; gap: .6rem; align-items: center; margin-top: .8rem; color: var(--ink); }
-.bar i { height: .55rem; background: var(--surface-strong); border-radius: 1rem; overflow: hidden; }
+.bar i { height: .55rem; background: var(--surface-strong); border-radius: 8px; overflow: hidden; }
 .bar b { display: block; height: 100%; background: var(--primary); }
 .coverage > strong { display: block; margin-top: 1rem; font-size: 2.5rem; color: var(--primary); font-variant-numeric: tabular-nums; }
 .coverage p, .empty-note { margin-top: .5rem; color: var(--ink-soft); font-size: var(--type-sm); }

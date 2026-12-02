@@ -108,7 +108,7 @@ const statusTone = (status: string): 'neutral' | 'info' | 'warning' | 'success' 
                 </select>
             </div>
 
-            <div class="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-5">
+            <div class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-5">
                 <StateFeedback
                     v-if="requests.length === 0"
                     state="empty"
@@ -118,7 +118,7 @@ const statusTone = (status: string): 'neutral' | 'info' | 'warning' | 'success' 
 
                 <div v-else class="overflow-x-auto">
                     <table class="min-w-full divide-y divide-slate-200 text-sm">
-                        <thead class="bg-[var(--surface-subtle)] text-center text-xs font-semibold uppercase text-[var(--ink-faint)]">
+                        <thead class="bg-[var(--surface-subtle)] text-center text-xs font-semibold text-[var(--ink-faint)]">
                             <tr>
                                 <th class="px-3 py-2.5 text-center">Kode &amp; Alumni</th>
                                 <th class="px-3 py-2.5 text-center">Dokumen</th>
@@ -134,7 +134,7 @@ const statusTone = (status: string): 'neutral' | 'info' | 'warning' | 'success' 
                                     <p class="font-medium">{{ r.applicant_name }} ({{ r.graduation_year }})</p>
                                 </td>
                                 <td class="px-3 py-3 text-xs">
-                                    <p class="font-semibold uppercase">{{ r.document_type }} — {{ r.copy_count }} lbr</p>
+                                    <p class="font-semibold ">{{ r.document_type }} — {{ r.copy_count }} lbr</p>
                                     <p class="text-[var(--ink-soft)]">No. {{ r.certificate_number }}</p>
                                 </td>
                                 <td class="px-3 py-3 text-xs">
@@ -174,7 +174,7 @@ const statusTone = (status: string): 'neutral' | 'info' | 'warning' | 'success' 
             @click.self="activeModal = null"
             @keydown.esc="activeModal = null"
         >
-            <div class="w-full max-w-md rounded-xl bg-[var(--surface)] p-5 shadow-xl space-y-4">
+            <div class="w-full max-w-md rounded-lg bg-[var(--surface)] p-5 shadow-xl space-y-4">
                 <div class="flex items-center justify-between border-b border-[var(--line)] pb-3">
                     <h3 class="text-base font-bold text-[var(--ink)]">
                         {{ activeModal.type === 'pickup' ? 'Catat Pengambilan Dokumen' : 'Revisi / Tolak Permohonan' }}

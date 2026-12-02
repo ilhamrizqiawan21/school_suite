@@ -352,7 +352,7 @@ const requestQuickClose = useConfirmedDialogClose(quickForm, () => { editingStud
                                     <td colspan="6" class="px-5 py-4">
                                         <Teleport to="body"><div class="admin-form-overlay" role="dialog" aria-modal="true" aria-label="Isi cepat buku induk" @click.self="requestQuickClose" @keydown.esc.stop.prevent="requestQuickClose"><div class="admin-form-dialog"><header class="admin-form-header"><h2>Isi cepat buku induk</h2><AppButton type="button" icon="close" icon-only aria-label="Tutup isi cepat buku induk" :disabled="quickForm.processing" @click="requestQuickClose" /></header><form class="grid gap-3 sm:grid-cols-4" @submit.prevent="saveQuickEdit(student.id)">
                                             <div class="sm:col-span-4 flex items-center justify-between border-b border-[var(--line)] pb-2">
-                                                <strong class="text-xs uppercase tracking-wide text-[var(--ink-soft)]">
+                                                <strong class="text-xs text-[var(--ink-soft)]">
                                                     Isi Cepat Buku Induk · {{ student.name }} (NIS {{ student.nis }})
                                                 </strong>
                                                 <Link :href="`/akademik/buku-induk/${student.id}`" class="text-xs font-semibold text-blue-700 hover:underline">
@@ -426,22 +426,22 @@ const requestQuickClose = useConfirmedDialogClose(quickForm, () => { editingStud
 <style scoped>
 .ledger-page { min-width: 0; }
 .ledger-heading { margin-bottom: 0; }
-.ledger-kicker { margin: 0 0 .3rem; color: var(--primary); font-size: var(--type-meta); font-weight: var(--weight-bold); letter-spacing: .08em; text-transform: uppercase; }
+.ledger-kicker { margin: 0 0 .3rem; color: var(--primary); font-size: var(--type-meta); font-weight: var(--weight-bold); }
 .ledger-title { margin: 0; color: var(--ink); font-size: clamp(1.55rem, 2.4vw, 2rem); font-weight: var(--weight-bold); letter-spacing: -.035em; line-height: 1.12; }
 .ledger-summary { max-width: 620px; margin: .45rem 0 0; color: var(--ink-soft); font-size: var(--type-md); line-height: 1.55; }
-.ledger-term-card { display: grid; gap: .3rem; min-width: 210px; padding: .8rem 1rem; border: 1px solid var(--line); border-radius: .7rem; background: var(--surface); text-align: center; }
+.ledger-term-card { display: grid; gap: .3rem; min-width: 210px; padding: .8rem 1rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); text-align: center; }
 .ledger-term-card span { color: var(--ink-faint); font-size: var(--type-meta); }
 .ledger-term-card strong { color: var(--ink); font-size: var(--type-meta); }
 .ledger-panel { overflow: hidden; }
 .ledger-filterbar { display: grid; grid-template-columns: minmax(200px, 1fr) minmax(140px, .65fr) minmax(170px, .8fr) minmax(160px, .75fr) auto; align-items: end; gap: .75rem; padding: 1rem; border-bottom: 1px solid var(--line); background: var(--surface-subtle); }
 .ledger-filter-field { display: grid; gap: .4rem; min-width: 0; color: var(--ink-soft); font-size: var(--type-meta); font-weight: var(--weight-bold); }
-.ledger-filter-field input, .ledger-filter-field select { width: 100%; min-height: 42px; padding: .62rem .72rem; border: 1px solid var(--line-strong); border-radius: .65rem; outline: 0; background: var(--surface); color: var(--ink); font-size: var(--type-control); font-weight: var(--weight-medium); }
+.ledger-filter-field input, .ledger-filter-field select { width: 100%; min-height: 42px; padding: .62rem .72rem; border: 1px solid var(--line-strong); border-radius: 8px; outline: 0; background: var(--surface); color: var(--ink); font-size: var(--type-control); font-weight: var(--weight-medium); }
 .ledger-filter-field input:focus, .ledger-filter-field select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 18%, transparent); }
 .ledger-filter-field select:disabled { cursor: not-allowed; opacity: .58; }
 .ledger-filter-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
 .ledger-table { min-width: 860px; }
 .ledger-table thead { background: var(--surface-subtle); color: var(--ink-faint); }
-.ledger-table thead th { border-bottom: 1px solid var(--line); font-size: var(--type-meta); font-weight: var(--weight-bold); letter-spacing: .04em; line-height: 1.3; white-space: nowrap; }
+.ledger-table thead th { border-bottom: 1px solid var(--line); font-size: var(--type-meta); font-weight: var(--weight-bold); line-height: 1.3; white-space: nowrap; }
 .ledger-table tbody tr { background: var(--surface); border-bottom: 1px solid var(--line); transition: background-color .18s ease, box-shadow .18s ease; }
 .ledger-table tbody tr:hover { background: color-mix(in srgb, var(--primary-soft) 48%, var(--surface)); box-shadow: inset 3px 0 0 var(--primary); }
 .ledger-table td { vertical-align: middle; }

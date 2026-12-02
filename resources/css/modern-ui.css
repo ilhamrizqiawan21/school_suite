@@ -52,7 +52,7 @@ body {
 
 .nav-item {
     min-height: 40px;
-    border-radius: 9px;
+    border-radius: 8px;
     font-size: var(--type-control);
 }
 
@@ -97,7 +97,7 @@ textarea {
     color: var(--ink);
     background: var(--surface);
     border: 1px solid var(--line-strong);
-    border-radius: 9px;
+    border-radius: 8px;
     transition: border-color .16s var(--ease), box-shadow .16s var(--ease), background-color .16s var(--ease);
 }
 
@@ -139,7 +139,7 @@ input[type='file']:not(.sr-only):not(.sr-only-file-input):not(.document-file-inp
     color: var(--ink-soft);
     background: var(--surface);
     border: 1px solid var(--line-strong);
-    border-radius: 9px;
+    border-radius: 8px;
     font: var(--weight-medium) var(--type-meta)/1.5 var(--font-ui);
     cursor: pointer;
     transition: border-color .16s var(--ease), box-shadow .16s var(--ease), background-color .16s var(--ease);
@@ -226,8 +226,6 @@ input[type='file']:not(.sr-only):not(.sr-only-file-input):not(.document-file-inp
 .intro-kicker {
     color: var(--primary);
     font-size: var(--type-meta);
-    letter-spacing: .075em;
-    text-transform: uppercase;
 }
 
 .focus-panel {
@@ -265,7 +263,7 @@ input[type='file']:not(.sr-only):not(.sr-only-file-input):not(.document-file-inp
 .score-page .workspace-tabs,
 .score-page .course-dashboard,
 .score-page .score-table-card {
-    border-radius: 14px;
+    border-radius: 8px;
 }
 
 .score-page .score-hero-context {
@@ -274,12 +272,12 @@ input[type='file']:not(.sr-only):not(.sr-only-file-input):not(.document-file-inp
 
 .score-page .course-card {
     min-height: 64px;
-    border-radius: 10px;
+    border-radius: 8px;
 }
 
 .score-page .score-summary-card,
 .score-page .grade-toolbar {
-    border-radius: 12px;
+    border-radius: 8px;
 }
 
 .score-page .score-input-table thead th {
@@ -300,7 +298,7 @@ input[type='file']:not(.sr-only):not(.sr-only-file-input):not(.document-file-inp
 .schedule-page .schedule-day-card,
 .schedule-page .schedule-student-context,
 .schedule-page .schedule-no-results {
-    border-radius: 14px;
+    border-radius: 8px;
 }
 
 .schedule-page .schedule-day-card {
@@ -356,7 +354,7 @@ input[type='file']:not(.sr-only):not(.sr-only-file-input):not(.document-file-inp
 }
 
 .spmb-page .hero-card {
-    border-radius: 18px;
+    border-radius: 8px;
 }
 
 .spmb-page .admissions-panel,
@@ -365,7 +363,7 @@ input[type='file']:not(.sr-only):not(.sr-only-file-input):not(.document-file-inp
 .spmb-page .committee-list li,
 .spmb-page .document-row,
 .spmb-page .admissions-applicant {
-    border-radius: 12px;
+    border-radius: 8px;
 }
 
 .spmb-page .period-context {
@@ -420,7 +418,7 @@ input[type='file']:not(.sr-only):not(.sr-only-file-input):not(.document-file-inp
 .learning-page .hero-card,
 .learning-page .panel,
 .learning-page .class-workspace-nav {
-    border-radius: 14px;
+    border-radius: 8px;
 }
 
 .learning-page .class-workspace-nav {
@@ -433,7 +431,7 @@ input[type='file']:not(.sr-only):not(.sr-only-file-input):not(.document-file-inp
 
 .learning-page .task-stat,
 .learning-page .grade-summary > div {
-    border-radius: 12px;
+    border-radius: 8px;
 }
 
 .learning-page .task-search input,
@@ -449,7 +447,7 @@ input[type='file']:not(.sr-only):not(.sr-only-file-input):not(.document-file-inp
 .learning-page .student-material-card,
 .learning-page .student-task-row {
     border-color: var(--line);
-    border-radius: 12px;
+    border-radius: 8px;
     background: var(--surface);
 }
 
@@ -480,7 +478,7 @@ input[type='file']:not(.sr-only):not(.sr-only-file-input):not(.document-file-inp
     padding: 17px;
     border: 1px solid var(--line);
     border-top: 3px solid var(--primary);
-    border-radius: 14px;
+    border-radius: 8px;
     background: var(--surface);
     box-shadow: var(--shadow-sm);
 }
@@ -517,7 +515,7 @@ input[type='file']:not(.sr-only):not(.sr-only-file-input):not(.document-file-inp
 .reporting-page .chart,
 .reporting-page .coverage,
 .reporting-page .table-wrap {
-    border-radius: 14px;
+    border-radius: 8px;
 }
 
 .reporting-page .reporting-hero {
@@ -598,7 +596,7 @@ input[type='file']:not(.sr-only):not(.sr-only-file-input):not(.document-file-inp
 
 .reports-page .report-register,
 .reports-page .student-report-card {
-    border-radius: 14px;
+    border-radius: 8px;
 }
 
 @media (max-width: 960px) {
@@ -670,7 +668,7 @@ input[type='file']:not(.sr-only):not(.sr-only-file-input):not(.document-file-inp
 
 .student-stat strong {
     margin-top: .45rem;
-    font-size: 1.7rem;
+    font-size: 1.875rem;
     letter-spacing: -.045em;
 }
 

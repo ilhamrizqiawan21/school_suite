@@ -115,7 +115,7 @@ const requestObservationClose = useConfirmedDialogClose(form, () => { showAddMod
             </div>
 
             <!-- Filters -->
-            <div class="observations-filters bg-[var(--surface)] rounded-xl border border-[var(--line)] p-4 shadow-xs flex flex-col sm:flex-row gap-3">
+            <div class="observations-filters bg-[var(--surface)] rounded-lg border border-[var(--line)] p-4 shadow-xs flex flex-col sm:flex-row gap-3">
                 <div class="flex-1">
                     <select
                         v-model="selectedClass"
@@ -147,7 +147,7 @@ const requestObservationClose = useConfirmedDialogClose(form, () => { showAddMod
                 <div
                     v-for="note in notes"
                     :key="note.id"
-                    class="observation-note bg-[var(--surface)] rounded-xl border border-[var(--line)] p-5 shadow-xs space-y-3"
+                    class="observation-note bg-[var(--surface)] rounded-lg border border-[var(--line)] p-5 shadow-xs space-y-3"
                 >
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[var(--line)] pb-3">
                         <div class="flex items-center gap-2 flex-wrap">
@@ -158,7 +158,7 @@ const requestObservationClose = useConfirmedDialogClose(form, () => { showAddMod
                                     'bg-purple-50 text-purple-700': note.category === 'counseling',
                                     'bg-slate-100 text-slate-700': note.category === 'general',
                                 }"
-                                class="px-2.5 py-0.5 text-meta font-semibold rounded-md uppercase"
+                                class="px-2.5 py-0.5 text-meta font-semibold rounded-md "
                             >
                                 {{ note.category }}
                             </span>
@@ -185,7 +185,7 @@ const requestObservationClose = useConfirmedDialogClose(form, () => { showAddMod
                     <p class="text-sm text-[var(--ink-soft)] leading-relaxed whitespace-pre-line">{{ note.content }}</p>
                 </div>
 
-                <div v-if="notes.length === 0" class="bg-[var(--surface)] rounded-xl border border-dashed border-[var(--line)] p-12 text-center text-[var(--ink-soft)]">
+                <div v-if="notes.length === 0" class="bg-[var(--surface)] rounded-lg border border-dashed border-[var(--line)] p-12 text-center text-[var(--ink-soft)]">
                     Belum ada catatan observasi untuk filter ini. Klik "Tambah Catatan" untuk memulai.
                 </div>
             </div>
@@ -193,7 +193,7 @@ const requestObservationClose = useConfirmedDialogClose(form, () => { showAddMod
 
         <!-- Modal Tambah Catatan -->
         <div v-if="showAddModal" @click.self="requestObservationClose" @keydown.esc.stop.prevent="requestObservationClose" class="observation-modal fixed inset-0 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 z-50">
-            <div class="observation-dialog bg-[var(--surface)] rounded-2xl max-w-lg w-full p-6 shadow-xl space-y-4" role="dialog" aria-modal="true" aria-labelledby="observation-modal-title">
+            <div class="observation-dialog bg-[var(--surface)] rounded-lg max-w-lg w-full p-6 shadow-xl space-y-4" role="dialog" aria-modal="true" aria-labelledby="observation-modal-title">
                 <div class="flex items-center justify-between border-b pb-3">
                     <h3 id="observation-modal-title" class="text-lg font-bold text-[var(--ink)]">Tambah Catatan Observasi</h3>
                     <button type="button" aria-label="Tutup catatan observasi" title="Tutup catatan observasi" @click="requestObservationClose" class="text-[var(--ink-soft)] hover:text-[var(--ink-soft)]">✕</button>
@@ -253,7 +253,7 @@ const requestObservationClose = useConfirmedDialogClose(form, () => { showAddMod
 </template>
 
 <style scoped>
-.observations-header { padding: clamp(1.25rem, 2.5vw, 2rem); border: 1px solid var(--line); border-radius: 1.25rem; background: linear-gradient(135deg, var(--surface), var(--surface-subtle)); }
+.observations-header { padding: clamp(1.25rem, 2.5vw, 2rem); border: 1px solid var(--line); border-radius: 8px; background: linear-gradient(135deg, var(--surface), var(--surface-subtle)); }
 .observations-header h1, .observation-note h3 { color: var(--ink); }
 .observations-header p, .observation-note p { color: var(--ink-soft); line-height: 1.65; }
 .observations-header button, .observation-dialog button[type='submit'] { min-height: 44px; background: var(--primary-action); }

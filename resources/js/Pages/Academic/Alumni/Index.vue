@@ -66,7 +66,7 @@ const submitReject = () => {
                 <p class="text-sm text-[var(--ink-soft)]">Setujui publikasi profil alumni ke direktori dan terbitkan Kartu Alumni Elektronik (E-KTA).</p>
             </div>
 
-            <div class="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-5">
+            <div class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-5">
                 <StateFeedback
                     v-if="profiles.length === 0"
                     state="empty"
@@ -76,7 +76,7 @@ const submitReject = () => {
 
                 <div v-else class="overflow-x-auto">
                     <table class="min-w-full divide-y divide-slate-200 text-sm">
-                        <thead class="bg-[var(--surface-subtle)] text-center text-xs font-semibold uppercase text-[var(--ink-faint)]">
+                        <thead class="bg-[var(--surface-subtle)] text-center text-xs font-semibold text-[var(--ink-faint)]">
                             <tr>
                                 <th class="px-3 py-2.5 text-center">Alumni</th>
                                 <th class="px-3 py-2.5 text-center">Status &amp; Instansi</th>
@@ -121,7 +121,7 @@ const submitReject = () => {
             @click.self="rejectingProfile = null"
             @keydown.esc="rejectingProfile = null"
         >
-            <div class="w-full max-w-md rounded-xl bg-[var(--surface)] p-5 shadow-xl space-y-4">
+            <div class="w-full max-w-md rounded-lg bg-[var(--surface)] p-5 shadow-xl space-y-4">
                 <div class="flex items-center justify-between border-b border-[var(--line)] pb-3">
                     <h3 class="text-base font-bold text-[var(--ink)]">Tolak Moderasi Alumni</h3>
                     <button type="button" class="text-sm text-[var(--ink-faint)] hover:text-[var(--ink-soft)]" @click="rejectingProfile = null">Tutup</button>

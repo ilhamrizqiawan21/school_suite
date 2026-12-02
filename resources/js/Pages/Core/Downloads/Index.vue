@@ -292,10 +292,10 @@ const formatSize = (bytes: number) => `${Math.max(1, Math.round(bytes / 1024))} 
 
 <style scoped>
 .downloads-admin-page { display: grid; gap: 1.25rem; max-width: 1100px; margin: auto; }
-.hero-card, .downloads-panel { padding: 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.hero-card, .downloads-panel { padding: 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
 .hero-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
 .toolbar { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: 1rem; }
-.toolbar input, .toolbar select { min-height: 42px; padding: .55rem .8rem; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; }
+.toolbar input, .toolbar select { min-height: 42px; padding: .55rem .8rem; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); color: var(--ink); font: inherit; }
 .toolbar input { flex: 1; min-width: 220px; }
 .table-scroll { overflow-x: auto; }
 .admin-table { width: 100%; border-collapse: collapse; font-size: var(--type-sm); }
@@ -307,15 +307,15 @@ const formatSize = (bytes: number) => `${Math.max(1, Math.round(bytes / 1024))} 
 .status-pill.draft { background: var(--gold-soft); color: var(--gold); }
 .empty-state { padding: 2.5rem 1rem; text-align: center; color: var(--ink-soft); }
 .modal-backdrop { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 1rem; background: rgb(15 23 42 / .56); backdrop-filter: blur(3px); }
-.modal-card { width: min(640px, 100%); max-height: 90dvh; overflow-y: auto; display: grid; gap: 1rem; padding: 1.35rem; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+.modal-card { width: min(640px, 100%); max-height: 90dvh; overflow-y: auto; display: grid; gap: 1rem; padding: 1.35rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
 .modal-head, .modal-actions { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
 .modal-actions { justify-content: flex-end; }
 .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
 .form-grid label { display: grid; gap: .35rem; font-size: var(--type-meta); font-weight: 600; color: var(--ink-soft); }
 .form-grid label.wide { grid-column: 1 / -1; }
-.form-grid input:not([type=checkbox]), .form-grid select, .form-grid textarea { min-height: 42px; padding: .6rem .75rem; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; }
+.form-grid input:not([type=checkbox]), .form-grid select, .form-grid textarea { min-height: 42px; padding: .6rem .75rem; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); color: var(--ink); font: inherit; }
 .checkbox-row { display: flex !important; align-items: center; gap: .55rem; }
-.notice.success { padding: .85rem 1rem; border-radius: 10px; background: var(--green-soft); color: var(--green); border: 1px solid var(--line); }
+.notice.success { padding: .85rem 1rem; border-radius: 8px; background: var(--green-soft); color: var(--green); border: 1px solid var(--line); }
 
 .downloads-admin-page { width: 100%; min-width: 0; }
 .downloads-panel, .hero-card > *, .toolbar > *, .form-grid label { min-width: 0; max-width: 100%; }

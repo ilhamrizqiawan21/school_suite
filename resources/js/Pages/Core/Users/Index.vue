@@ -224,7 +224,7 @@ const confirmDeleteUser = () => {
 
             <section v-if="can_create && showCreate" ref="overlayRoot" class="user-overlay" role="dialog" aria-modal="true" aria-labelledby="create-user-title" @click.self="requestCreateClose" @keydown.esc.stop.prevent="requestCreateClose">
               <div class="user-drawer">
-                <div class="user-drawer-header mb-4"><div><p class="text-meta font-bold uppercase tracking-[.12em] text-indigo-600">Tambah data</p><h2 id="create-user-title" class="text-base font-bold text-[var(--ink)]">Pengguna baru</h2></div><AppButton variant="ghost" type="button" class="user-close" aria-label="Tutup formulir pengguna baru" @click="requestCreateClose">×</AppButton></div>
+                <div class="user-drawer-header mb-4"><div><p class="text-meta font-bold tracking-[.12em] text-indigo-600">Tambah data</p><h2 id="create-user-title" class="text-base font-bold text-[var(--ink)]">Pengguna baru</h2></div><AppButton variant="ghost" type="button" class="user-close" aria-label="Tutup formulir pengguna baru" @click="requestCreateClose">×</AppButton></div>
                 <form class="grid gap-3 sm:grid-cols-2 items-end" @submit.prevent="submitCreate">
                     <div v-if="createErrors.length" class="sm:col-span-full rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-meta text-rose-700" role="alert" aria-live="polite">
                         <p class="font-semibold">Pengguna belum tersimpan. Periksa kembali:</p>
@@ -255,7 +255,7 @@ const confirmDeleteUser = () => {
                 <div class="overflow-x-auto table-scroll" tabindex="0" role="region" aria-label="Daftar pengguna">
                     <table class="app-table min-w-[680px] w-full text-left border-collapse text-meta">
                         <thead>
-                            <tr class="bg-[var(--surface-subtle)] border-b border-[var(--line)] text-[var(--ink-soft)] font-semibold uppercase tracking-wider">
+                            <tr class="bg-[var(--surface-subtle)] border-b border-[var(--line)] text-[var(--ink-soft)] font-semibold ">
                                 <th scope="col" class="py-3 px-4">Nama Lengkap</th>
                                 <th scope="col" class="py-3 px-4">Akun</th>
                                 <th scope="col" class="py-3 px-4 text-center">Peran</th>
@@ -395,15 +395,15 @@ const confirmDeleteUser = () => {
 .user-page .page-heading h1 { color: var(--ink); font-size: var(--type-3xl); font-weight: var(--weight-bold); }
 .user-page .page-heading p { color: var(--ink-soft); }
 .user-detail-panel { min-height: 320px; padding: 24px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
-.user-detail-panel h2 { margin-bottom: 20px; font-size: 18px; }
+.user-detail-panel h2 { margin-bottom: 20px; font-size: 1.125rem; }
 .user-detail-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-.user-detail-grid dt { color: var(--ink-soft); font-size: 12px; margin-bottom: 6px; }
+.user-detail-grid dt { color: var(--ink-soft); font-size: .75rem; margin-bottom: 6px; }
 .user-detail-grid dd { color: var(--ink); overflow-wrap: anywhere; }
 .user-page :is(.user-table-panel, form.panel, .user-drawer) { border-radius: 8px; }
 .user-table-panel th { text-align: center; }
 .user-drawer input:not([type=checkbox]), .user-drawer select, .user-field :is(input, select) { min-height: 36px; border-radius: 6px; }
 @media (max-width: 600px) { .user-detail-grid { grid-template-columns: 1fr; } }
-.user-page > form.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: none; }
+.user-page > form.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: none; }
 .user-table-panel > p { color: var(--ink-soft); }
 .user-table-panel thead tr { color: var(--ink-soft); background: var(--surface-subtle); border-color: var(--line); }
 .user-table-panel tbody { color: var(--ink); }
@@ -413,10 +413,10 @@ const confirmDeleteUser = () => {
 .user-table-panel tbody td:nth-child(2) > div:first-child { color: var(--ink); }
 .user-table-panel tbody td :is(.text-slate-400, .text-slate-500) { color: var(--ink-soft); }
 .user-field { display: grid; min-width: 0; gap: .4rem; font-size: var(--type-sm); font-weight: var(--weight-semibold); color: var(--ink-soft); }
-.user-field input, .user-field select { width: 100%; min-width: 0; min-height: 2.65rem; padding: .6rem .75rem; border: 1px solid var(--line-strong); border-radius: .6rem; background: var(--surface); color: var(--ink); font-weight: var(--weight-regular); }
-.user-table-panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: none; }
+.user-field input, .user-field select { width: 100%; min-width: 0; min-height: 2.65rem; padding: .6rem .75rem; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); color: var(--ink); font-weight: var(--weight-regular); }
+.user-table-panel { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: none; }
 .user-overlay { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 1rem; background: rgb(19 32 51 / 45%); backdrop-filter: blur(3px); }
-.user-drawer { width: min(560px, 100%); max-height: min(90dvh, 860px); height: auto; padding: clamp(18px, 3vw, 28px); overflow-y: auto; overscroll-behavior: contain; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--ink); box-shadow: 0 24px 80px rgb(15 23 42 / 25%); }
+.user-drawer { width: min(560px, 100%); max-height: min(90dvh, 860px); height: auto; padding: clamp(18px, 3vw, 28px); overflow-y: auto; overscroll-behavior: contain; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); box-shadow: 0 24px 80px rgb(15 23 42 / 25%); }
 .user-drawer-header { position: sticky; top: calc(-1 * clamp(18px, 3vw, 28px)); z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: calc(-1 * clamp(18px, 3vw, 28px)); padding-top: clamp(18px, 3vw, 28px); padding-bottom: .75rem; background: var(--surface); border-bottom: 1px solid var(--line); }
 .user-drawer-footer { position: sticky; bottom: calc(-1 * clamp(18px, 3vw, 28px)); z-index: 2; margin-bottom: calc(-1 * clamp(18px, 3vw, 28px)); padding: 1rem 0 clamp(18px, 3vw, 28px); background: var(--surface); border-top: 1px solid var(--line); }
 .user-close { flex: 0 0 44px; }
@@ -427,10 +427,10 @@ const confirmDeleteUser = () => {
 .page-heading { flex-wrap: wrap; gap: 1rem; }
 .page-heading > div { min-width: 0; }
 button:disabled { cursor: not-allowed; opacity: .5; }
-@media (max-width: 600px) { .user-overlay { padding: .75rem; } .user-drawer { max-height: 92dvh; border-radius: 16px; } }
+@media (max-width: 600px) { .user-overlay { padding: .75rem; } .user-drawer { max-height: 92dvh; border-radius: 8px; } }
 .user-page .user-drawer { border-radius: 8px; }
 .user-page > .page-heading { padding: 0; border: 0; border-radius: 0; box-shadow: none; background: transparent; }
-.user-page .page-heading h1 { font-size: 24px; line-height: 1.35; }
+.user-page .page-heading h1 { font-size: 1.5rem; line-height: 1.35; }
 .user-page > form.panel { border-radius: 8px; }
 .user-page .user-field :is(input, select) { min-height: 36px; border-radius: 6px; }
 </style>

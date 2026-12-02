@@ -112,7 +112,7 @@ watch(() => loanForm.wasSuccessful, (success) => { if (success) loanForm.default
             <div class="grid gap-6 lg:grid-cols-2">
                 <AppButton variant="primary" type="button" @click="showCollectionEditor = true">Tambah koleksi</AppButton>
 <Teleport to="body"><div v-if="showCollectionEditor" class="admin-form-overlay" role="dialog" aria-modal="true" aria-label="Tambah koleksi" @click.self="requestCollectionEditorClose" @keydown.esc.stop.prevent="requestCollectionEditorClose"><div class="admin-form-dialog"><header class="admin-form-header"><h2>Tambah koleksi</h2><AppButton type="button" icon="close" icon-only aria-label="Tutup tambah koleksi" title="Tutup formulir" :disabled="collectionForm.processing" @click="requestCollectionEditorClose" /></header>
-<form @submit.prevent="saveCollection" class="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-5 space-y-3">
+<form @submit.prevent="saveCollection" class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-5 space-y-3">
 
                     <div class="grid gap-3 sm:grid-cols-2">
                         <FormField id="lib-col-code" label="Kode / ISBN" :error="collectionForm.errors.code" required>
@@ -155,7 +155,7 @@ watch(() => loanForm.wasSuccessful, (success) => { if (success) loanForm.default
 
                 <AppButton variant="primary" type="button" @click="showLoanEditor = true">Catat peminjaman</AppButton>
 <Teleport to="body"><div v-if="showLoanEditor" class="admin-form-overlay" role="dialog" aria-modal="true" aria-label="Catat peminjaman" @click.self="requestLoanEditorClose" @keydown.esc.stop.prevent="requestLoanEditorClose"><div class="admin-form-dialog"><header class="admin-form-header"><h2>Catat peminjaman</h2><AppButton type="button" icon="close" icon-only aria-label="Tutup catat peminjaman" title="Tutup formulir" :disabled="loanForm.processing" @click="requestLoanEditorClose" /></header>
-<form @submit.prevent="borrow" class="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-5 space-y-3">
+<form @submit.prevent="borrow" class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-5 space-y-3">
 
                     <FormField id="lib-loan-col" label="Pilih Koleksi" :error="loanForm.errors.collection_id" required>
                         <select id="lib-loan-col" v-model="loanForm.collection_id" class="w-full rounded-lg border border-[var(--line)] px-3 py-2 text-sm">
@@ -175,12 +175,12 @@ watch(() => loanForm.wasSuccessful, (success) => { if (success) loanForm.default
 </div></div></Teleport>
             </div>
 
-            <div class="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-5 space-y-4">
+            <div class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-5 space-y-4">
                 <h2 class="text-base font-semibold text-[var(--ink)]">Daftar Sirkulasi Peminjaman</h2>
                 <StateFeedback v-if="loans.length === 0" state="empty" title="Belum ada peminjaman" description="Transaksi peminjaman koleksi perpustakaan akan muncul di sini." />
                 <div v-else class="overflow-x-auto">
                     <table class="min-w-full divide-y divide-slate-200 text-sm">
-                        <thead class="bg-[var(--surface-subtle)] text-center text-xs font-semibold uppercase text-[var(--ink-faint)]">
+                        <thead class="bg-[var(--surface-subtle)] text-center text-xs font-semibold text-[var(--ink-faint)]">
                             <tr>
                                 <th class="px-3 py-2 text-center">Kode &amp; Koleksi</th>
                                 <th class="px-3 py-2 text-center">Peminjam</th>
@@ -208,7 +208,7 @@ watch(() => loanForm.wasSuccessful, (success) => { if (success) loanForm.default
                 </div>
             </div>
 
-            <div class="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-5 space-y-4">
+            <div class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-5 space-y-4">
                 <h2 class="text-base font-semibold text-[var(--ink)]">Usulan Pengadaan Koleksi</h2>
                 <StateFeedback v-if="procurements.length === 0" state="empty" title="Belum ada usulan buku" description="Usulan pengadaan dari guru dan siswa akan tampil di sini." />
                 <div v-else class="space-y-2">

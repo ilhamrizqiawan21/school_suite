@@ -201,7 +201,7 @@ const regionalEligibilityRule = computed(() =>
                                 </div>
                             </div>
                             <div class="sop-content-wrap">
-                                <strong class="text-success" style="font-size: 15px;">Jika data lengkap dan tidak bermasalah</strong>, proses dilanjutkan ke tahapan berikutnya.
+                                <strong class="text-success" style="font-size: 1rem;">Jika data lengkap dan tidak bermasalah</strong>, proses dilanjutkan ke tahapan berikutnya.
                             </div>
                         </div>
 
@@ -374,7 +374,7 @@ const regionalEligibilityRule = computed(() =>
                             <i class="fa-regular fa-calendar-check fa-2x mr-3 text-success" aria-hidden="true"></i>
                             <div>
                                 <strong>KETERANGAN PENTING:</strong>
-                                <span class="d-block text-muted" style="font-size: 13px;">Estimasi waktu dihitung dalam <strong>hari kerja</strong> dan dapat berubah sesuai kondisi operasional madrasah.</span>
+                                <span class="d-block text-muted" style="font-size: .875rem;">Estimasi waktu dihitung dalam <strong>hari kerja</strong> dan dapat berubah sesuai kondisi operasional madrasah.</span>
                             </div>
                         </div>
 
@@ -399,7 +399,7 @@ const regionalEligibilityRule = computed(() =>
                             </div>
 
                             <div class="sop-footer-quote">
-                                <i class="fa-solid fa-heart mr-2 text-warning" style="font-size: 20px;" aria-hidden="true"></i>
+                                <i class="fa-solid fa-heart mr-2 text-warning" style="font-size: 1.25rem;" aria-hidden="true"></i>
                                 <span>Kami berkomitmen memberikan layanan terbaik demi pendidikan yang berkualitas dan berkarakter.</span>
                             </div>
                         </div>
@@ -561,7 +561,7 @@ const regionalEligibilityRule = computed(() =>
                             <i class="fa-regular fa-calendar-check fa-2x mr-3 text-primary" aria-hidden="true"></i>
                             <div>
                                 <strong>KETERANGAN PENTING:</strong>
-                                <span class="d-block text-muted" style="font-size: 13px;">Estimasi waktu dihitung dalam <strong>hari kerja</strong> dan dapat diselesaikan lebih cepat jika seluruh berkas persyaratan telah lengkap.</span>
+                                <span class="d-block text-muted" style="font-size: .875rem;">Estimasi waktu dihitung dalam <strong>hari kerja</strong> dan dapat diselesaikan lebih cepat jika seluruh berkas persyaratan telah lengkap.</span>
                             </div>
                         </div>
 
@@ -586,7 +586,7 @@ const regionalEligibilityRule = computed(() =>
                             </div>
 
                             <div class="sop-footer-quote">
-                                <i class="fa-solid fa-circle-check mr-2 text-info" style="font-size: 20px;" aria-hidden="true"></i>
+                                <i class="fa-solid fa-circle-check mr-2 text-info" style="font-size: 1.25rem;" aria-hidden="true"></i>
                                 <span>Layanan administrasi mutasi keluar cepat, transparan, dan terintegrasi.</span>
                             </div>
                         </div>

@@ -292,7 +292,7 @@ const requestLpjClose = useConfirmedDialogClose(lpjForm, () => { selectedLpjProp
                         <div
                             v-for="item in proposals"
                             :key="item.id"
-                            class="rounded-xl border border-[var(--line)] bg-slate-50/70 p-4 space-y-3"
+                            class="rounded-lg border border-[var(--line)] bg-slate-50/70 p-4 space-y-3"
                         >
                             <div class="flex flex-wrap items-start justify-between gap-3">
                                 <div>

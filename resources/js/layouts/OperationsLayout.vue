@@ -78,15 +78,13 @@ const flashError = computed(() => page.props.flash?.error);
     border-radius: 999px;
     background: #047857;
     color: #fde68a;
-    font-size: .72rem;
-    font-weight: 800;
-    letter-spacing: .05em;
-    text-transform: uppercase;
+    font-size: .75rem;
+    font-weight: 700;
 }
 
 .ops-brand strong {
     display: block;
-    font-size: .95rem;
+    font-size: 1rem;
     line-height: 1.25;
 }
 
@@ -104,10 +102,10 @@ const flashError = computed(() => page.props.flash?.error);
 
 .ops-link {
     padding: .45rem .85rem;
-    border-radius: .6rem;
+    border-radius: 8px;
     background: rgb(255 255 255 / 12%);
     color: #fff;
-    font-size: .8rem;
+    font-size: .75rem;
     font-weight: 700;
     text-decoration: none;
 }
@@ -132,7 +130,7 @@ const flashError = computed(() => page.props.flash?.error);
 .ops-flash {
     margin-bottom: 1rem;
     padding: .8rem 1rem;
-    border-radius: .75rem;
+    border-radius: 8px;
     font-size: .875rem;
     font-weight: 600;
 }
@@ -152,7 +150,7 @@ const flashError = computed(() => page.props.flash?.error);
 .ops-mode-scan .ops-topbar, .ops-mode-kiosk .ops-topbar, .ops-mode-gate .ops-topbar { display: none; }
 .ops-mode-scan .ops-main { display: flex; flex-direction: column; justify-content: center; min-height: 100svh; width: 100%; padding: 32px 0; gap: 24px; }
 .ops-mode-scan :deep(.operations-workflow) { width: min(1100px,calc(100% - 32px)); margin-inline: auto; }
-.ops-mode-scan :deep(.operations-workflow > summary) { cursor: pointer; text-align: center; color: #64748b; font-size: 12px; padding: 12px; }
+.ops-mode-scan :deep(.operations-workflow > summary) { cursor: pointer; text-align: center; color: #64748b; font-size: .75rem; padding: 12px; }
 .ops-mode-scan :deep(.operations-workflow[open] > summary) { margin-bottom: 16px; }
 .ops-mode-scan :deep(.operations-scan-hero) { display: none; }
 .ops-mode-gate { background: radial-gradient(ellipse at center,#064e3b,#022c22); }
@@ -161,7 +159,7 @@ const flashError = computed(() => page.props.flash?.error);
 .ops-mode-gate :deep(.is-locked > .operations-scan-hero) { display: none; }
 .ops-mode-gate :deep(.is-locked .operations-pin-panel) { width: min(360px, 100%); margin: auto; padding: 32px; border-top: 0; order: 1; }
 .ops-mode-gate :deep(.security-pin-configuration) { width: min(360px, 100%); margin: 16px auto 0; order: 2; background: rgb(255 255 255 / 92%); }
-.ops-mode-gate :deep(.security-pin-configuration > summary) { cursor: pointer; font-size: 12px; font-weight: 700; text-align: center; }
+.ops-mode-gate :deep(.security-pin-configuration > summary) { cursor: pointer; font-size: .75rem; font-weight: 700; text-align: center; }
 .ops-mode-kiosk .ops-main { width: 100%; max-width: none; padding: 0; margin: 0; }
 .ops-mode-kiosk .ops-flash { margin: 0; border-radius: 0; }
 </style>

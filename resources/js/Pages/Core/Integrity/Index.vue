@@ -273,16 +273,16 @@ const confirmDelete = () => {
 .instrument-question { display: grid; gap: .75rem; padding: 1rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
 .instrument-editor legend { font-weight: 600; padding-inline: .5rem; }
 .integrity-admin-page { display: grid; gap: 1.25rem; max-width: 1100px; margin: auto; }
-.hero-card, .integrity-panel { padding: 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.hero-card, .integrity-panel { padding: 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
 .hero-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
 .metrics-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
-.metrics-bar > div { padding: .6rem .9rem; border-radius: 10px; background: var(--surface-subtle); border: 1px solid var(--line); display: grid; gap: .15rem; }
+.metrics-bar > div { padding: .6rem .9rem; border-radius: 8px; background: var(--surface-subtle); border: 1px solid var(--line); display: grid; gap: .15rem; }
 .metrics-bar span { font-size: var(--type-meta); color: var(--ink-soft); }
 .content-form { display: grid; gap: 1rem; }
 .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
 .form-grid label { display: grid; gap: .35rem; font-size: var(--type-meta); font-weight: 600; color: var(--ink-soft); }
 .form-grid label.wide { grid-column: 1 / -1; }
-.form-grid select, .form-grid textarea { padding: .6rem .75rem; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; }
+.form-grid select, .form-grid textarea { padding: .6rem .75rem; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); color: var(--ink); font: inherit; }
 .table-scroll { overflow-x: auto; margin-top: .85rem; }
 .admin-table { width: 100%; border-collapse: collapse; font-size: var(--type-sm); }
 .admin-table th, .admin-table td { padding: .75rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
@@ -292,7 +292,7 @@ const confirmDelete = () => {
 .status-pill.approved { background: var(--green-soft); color: var(--green); }
 .status-pill.pending { background: var(--gold-soft); color: var(--gold); }
 .empty-state { padding: 2.5rem 1rem; text-align: center; color: var(--ink-soft); }
-.notice.success { padding: .85rem 1rem; border-radius: 10px; background: var(--green-soft); color: var(--green); border: 1px solid var(--line); }
+.notice.success { padding: .85rem 1rem; border-radius: 8px; background: var(--green-soft); color: var(--green); border: 1px solid var(--line); }
 
 .integrity-admin-page { width: 100%; min-width: 0; }
 .integrity-panel, .content-form, .instrument-editor, .instrument-question, .form-grid, .form-grid label { min-width: 0; }

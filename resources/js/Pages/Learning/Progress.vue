@@ -855,7 +855,7 @@ const studentGroupsList = computed<StudentProgressGroup[]>(() => props.student_g
     padding: 0.22rem;
     background: color-mix(in srgb, var(--surface-muted, var(--surface)) 75%, var(--line));
     border: 1px solid var(--line-strong);
-    border-radius: 0.7rem;
+    border-radius: 8px;
     gap: 0.2rem;
 }
 
@@ -883,7 +883,7 @@ const studentGroupsList = computed<StudentProgressGroup[]>(() => props.student_g
     background: var(--surface);
     border: 1px solid var(--line);
     border-top: 3px solid #3157a4;
-    border-radius: 0.85rem;
+    border-radius: 8px;
 }
 
 .kpi-card:nth-child(2) {
@@ -918,7 +918,7 @@ const studentGroupsList = computed<StudentProgressGroup[]>(() => props.student_g
 .kpi-card > strong {
     overflow-wrap: anywhere;
     color: var(--ink);
-    font-size: 1.45rem;
+    font-size: 1.5rem;
     line-height: 1.2;
     letter-spacing: -0.03em;
 }
@@ -1133,7 +1133,7 @@ const studentGroupsList = computed<StudentProgressGroup[]>(() => props.student_g
     color: var(--ink);
     background: var(--surface);
     border: 1px solid var(--line-strong);
-    border-radius: 0.6rem;
+    border-radius: 8px;
     font-size: var(--type-control);
 }
 
@@ -1400,7 +1400,7 @@ const studentGroupsList = computed<StudentProgressGroup[]>(() => props.student_g
     background: var(--surface);
     border: 1px solid var(--line);
     border-left: 4px solid var(--primary);
-    border-radius: 0.85rem;
+    border-radius: 8px;
 }
 
 .student-group-card--attention {
@@ -1480,7 +1480,7 @@ const studentGroupsList = computed<StudentProgressGroup[]>(() => props.student_g
     padding: 0.45rem 0.5rem;
     background: color-mix(in srgb, var(--surface) 75%, var(--line));
     border: 1px solid var(--line);
-    border-radius: 0.55rem;
+    border-radius: 8px;
     text-align: center;
 }
 
@@ -1520,7 +1520,7 @@ const studentGroupsList = computed<StudentProgressGroup[]>(() => props.student_g
     padding: 0.45rem 0.6rem;
     background: color-mix(in srgb, var(--surface) 90%, var(--line));
     border: 1px solid var(--line);
-    border-radius: 0.55rem;
+    border-radius: 8px;
 }
 
 .student-subject-row__info strong {
@@ -1580,7 +1580,7 @@ const studentGroupsList = computed<StudentProgressGroup[]>(() => props.student_g
     color: var(--ink);
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 0.85rem;
+    border-radius: 8px;
 }
 
 .progress-row-card--attention {

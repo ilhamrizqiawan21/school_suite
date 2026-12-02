@@ -175,7 +175,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onEscape));
     gap: .2rem;
     padding: 1rem 1.2rem;
     border: 1px solid var(--line);
-    border-radius: .8rem;
+    border-radius: 8px;
     background: var(--surface);
 }
 
@@ -189,7 +189,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onEscape));
 }
 
 .grade-summary strong {
-    font-size: 1.6rem;
+    font-size: 1.5rem;
 }
 
 .exam-list {
@@ -220,7 +220,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onEscape));
 .picker-toolbar select {
     min-height: 40px;
     border: 1px solid var(--line-strong);
-    border-radius: .55rem;
+    border-radius: 8px;
     padding: .55rem .7rem;
     background: var(--surface);
     color: var(--ink);
@@ -233,7 +233,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onEscape));
     gap: 1rem;
     padding: 1rem;
     border: 1px solid var(--line);
-    border-radius: .75rem;
+    border-radius: 8px;
 }
 
 .exam-copy {
@@ -300,7 +300,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onEscape));
     gap: .8rem;
     padding: 1.3rem;
     border: 1px solid var(--line-strong) !important;
-    border-radius: 1rem;
+    border-radius: 8px;
     background: var(--surface) !important;
     color: var(--ink) !important;
     box-shadow: 0 24px 70px rgba(15, 23, 42, .3);
@@ -319,7 +319,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onEscape));
 .modal-card textarea {
     width: 100%;
     border: 1px solid var(--line-strong) !important;
-    border-radius: .55rem;
+    border-radius: 8px;
     padding: .62rem;
     background: var(--surface) !important;
     color: var(--ink) !important;
@@ -334,7 +334,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onEscape));
     display: grid;
     gap: .65rem;
     border: 1px solid var(--line);
-    border-radius: .7rem;
+    border-radius: 8px;
     padding: .8rem;
     background: var(--surface-subtle);
 }
@@ -494,7 +494,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onEscape));
 <style scoped>
 /* Summary metrics share the same quiet card treatment across menus. */
 .grade-summary { gap: .75rem; overflow: visible; background: transparent; border: 0; box-shadow: none; }
-.grade-summary > div, .grade-summary > article { display: grid; align-content: center; gap: .25rem; min-width: 0; text-align: center; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid #3157a4; border-radius: .8rem; box-shadow: none; }
+.grade-summary > div, .grade-summary > article { display: grid; align-content: center; gap: .25rem; min-width: 0; text-align: center; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid #3157a4; border-radius: 8px; box-shadow: none; }
 .grade-summary > div:nth-child(2), .grade-summary > article:nth-child(2) { border-top-color: #7952a3; }
 .grade-summary > div:nth-child(3), .grade-summary > article:nth-child(3) { border-top-color: #138a62; }
 .grade-summary > div:nth-child(4), .grade-summary > article:nth-child(4) { border-top-color: #168782; }

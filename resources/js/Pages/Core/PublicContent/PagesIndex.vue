@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
 import AppButton from '@/components/AppButton.vue';
 import DraftStatusBar from '@/components/public-content/DraftStatusBar.vue';
 import type { DraftStatus, PublicPageSummary } from '@/components/public-content/types';
@@ -50,27 +51,11 @@ const formatDate = (iso: string | null) => {
 
             <div v-if="page.props.flash?.message" class="notice success" role="status">{{ page.props.flash.message }}</div>
 
-            <section class="summary-grid" aria-label="Ringkasan status halaman">
-                <article class="summary-card">
-                    <span class="summary-label">Halaman terbit</span>
-                    <strong class="summary-value">{{ totalPublishedPages }}</strong>
-                    <span class="summary-sub">dari {{ pages.length }} halaman</span>
-                </article>
-                <article class="summary-card is-draft">
-                    <span class="summary-label">Ada draft</span>
-                    <strong class="summary-value">{{ totalDraftPages }}</strong>
-                    <span class="summary-sub">{{ draftStatus.draft_changes_count }} perubahan belum terbit</span>
-                </article>
-                <article class="summary-card">
-                    <span class="summary-label">Section tersembunyi</span>
-                    <strong class="summary-value">{{ totalHiddenSections }}</strong>
-                    <span class="summary-sub">tidak tampil di website</span>
-                </article>
-                <article class="summary-card">
-                    <span class="summary-label">Revisi aktif</span>
-                    <strong class="summary-value">{{ draftStatus.active_revision ? `#${draftStatus.active_revision.revision_no}` : '—' }}</strong>
-                    <span class="summary-sub">{{ draftStatus.active_revision ? formatDate(draftStatus.active_revision.published_at) : 'Belum terbit' }}</span>
-                </article>
+            <section class="ss-summary-grid" aria-label="Ringkasan status halaman">
+                <MetricSummaryCard label="Halaman terbit" :value="totalPublishedPages" :note="`dari ${pages.length} halaman`" tone="green" icon="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5zM14 3v5h5M9 13h6M9 17h6" />
+                <MetricSummaryCard label="Ada draft" :value="totalDraftPages" :note="`${draftStatus.draft_changes_count} perubahan belum terbit`" tone="amber" icon="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4L16.5 3.5z" />
+                <MetricSummaryCard label="Section tersembunyi" :value="totalHiddenSections" note="tidak tampil di website" tone="slate" icon="M17.9 17.9A10.1 10.1 0 0112 20c-7 0-11-8-11-8a18.5 18.5 0 015.1-5.9M9.9 4.2A9.1 9.1 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.2 3.2M1 1l22 22" />
+                <MetricSummaryCard label="Revisi aktif" :value="draftStatus.active_revision ? `#${draftStatus.active_revision.revision_no}` : '—'" :note="draftStatus.active_revision ? formatDate(draftStatus.active_revision.published_at) : 'Belum terbit'" tone="blue" icon="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
             </section>
 
             <section class="panel">
@@ -161,31 +146,39 @@ const formatDate = (iso: string | null) => {
 </template>
 
 <style scoped>
-.public-pages-view { display: grid; gap: 16px; }
-.public-pages-view .panel { padding: 18px 20px; }
+.public-pages-view { display: grid; gap: 16px; min-width: 0; }
+.public-pages-view > * { min-width: 0; }
+.public-pages-view .panel { padding: 18px 20px; min-width: 0; }
+.table-scroll { width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .page-head h1 { margin: 0; font-size: 1.5rem; font-weight: 600; }
-.page-head p { margin: 4px 0 0; color: var(--ink-soft); font-size: 0.875rem; }
-.summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
-.summary-card {
-    display: grid;
-    gap: 4px;
-    padding: 14px 16px;
-    border: 1px solid var(--line);
-    border-top: 3px solid var(--primary);
-    border-radius: 10px;
-    background: var(--surface);
+.page-head p { margin: 4px 0 0; color: var(--ink-soft); font-size: .875rem; }
+.public-pages-view :deep(.admin-table) {
+    width: 100%;
+    border-collapse: collapse;
 }
-.summary-card.is-draft { border-top-color: #eab308; }
-.summary-label { font-size: 0.8125rem; color: var(--ink-soft); }
-.summary-value { font-size: 1.5rem; font-weight: 600; color: var(--ink); }
-.summary-sub { font-size: 0.75rem; color: var(--ink-soft); }
+.public-pages-view :deep(.admin-table th),
+.public-pages-view :deep(.admin-table td) {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: middle;
+}
+.public-pages-view :deep(.admin-table thead th) {
+    background: color-mix(in srgb, var(--primary) 8%, var(--surface));
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 600;
+}
 .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
 .toolbar input[type="search"] {
-    min-width: 240px;
+    min-width: 0;
+    width: min(280px, 100%);
     padding: 8px 12px;
     border: 1px solid var(--line);
-    border-radius: 8px;
+    border-radius: 6px;
     background: var(--surface);
+}
+@media (max-width: 640px) {
+    .toolbar input[type="search"] { width: 100%; }
 }
 .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; }
 .pill-btn {
@@ -195,7 +188,7 @@ const formatDate = (iso: string | null) => {
     border-radius: 999px;
     background: var(--surface);
     color: var(--ink);
-    font-size: 0.8125rem;
+    font-size: .875rem;
     font-weight: 500;
     cursor: pointer;
 }
@@ -208,7 +201,7 @@ const formatDate = (iso: string | null) => {
     display: inline-block;
     padding: 2px 10px;
     border-radius: 999px;
-    font-size: 0.75rem;
+    font-size: .75rem;
     font-weight: 500;
 }
 .status-pill.is-published { background: #dcfce7; color: #166534; }

@@ -42,5 +42,5 @@ async function upload(event: Event) {
     </details>
 </template>
 <style scoped>
-.document-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem;border:1px solid var(--line);border-radius:.7rem;padding:1rem;margin:1rem 0}.document-fields legend,.document-kop summary{font-weight:var(--weight-semibold)}.document-fields label{display:grid;gap:.4rem;font-size:var(--type-sm)}.document-fields input,.document-fields select,.document-fields textarea{width:100%;padding:.6rem;border:1px solid var(--line);border-radius:.45rem;background:var(--surface);color:var(--ink)}@media(max-width:700px){.document-fields{grid-template-columns:1fr}}
+.document-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem;border:1px solid var(--line);border-radius:8px;padding:1rem;margin:1rem 0}.document-fields legend,.document-kop summary{font-weight:var(--weight-semibold)}.document-fields label{display:grid;gap:.4rem;font-size:var(--type-sm)}.document-fields input,.document-fields select,.document-fields textarea{width:100%;padding:.6rem;border:1px solid var(--line);border-radius:.45rem;background:var(--surface);color:var(--ink)}@media(max-width:700px){.document-fields{grid-template-columns:1fr}}
 </style>

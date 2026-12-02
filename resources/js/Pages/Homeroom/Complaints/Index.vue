@@ -116,7 +116,7 @@ const statusTone = (status: string): 'neutral' | 'info' | 'warning' | 'success' 
                 </div>
             </div>
 
-            <div class="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-5">
+            <div class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-5">
                 <StateFeedback
                     v-if="reports.length === 0"
                     state="empty"
@@ -126,7 +126,7 @@ const statusTone = (status: string): 'neutral' | 'info' | 'warning' | 'success' 
 
                 <div v-else class="overflow-x-auto">
                     <table class="min-w-full divide-y divide-slate-200 text-sm">
-                        <thead class="bg-[var(--surface-subtle)] text-center text-xs font-semibold uppercase text-[var(--ink-faint)]">
+                        <thead class="bg-[var(--surface-subtle)] text-center text-xs font-semibold text-[var(--ink-faint)]">
                             <tr>
                                 <th class="px-3 py-2.5 text-center">Kode &amp; Pelapor</th>
                                 <th class="px-3 py-2.5 text-center">Laporan</th>
@@ -180,7 +180,7 @@ const statusTone = (status: string): 'neutral' | 'info' | 'warning' | 'success' 
             @click.self="activeReport = null"
             @keydown.esc="activeReport = null"
         >
-            <div class="w-full max-w-lg rounded-xl bg-[var(--surface)] p-5 shadow-xl space-y-3">
+            <div class="w-full max-w-lg rounded-lg bg-[var(--surface)] p-5 shadow-xl space-y-3">
                 <h3 class="text-base font-bold">Tangani Aduan {{ activeReport.report_code }}</h3>
                 <div class="grid gap-3 grid-cols-2">
                     <FormField id="satgas-status" label="Status" required>

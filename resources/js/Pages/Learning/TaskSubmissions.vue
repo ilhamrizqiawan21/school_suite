@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
 import AppButton from '@/components/AppButton.vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
@@ -113,12 +114,12 @@ const formatDate = (value?: string | null) => value ? new Intl.DateTimeFormat('i
                 <div><p class="eyebrow">Penilaian tugas · {{ assignment.subject }} · Kelas {{ assignment.class_group }}</p><h1>{{ assignment.title }}</h1><p>Periksa jawaban, beri nilai, dan kirim umpan balik kepada siswa.</p></div>
                 <div class="heading-actions"><Link class="secondary-button ui-button ui-button--secondary ui-button--md" :href="back_url">Kembali ke tugas</Link><Link class="primary-button ui-button ui-button--primary ui-button--md" :href="assignment_url">Detail tugas</Link></div>
             </header>
-            <section class="submission-stats">
-                <article class="submission-stat submission-stat-blue"><span>Siswa</span><strong>{{ studentsCount }}</strong><small>terdaftar di kelas</small></article>
-                <article class="submission-stat submission-stat-green"><span>Sudah kumpul</span><strong>{{ submittedCount }}</strong><small>jawaban diterima</small></article>
-                <article class="submission-stat submission-stat-teal"><span>Sudah dinilai</span><strong>{{ gradedCount }}</strong><small>nilai tersimpan</small></article>
-                <article class="submission-stat submission-stat-red"><span>Perlu dinilai</span><strong>{{ needsGradingCount }}</strong><small>menunggu pemeriksaan</small></article>
-                <article class="submission-stat submission-stat-amber"><span>Belum kumpul</span><strong>{{ notSubmittedCount }}</strong><small>belum mengirim jawaban</small></article>
+            <section class="ss-summary-grid ss-summary-grid--5" aria-label="Ringkasan pengumpulan">
+                <MetricSummaryCard label="Siswa" :value="studentsCount" note="terdaftar di kelas" tone="blue" icon="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2m6-10a4 4 0 100-8 4 4 0 000 8z" />
+                <MetricSummaryCard label="Sudah kumpul" :value="submittedCount" note="jawaban diterima" tone="green" icon="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                <MetricSummaryCard label="Sudah dinilai" :value="gradedCount" note="nilai tersimpan" tone="violet" icon="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5zM14 3v5h5M9 13h6M9 17h6" />
+                <MetricSummaryCard label="Perlu dinilai" :value="needsGradingCount" note="menunggu pemeriksaan" tone="rose" icon="M12 9v4m0 4h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z" />
+                <MetricSummaryCard label="Belum kumpul" :value="notSubmittedCount" note="belum mengirim jawaban" tone="amber" icon="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
             </section>
             <section class="panel overflow-hidden">
                 <div class="submission-toolbar">
@@ -168,21 +169,16 @@ const formatDate = (value?: string | null) => value ? new Intl.DateTimeFormat('i
 .task-submissions-page { max-width: 1200px; margin: 0 auto; }
 .page-heading, .heading-actions, .modal-heading, .modal-actions { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .heading-actions, .modal-actions { flex-wrap: wrap; }
-.submission-stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .8rem; }
-.submission-stat { min-height: 105px; display: grid; align-content: center; gap: .15rem; padding: 1rem; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); box-shadow: var(--shadow-sm); }
-.submission-stat span, .submission-stat small { color: var(--ink-soft); font-size: var(--type-meta); }
-.submission-stat strong { color: var(--ink); font-size: 1.9rem; line-height: 1; }
-.submission-stat-blue { border-top: 3px solid #5c8ff0; } .submission-stat-green { border-top: 3px solid #28b47d; } .submission-stat-teal { border-top: 3px solid #28c3b4; } .submission-stat-red { border-top: 3px solid #e76e73; } .submission-stat-amber { border-top: 3px solid #d9a73e; }
 .submission-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.15rem 1.25rem; border-bottom: 1px solid var(--line); }
-.submission-toolbar h2 { margin: .15rem 0 0; color: var(--ink); font-size: 1.12rem; }
+.submission-toolbar h2 { margin: .15rem 0 0; color: var(--ink); font-size: 1.125rem; }
 .submission-tools { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; justify-content: flex-end; }
-.table-search { min-height: 36px; width: 190px; display: flex; align-items: center; gap: .45rem; padding: 0 .65rem; color: var(--ink-faint); background: var(--surface-subtle); border: 1px solid var(--line); border-radius: .55rem; }
+.table-search { min-height: 36px; width: 190px; display: flex; align-items: center; gap: .45rem; padding: 0 .65rem; color: var(--ink-faint); background: var(--surface-subtle); border: 1px solid var(--line); border-radius: 8px; }
 .table-search input { min-width: 0; width: 100%; color: var(--ink); background: transparent; border: 0; outline: 0; font-size: var(--type-control); }
-.submission-tools select { min-height: 36px; color: var(--ink); background: var(--surface-subtle); border: 1px solid var(--line); border-radius: .55rem; padding: 0 .55rem; font-size: var(--type-control); }
+.submission-tools select { min-height: 36px; color: var(--ink); background: var(--surface-subtle); border: 1px solid var(--line); border-radius: 8px; padding: 0 .55rem; font-size: var(--type-control); }
 .table-scroll { overflow-x: auto; }
 .submission-table { width: 100%; min-width: 820px; border-collapse: collapse; font-size: var(--type-sm); }
 .submission-table th, .submission-table td { padding: .85rem 1rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-.submission-table th { background: var(--surface-subtle); color: var(--ink-faint); font-size: var(--type-meta); text-transform: uppercase; letter-spacing: .04em; }
+.submission-table th { background: var(--surface-subtle); color: var(--ink-faint); font-size: var(--type-meta); }
 .submission-table td strong, .submission-table td small { display: block; }
 .submission-table td { color: var(--ink-soft); border-bottom-color: var(--line); }
 .submission-table td strong { color: var(--ink); }
@@ -196,14 +192,14 @@ const formatDate = (value?: string | null) => value ? new Intl.DateTimeFormat('i
 .compact { min-height: 32px; padding: .45rem .7rem; font-size: var(--type-meta); }
 .empty-state { padding: 2rem; text-align: center; color: var(--ink-faint); }
 .submission-detail-meta { display: flex; flex-wrap: wrap; gap: .65rem; color: var(--ink-soft); font-size: var(--type-meta); }
-.answer-box { padding: .8rem; border-radius: .65rem; background: var(--surface-subtle); color: var(--ink-soft); }
+.answer-box { padding: .8rem; border-radius: 8px; background: var(--surface-subtle); color: var(--ink-soft); }
 .answer-box strong { display: block; color: var(--ink); font-size: var(--type-meta); }
 .answer-box p { max-height: 240px; margin: .45rem 0 0; overflow: auto; white-space: pre-wrap; line-height: 1.6; }
 .modal-backdrop { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 1rem; background: rgb(15 23 42 / .56); }
-.modal-card { width: min(620px, 100%); max-height: 90vh; overflow: auto; display: grid; gap: 1rem; padding: 1.35rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; box-shadow: 0 24px 80px rgb(0 0 0 / .3); }
-.modal-heading h2 { margin: .2rem 0 0; color: var(--ink); font-size: 1.05rem; }
+.modal-card { width: min(620px, 100%); max-height: 90vh; overflow: auto; display: grid; gap: 1rem; padding: 1.35rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 24px 80px rgb(0 0 0 / .3); }
+.modal-heading h2 { margin: .2rem 0 0; color: var(--ink); font-size: 1rem; }
 .modal-card label { display: grid; gap: .4rem; color: var(--ink-soft); font-size: var(--type-meta); font-weight: var(--weight-semibold); }
-.modal-card input, .modal-card select, .modal-card textarea { width: 100%; color: var(--ink); background: var(--surface-subtle); border: 1px solid var(--line-strong); border-radius: .65rem; padding: .65rem .75rem; font: inherit; }
+.modal-card input, .modal-card select, .modal-card textarea { width: 100%; color: var(--ink); background: var(--surface-subtle); border: 1px solid var(--line-strong); border-radius: 8px; padding: .65rem .75rem; font: inherit; }
 @media (max-width: 980px) { .submission-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } .submission-toolbar { align-items: flex-start; flex-direction: column; } .submission-tools { width: 100%; justify-content: flex-start; } }
 @media (max-width: 700px) { .page-heading { align-items: flex-start; flex-direction: column; } .submission-stats { grid-template-columns: 1fr 1fr; } .table-search { width: 100%; } }
 /* Center status, time, score, and action columns in the submission table. */

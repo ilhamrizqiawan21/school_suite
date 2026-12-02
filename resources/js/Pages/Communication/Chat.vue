@@ -239,7 +239,7 @@ const requestRoomClose = useConfirmedDialogClose(roomForm, () => { showRoom.valu
 .chat-panel-head h2 {
     margin: .2rem 0 0;
     color: var(--ink);
-    font-size: 1.05rem;
+    font-size: 1rem;
 }
 
 .room-options {
@@ -256,7 +256,7 @@ const requestRoomClose = useConfirmedDialogClose(roomForm, () => { showRoom.valu
     width: 100%;
     padding: .8rem .85rem;
     border: 1px solid var(--line);
-    border-radius: 10px;
+    border-radius: 8px;
     color: var(--ink);
     background: var(--surface-subtle);
     text-align: left;
@@ -323,7 +323,7 @@ const requestRoomClose = useConfirmedDialogClose(roomForm, () => { showRoom.valu
     position: relative;
     padding: .85rem;
     border: 1px solid var(--line);
-    border-radius: 11px;
+    border-radius: 8px;
     background: var(--surface-subtle);
 }
 
@@ -372,7 +372,7 @@ const requestRoomClose = useConfirmedDialogClose(roomForm, () => { showRoom.valu
     color: var(--ink);
     background: var(--surface-subtle);
     border: 1px solid var(--line-strong);
-    border-radius: .65rem;
+    border-radius: 8px;
     font: inherit;
     resize: vertical;
 }

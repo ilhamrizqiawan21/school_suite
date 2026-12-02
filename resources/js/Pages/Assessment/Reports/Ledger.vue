@@ -355,19 +355,19 @@ const pdfPreviewUrl = computed(() => exportQuery.value ? `/penilaian/ledger/pdf?
 
 <style scoped>
 .ledger-page{display:grid;gap:1.15rem;max-width:1440px;margin-inline:auto}
-.module-tabs{display:inline-flex;align-items:center;gap:.35rem;padding:.3rem;border:1px solid var(--line);border-radius:.75rem;background:var(--surface);width:fit-content;flex-wrap:wrap}
-.module-tab{display:inline-flex;align-items:center;padding:.45rem .9rem;border-radius:.55rem;font-size:var(--type-sm);font-weight:var(--weight-semibold);color:var(--ink-soft);text-decoration:none;transition:background 150ms ease,color 150ms ease}
+.module-tabs{display:inline-flex;align-items:center;gap:.35rem;padding:.3rem;border:1px solid var(--line);border-radius:8px;background:var(--surface);width:fit-content;flex-wrap:wrap}
+.module-tab{display:inline-flex;align-items:center;padding:.45rem .9rem;border-radius:8px;font-size:var(--type-sm);font-weight:var(--weight-semibold);color:var(--ink-soft);text-decoration:none;transition:background 150ms ease,color 150ms ease}
 .module-tab:hover{color:var(--ink);background:var(--surface-soft,var(--surface))}
 .module-tab.is-active{background:var(--primary-soft);color:var(--primary-strong)}
 .ledger-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;padding:0 0 .85rem;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.ledger-eyebrow{display:block;color:var(--primary);font-size:var(--type-meta);font-weight:var(--weight-bold);letter-spacing:.09em}
+.ledger-eyebrow{display:block;color:var(--primary);font-size:var(--type-meta);font-weight:var(--weight-bold);}
 .ledger-heading h1{font-size:var(--type-2xl);font-weight:var(--weight-bold);color:var(--ink);letter-spacing:-.025em;margin-top:.15rem}
 .ledger-heading p{color:var(--ink-soft);font-size:var(--type-sm);margin-top:.3rem}
 .ledger-actions{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
 .ledger-panel{overflow:hidden}
 .ledger-filters{display:grid;grid-template-columns:repeat(5,minmax(150px,1fr));gap:.85rem;padding:1.15rem 1.4rem;background:var(--surface-soft,var(--surface));border-bottom:1px solid var(--line)}
 .ledger-filters label{display:grid;gap:.35rem;font-size:var(--type-meta);color:var(--ink-soft);font-weight:var(--weight-semibold)}
-.ledger-filters select,.ledger-filters input{width:100%;min-height:40px;padding:.5rem .7rem;border:1px solid var(--line-strong);border-radius:.6rem;background:var(--surface);color:var(--ink);font-size:var(--type-control);font-weight:var(--weight-regular)}
+.ledger-filters select,.ledger-filters input{width:100%;min-height:40px;padding:.5rem .7rem;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--ink);font-size:var(--type-control);font-weight:var(--weight-regular)}
 .ledger-toolbar{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:1.1rem 1.4rem;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .ledger-toolbar h2{margin:0;font-size:var(--type-md);font-weight:var(--weight-bold);color:var(--ink)}
 .ledger-toolbar p{margin:.2rem 0 0;font-size:var(--type-meta);color:var(--ink-soft)}
@@ -375,7 +375,7 @@ const pdfPreviewUrl = computed(() => exportQuery.value ? `/penilaian/ledger/pdf?
 .ledger-scroll{overflow-x:auto}
 .ledger-table{width:100%;border-collapse:collapse;font-size:var(--type-sm)}
 .ledger-table th,.ledger-table td{padding:.65rem .75rem;border:1px solid var(--line)}
-.ledger-table thead th{background:var(--surface-soft,var(--surface));color:var(--ink-soft);font-size:var(--type-meta);font-weight:var(--weight-bold);text-transform:uppercase}
+.ledger-table thead th{background:var(--surface-soft,var(--surface));color:var(--ink-soft);font-size:var(--type-meta);font-weight:var(--weight-bold);}
 .col-center{text-align:center}
 .col-no{width:42px}
 .col-nis{width:96px}

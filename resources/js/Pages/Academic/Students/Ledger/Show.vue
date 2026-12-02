@@ -276,8 +276,8 @@ watch(() => documentForm.wasSuccessful, (success) => { if (success) documentForm
             </section>
 
             <section class="panel flex flex-wrap items-center gap-5 p-5">
-                <img v-if="detail?.photo_url" :src="detail.photo_url" :alt="`Foto ${student.name}`" class="h-28 w-28 rounded-xl border border-[var(--line)] object-cover">
-                <div v-else class="flex h-28 w-28 items-center justify-center rounded-xl border border-dashed border-[var(--line)] bg-[var(--surface-subtle)] text-sm text-[var(--ink-soft)]">Belum ada foto</div>
+                <img v-if="detail?.photo_url" :src="detail.photo_url" :alt="`Foto ${student.name}`" class="h-28 w-28 rounded-lg border border-[var(--line)] object-cover">
+                <div v-else class="flex h-28 w-28 items-center justify-center rounded-lg border border-dashed border-[var(--line)] bg-[var(--surface-subtle)] text-sm text-[var(--ink-soft)]">Belum ada foto</div>
                 <AppButton variant="primary" type="button" @click="showLedgerPhotoEditor = true">Ubah foto siswa</AppButton>
 <Teleport to="body"><div v-if="showLedgerPhotoEditor" class="admin-form-overlay" role="dialog" aria-modal="true" aria-label="Ubah foto siswa" @click.self="requestLedgerPhotoEditorClose" @keydown.esc.stop.prevent="requestLedgerPhotoEditorClose"><div class="admin-form-dialog"><header class="admin-form-header"><h2>Ubah foto siswa</h2><AppButton type="button" icon="close" icon-only aria-label="Tutup ubah foto siswa" title="Tutup formulir" :disabled="photoForm.processing" @click="requestLedgerPhotoEditorClose" /></header>
 <form class="grid min-w-0 flex-1 gap-3 md:grid-cols-[1fr_auto] md:items-end" @submit.prevent="uploadPhoto">
@@ -383,8 +383,8 @@ watch(() => documentForm.wasSuccessful, (success) => { if (success) documentForm
                 <AppButton variant="primary" type="button" @click="showLedgerDetailsEditor = true">Ubah data buku induk</AppButton>
 <Teleport to="body"><div v-if="showLedgerDetailsEditor" class="admin-form-overlay" role="dialog" aria-modal="true" aria-label="Ubah data buku induk" @click.self="requestLedgerDetailsEditorClose" @keydown.esc.stop.prevent="requestLedgerDetailsEditorClose"><div class="admin-form-dialog"><header class="admin-form-header"><h2>Ubah data buku induk</h2><AppButton type="button" icon="close" icon-only aria-label="Tutup ubah data buku induk" title="Tutup formulir" :disabled="detailsForm.processing" @click="requestLedgerDetailsEditorClose" /></header>
 <form class="space-y-6 p-5" @submit.prevent="saveDetails(null)">
-                    <div v-if="editCoreIdentity" class="rounded-xl border border-blue-200 bg-blue-50/40 p-4">
-                        <h3 class="mb-3 text-sm font-bold uppercase tracking-wide text-blue-950">Koreksi Identitas Dasar Siswa</h3>
+                    <div v-if="editCoreIdentity" class="rounded-lg border border-blue-200 bg-blue-50/40 p-4">
+                        <h3 class="mb-3 text-sm font-bold text-blue-950">Koreksi Identitas Dasar Siswa</h3>
                         <div class="grid gap-4 sm:grid-cols-3">
                             <label class="field-label">Nama lengkap<input v-model="detailsForm.name" class="field-input" maxlength="150" required><span v-if="detailsForm.errors.name" class="field-error">{{ detailsForm.errors.name }}</span></label>
                             <label class="field-label">NISN<input v-model="detailsForm.nisn" class="field-input" maxlength="30"><span v-if="detailsForm.errors.nisn" class="field-error">{{ detailsForm.errors.nisn }}</span></label>
@@ -399,7 +399,7 @@ watch(() => documentForm.wasSuccessful, (success) => { if (success) documentForm
                     </div>
 
                     <div>
-                        <h3 class="mb-3 border-b border-[var(--line)] pb-1.5 text-sm font-bold uppercase tracking-wide text-[var(--ink)]">A. Keterangan Pribadi Peserta Didik</h3>
+                        <h3 class="mb-3 border-b border-[var(--line)] pb-1.5 text-sm font-bold text-[var(--ink)]">A. Keterangan Pribadi Peserta Didik</h3>
                         <div class="grid gap-4 sm:grid-cols-3">
                             <label class="field-label">Nama panggilan<input v-model="detailsForm.nickname" class="field-input" maxlength="100"><span v-if="detailsForm.errors.nickname" class="field-error">{{ detailsForm.errors.nickname }}</span></label>
                             <label class="field-label">NIK (16 digit)<input v-model="detailsForm.nik" class="field-input" inputmode="numeric" maxlength="16"><span v-if="detailsForm.errors.nik" class="field-error">{{ detailsForm.errors.nik }}</span></label>
@@ -418,7 +418,7 @@ watch(() => documentForm.wasSuccessful, (success) => { if (success) documentForm
                     </div>
 
                     <div>
-                        <h3 class="mb-3 border-b border-[var(--line)] pb-1.5 text-sm font-bold uppercase tracking-wide text-[var(--ink)]">B. Tempat Tinggal, Kesehatan &amp; Kegemaran</h3>
+                        <h3 class="mb-3 border-b border-[var(--line)] pb-1.5 text-sm font-bold text-[var(--ink)]">B. Tempat Tinggal, Kesehatan &amp; Kegemaran</h3>
                         <div class="grid gap-4 sm:grid-cols-4">
                             <label class="field-label">RT<input v-model="detailsForm.address_rt" class="field-input" maxlength="5"><span v-if="detailsForm.errors.address_rt" class="field-error">{{ detailsForm.errors.address_rt }}</span></label>
                             <label class="field-label">RW<input v-model="detailsForm.address_rw" class="field-input" maxlength="5"><span v-if="detailsForm.errors.address_rw" class="field-error">{{ detailsForm.errors.address_rw }}</span></label>
@@ -449,7 +449,7 @@ watch(() => documentForm.wasSuccessful, (success) => { if (success) documentForm
                     </div>
 
                     <div>
-                        <h3 class="mb-3 border-b border-[var(--line)] pb-1.5 text-sm font-bold uppercase tracking-wide text-[var(--ink)]">C. Keterangan Orang Tua Kandung &amp; Wali</h3>
+                        <h3 class="mb-3 border-b border-[var(--line)] pb-1.5 text-sm font-bold text-[var(--ink)]">C. Keterangan Orang Tua Kandung &amp; Wali</h3>
                         <div class="grid gap-4 sm:grid-cols-3">
                             <label class="field-label">Nama ayah<input v-model="detailsForm.father_name" class="field-input" maxlength="100"><span v-if="detailsForm.errors.father_name" class="field-error">{{ detailsForm.errors.father_name }}</span></label>
                             <label class="field-label">NIK ayah (16 digit)<input v-model="detailsForm.father_nik" class="field-input" inputmode="numeric" maxlength="16"><span v-if="detailsForm.errors.father_nik" class="field-error">{{ detailsForm.errors.father_nik }}</span></label>
@@ -472,7 +472,7 @@ watch(() => documentForm.wasSuccessful, (success) => { if (success) documentForm
                     </div>
 
                     <div>
-                        <h3 class="mb-3 border-b border-[var(--line)] pb-1.5 text-sm font-bold uppercase tracking-wide text-[var(--ink)]">D. Pendidikan Sebelumnya &amp; Penerimaan</h3>
+                        <h3 class="mb-3 border-b border-[var(--line)] pb-1.5 text-sm font-bold text-[var(--ink)]">D. Pendidikan Sebelumnya &amp; Penerimaan</h3>
                         <div class="grid gap-4 sm:grid-cols-3">
                             <label class="field-label">Sekolah asal<input v-model="detailsForm.previous_school" class="field-input" maxlength="100"><span v-if="detailsForm.errors.previous_school" class="field-error">{{ detailsForm.errors.previous_school }}</span></label>
                             <label class="field-label">Nomor ijazah asal<input v-model="detailsForm.diploma_number" class="field-input" maxlength="50"><span v-if="detailsForm.errors.diploma_number" class="field-error">{{ detailsForm.errors.diploma_number }}</span></label>
@@ -490,7 +490,7 @@ watch(() => documentForm.wasSuccessful, (success) => { if (success) documentForm
                     </div>
 
                     <div>
-                        <h3 class="mb-3 border-b border-[var(--line)] pb-1.5 text-sm font-bold uppercase tracking-wide text-[var(--ink)]">E. Tamat Belajar / Meninggalkan Sekolah</h3>
+                        <h3 class="mb-3 border-b border-[var(--line)] pb-1.5 text-sm font-bold text-[var(--ink)]">E. Tamat Belajar / Meninggalkan Sekolah</h3>
                         <div class="grid gap-4 sm:grid-cols-2">
                             <label class="field-label">Tanggal tamat / keluar<input v-model="detailsForm.graduation_date" type="date" class="field-input"></label>
                             <label class="field-label">Nomor ijazah kelulusan sekolah ini<input v-model="detailsForm.graduation_diploma_number" class="field-input" maxlength="60"></label>
@@ -553,7 +553,7 @@ watch(() => documentForm.wasSuccessful, (success) => { if (success) documentForm
                 </header>
                 <div class="overflow-x-auto table-scroll" tabindex="0" role="region" aria-label="Tabel data">
                     <table class="app-table min-w-[680px] w-full border-collapse text-left text-sm">
-                        <thead class="bg-[var(--surface-subtle)] text-meta uppercase tracking-wide text-[var(--ink-soft)]">
+                        <thead class="bg-[var(--surface-subtle)] text-meta text-[var(--ink-soft)]">
                             <tr><th scope="col" class="px-5 py-3">Tahun ajaran</th><th scope="col" class="px-5 py-3">Semester</th><th scope="col" class="px-5 py-3">Kelas</th><th scope="col" class="px-5 py-3">No. absen</th><th scope="col" class="px-5 py-3">Status penempatan</th></tr>
                         </thead>
                         <tbody class="divide-y divide-slate-100">
@@ -662,6 +662,6 @@ watch(() => documentForm.wasSuccessful, (success) => { if (success) documentForm
 
 <style scoped>
 .field-label { display: grid; gap: .4rem; color: #475569; font-size: var(--type-meta); font-weight: var(--weight-semibold); }
-.field-input { min-height: 2.5rem; width: 100%; border: 1px solid #cbd5e1; border-radius: .65rem; background: white; padding: .5rem .75rem; color: #1e293b; font-size: var(--type-control); font-weight: var(--weight-regular); }
+.field-input { min-height: 2.5rem; width: 100%; border: 1px solid #cbd5e1; border-radius: 8px; background: white; padding: .5rem .75rem; color: #1e293b; font-size: var(--type-control); font-weight: var(--weight-regular); }
 .field-error { color: #b91c1c; font-size: var(--type-meta); font-weight: var(--weight-medium); }
 </style>

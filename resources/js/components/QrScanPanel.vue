@@ -94,12 +94,12 @@ onBeforeUnmount(stop);
     min-height: 10rem;
     aspect-ratio: 16 / 9;
     overflow: hidden;
-    border-radius: .75rem;
+    border-radius: 8px;
     background: #0f172a;
     color: #ecfdf5;
 }
 video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.qr-frame { position: absolute; width: min(45%, 10rem); height: 65%; border: 2px solid #6ee7b7; border-radius: .6rem; }
-.qr-instruction { z-index: 1; padding: .2rem .45rem; background: #0f172a; font-size: .8rem; text-align: center; }
+.qr-frame { position: absolute; width: min(45%, 10rem); height: 65%; border: 2px solid #6ee7b7; border-radius: 8px; }
+.qr-instruction { z-index: 1; padding: .2rem .45rem; background: #0f172a; font-size: .75rem; text-align: center; }
 .qr-scan-panel p { margin: 0; color: #9f1239; font-size: .875rem; }
 </style>

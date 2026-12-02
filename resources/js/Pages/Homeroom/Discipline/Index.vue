@@ -278,7 +278,7 @@ const submitDispensation = () => {
             </div>
 
             <!-- Content Tab 1: Insiden & Pelanggaran -->
-            <div v-if="activeTab === 'incidents'" class="bg-[var(--surface)] rounded-xl border border-[var(--line)] shadow-xs overflow-x-auto" tabindex="0" role="region" aria-label="Data kedisiplinan">
+            <div v-if="activeTab === 'incidents'" class="bg-[var(--surface)] rounded-lg border border-[var(--line)] shadow-xs overflow-x-auto" tabindex="0" role="region" aria-label="Data kedisiplinan">
                 <table class="app-table w-full text-left text-sm border-collapse">
                     <thead class="bg-[var(--surface-subtle)] border-b border-[var(--line)] text-meta font-semibold text-[var(--ink-soft)]">
                         <tr>
@@ -316,7 +316,7 @@ const submitDispensation = () => {
             </div>
 
             <!-- Content Tab 2: Prestasi Siswa -->
-            <div v-if="activeTab === 'achievements'" class="bg-[var(--surface)] rounded-xl border border-[var(--line)] shadow-xs overflow-x-auto" tabindex="0" role="region" aria-label="Data kedisiplinan">
+            <div v-if="activeTab === 'achievements'" class="bg-[var(--surface)] rounded-lg border border-[var(--line)] shadow-xs overflow-x-auto" tabindex="0" role="region" aria-label="Data kedisiplinan">
                 <table class="app-table w-full text-left text-sm border-collapse">
                     <thead class="bg-[var(--surface-subtle)] border-b border-[var(--line)] text-meta font-semibold text-[var(--ink-soft)]">
                         <tr>
@@ -351,7 +351,7 @@ const submitDispensation = () => {
             </div>
 
             <!-- Content Tab 3: Tindak Lanjut & Konseling -->
-            <div v-if="activeTab === 'assistances'" class="bg-[var(--surface)] rounded-xl border border-[var(--line)] shadow-xs overflow-x-auto" tabindex="0" role="region" aria-label="Data kedisiplinan">
+            <div v-if="activeTab === 'assistances'" class="bg-[var(--surface)] rounded-lg border border-[var(--line)] shadow-xs overflow-x-auto" tabindex="0" role="region" aria-label="Data kedisiplinan">
                 <table class="app-table w-full text-left text-sm border-collapse">
                     <thead class="bg-[var(--surface-subtle)] border-b border-[var(--line)] text-meta font-semibold text-[var(--ink-soft)]">
                         <tr>
@@ -382,7 +382,7 @@ const submitDispensation = () => {
             </div>
 
             <!-- Content Tab 4: Dispensasi & Surat Izin -->
-            <div v-if="activeTab === 'dispensations'" class="bg-[var(--surface)] rounded-xl border border-[var(--line)] shadow-xs overflow-x-auto" tabindex="0" role="region" aria-label="Data kedisiplinan">
+            <div v-if="activeTab === 'dispensations'" class="bg-[var(--surface)] rounded-lg border border-[var(--line)] shadow-xs overflow-x-auto" tabindex="0" role="region" aria-label="Data kedisiplinan">
                 <table class="app-table w-full text-left text-sm border-collapse">
                     <thead class="bg-[var(--surface-subtle)] border-b border-[var(--line)] text-meta font-semibold text-[var(--ink-soft)]">
                         <tr>
@@ -429,7 +429,7 @@ const submitDispensation = () => {
 
         <!-- Modal Tambah Insiden -->
         <div v-if="showIncidentModal" class="discipline-modal fixed inset-0 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 z-50">
-            <div class="discipline-dialog bg-[var(--surface)] rounded-2xl max-w-lg w-full p-6 shadow-xl space-y-4">
+            <div class="discipline-dialog bg-[var(--surface)] rounded-lg max-w-lg w-full p-6 shadow-xl space-y-4">
                 <div class="flex items-center justify-between border-b pb-3">
                     <h3 class="text-lg font-bold text-[var(--ink)]">Catat Insiden Pelanggaran Tata Tertib</h3>
                     <button type="button" @click="showIncidentModal = false" class="text-[var(--ink-soft)]">✕</button>
@@ -480,7 +480,7 @@ const submitDispensation = () => {
 
         <!-- Modal Tambah Prestasi -->
         <div v-if="showAchievementModal" class="discipline-modal fixed inset-0 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 z-50">
-            <div class="discipline-dialog bg-[var(--surface)] rounded-2xl max-w-lg w-full p-6 shadow-xl space-y-4">
+            <div class="discipline-dialog bg-[var(--surface)] rounded-lg max-w-lg w-full p-6 shadow-xl space-y-4">
                 <div class="flex items-center justify-between border-b pb-3">
                     <h3 class="text-lg font-bold text-[var(--ink)]">Catat Prestasi & Capaian Siswa</h3>
                     <button type="button" @click="showAchievementModal = false" class="text-[var(--ink-soft)]">✕</button>
@@ -544,7 +544,7 @@ const submitDispensation = () => {
 
         <!-- Modal Tambah Bantuan / Konseling -->
         <div v-if="showAssistanceModal" class="discipline-modal fixed inset-0 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 z-50">
-            <div class="discipline-dialog bg-[var(--surface)] rounded-2xl max-w-lg w-full p-6 shadow-xl space-y-4">
+            <div class="discipline-dialog bg-[var(--surface)] rounded-lg max-w-lg w-full p-6 shadow-xl space-y-4">
                 <div class="flex items-center justify-between border-b pb-3">
                     <h3 class="text-lg font-bold text-[var(--ink)]">Catat Tindak Lanjut & Konseling</h3>
                     <button type="button" @click="showAssistanceModal = false" class="text-[var(--ink-soft)]">✕</button>
@@ -593,7 +593,7 @@ const submitDispensation = () => {
 
         <!-- Modal Tambah Dispensasi / Surat Izin -->
         <div v-if="showDispensationModal" class="discipline-modal fixed inset-0 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 z-50">
-            <div class="discipline-dialog bg-[var(--surface)] rounded-2xl max-w-lg w-full p-6 shadow-xl space-y-4">
+            <div class="discipline-dialog bg-[var(--surface)] rounded-lg max-w-lg w-full p-6 shadow-xl space-y-4">
                 <div class="flex items-center justify-between border-b pb-3">
                     <h3 class="text-lg font-bold text-[var(--ink)]">Catat Surat Dispensasi / Izin Siswa</h3>
                     <button type="button" @click="showDispensationModal = false" class="text-[var(--ink-soft)]">✕</button>
@@ -646,7 +646,7 @@ const submitDispensation = () => {
 </template>
 
 <style scoped>
-.discipline-header { padding: clamp(1.25rem, 2.5vw, 2rem); border: 1px solid var(--line); border-radius: 1.25rem; background: linear-gradient(135deg, var(--surface), var(--surface-subtle)); }
+.discipline-header { padding: clamp(1.25rem, 2.5vw, 2rem); border: 1px solid var(--line); border-radius: 8px; background: linear-gradient(135deg, var(--surface), var(--surface-subtle)); }
 .discipline-header h1 { color: var(--ink); }
 .discipline-header p { max-width: 60ch; color: var(--ink-soft); line-height: 1.65; }
 .discipline-header button { min-height: 44px; background: var(--primary-action); }

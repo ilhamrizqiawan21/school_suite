@@ -121,13 +121,12 @@ const exportUrl = () => `/akademik/presensi/rekap/export?class_group_id=${c.valu
     color: var(--primary);
     font-size: var(--type-meta);
     font-weight: var(--weight-semibold);
-    letter-spacing: .03em;
 }
 .filter {
     justify-content: flex-start;
     gap: .75rem;
     padding: 1rem;
-    border-radius: 14px;
+    border-radius: 8px;
 }
 .filter label {
     display: grid;
@@ -143,7 +142,7 @@ const exportUrl = () => `/akademik/presensi/rekap/export?class_group_id=${c.valu
     color: var(--ink);
     background: var(--surface);
     border: 1px solid var(--line-strong);
-    border-radius: .6rem;
+    border-radius: 8px;
 }
 .recap-table {
     width: 100%;

@@ -346,7 +346,7 @@ const submitSeo = () => {
 .page-editor-view :deep(.panel),
 .page-editor-view .panel { padding: 18px 20px; }
 .page-head h1 { margin: 0; font-size: 1.5rem; font-weight: 600; }
-.page-head p { margin: 4px 0 0; color: var(--ink-soft); font-size: 0.875rem; }
+.page-head p { margin: 4px 0 0; color: var(--ink-soft); font-size: .875rem; }
 .editor-tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--line); }
 .tab-btn {
     padding: 8px 14px;
@@ -361,19 +361,19 @@ const submitSeo = () => {
 .editor-grid { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 16px; align-items: start; }
 @media (max-width: 960px) { .editor-grid { grid-template-columns: 1fr; } }
 .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
-.panel-head h2 { margin: 0; font-size: 1.05rem; font-weight: 600; }
+.panel-head h2 { margin: 0; font-size: 1rem; font-weight: 600; }
 .section-list { display: grid; gap: 8px; }
 .section-row {
     border: 1px solid var(--line);
-    border-radius: 10px;
+    border-radius: 8px;
     background: var(--surface);
     padding: 10px 12px;
 }
 .section-row.is-hidden { opacity: 0.72; background: var(--surface-subtle); }
 .section-row.is-dirty { border-left: 3px solid #eab308; }
 .section-row__main { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-.drag-grip { cursor: grab; color: var(--ink-soft); font-size: 0.875rem; letter-spacing: -1px; user-select: none; }
-.order-badge { font-family: monospace; font-size: 0.75rem; color: var(--ink-soft); }
+.drag-grip { cursor: grab; color: var(--ink-soft); font-size: .875rem; letter-spacing: -1px; user-select: none; }
+.order-badge { font-family: monospace; font-size: .75rem; color: var(--ink-soft); }
 .source-tile {
     display: inline-flex;
     align-items: center;
@@ -381,7 +381,7 @@ const submitSeo = () => {
     width: 28px;
     height: 28px;
     border-radius: 7px;
-    font-size: 0.75rem;
+    font-size: .75rem;
     font-weight: 600;
 }
 .source-tile.is-manual { background: #dcfce7; color: #166534; }
@@ -389,11 +389,11 @@ const submitSeo = () => {
 .source-tile.is-identity { background: #f3e8ff; color: #7e22ce; }
 .section-row__info { flex: 1; min-width: 180px; }
 .section-row__title { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.section-row__meta { font-size: 0.75rem; color: var(--ink-soft); }
+.section-row__meta { font-size: .75rem; color: var(--ink-soft); }
 .cat-text-manual { color: #166534; font-weight: 500; }
 .cat-text-auto { color: #1d4ed8; font-weight: 500; }
 .cat-text-identity { color: #7e22ce; font-weight: 500; }
-.tag-pill { padding: 1px 8px; border-radius: 999px; font-size: 0.7rem; font-weight: 500; }
+.tag-pill { padding: 1px 8px; border-radius: 999px; font-size: .75rem; font-weight: 500; }
 .tag-pill.is-draft { background: #fef3c7; color: #92400e; }
 .tag-pill.is-muted { background: #e2e8f0; color: #475569; }
 .section-row__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
@@ -407,7 +407,7 @@ const submitSeo = () => {
     border-radius: 999px;
     background: var(--surface);
     color: var(--ink-soft);
-    font-size: 0.75rem;
+    font-size: .75rem;
     font-weight: 500;
     cursor: pointer;
 }
@@ -446,14 +446,14 @@ const submitSeo = () => {
 .items-drawer__head { display: flex; align-items: center; justify-content: space-between; }
 .summary-aside h2 { margin: 0 0 12px; font-size: 1rem; font-weight: 600; }
 .summary-list { display: grid; gap: 8px; margin: 0; }
-.summary-list > div { display: flex; justify-content: space-between; font-size: 0.875rem; }
+.summary-list > div { display: flex; justify-content: space-between; font-size: .875rem; }
 .summary-list dt { color: var(--ink-soft); }
 .summary-list dd { margin: 0; font-weight: 600; }
 .seo-form { display: grid; gap: 14px; max-width: 640px; }
-.field-group { display: grid; gap: 6px; font-size: 0.875rem; }
+.field-group { display: grid; gap: 6px; font-size: .875rem; }
 .field-group span { font-weight: 500; }
 .field-group input, .field-group textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; }
 .seo-preview { display: grid; gap: 4px; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-subtle); }
 .seo-preview__title { color: #1d4ed8; font-size: 1rem; }
-.seo-preview__desc { margin: 0; font-size: 0.8125rem; color: var(--ink-soft); }
+.seo-preview__desc { margin: 0; font-size: .875rem; color: var(--ink-soft); }
 </style>

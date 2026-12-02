@@ -229,7 +229,7 @@ const retryBatch = (logId: number) => {
                                 <StatusBadge :status="configurationLabels[sys.last_health_status] ?? sys.last_health_status" :tone="healthTone(sys.last_health_status)" size="sm" />
                             </div>
 
-                            <p v-if="sys.gate_note" class="rounded bg-[var(--surface-subtle)] px-2.5 py-1.5 text-[11px] text-[var(--ink-soft)]">
+                            <p v-if="sys.gate_note" class="rounded bg-[var(--surface-subtle)] px-2.5 py-1.5 text-xs text-[var(--ink-soft)]">
                                 {{ sys.gate_note }}
                             </p>
 
@@ -368,7 +368,7 @@ const retryBatch = (logId: number) => {
                         <div class="p-4 space-y-3">
                             <div class="flex items-start justify-between gap-2">
                                 <div>
-                                    <span class="text-[11px] font-semibold uppercase tracking-wide text-[var(--ink-faint)]">{{ ch.category_hint }}</span>
+                                    <span class="text-xs font-semibold text-[var(--ink-faint)]">{{ ch.category_hint }}</span>
                                     <h2 class="text-base font-semibold text-[var(--ink)]">{{ ch.label }}</h2>
                                 </div>
                                 <StatusBadge :status="configurationLabels[ch.last_health_status] ?? ch.last_health_status" :tone="healthTone(ch.last_health_status)" size="sm" />

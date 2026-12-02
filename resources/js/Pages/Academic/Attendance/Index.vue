@@ -191,7 +191,7 @@ onBeforeUnmount(() => { window.removeEventListener('beforeunload', warnBeforeUnl
                 </div>
             </header>
 
-            <section class="grid grid-cols-1 gap-3 rounded-xl border border-[var(--line)] bg-[var(--surface)] p-4 shadow-xs sm:grid-cols-2 xl:grid-cols-3" aria-label="Filter presensi">
+            <section class="grid grid-cols-1 gap-3 rounded-lg border border-[var(--line)] bg-[var(--surface)] p-4 shadow-xs sm:grid-cols-2 xl:grid-cols-3" aria-label="Filter presensi">
                 <label class="block text-meta font-semibold text-[var(--ink-soft)]">Kelas
                     <select v-model="classId" class="mt-1 w-full rounded-lg border border-[var(--line)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--ink)] focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200" @change="changeClass">
                         <option value="" disabled>Pilih kelas</option>
@@ -211,9 +211,9 @@ onBeforeUnmount(() => { window.removeEventListener('beforeunload', warnBeforeUnl
 
             <section v-if="classes.length && subjects.length" class="grid min-w-0 grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(280px,0.38fr)]">
                 <div class="min-w-0 space-y-4">
-                    <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--line)] bg-[var(--surface)] p-4 shadow-xs">
+                    <div class="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[var(--line)] bg-[var(--surface)] p-4 shadow-xs">
                         <div>
-                            <p class="text-meta font-semibold uppercase tracking-wide text-[var(--ink-soft)]">Pertemuan dipilih</p>
+                            <p class="text-meta font-semibold text-[var(--ink-soft)]">Pertemuan dipilih</p>
                             <h2 class="mt-1 text-lg font-bold text-[var(--ink)]">
                                 {{ selectedSession ? `Pertemuan ${selectedSession.meeting_number} · ${selectedSession.date}` : 'Belum ada pertemuan' }}
                             </h2>
@@ -229,7 +229,7 @@ onBeforeUnmount(() => { window.removeEventListener('beforeunload', warnBeforeUnl
                         </div>
                     </div>
 
-                    <div class="flex flex-wrap items-center gap-x-5 gap-y-2 rounded-xl border border-[var(--line)] bg-[var(--surface)] px-4 py-3 text-meta font-semibold text-[var(--ink-soft)]" aria-label="Legenda status">
+                    <div class="flex flex-wrap items-center gap-x-5 gap-y-2 rounded-lg border border-[var(--line)] bg-[var(--surface)] px-4 py-3 text-meta font-semibold text-[var(--ink-soft)]" aria-label="Legenda status">
                         <span class="font-bold text-[var(--ink)]">Legenda:</span>
                         <span class="inline-flex items-center gap-2"><i class="h-2.5 w-2.5 rounded-full bg-emerald-600"/>Hadir</span>
                         <span class="inline-flex items-center gap-2"><i class="h-2.5 w-2.5 rounded-full bg-amber-600"/>Sakit</span>
@@ -237,21 +237,21 @@ onBeforeUnmount(() => { window.removeEventListener('beforeunload', warnBeforeUnl
                         <span class="inline-flex items-center gap-2"><i class="h-2.5 w-2.5 rounded-full bg-rose-600"/>Alpa</span>
                     </div>
 
-                    <div v-if="selectedSession" class="grid grid-cols-2 gap-2 rounded-xl border border-[var(--line)] bg-[var(--surface)] p-3 sm:grid-cols-4">
+                    <div v-if="selectedSession" class="grid grid-cols-2 gap-2 rounded-lg border border-[var(--line)] bg-[var(--surface)] p-3 sm:grid-cols-4">
                         <div class="rounded-lg bg-emerald-50 p-3 text-center"><span class="block text-meta font-semibold text-emerald-700">Hadir</span><strong class="text-lg text-emerald-900">{{ summary.present }}</strong></div>
                         <div class="rounded-lg bg-amber-50 p-3 text-center"><span class="block text-meta font-semibold text-amber-700">Sakit</span><strong class="text-lg text-amber-900">{{ summary.sick }}</strong></div>
                         <div class="rounded-lg bg-blue-50 p-3 text-center"><span class="block text-meta font-semibold text-blue-700">Izin</span><strong class="text-lg text-blue-900">{{ summary.permitted }}</strong></div>
                         <div class="rounded-lg bg-rose-50 p-3 text-center"><span class="block text-meta font-semibold text-rose-700">Alpa</span><strong class="text-lg text-rose-900">{{ summary.absent }}</strong></div>
                     </div>
 
-                    <form v-if="selectedSession" class="min-w-0 overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--surface)] shadow-xs" @submit.prevent="submitAttendance">
+                    <form v-if="selectedSession" class="min-w-0 overflow-hidden rounded-lg border border-[var(--line)] bg-[var(--surface)] shadow-xs" @submit.prevent="submitAttendance">
                         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line)] px-4 py-3">
                             <div><h3 class="font-bold text-[var(--ink)]">Daftar siswa</h3><p class="text-meta text-[var(--ink-soft)]">{{ studentList.length }} siswa · {{ selected_subject?.name }}</p></div>
                             <span v-if="selectedSession.attendance_count" class="rounded-full bg-indigo-50 px-2.5 py-1 text-meta font-semibold text-indigo-700">{{ selectedSession.attendance_count }}/{{ selectedSession.student_count }} tercatat</span>
                         </div>
                         <div class="attendance-table-wrap overflow-x-auto table-scroll" tabindex="0" role="region" aria-label="Tabel data">
                             <table class="app-table w-full min-w-[720px] border-collapse text-left text-sm">
-                                <thead class="bg-[var(--surface-subtle)] text-meta uppercase tracking-wide text-[var(--ink-soft)]"><tr class="text-center"><th scope="col" class="w-24 px-4 py-3 text-center">NIS</th><th scope="col" class="min-w-44 px-4 py-3 text-center">Nama siswa</th><th scope="col" class="w-16 px-3 py-3 text-center">L/P</th><th scope="col" class="min-w-64 px-4 py-3 text-center">Status</th><th scope="col" class="min-w-40 px-4 py-3 text-center">Catatan</th></tr></thead>
+                                <thead class="bg-[var(--surface-subtle)] text-meta text-[var(--ink-soft)]"><tr class="text-center"><th scope="col" class="w-24 px-4 py-3 text-center">NIS</th><th scope="col" class="min-w-44 px-4 py-3 text-center">Nama siswa</th><th scope="col" class="w-16 px-3 py-3 text-center">L/P</th><th scope="col" class="min-w-64 px-4 py-3 text-center">Status</th><th scope="col" class="min-w-40 px-4 py-3 text-center">Catatan</th></tr></thead>
                                 <tbody class="divide-y divide-slate-100 text-[var(--ink-soft)]">
                                     <tr v-for="student in studentList" :key="student.enrollment_id" class="hover:bg-[var(--surface-subtle)]">
                                         <td class="whitespace-nowrap px-4 py-3 text-meta font-medium text-[var(--ink-soft)]">{{ student.nis }}</td>
@@ -289,10 +289,10 @@ onBeforeUnmount(() => { window.removeEventListener('beforeunload', warnBeforeUnl
                             </div>
                         </div>
                     </form>
-                    <div v-else class="rounded-xl border border-dashed border-[var(--line)] bg-[var(--surface)] px-6 py-12 text-center text-[var(--ink-soft)]">Belum ada sesi pertemuan untuk kelas, mata pelajaran, dan bulan ini.</div>
+                    <div v-else class="rounded-lg border border-dashed border-[var(--line)] bg-[var(--surface)] px-6 py-12 text-center text-[var(--ink-soft)]">Belum ada sesi pertemuan untuk kelas, mata pelajaran, dan bulan ini.</div>
                 </div>
 
-                <aside class="h-fit overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--surface)] shadow-xs">
+                <aside class="h-fit overflow-hidden rounded-lg border border-[var(--line)] bg-[var(--surface)] shadow-xs">
                     <div class="border-b border-[var(--line)] px-4 py-3"><h3 class="font-bold text-[var(--ink)]">Riwayat pertemuan</h3><p class="mt-0.5 text-meta text-[var(--ink-soft)]">Pilih sesi untuk melihat atau memperbarui presensi.</p></div>
                     <div v-if="sessions.length" class="max-h-[70vh] divide-y divide-slate-100 overflow-y-auto">
                         <AppButton variant="secondary" v-for="session in sessions" :key="session.id" type="button" class="block w-full text-left transition" :class="String(session.id) === selectedSessionId ? 'bg-indigo-50' : 'bg-white'" @click="selectSession(session)">
@@ -305,7 +305,7 @@ onBeforeUnmount(() => { window.removeEventListener('beforeunload', warnBeforeUnl
                 </aside>
             </section>
 
-            <section v-else class="rounded-xl border border-dashed border-[var(--line)] bg-[var(--surface)] px-6 py-12 text-center">
+            <section v-else class="rounded-lg border border-dashed border-[var(--line)] bg-[var(--surface)] px-6 py-12 text-center">
                 <h2 class="font-bold text-[var(--ink)]">{{ classes.length ? 'Belum ada penugasan mata pelajaran' : 'Belum ada penugasan mengajar' }}</h2>
                 <p class="mt-1 text-sm text-[var(--ink-soft)]">{{ classes.length ? 'Kelas ini belum memiliki mata pelajaran yang ditugaskan kepada Anda.' : 'Anda belum memiliki kelas pada periode akademik aktif.' }}</p>
             </section>
@@ -316,7 +316,7 @@ onBeforeUnmount(() => { window.removeEventListener('beforeunload', warnBeforeUnl
 .attendance-page { color: var(--ink); }
 .attendance-heading h1 { color: var(--ink); font-size: var(--type-3xl); }
 .attendance-heading p:not(.eyebrow) { color: var(--ink-soft); }
-.attendance-heading .eyebrow { color: var(--primary); font-size: var(--type-meta); font-weight: var(--weight-semibold); letter-spacing: .03em; text-transform: none; }
+.attendance-heading .eyebrow { color: var(--primary); font-size: var(--type-meta); font-weight: var(--weight-semibold); text-transform: none; }
 .attendance-page .app-table thead th { text-align: center; }
 :global(html[data-theme='dark'] .attendance-page .attendance-save-bar) { background: var(--surface) !important; border-color: var(--line) !important; }
 :global(html[data-theme='dark'] .attendance-page .text-emerald-900) { color: var(--green) !important; }
@@ -340,7 +340,7 @@ onBeforeUnmount(() => { window.removeEventListener('beforeunload', warnBeforeUnl
     .attendance-heading > div:last-child { width: 100%; }
     .attendance-table-wrap { display: none; }
     .attendance-mobile-list { display: grid; gap: 12px; padding: 12px; background: var(--canvas); }
-    .attendance-mobile-card { display: grid; gap: 12px; padding: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+    .attendance-mobile-card { display: grid; gap: 12px; padding: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
     .attendance-mobile-card strong, .attendance-mobile-card small { display: block; }
     .attendance-mobile-card strong { color: var(--ink); font-size: var(--type-md); }
     .attendance-mobile-card small { margin-top: 3px; color: var(--ink-soft); font-size: var(--type-meta); }

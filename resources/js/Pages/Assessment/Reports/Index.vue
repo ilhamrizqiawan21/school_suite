@@ -662,8 +662,8 @@ const singlePdfUrl = (reportId: number, scope: PdfScope = 'full') => {
 
 <style scoped>
 .reports-page{display:grid;gap:1.15rem;max-width:1440px;margin-inline:auto}
-.module-tabs{display:inline-flex;align-items:center;gap:.35rem;padding:.3rem;border:1px solid var(--line);border-radius:.75rem;background:var(--surface);width:fit-content;flex-wrap:wrap}
-.module-tab{display:inline-flex;align-items:center;padding:.45rem .9rem;border-radius:.55rem;font-size:var(--type-sm);font-weight:var(--weight-semibold);color:var(--ink-soft);text-decoration:none;transition:background 150ms ease,color 150ms ease}
+.module-tabs{display:inline-flex;align-items:center;gap:.35rem;padding:.3rem;border:1px solid var(--line);border-radius:8px;background:var(--surface);width:fit-content;flex-wrap:wrap}
+.module-tab{display:inline-flex;align-items:center;padding:.45rem .9rem;border-radius:8px;font-size:var(--type-sm);font-weight:var(--weight-semibold);color:var(--ink-soft);text-decoration:none;transition:background 150ms ease,color 150ms ease}
 .module-tab:hover{color:var(--ink);background:var(--surface-soft,var(--surface))}
 .module-tab.is-active{background:var(--primary-soft);color:var(--primary-strong)}
 .reports-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;padding:0 0 .85rem;border-bottom:1px solid var(--line);flex-wrap:wrap}
@@ -685,7 +685,7 @@ const singlePdfUrl = (reportId: number, scope: PdfScope = 'full') => {
 .readiness-header h2{margin:0;font-size:var(--type-md);font-weight:var(--weight-bold);color:var(--ink)}
 .readiness-header p{margin:.2rem 0 0;font-size:var(--type-meta);color:var(--ink-soft)}
 .readiness-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.75rem}
-.readiness-item{display:grid;gap:.25rem;padding:.75rem .9rem;border:1px solid var(--line);border-radius:.75rem;background:var(--surface-subtle)}
+.readiness-item{display:grid;gap:.25rem;padding:.75rem .9rem;border:1px solid var(--line);border-radius:8px;background:var(--surface-subtle)}
 .readiness-item-top{display:flex;justify-content:space-between;gap:.5rem;font-size:var(--type-sm);color:var(--ink)}
 .readiness-item-top span{color:var(--gold);font-weight:var(--weight-bold);font-size:var(--type-meta)}
 .readiness-item-top span.is-done{color:var(--green)}
@@ -696,14 +696,14 @@ const singlePdfUrl = (reportId: number, scope: PdfScope = 'full') => {
 .student-report-card{padding:0}
 .student-filter-context{grid-template-columns:repeat(3,minmax(0,1fr)) !important}
 .student-report-intro{display:flex;align-items:center;gap:1rem;padding:1.5rem;background:linear-gradient(135deg,var(--surface-soft,var(--surface)),var(--surface));border-bottom:1px solid var(--line)}
-.report-document-icon{display:grid;place-items:center;width:3rem;height:3rem;flex:0 0 3rem;border-radius:.85rem;color:#fff;background:var(--primary);box-shadow:0 8px 18px color-mix(in srgb,var(--primary) 22%,transparent)}
+.report-document-icon{display:grid;place-items:center;width:3rem;height:3rem;flex:0 0 3rem;border-radius:8px;color:#fff;background:var(--primary);box-shadow:0 8px 18px color-mix(in srgb,var(--primary) 22%,transparent)}
 .report-document-icon svg{width:1.45rem;height:1.45rem}
-.report-eyebrow{display:block;color:var(--primary);font-size:var(--type-meta);font-weight:var(--weight-bold);letter-spacing:.09em}
+.report-eyebrow{display:block;color:var(--primary);font-size:var(--type-meta);font-weight:var(--weight-bold);}
 .student-report-intro h2{margin-top:.2rem;color:var(--ink);font-size:var(--type-xl);font-weight:var(--weight-bold)}
 .student-report-intro p{margin-top:.2rem;color:var(--ink-soft);font-size:var(--type-sm)}
 .student-report-intro .report-status{margin-left:auto}
 .student-report-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;padding:1.4rem 1.5rem}
-.student-report-details>div{display:grid;gap:.28rem;padding:.9rem 1rem;border:1px solid var(--line);border-radius:.75rem;background:var(--surface)}
+.student-report-details>div{display:grid;gap:.28rem;padding:.9rem 1rem;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
 .student-report-details span{color:var(--ink-soft);font-size:var(--type-meta)}
 .student-report-details strong{color:var(--ink);font-size:var(--type-md)}
 .student-report-details small{color:var(--ink-soft);font-size:var(--type-meta)}
@@ -719,7 +719,7 @@ const singlePdfUrl = (reportId: number, scope: PdfScope = 'full') => {
 .register-filters{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
 .selection-pill{display:inline-flex;align-items:center;gap:.45rem;padding:.35rem .7rem;border-radius:999px;background:var(--primary-soft);color:var(--primary-strong);font-size:var(--type-meta);font-weight:var(--weight-semibold)}
 .clear-selection-btn{border:0;background:transparent;color:inherit;text-decoration:underline;cursor:pointer;font-size:var(--type-meta);padding:0}
-.register-filters input,.register-context select{min-height:42px;padding:.55rem .7rem;border:1px solid var(--line-strong);border-radius:.6rem;background:var(--surface);color:var(--ink);font-size:var(--type-control)}
+.register-filters input,.register-context select{min-height:42px;padding:.55rem .7rem;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--ink);font-size:var(--type-control)}
 .register-context select{width:100%}
 .register-scroll{overflow-x:auto}
 .report-table{width:100%;min-width:680px;border-collapse:collapse;text-align:left;font-size:var(--type-sm);color:var(--ink)}
@@ -732,7 +732,7 @@ const singlePdfUrl = (reportId: number, scope: PdfScope = 'full') => {
 .action-column{text-align:right}
 .report-mode-badge{display:inline-flex;padding:.25rem .6rem;border-radius:999px;font-size:var(--type-meta);font-weight:var(--weight-bold);background:var(--primary-soft);color:var(--primary)}
 .report-mode-badge.is-sts{background:var(--gold-soft);color:var(--gold)}
-.report-status{display:inline-flex;padding:.25rem .6rem;border-radius:2rem;font-size:var(--type-meta);font-weight:var(--weight-semibold);background:var(--surface);border:1px solid var(--line);color:var(--ink-soft)}
+.report-status{display:inline-flex;padding:.25rem .6rem;border-radius:8px;font-size:var(--type-meta);font-weight:var(--weight-semibold);background:var(--surface);border:1px solid var(--line);color:var(--ink-soft)}
 .report-status.reviewed{color:var(--blue);background:var(--blue-soft);border-color:color-mix(in srgb,var(--blue) 25%,var(--line))}
 .report-status.published{color:var(--green);background:var(--green-soft);border-color:color-mix(in srgb,var(--green) 25%,var(--line))}
 .report-status.draft{color:var(--gold);background:var(--gold-soft);border-color:color-mix(in srgb,var(--gold) 25%,var(--line))}
@@ -740,12 +740,12 @@ const singlePdfUrl = (reportId: number, scope: PdfScope = 'full') => {
 .register-empty p{margin-top:.5rem;color:var(--ink-soft)}
 .register-footer{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:1rem 1.5rem;color:var(--ink-soft);font-size:var(--type-meta)}
 .register-footer nav{display:flex;align-items:center;gap:.75rem}
-.report-error{padding:1rem;color:var(--red);background:var(--red-soft);border:1px solid var(--delete-line);border-radius:.75rem}
+.report-error{padding:1rem;color:var(--red);background:var(--red-soft);border:1px solid var(--delete-line);border-radius:8px}
 .report-error a{text-decoration:underline}
 .modal-backdrop{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:1rem;background:rgb(19 32 51 / 45%);backdrop-filter:blur(3px)}
-.supplement-modal{width:min(720px,100%);max-height:min(90dvh,880px);overflow-y:auto;display:grid;gap:1rem;padding:clamp(18px,3vw,28px);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 80px rgb(15 23 42 / 25%)}
+.supplement-modal{width:min(720px,100%);max-height:min(90dvh,880px);overflow-y:auto;display:grid;gap:1rem;padding:clamp(18px,3vw,28px);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:0 24px 80px rgb(15 23 42 / 25%)}
 .supplement-header{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;padding-bottom:.75rem;border-bottom:1px solid var(--line)}
-.supplement-header h2{margin:.2rem 0 0;font-size:1.15rem;font-weight:var(--weight-bold)}
+.supplement-header h2{margin:.2rem 0 0;font-size:1.125rem;font-weight:var(--weight-bold)}
 .supplement-header p{margin:.2rem 0 0;color:var(--ink-soft);font-size:var(--type-meta)}
 .supplement-section{display:grid;gap:.6rem}
 .supplement-section h3{margin:0;font-size:var(--type-sm);font-weight:var(--weight-bold)}
@@ -753,7 +753,7 @@ const singlePdfUrl = (reportId: number, scope: PdfScope = 'full') => {
 .extra-row{display:grid;grid-template-columns:1.2fr .9fr 1.2fr auto;gap:.5rem;align-items:center}
 .supplement-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
 .supplement-grid label,.supplement-field,.competency-edit-row{display:grid;gap:.35rem;font-size:var(--type-meta);font-weight:var(--weight-semibold);color:var(--ink-soft)}
-.supplement-modal input,.supplement-modal select,.supplement-modal textarea{width:100%;padding:.55rem .7rem;border:1px solid var(--line-strong);border-radius:.6rem;background:var(--surface);color:var(--ink);font-size:var(--type-sm);font-weight:var(--weight-regular)}
+.supplement-modal input,.supplement-modal select,.supplement-modal textarea{width:100%;padding:.55rem .7rem;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--ink);font-size:var(--type-sm);font-weight:var(--weight-regular)}
 .supplement-footer{display:flex;justify-content:flex-end;gap:.6rem;padding-top:.75rem;border-top:1px solid var(--line)}
 @media(max-width:960px){.register-context,.student-filter-context{grid-template-columns:1fr 1fr !important}}
 @media(max-width:720px){.reports-heading{align-items:stretch;flex-direction:column}.report-actions,.report-generate-group{justify-content:flex-start;width:100%}.register-context,.student-filter-context{grid-template-columns:1fr !important}.student-report-details,.extra-row,.supplement-grid{grid-template-columns:1fr}.register-footer{align-items:flex-start;flex-direction:column}}

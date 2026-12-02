@@ -114,8 +114,8 @@ class School extends Model
     public function adminTheme(): array
     {
         return array_replace([
-            'primary' => '#3157a4', 'accent' => '#7255ae', 'success' => '#277450',
-            'warning' => '#80500d', 'danger' => '#a82f43',
+            'primary' => '#047857', 'accent' => '#fbc128', 'success' => '#047857',
+            'warning' => '#b45309', 'danger' => '#b91c1c',
             'font' => 'system', 'radius' => 8, 'density' => 'comfortable', 'navigation_default' => 'active',
         ], is_array(data_get($this->settings, 'admin_theme')) ? $this->settings['admin_theme'] : []);
     }

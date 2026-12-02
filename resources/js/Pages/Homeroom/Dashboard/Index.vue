@@ -110,32 +110,32 @@ const changeClass = () => {
             <!-- Metric Stats Grid -->
             <div class="homeroom-metrics">
                 <div class="homeroom-metric">
-                    <div class="text-meta font-semibold text-[var(--ink-soft)] uppercase tracking-wider">Total Peserta Didik</div>
+                    <div class="text-meta font-semibold text-[var(--ink-soft)] ">Total Peserta Didik</div>
                     <div class="text-2xl font-bold text-[var(--ink)] mt-2">{{ summary?.total_students || 0 }} Siswa</div>
                     <div class="text-meta text-[var(--ink-soft)] mt-1">Terdaftar pada rombel aktif</div>
                 </div>
 
                 <div class="homeroom-metric">
-                    <div class="text-meta font-semibold text-[var(--ink-soft)] uppercase tracking-wider">Rata-rata Kehadiran</div>
+                    <div class="text-meta font-semibold text-[var(--ink-soft)] ">Rata-rata Kehadiran</div>
                     <div class="text-2xl font-bold text-emerald-600 mt-2">{{ summary?.average_attendance_percentage ?? 0 }}%</div>
                     <div class="text-meta text-[var(--ink-soft)] mt-1">Presensi semester berjalan</div>
                 </div>
 
                 <div class="homeroom-metric">
-                    <div class="text-meta font-semibold text-[var(--ink-soft)] uppercase tracking-wider">Perlu Perhatian (Early Warning)</div>
+                    <div class="text-meta font-semibold text-[var(--ink-soft)] ">Perlu Perhatian (Early Warning)</div>
                     <div class="text-2xl font-bold text-rose-600 mt-2">{{ summary?.students_needing_attention_count || 0 }} Siswa</div>
                     <div class="text-meta text-[var(--ink-soft)] mt-1">Alpa ≥ 3 hari / kehadiran &lt; 85%</div>
                 </div>
 
                 <div class="homeroom-metric">
-                    <div class="text-meta font-semibold text-[var(--ink-soft)] uppercase tracking-wider">Prestasi & Insiden</div>
+                    <div class="text-meta font-semibold text-[var(--ink-soft)] ">Prestasi & Insiden</div>
                     <div class="text-2xl font-bold text-indigo-600 mt-2">{{ stats.achievements_count }} / {{ stats.incidents_count }}</div>
                     <div class="text-meta text-[var(--ink-soft)] mt-1">{{ stats.achievements_count }} Prestasi, {{ stats.incidents_count }} Pelanggaran</div>
                 </div>
             </div>
 
             <!-- Early Warning Alert Banner (jika ada siswa yang butuh perhatian) -->
-            <div v-if="summary && summary.students_needing_attention_count > 0" class="p-4 bg-rose-50 border border-rose-200 rounded-xl space-y-2">
+            <div v-if="summary && summary.students_needing_attention_count > 0" class="p-4 bg-rose-50 border border-rose-200 rounded-lg space-y-2">
                 <div class="flex items-center gap-2 text-rose-800 font-bold text-sm">
                     <span class="w-2.5 h-2.5 rounded-full bg-rose-600 animate-ping" />
                     Peringatan Dini Wali Kelas (Early Warning): Terdapat {{ summary.students_needing_attention_count }} siswa memerlukan perhatian khusus!
@@ -158,7 +158,7 @@ const changeClass = () => {
             </div>
 
             <!-- Student Attendance Summary Table -->
-            <div class="homeroom-table-card bg-[var(--surface)] rounded-xl border border-[var(--line)] overflow-hidden shadow-xs">
+            <div class="homeroom-table-card bg-[var(--surface)] rounded-lg border border-[var(--line)] overflow-hidden shadow-xs">
                 <div class="px-5 py-4 border-b border-[var(--line)] flex items-center justify-between">
                     <h3 class="font-bold text-[var(--ink)] text-sm">Rekapitulasi Kehadiran & Status Siswa</h3>
                     <span class="text-meta text-[var(--ink-soft)]">Semester {{ active_term?.name || 'Aktif' }}</span>
@@ -166,7 +166,7 @@ const changeClass = () => {
 
                 <div class="overflow-x-auto table-scroll" tabindex="0" role="region" aria-label="Tabel data">
                     <table class="app-table w-full text-left border-collapse text-sm">
-                        <thead class="bg-[var(--surface-subtle)] border-b border-[var(--line)] text-meta font-semibold uppercase tracking-wider text-[var(--ink-soft)]">
+                        <thead class="bg-[var(--surface-subtle)] border-b border-[var(--line)] text-meta font-semibold text-[var(--ink-soft)]">
                             <tr>
                                 <th scope="col" class="px-5 py-3.5 w-16">Absen</th>
                                 <th scope="col" class="px-5 py-3.5">NIS</th>
@@ -240,7 +240,7 @@ const changeClass = () => {
 .homeroom-header {
     padding: clamp(1.25rem, 2.5vw, 2rem);
     border: 1px solid var(--line);
-    border-radius: 1.25rem;
+    border-radius: 8px;
     background: linear-gradient(135deg, var(--surface), var(--surface-subtle));
 }
 .homeroom-header h1 { color: var(--ink); }

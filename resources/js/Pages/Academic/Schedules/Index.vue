@@ -758,7 +758,7 @@ const deleteSchedule = async (id: number) => {
             <div class="schedule-drawer space-y-4">
                 <div class="flex items-center justify-between border-b pb-3">
                     <div>
-                        <p class="text-meta font-bold uppercase tracking-wider text-indigo-600">
+                        <p class="text-meta font-bold text-indigo-600">
                             {{ active_term?.academic_year?.name }} · {{ active_term?.name }}
                         </p>
                         <h3 id="schedule-form-title" class="text-lg font-bold text-[var(--ink)]">
@@ -848,26 +848,26 @@ const deleteSchedule = async (id: number) => {
 <style scoped>
 /* Overlay & Drawer */
 .schedule-overlay { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 1rem; background: rgb(19 32 51 / 45%); backdrop-filter: blur(3px); }
-.schedule-drawer { width: min(580px, 100%); max-height: min(90dvh, 860px); height: auto; padding: clamp(18px, 3vw, 28px); overflow-y: auto; overscroll-behavior: contain; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--ink); box-shadow: 0 24px 80px rgb(15 23 42 / 25%); }
+.schedule-drawer { width: min(580px, 100%); max-height: min(90dvh, 860px); height: auto; padding: clamp(18px, 3vw, 28px); overflow-y: auto; overscroll-behavior: contain; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); box-shadow: 0 24px 80px rgb(15 23 42 / 25%); }
 .schedule-drawer input, .schedule-drawer select { max-width: 100%; color: var(--ink); background: var(--surface); border-color: var(--line-strong); }
 .schedule-drawer .text-slate-900, .schedule-drawer .text-slate-700 { color: var(--ink); }
 .schedule-drawer .text-slate-600, .schedule-drawer .text-slate-500, .schedule-drawer .text-slate-400 { color: var(--ink-soft); }
 .schedule-drawer button:focus-visible, .schedule-drawer input:focus-visible, .schedule-drawer select:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
 .schedule-close { flex: 0 0 auto; }
-.schedule-form-errors { margin: 0; padding: .75rem 1rem; list-style: disc inside; border-radius: .65rem; border: 1px solid color-mix(in srgb, var(--red) 30%, var(--line)); background: var(--red-soft); color: var(--red); font-size: var(--type-sm); font-weight: var(--weight-semibold); }
-.schedule-form-notice { margin: 0; padding: .65rem .85rem; border-radius: .65rem; border: 1px solid color-mix(in srgb, var(--gold) 30%, var(--line)); background: var(--gold-soft); color: var(--ink-soft); font-size: var(--type-meta); line-height: 1.45; }
+.schedule-form-errors { margin: 0; padding: .75rem 1rem; list-style: disc inside; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--red) 30%, var(--line)); background: var(--red-soft); color: var(--red); font-size: var(--type-sm); font-weight: var(--weight-semibold); }
+.schedule-form-notice { margin: 0; padding: .65rem .85rem; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--gold) 30%, var(--line)); background: var(--gold-soft); color: var(--ink-soft); font-size: var(--type-meta); line-height: 1.45; }
 
 /* Page Header & Actions */
 .schedule-page { min-width: 0; }
 .schedule-page :deep(.page-heading) { margin-bottom: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.25rem; align-items: center; }
 .schedule-page :deep(.page-heading > div:first-child) { min-width: 0; }
-.schedule-page-kicker { margin: 0 0 .3rem; color: var(--primary); font-size: var(--type-meta); font-weight: var(--weight-bold); letter-spacing: .08em; text-transform: uppercase; }
+.schedule-page-kicker { margin: 0 0 .3rem; color: var(--primary); font-size: var(--type-meta); font-weight: var(--weight-bold); }
 .schedule-page-title { margin: 0; color: var(--ink); font-size: clamp(1.55rem, 2.4vw, 2rem); font-weight: var(--weight-bold); letter-spacing: -.035em; line-height: 1.12; }
 .schedule-page-summary { max-width: 65ch; margin: .4rem 0 0; color: var(--ink-soft); font-size: var(--type-sm); line-height: 1.55; }
 .schedule-heading-actions { display: flex; align-items: center; justify-content: flex-end; gap: .55rem; flex-wrap: wrap; }
 
 /* View Mode Switcher */
-.schedule-view-toggle { display: inline-flex; align-items: center; padding: 3px; border: 1px solid var(--line-strong); border-radius: .65rem; background: var(--surface-subtle); }
+.schedule-view-toggle { display: inline-flex; align-items: center; padding: 3px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface-subtle); }
 .schedule-view-btn { display: inline-flex; border: 0; background: transparent; color: var(--ink-soft); transition: background-color .16s ease, color .16s ease, box-shadow .16s ease; }
 .schedule-view-btn svg { width: 15px; flex: 0 0 15px; }
 .schedule-view-btn:hover { color: var(--ink); }
@@ -885,7 +885,7 @@ const deleteSchedule = async (id: number) => {
 .schedule-metric-badge { display: inline-flex; align-items: center; padding: .15rem .5rem; border-radius: 999px; background: var(--surface-subtle); border: 1px solid var(--line); color: var(--ink-soft); font-size: var(--type-meta); font-weight: var(--weight-semibold); white-space: nowrap; }
 .schedule-metric-badge.is-published { color: var(--green); background: var(--green-soft); border-color: transparent; }
 .schedule-metric-badge.is-draft { color: var(--gold); background: var(--gold-soft); border-color: transparent; }
-.schedule-metric strong { color: var(--ink); font-size: 1.65rem; font-weight: var(--weight-bold); line-height: 1.15; font-variant-numeric: tabular-nums; }
+.schedule-metric strong { color: var(--ink); font-size: 1.5rem; font-weight: var(--weight-bold); line-height: 1.15; font-variant-numeric: tabular-nums; }
 .schedule-metric span { color: var(--ink-faint); font-size: var(--type-meta); line-height: 1.4; }
 .schedule-metric-slots { --metric-tone: var(--primary); }
 .schedule-metric-published { --metric-tone: var(--green); }
@@ -903,7 +903,7 @@ const deleteSchedule = async (id: number) => {
 .schedule-controls-card { padding: 1rem 1.15rem; }
 .schedule-controls { display: grid; grid-template-columns: minmax(190px, 1.15fr) minmax(160px, 1fr) minmax(160px, 1fr) minmax(180px, 1.1fr) auto; align-items: end; gap: .75rem; }
 .schedule-term-control, .schedule-filter-control { display: grid; gap: .35rem; min-width: 0; color: var(--ink-soft); font-size: var(--type-meta); font-weight: var(--weight-bold); }
-.schedule-term-control select, .schedule-filter-control select { display: block; width: 100%; max-width: 100%; min-width: 0; height: var(--control-height, 40px); padding: 0 .75rem; border: 1px solid var(--line-strong); border-radius: .6rem; background: var(--surface); color: var(--ink); font-size: var(--type-control); font-weight: var(--weight-medium); }
+.schedule-term-control select, .schedule-filter-control select { display: block; width: 100%; max-width: 100%; min-width: 0; height: var(--control-height, 40px); padding: 0 .75rem; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); color: var(--ink); font-size: var(--type-control); font-weight: var(--weight-medium); }
 .schedule-term-control select:disabled { cursor: not-allowed; opacity: .65; }
 .schedule-search-input { width: 100%; }
 
@@ -930,7 +930,7 @@ const deleteSchedule = async (id: number) => {
 .schedule-week-grid.is-single-day .schedule-day-body { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: .75rem; }
 
 /* Day Column Card */
-.schedule-day-card { min-width: 0; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow-sm); overflow: hidden; }
+.schedule-day-card { min-width: 0; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow-sm); overflow: hidden; }
 .schedule-day-header { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .75rem .9rem; background: var(--surface-subtle); border-bottom: 1px solid var(--line); }
 .schedule-day-title { display: flex; align-items: center; gap: .5rem; min-width: 0; }
 .schedule-day-title h3 { margin: 0; color: var(--ink); font-size: var(--type-md); font-weight: var(--weight-bold); letter-spacing: -.01em; }
@@ -939,14 +939,14 @@ const deleteSchedule = async (id: number) => {
 
 /* Session Card inside Day Column */
 .schedule-day-body { padding: .7rem; display: flex; flex-direction: column; gap: .6rem; flex: 1; }
-.schedule-session { display: flex; flex-direction: column; gap: .45rem; min-width: 0; padding: .75rem; border-radius: .75rem; border: 1px solid var(--line); border-left: 3px solid var(--primary); background: var(--surface-subtle); transition: border-color .16s ease, box-shadow .16s ease, background-color .16s ease; }
+.schedule-session { display: flex; flex-direction: column; gap: .45rem; min-width: 0; padding: .75rem; border-radius: 8px; border: 1px solid var(--line); border-left: 3px solid var(--primary); background: var(--surface-subtle); transition: border-color .16s ease, box-shadow .16s ease, background-color .16s ease; }
 .schedule-session.is-draft { border-left-color: var(--gold); }
 .schedule-session:hover { background: var(--surface); border-color: color-mix(in srgb, var(--primary) 35%, var(--line)); box-shadow: var(--shadow-sm); }
 
 .schedule-session-top { display: flex; align-items: center; justify-content: space-between; gap: .4rem; flex-wrap: wrap; }
 .schedule-time-badge { display: inline-flex; align-items: center; gap: .3rem; padding: .2rem .5rem; border-radius: .4rem; background: var(--primary-soft); color: var(--primary-strong); font-size: var(--type-meta); font-weight: var(--weight-bold); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .schedule-time-badge svg { width: 12px; height: 12px; flex: 0 0 12px; }
-.schedule-status-badge { display: inline-flex; align-items: center; padding: .15rem .45rem; border-radius: .35rem; font-size: var(--type-meta); font-weight: var(--weight-bold); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+.schedule-status-badge { display: inline-flex; align-items: center; padding: .15rem .45rem; border-radius: .35rem; font-size: var(--type-meta); font-weight: var(--weight-bold); white-space: nowrap; }
 .schedule-status-badge.is-published { color: var(--green); background: var(--green-soft); }
 .schedule-status-badge.is-draft { color: var(--gold); background: var(--gold-soft); }
 
@@ -965,7 +965,7 @@ const deleteSchedule = async (id: number) => {
 .schedule-session :deep(.row-action-button span) { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
 /* Empty Day State */
-.schedule-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .45rem; flex: 1; min-height: 110px; padding: 1rem .5rem; border: 1px dashed var(--line); border-radius: .65rem; color: var(--ink-faint); text-align: center; font-size: var(--type-meta); }
+.schedule-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .45rem; flex: 1; min-height: 110px; padding: 1rem .5rem; border: 1px dashed var(--line); border-radius: 8px; color: var(--ink-faint); text-align: center; font-size: var(--type-meta); }
 
 /* Table View */
 .schedule-table-card { overflow: hidden; }
@@ -974,7 +974,7 @@ const deleteSchedule = async (id: number) => {
 .schedule-table-header p { margin: .15rem 0 0; color: var(--ink-soft); font-size: var(--type-meta); }
 
 /* Empty All State */
-.schedule-no-results { display: grid; gap: .35rem; padding: 2.25rem 1.5rem; border: 1px dashed var(--line-strong); border-radius: 1rem; background: var(--surface); color: var(--ink-soft); text-align: center; }
+.schedule-no-results { display: grid; gap: .35rem; padding: 2.25rem 1.5rem; border: 1px dashed var(--line-strong); border-radius: 8px; background: var(--surface); color: var(--ink-soft); text-align: center; }
 .schedule-no-results strong { color: var(--ink); font-size: var(--type-md); }
 .schedule-no-results span { font-size: var(--type-sm); line-height: 1.5; }
 
@@ -1003,7 +1003,7 @@ const deleteSchedule = async (id: number) => {
 
 @media (max-width: 600px) {
     .schedule-overlay { padding: .75rem; }
-    .schedule-drawer { max-height: 92dvh; border-radius: 16px; }
+    .schedule-drawer { max-height: 92dvh; border-radius: 8px; }
     .schedule-drawer .grid-cols-2, .schedule-drawer .grid-cols-3 { grid-template-columns: 1fr; }
 }
 </style>

@@ -169,7 +169,7 @@ watch(() => issueForm.wasSuccessful, (success) => { if (success) issueForm.defau
 
             <AppButton variant="primary" type="button" @click="showPicketPassEditor = true">Terbitkan izin keluar</AppButton>
 <Teleport to="body"><div v-if="showPicketPassEditor" class="admin-form-overlay" role="dialog" aria-modal="true" aria-label="Terbitkan izin keluar" @click.self="requestPicketPassEditorClose" @keydown.esc.stop.prevent="requestPicketPassEditorClose"><div class="admin-form-dialog"><header class="admin-form-header"><h2>Terbitkan izin keluar</h2><AppButton type="button" icon="close" icon-only aria-label="Tutup terbitkan izin keluar" title="Tutup formulir" :disabled="issueForm.processing" @click="requestPicketPassEditorClose" /></header>
-<form @submit.prevent="submitIssue" class="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-5 space-y-4">
+<form @submit.prevent="submitIssue" class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-5 space-y-4">
 
 
                 <div class="grid gap-3 md:grid-cols-3">
@@ -245,7 +245,7 @@ watch(() => issueForm.wasSuccessful, (success) => { if (success) issueForm.defau
             </form>
 </div></div></Teleport>
 
-            <div class="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-5 space-y-4">
+            <div class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-5 space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-3">
                     <h2 class="text-base font-semibold text-[var(--ink)]">Daftar Pass Izin Keluar</h2>
                     <div class="flex items-center gap-2">
@@ -269,7 +269,7 @@ watch(() => issueForm.wasSuccessful, (success) => { if (success) issueForm.defau
 
                 <div v-else class="overflow-x-auto">
                     <table class="min-w-full divide-y divide-slate-200 text-sm">
-                        <thead class="bg-[var(--surface-subtle)] text-center text-xs font-semibold uppercase text-[var(--ink-faint)]">
+                        <thead class="bg-[var(--surface-subtle)] text-center text-xs font-semibold text-[var(--ink-faint)]">
                             <tr>
                                 <th class="px-3 py-2.5">Kode Pass</th>
                                 <th class="px-3 py-2.5">Siswa</th>
@@ -319,7 +319,7 @@ watch(() => issueForm.wasSuccessful, (success) => { if (success) issueForm.defau
         </div>
 
         <div v-if="cancellingPass" role="dialog" aria-modal="true" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4" @click.self="cancellingPass = null" @keydown.esc="cancellingPass = null">
-            <div class="w-full max-w-md rounded-xl bg-[var(--surface)] p-5 shadow-xl space-y-4">
+            <div class="w-full max-w-md rounded-lg bg-[var(--surface)] p-5 shadow-xl space-y-4">
                 <h3 class="text-base font-semibold text-[var(--ink)]">Batalkan Pass {{ cancellingPass.pass_code }}</h3>
                 <p class="text-sm text-[var(--ink-soft)]">{{ cancellingPass.student_name }} — {{ cancellingPass.reason }}</p>
                 <FormField id="picket-cancel-reason" label="Alasan Pembatalan" :error="cancelForm.errors.reason" required>

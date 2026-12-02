@@ -174,7 +174,7 @@ const requestTaskClose = useConfirmedDialogClose(form, () => { showForm.value = 
             </section>
             <section class="panel task-list-panel">
                 <div v-if="!tasks.length" class="flex min-h-64 flex-col items-center justify-center px-6 py-12 text-center">
-                    <div class="task-empty-icon mb-4 grid h-12 w-12 place-items-center rounded-xl" aria-hidden="true">
+                    <div class="task-empty-icon mb-4 grid h-12 w-12 place-items-center rounded-lg" aria-hidden="true">
                         <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M8 4.75h8A2.25 2.25 0 0 1 18.25 7v12A2.25 2.25 0 0 1 16 21.25H8A2.25 2.25 0 0 1 5.75 19V7A2.25 2.25 0 0 1 8 4.75Z" />
                             <path stroke-linecap="round" stroke-linejoin="round" d="M9 3.75h6A1.25 1.25 0 0 1 16.25 5v1.5h-8.5V5A1.25 1.25 0 0 1 9 3.75ZM9 11h6m-6 4h6" />
@@ -226,7 +226,7 @@ const requestTaskClose = useConfirmedDialogClose(form, () => { showForm.value = 
 .task-progress-error { color: var(--red); }
 .task-form-panel, .task-filter-panel { display: grid; gap: 1.25rem; padding: 1.25rem; }
 .task-panel-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
-.task-panel-heading h2 { margin: .15rem 0 .25rem; color: var(--task-ink); font-size: 1.1rem; }
+.task-panel-heading h2 { margin: .15rem 0 .25rem; color: var(--task-ink); font-size: 1.125rem; }
 .task-panel-heading p:not(.eyebrow) { margin: 0; color: var(--task-muted); font-size: var(--type-sm); line-height: 1.5; }
 .task-panel-heading.compact { margin-bottom: -.15rem; }
 .task-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
@@ -247,7 +247,7 @@ const requestTaskClose = useConfirmedDialogClose(form, () => { showForm.value = 
 .task-details { order: 3; }
 .task-history { order: 4; }
 .task-title-block { min-width: 0; }
-.task-category { display: block; margin-bottom: .25rem; color: var(--task-muted); font-size: var(--type-meta); font-weight: var(--weight-bold); letter-spacing: .04em; text-transform: uppercase; }
+.task-category { display: block; margin-bottom: .25rem; color: var(--task-muted); font-size: var(--type-meta); font-weight: var(--weight-bold); }
 .task-title-block h2 { margin: 0; color: var(--task-ink); font-size: var(--type-md); line-height: 1.35; overflow-wrap: anywhere; }
 .task-badges { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: .4rem; flex: 0 0 auto; }
 .task-status-pill, .task-priority-pill { display: inline-flex; align-items: center; border-radius: 999px; padding: .3rem .6rem; font-size: var(--type-meta); font-weight: var(--weight-bold); white-space: nowrap; }
@@ -280,7 +280,7 @@ const requestTaskClose = useConfirmedDialogClose(form, () => { showForm.value = 
 .task-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: .4rem; }
 .task-creator { color: var(--task-muted); font-size: var(--type-meta); text-align: right; }
 .field { display: grid; min-width: 0; gap: .4rem; color: var(--ink-soft); font-size: var(--type-sm); font-weight: var(--weight-semibold); }
-.field input, .field select, .field textarea { width: 100%; min-width: 0; min-height: 44px; border: 1px solid var(--line-strong); border-radius: 10px; padding: .6rem .75rem; background: var(--surface); color: var(--ink); font-weight: var(--weight-regular); }
+.field input, .field select, .field textarea { width: 100%; min-width: 0; min-height: 44px; border: 1px solid var(--line-strong); border-radius: 8px; padding: .6rem .75rem; background: var(--surface); color: var(--ink); font-weight: var(--weight-regular); }
 .field small { font-weight: var(--weight-regular); line-height: 1.5; }
 progress { overflow: hidden; border-radius: 999px; background: var(--surface-strong); }
 progress::-webkit-progress-bar { background: var(--surface-strong); }
@@ -289,7 +289,7 @@ progress::-moz-progress-bar { background: var(--primary); }
 .staff-tasks-page .panel { background: var(--surface); border-color: var(--line); border-radius: var(--card-radius); box-shadow: none; }
 .staff-tasks-page button:focus-visible, .staff-tasks-page input:focus-visible, .staff-tasks-page select:focus-visible, .staff-tasks-page textarea:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
 .modal-backdrop { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 1rem; background: rgb(15 23 42 / .56); backdrop-filter: blur(3px); }
-.modal-card { width: min(700px, 100%); max-height: 90dvh; overflow-y: auto; padding: 1.35rem; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: 0 24px 80px rgb(15 23 42 / .25); }
+.modal-card { width: min(700px, 100%); max-height: 90dvh; overflow-y: auto; padding: 1.35rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); box-shadow: 0 24px 80px rgb(15 23 42 / .25); }
 .task-advanced-filters summary, .task-details summary { cursor: pointer; color: var(--ink-soft); font-size: var(--type-sm); padding: .5rem 0; }
 .task-advanced-filters .field { margin-top: .5rem; }
 @media (max-width: 900px) {

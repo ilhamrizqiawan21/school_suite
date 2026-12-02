@@ -225,7 +225,7 @@ const submit = () => {
     max-height: 90vh;
     overflow-y: auto;
     border: 1px solid var(--line);
-    border-radius: 12px;
+    border-radius: 8px;
     background: var(--surface);
     box-shadow: var(--shadow-lg, 0 20px 45px rgba(0, 0, 0, 0.2));
 }
@@ -236,7 +236,7 @@ const submit = () => {
     padding: 16px 20px;
     border-bottom: 1px solid var(--line);
 }
-.ss-modal-header h2 { margin: 0; font-size: 1.05rem; font-weight: 600; }
+.ss-modal-header h2 { margin: 0; font-size: 1rem; font-weight: 600; }
 .ss-modal-close {
     width: 32px;
     height: 32px;
@@ -244,13 +244,13 @@ const submit = () => {
     border-radius: 6px;
     background: transparent;
     color: var(--ink-soft);
-    font-size: 1.35rem;
+    font-size: 1.25rem;
     cursor: pointer;
 }
 .ss-modal-body { display: grid; gap: 14px; padding: 18px 20px; }
 .ss-modal-footer { display: flex; justify-content: flex-end; gap: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
 .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-.field-group { display: grid; gap: 6px; font-size: 0.875rem; }
+.field-group { display: grid; gap: 6px; font-size: .875rem; }
 .field-group span { font-weight: 500; color: var(--ink); }
 .field-group input,
 .field-group textarea {
@@ -264,7 +264,7 @@ const submit = () => {
 .media-box { display: grid; gap: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-subtle); }
 .media-preview { display: flex; align-items: center; gap: 12px; }
 .media-preview img { width: 88px; height: 60px; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); }
-.checkbox-row { display: inline-flex; align-items: center; gap: 8px; font-size: 0.875rem; cursor: pointer; }
-.field-error { color: #b91c1c; font-style: normal; font-size: 0.8125rem; }
-.field-warn { color: #92400e; font-style: normal; font-size: 0.8125rem; }
+.checkbox-row { display: inline-flex; align-items: center; gap: 8px; font-size: .875rem; cursor: pointer; }
+.field-error { color: #b91c1c; font-style: normal; font-size: .875rem; }
+.field-warn { color: #92400e; font-style: normal; font-size: .875rem; }
 </style>

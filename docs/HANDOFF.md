@@ -2,6 +2,72 @@
 
 Dokumen kerja ini diisi ulang oleh Gemini untuk perubahan yang diserahkan untuk review.
 
+## Paket U0 — Verifikasi Lapisan Dasar UI Admin (Font, Token, & 104 Berkas) — Gemini — 3 Desember 2026 — SIAP_REVIEW
+
+Acuan: [UI_STANDARDISASI_ADMIN.md](UI_STANDARDISASI_ADMIN.md#0-status-lapisan-dasar-sudah-dikerjakan-claude-belum-diverifikasi-visual-menyeluruh) (§0, §3, §6 Paket U0).
+
+**Ringkasan verifikasi & perbaikan regresi:**
+1. **Build & Font (`Plus Jakarta Sans`):**
+   - `npm run build` lulus (`1040 modules transformed`, `plus-jakarta-sans-latin-wght-normal.woff2` dan `plus-jakarta-sans-latin-ext-wght-normal.woff2` masuk ke `public/build/assets/`).
+   - Verifikasi Playwright `document.fonts` pada seluruh kelompok halaman melaporkan `"Plus Jakarta Sans"` berstatus **`loaded`** dengan `computed font-family: "Plus Jakarta Sans", ...`.
+2. **Audit Playwright lintas kelompok halaman §3 (`1440×900` terang, `1280×720` gelap, `390×844` terang):**
+   - Total **52 pengecekan viewport/tema** mencakup 23 rute admin + 5 rute guru/wali kelas + login & halaman 404.
+   - **0 galat konsol JS/runtime** pada seluruh rute yang sesuai hak akses peran, dan **0 tombol/badge terpotong** (`clippedCount: 0`).
+3. **Regresi yang ditemukan & diperbaiki pada Paket U0:**
+   - **Overflow horizontal mobile pada `/situs-publik/halaman` (`390×844`):** semula meluber `289px` ke kanan karena anak grid `.public-pages-view` tidak memiliki `min-width: 0` dan `.table-scroll` tidak memiliki `overflow-x: auto; max-width: 100%`. Diperbaiki di `resources/js/Pages/Core/PublicContent/PagesIndex.vue` (menambah `min-width: 0`, `.table-scroll`, serta grid 2 kolom & input `width: 100%` di `<=640px`). Setelah perbaikan: **`overflowX: 0`**.
+   - **Input pencarian topbar pada mode gelap (`AppLayout.vue`):** menambah `background: transparent !important; border: 0 !important; box-shadow: none !important;` pada `.kp-search > input` di `resources/js/layouts/AppLayout.vue` (catatan kecil: aturan global `html[data-theme='dark'] input` di `app.css` masih lebih spesifik sehingga sedikit mewarnai latar input di mode gelap — dicatat untuk dibersihkan pada Paket U7 / K13).
+
+**Berkas diubah pada U0:**
+- `resources/js/Pages/Core/PublicContent/PagesIndex.vue`
+- `resources/js/layouts/AppLayout.vue`
+
+**Bukti & tangkapan layar:**
+- `npm run build` → sukses (`3.67s`, `1040 modules transformed`).
+- Tangkapan layar di `output/playwright/ui-standar/u0/`: 23 halaman `1440×900` terang, 12 halaman kunci `1280×720` gelap, 12 halaman kunci `390×844` terang, 5 halaman guru/wali kelas `1440×900` terang, serta `login-1280x720-light.png` & `error404-1280x720-light.png`.
+
+**Risiko tersisa:**
+- Perubahan P4, P5, lapisan dasar Claude, dan perbaikan U0 masih berada bersama di working tree lokal (belum di-commit, menunggu persetujuan review Claude untuk commit terpisah sebelum U1).
+- Di mode gelap, aturan global `html[data-theme='dark'] input` di `app.css` masih memberi latar gelap tipis di dalam kotak pencarian topbar (terjadwal pada U7 / pembersihan CSS `!important`).
+
+**Rollback:**
+- Revert 2 berkas U0 di atas dan jalankan `npm run build`.
+
+---
+
+## Paket P5 — Penyelarasan UI Admin & Topbar KP-00b (Mockup Revisi 4) — Gemini — 2 Desember 2026 — SIAP_REVIEW
+
+Acuan: [Mockup FigCraft Revisi 4](mockup/figcraft-konten-publik/README.md) (`TOPBAR.png`, `MENU.png`, `HALAMAN.png`, `BERANDA.png`) · [MENU_TARGET_SITUS_PUBLIK.md](MENU_TARGET_SITUS_PUBLIK.md).
+
+**Ringkasan perubahan:**
+1. **Penyelarasan Token Tema Admin dengan Portal Publik Madrasah:**
+   - `School::adminTheme()` (`app/Modules/Core/Infrastructure/Models/School.php`) & `resources/js/lib/adminBranding.ts`: memperbarui preset default ke hijau madrasah `#047857` dan aksen emas `#fbc128` dengan font `"Plus Jakarta Sans"`, serta menurunkan `--topbar-ribbon-bg` (`color-mix(in srgb, var(--admin-primary) 42%, #022018)`) dan `--topbar-accent` secara dinamis di `resources/css/shell.css` & `resources/css/theme.css` tanpa hardcode per komponen.
+2. **Topbar 2 Baris KP-00b, Overflow "Lainnya", Mega-Dropdown, & Drawer Mobile:**
+   - `resources/js/layouts/AppLayout.vue` & `resources/js/components/TopNavbar.vue`: beralih ke topbar 2 baris pada desktop (`>=1024px`) — baris 1 pita identitas hijau tua dengan logo emas, pencarian menu (`Cari menu…`), periode aktif, toggle tema, dan profil beravatar emas; baris 2 navigasi rata tengah berlatar putih dengan indikator aktif garis bawah emas 3px. Pada `<1024px`, drawer geser mobile (`z-index: 80`) memakai header hijau tua sesuai `TOPBAR.png`.
+   - `resources/js/components/SidebarNavigation.vue`: menambahkan aturan overflow **`Lainnya`** pada `1024px–1399px` (memindahkan `Komunikasi`, `Tata Usaha`, `Kesiswaan`, lalu `Penilaian & Rapor` sambil menjaga `Beranda`, `Akademik`, `Situs Publik`, `Pengaturan` tetap tampil; pada `>=1400px` seluruh 10 grup tampil), mega-dropdown 3 kolom untuk `Akademik`, serta sub-judul + deskripsi singkat untuk dropdown `Situs Publik` (`MENU.png`).
+3. **Penyelarasan Halaman `PagesIndex.vue` (`HALAMAN.png`):**
+   - Menambahkan tile ikon berwarna dan garis aksen atas 3px (hijau, amber, slate, biru) pada 4 kartu ringkasan, lebar penuh `.admin-table` (`width: 100%`), serta header tabel dengan tint primary 8%.
+
+**Berkas diubah:**
+- `app/Modules/Core/Infrastructure/Models/School.php`
+- `resources/js/lib/adminBranding.ts`
+- `resources/css/{shell,theme}.css`
+- `resources/js/layouts/AppLayout.vue`
+- `resources/js/components/{SidebarNavigation,TopNavbar}.vue`
+- `resources/js/Pages/Core/PublicContent/PagesIndex.vue`
+
+**Hasil verifikasi:**
+- `npm run build` → sukses (`1040 modules transformed`).
+- `vendor/bin/pint --test app/Modules/Core/Infrastructure/Models/School.php` → **passed**.
+- `php artisan test --filter="NavigationSitusPublikTest|PublicContentAdminTest"` → **12 passed, 248 assertions**.
+- Playwright (`playwright-cli`) di `output/playwright/konten-publik/topbar/`:
+  - `dashboard-1280x720.png`, `akademik-dropdown-1280x720.png` (3 kolom), `lainnya-dropdown-1280x720.png` (overflow), `situs-publik-dropdown-1280x720.png` (sub-judul + deskripsi), `pages-index-1440x900.png` (10 grup penuh tanpa overflow, tabel 100%), dan `mobile-drawer-390x844.png` (drawer mobile di atas topbar).
+
+**Risiko tersisa & Rollback:**
+- Perubahan P4 dan P5 saat ini masih bersama di working tree lokal (belum di-commit); dapat di-stage dan di-commit terpisah per paket.
+- Rollback: revert berkas UI di atas dan jalankan `npm run build`.
+
+---
+
 ## Paket P4 — Renderer Blade Membaca Tabel (R3) — Gemini — 2 Desember 2026 — SIAP_REVIEW
 
 Acuan: [ADR-0012 Addendum 1](adr/0012-konten-publik-terstruktur-dan-renderer-tunggal.md) · [Blueprint Revisi 2](BLUEPRINT_REFACTOR_KONTEN_PUBLIK.md#revisi-2--2-desember-2026-mengikat-menang-atas-fase-di-atas-bila-bertentangan) · [PROMPT_GEMINI_KONTEN_PUBLIK.md](PROMPT_GEMINI_KONTEN_PUBLIK.md).

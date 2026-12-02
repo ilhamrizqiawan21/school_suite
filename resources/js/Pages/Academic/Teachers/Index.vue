@@ -212,7 +212,7 @@ const submitImport = () => {
                     <div>
                         <strong>Sandi sementara untuk {{ temporaryCredential.subject }}</strong>
                         <p class="mt-1 text-sm">Tampilan ini hanya muncul sekali selama 5 menit. Sampaikan melalui kanal aman, lalu tutup panel ini.</p>
-                        <code class="mt-3 inline-block rounded bg-[var(--surface)] px-3 py-2 text-base font-semibold tracking-wide">{{ temporaryCredential.password }}</code>
+                        <code class="mt-3 inline-block rounded bg-[var(--surface)] px-3 py-2 text-base font-semibold ">{{ temporaryCredential.password }}</code>
                     </div>
                     <AppButton variant="ghost" icon-only icon="close" type="button" class="underline" @click="hideTemporaryCredential = true">Tutup</AppButton>
                 </div>
@@ -530,7 +530,7 @@ const submitImport = () => {
 
 <style scoped>
 .teacher-overlay { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 1rem; background: rgb(19 32 51 / 45%); backdrop-filter: blur(3px); }
-.teacher-drawer { width: min(640px, 100%); max-height: min(90dvh, 880px); height: auto; padding: clamp(18px, 3vw, 28px); overflow-y: auto; overscroll-behavior: contain; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--ink); box-shadow: 0 24px 80px rgb(15 23 42 / 25%); }
+.teacher-drawer { width: min(640px, 100%); max-height: min(90dvh, 880px); height: auto; padding: clamp(18px, 3vw, 28px); overflow-y: auto; overscroll-behavior: contain; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); box-shadow: 0 24px 80px rgb(15 23 42 / 25%); }
 .teacher-drawer input:not([type="checkbox"]), .teacher-drawer select { max-width: 100%; color: var(--ink); background: var(--surface); border-color: var(--line-strong); }
 .teacher-drawer .text-slate-900, .teacher-drawer .text-slate-700 { color: var(--ink); }
 .teacher-drawer .text-slate-600, .teacher-drawer .text-slate-500, .teacher-drawer .text-slate-400 { color: var(--ink-soft); }
@@ -541,7 +541,7 @@ const submitImport = () => {
 .teacher-list-heading span { padding: .25rem .65rem; color: var(--primary); background: var(--primary-soft); border-radius: 8px; font-size: var(--type-meta); }
 .teacher-page { min-width: 0; }
 .teacher-page :deep(.page-heading) { margin-bottom: 0; }
-.teacher-page-kicker { margin: 0 0 .3rem; color: var(--primary); font-size: var(--type-meta); font-weight: var(--weight-bold); letter-spacing: .08em; text-transform: uppercase; }
+.teacher-page-kicker { margin: 0 0 .3rem; color: var(--primary); font-size: var(--type-meta); font-weight: var(--weight-bold); }
 .teacher-page-title { margin: 0; color: var(--ink); font-size: clamp(1.55rem, 2.4vw, 2rem); font-weight: var(--weight-bold); letter-spacing: -.035em; line-height: 1.12; }
 .teacher-page-summary { max-width: 620px; margin: .45rem 0 0; color: var(--ink-soft); font-size: var(--type-md); line-height: 1.55; }
 .teacher-header-actions { display: flex; align-items: center; justify-content: flex-end; gap: .5rem; flex-wrap: wrap; }
@@ -556,15 +556,15 @@ const submitImport = () => {
 .teacher-retirement-summary { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 1px; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--line); }
 .teacher-retirement-summary > div { display: grid; gap: .2rem; padding: .78rem 1rem; background: var(--surface); }
 .teacher-retirement-summary span { color: var(--ink-soft); font-size: var(--type-meta); }
-.teacher-retirement-summary strong { color: var(--ink); font-size: 1.15rem; line-height: 1.1; }
+.teacher-retirement-summary strong { color: var(--ink); font-size: 1.125rem; line-height: 1.1; }
 .teacher-retirement-summary strong.is-warning { color: var(--gold); }
 .teacher-filterbar { gap: .75rem; }
 .teacher-filterbar :deep(.table-search) { flex: 1 1 280px; min-width: 230px; }
 .teacher-filter-controls { display: flex; flex: 1 1 auto; flex-wrap: wrap; gap: .5rem; }
-.teacher-filter-select { min-height: 44px; flex: 1 1 160px; min-width: 150px; padding: .65rem .75rem; border: 1px solid var(--line-strong); border-radius: .65rem; background: var(--surface); color: var(--ink); font-size: var(--type-control); }
+.teacher-filter-select { min-height: 44px; flex: 1 1 160px; min-width: 150px; padding: .65rem .75rem; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); color: var(--ink); font-size: var(--type-control); }
 .teacher-table { min-width: 1160px; }
 .teacher-table thead { background: var(--surface-subtle); color: var(--ink-faint); }
-.teacher-table thead th { border-bottom: 1px solid var(--line); font-size: var(--type-meta); font-weight: var(--weight-bold); letter-spacing: .04em; line-height: 1.3; white-space: nowrap; }
+.teacher-table thead th { border-bottom: 1px solid var(--line); font-size: var(--type-meta); font-weight: var(--weight-bold); line-height: 1.3; white-space: nowrap; }
 .teacher-table tbody tr { background: var(--surface); border-bottom: 1px solid var(--line); transition: background-color .18s ease, box-shadow .18s ease; }
 .teacher-table tbody tr:hover { background: color-mix(in srgb, var(--primary-soft) 48%, var(--surface)); box-shadow: inset 3px 0 0 var(--primary); }
 .teacher-table td { vertical-align: middle; }
@@ -598,7 +598,7 @@ const submitImport = () => {
     .teacher-list-heading { display: none; }
     .teacher-table-card { background: transparent; border: 0; box-shadow: none; }
     .teacher-mobile-list { display: grid; gap: 12px; }
-    .teacher-mobile-card { padding: 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+    .teacher-mobile-card { padding: 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
     .teacher-mobile-top { display: flex; align-items: flex-start; justify-content: space-between; gap: .7rem; }
     .teacher-mobile-top h2 { margin: 0; color: var(--ink); font-size: var(--type-md); font-weight: var(--weight-bold); line-height: 1.35; }
     .teacher-mobile-top p { margin: .25rem 0 0; color: var(--ink-soft); font-size: var(--type-meta); line-height: 1.45; }
@@ -618,7 +618,7 @@ const submitImport = () => {
     .teacher-filter-controls .teacher-filter-select:last-of-type { grid-column: 1; }
     .teacher-filter-controls .secondary-button:first-of-type, .teacher-filter-submit { grid-column: 1; }
 }
-@media (max-width: 600px) { .teacher-overlay { padding: .75rem; }.teacher-drawer { max-height: 92dvh; border-radius: 16px; }.teacher-drawer .grid-cols-2 { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .teacher-overlay { padding: .75rem; }.teacher-drawer { max-height: 92dvh; border-radius: 8px; }.teacher-drawer .grid-cols-2 { grid-template-columns: 1fr; } }
 /* Center employment, homeroom, account status, and action columns. */
 .teacher-table th:nth-child(n+5), .teacher-table td:nth-child(n+5) { text-align: center; }
 .teacher-table td:nth-child(n+5) > span { margin-inline: auto; }

@@ -79,7 +79,7 @@ function setStartDate() {
                 <div class="flex flex-wrap gap-2"><Link class="secondary-button ui-button ui-button--secondary ui-button--md" href="/akademik/absensi-guru">Absensi guru</Link><AppButton variant="primary" :loading="form.processing" v-if="can_apply" type="button" class="primary-button" :disabled="form.processing" @click="showForm ? closeForm() : showForm = true">{{ showForm ? 'Tutup formulir' : 'Ajukan izin/cuti' }}</AppButton></div>
             </section>
 
-            <p v-if="message" class="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800" role="status">{{ message }}</p>
+            <p v-if="message" class="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800" role="status">{{ message }}</p>
 
             <ul v-if="actionErrors.length" class="panel p-4 text-sm text-red-700" role="alert"><li v-for="error in actionErrors" :key="error">{{ error }}</li></ul>
             <section class="leave-summary" aria-label="Ringkasan seluruh pengajuan"><div v-for="tab in statusTabs" :key="tab.value" :class="`leave-summary-${tab.value}`"><span>{{ tab.label }}</span><strong>{{ summary[tab.value] }}</strong></div></section>
@@ -155,13 +155,13 @@ function setStartDate() {
 .leave-page input, .leave-page select { width: 100%; min-width: 0; max-width: 100%; }
 .leave-page article { overflow-wrap: anywhere; }
 .leave-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; }
-.leave-summary > div { display: grid; gap: .25rem; min-width: 0; padding: .85rem 1rem; border: 1px solid var(--line); border-top: 3px solid var(--leave-tone); border-radius: .8rem; background: var(--surface); }
+.leave-summary > div { display: grid; gap: .25rem; min-width: 0; padding: .85rem 1rem; border: 1px solid var(--line); border-top: 3px solid var(--leave-tone); border-radius: 8px; background: var(--surface); }
 .leave-summary span { color: var(--ink-soft); font-size: var(--type-meta); }
-.leave-summary strong { color: var(--leave-tone); font-size: 1.45rem; line-height: 1.1; }
+.leave-summary strong { color: var(--leave-tone); font-size: 1.5rem; line-height: 1.1; }
 .leave-summary-all { --leave-tone: #3269bc; }.leave-summary-pending { --leave-tone: #ad7c2b; }.leave-summary-approved { --leave-tone: #32805f; }.leave-summary-rejected { --leave-tone: #bd4c4c; }
 .leave-filter-form { display: grid; grid-template-columns: minmax(220px, 1.4fr) minmax(150px, .9fr) minmax(160px, 1fr) auto; align-items: end; gap: .75rem; padding: 1rem; }
 .leave-filter-form > label { display: grid; gap: .4rem; min-width: 0; color: var(--ink-soft); font-size: var(--type-meta); font-weight: var(--weight-semibold); }
-.leave-filter-form input, .leave-filter-form select { min-height: 2.65rem; padding: .55rem .7rem; border: 1px solid var(--line-strong); border-radius: .6rem; background: var(--surface); color: var(--ink); font-size: var(--type-control); }
+.leave-filter-form input, .leave-filter-form select { min-height: 2.65rem; padding: .55rem .7rem; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); color: var(--ink); font-size: var(--type-control); }
 .leave-filter-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
 .leave-result-count { margin: 0; color: var(--ink-soft); font-size: var(--type-sm); line-height: 1.5; }
 @media (max-width: 640px) {
@@ -178,5 +178,5 @@ function setStartDate() {
     .leave-filter-actions { justify-content: flex-end; }
 }
 .modal-backdrop { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 1rem; background: rgb(15 23 42 / .56); backdrop-filter: blur(3px); }
-.modal-card { width: min(640px, 100%); max-height: 90dvh; overflow-y: auto; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: 0 24px 80px rgb(15 23 42 / .25); }
+.modal-card { width: min(640px, 100%); max-height: 90dvh; overflow-y: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); box-shadow: 0 24px 80px rgb(15 23 42 / .25); }
 </style>

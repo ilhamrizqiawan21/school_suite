@@ -289,7 +289,7 @@ const deleteStudent = async (student: Student) => {
                     <div>
                         <strong>Sandi sementara untuk {{ temporaryCredential.subject }}</strong>
                         <p class="mt-1 text-sm">Tampilan ini hanya muncul sekali selama 5 menit. Sampaikan melalui kanal aman, lalu tutup panel ini.</p>
-                        <code class="mt-3 inline-block rounded bg-[var(--surface)] px-3 py-2 text-base font-semibold tracking-wide">{{ temporaryCredential.password }}</code>
+                        <code class="mt-3 inline-block rounded bg-[var(--surface)] px-3 py-2 text-base font-semibold ">{{ temporaryCredential.password }}</code>
                     </div>
                     <AppButton variant="ghost" icon-only icon="close" type="button" class="underline" @click="hideTemporaryCredential = true">Tutup</AppButton>
                 </div>
@@ -578,7 +578,7 @@ const deleteStudent = async (student: Student) => {
             <div class="student-drawer space-y-4">
                 <div class="student-drawer-header flex items-center justify-between border-b pb-3">
                     <div>
-                        <p class="text-meta font-bold uppercase tracking-[.12em] text-indigo-600">Perbarui data</p>
+                        <p class="text-meta font-bold tracking-[.12em] text-indigo-600">Perbarui data</p>
                         <h3 id="student-edit-title" class="text-lg font-bold text-[var(--ink)]">Edit data siswa</h3>
                         <p v-if="editingStudent" class="student-edit-context">{{ editingStudent.name }} · NIS {{ editingStudent.nis }}</p>
                     </div>
@@ -702,7 +702,7 @@ const deleteStudent = async (student: Student) => {
 <style scoped>
 .student-notice { padding: .85rem 1rem; border-radius: var(--radius-sm); font-size: var(--type-sm); overflow-wrap: anywhere; }
 .student-overlay { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 1rem; background: rgb(19 32 51 / 45%); backdrop-filter: blur(3px); }
-.student-drawer { width: min(640px, 100%); max-height: min(90dvh, 880px); height: auto; padding: clamp(18px, 3vw, 28px); overflow-y: auto; overscroll-behavior: contain; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--ink); box-shadow: 0 24px 80px rgb(15 23 42 / 25%); }
+.student-drawer { width: min(640px, 100%); max-height: min(90dvh, 880px); height: auto; padding: clamp(18px, 3vw, 28px); overflow-y: auto; overscroll-behavior: contain; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); box-shadow: 0 24px 80px rgb(15 23 42 / 25%); }
 .student-drawer-header { position: sticky; top: calc(-1 * clamp(18px, 3vw, 28px)); z-index: 2; margin-top: calc(-1 * clamp(18px, 3vw, 28px)); padding-top: clamp(18px, 3vw, 28px); background: var(--surface); border-color: var(--line); }
 .student-drawer-footer { position: sticky; bottom: calc(-1 * clamp(18px, 3vw, 28px)); z-index: 2; margin-bottom: calc(-1 * clamp(18px, 3vw, 28px)); padding-bottom: clamp(18px, 3vw, 28px); background: var(--surface); border-color: var(--line); }
 .student-unsaved-note { align-self: center; margin-right: auto; color: var(--ink-soft); font-size: var(--type-meta); }
@@ -711,12 +711,12 @@ const deleteStudent = async (student: Student) => {
 .student-drawer :deep(input:focus-visible), .student-drawer :deep(select:focus-visible), .student-drawer button:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
 .student-drawer :deep(.text-slate-900), .student-drawer :deep(.text-slate-700) { color: var(--ink); }
 .student-drawer :deep(.text-slate-600), .student-drawer :deep(.text-slate-500), .student-drawer :deep(.text-slate-400) { color: var(--ink-soft); }
-@media (max-width: 600px) { .student-overlay { padding: .75rem; } .student-drawer { max-height: 92dvh; border-radius: 16px; } }
+@media (max-width: 600px) { .student-overlay { padding: .75rem; } .student-drawer { max-height: 92dvh; border-radius: 8px; } }
 .student-notice-success { color: var(--green); background: var(--green-soft); }
 .student-notice-error { color: var(--red); background: var(--red-soft); }
 .student-edit-context { margin: .3rem 0 0; color: var(--ink-soft); font-size: var(--type-meta); }
 .student-mobile-count { display: none; }
-.student-page-kicker { margin: 0 0 .3rem; color: var(--primary); font-size: var(--type-meta); font-weight: var(--weight-bold); letter-spacing: .08em; text-transform: uppercase; }
+.student-page-kicker { margin: 0 0 .3rem; color: var(--primary); font-size: var(--type-meta); font-weight: var(--weight-bold); }
 .student-stat { display: grid; gap: .3rem; min-width: 0; padding: 1rem 1.2rem; border-top: 3px solid transparent; }
 .student-stat span { color: var(--ink-soft); font-size: var(--type-sm); font-weight: var(--weight-semibold); }
 .student-stat strong { color: var(--ink); font-size: var(--type-2xl); font-weight: var(--weight-bold); line-height: 1.1; }
@@ -738,7 +738,7 @@ const deleteStudent = async (student: Student) => {
 .student-list-heading h2 { margin: 0; color: var(--ink); font-size: var(--type-md); font-weight: var(--weight-bold); }
 .student-list-heading span { padding: .25rem .65rem; color: var(--primary); background: var(--primary-soft); border-radius: 8px; font-size: var(--type-meta); white-space: nowrap; }
 .student-table thead { background: var(--surface-subtle); color: var(--ink-faint); }
-.student-table thead th { border-bottom: 1px solid var(--line); font-size: var(--type-meta); font-weight: var(--weight-bold); letter-spacing: .025em; line-height: 1.3; white-space: nowrap; }
+.student-table thead th { border-bottom: 1px solid var(--line); font-size: var(--type-meta); font-weight: var(--weight-bold); line-height: 1.3; white-space: nowrap; }
 .student-table tbody tr { background: var(--surface); border-bottom: 1px solid var(--line); transition: background-color .18s ease, box-shadow .18s ease; }.student-table tbody tr:hover { background: color-mix(in srgb, var(--primary-soft) 48%, var(--surface)); box-shadow: inset 3px 0 0 var(--primary); }.student-table td { vertical-align: middle; }
 .student-data-row:hover .student-gender-badge, .student-data-row:hover .student-enrollment-badge { box-shadow: 0 0 0 2px color-mix(in srgb, var(--surface) 72%, transparent); }
 .student-actions-heading, .student-actions-cell { position: sticky; right: 0; width: 150px; min-width: 150px; }
@@ -759,7 +759,7 @@ const deleteStudent = async (student: Student) => {
     .student-list-heading { display: none; }
     .student-table-card { background: transparent; border: 0; box-shadow: none; }
     .student-mobile-list { display: grid; gap: 12px; }
-    .student-mobile-card { padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+    .student-mobile-card { padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
     .student-mobile-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
     .student-mobile-top h2 { margin: 0; color: var(--ink); font-size: var(--type-md); font-weight: var(--weight-bold); line-height: 1.35; }
     .student-mobile-top p { margin: 4px 0 0; color: var(--ink-soft); font-size: var(--type-meta); line-height: 1.45; }

@@ -169,20 +169,20 @@ const submit = () => {
 .public-catalog-view { display: grid; gap: 16px; }
 .public-catalog-view .panel { padding: 18px 20px; }
 .page-head h1 { margin: 0; font-size: 1.5rem; font-weight: 600; }
-.page-head p { margin: 4px 0 0; color: var(--ink-soft); font-size: 0.875rem; }
-.status-toggle { padding: 3px 12px; border: 0; border-radius: 999px; font-size: 0.75rem; font-weight: 500; cursor: pointer; }
+.page-head p { margin: 4px 0 0; color: var(--ink-soft); font-size: .875rem; }
+.status-toggle { padding: 3px 12px; border: 0; border-radius: 999px; font-size: .75rem; font-weight: 500; cursor: pointer; }
 .status-toggle.is-open { background: #dcfce7; color: #166534; }
 .status-toggle.is-closed { background: #fef3c7; color: #92400e; }
 .icon-btn { min-width: 30px; min-height: 30px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); cursor: pointer; }
 .icon-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 .ss-modal-overlay { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(15, 23, 42, 0.55); }
-.ss-modal-dialog { width: 100%; max-width: 520px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.ss-modal-dialog { width: 100%; max-width: 520px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
 .ss-modal-header { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid var(--line); }
-.ss-modal-header h2 { margin: 0; font-size: 1.05rem; font-weight: 600; }
-.ss-modal-close { width: 32px; height: 32px; border: 0; background: transparent; font-size: 1.35rem; cursor: pointer; }
+.ss-modal-header h2 { margin: 0; font-size: 1rem; font-weight: 600; }
+.ss-modal-close { width: 32px; height: 32px; border: 0; background: transparent; font-size: 1.25rem; cursor: pointer; }
 .ss-modal-body { display: grid; gap: 12px; padding: 18px 20px; }
 .ss-modal-footer { display: flex; justify-content: flex-end; gap: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
-.field-group { display: grid; gap: 6px; font-size: 0.875rem; }
+.field-group { display: grid; gap: 6px; font-size: .875rem; }
 .field-group input, .field-group textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; }
-.checkbox-row { display: inline-flex; align-items: center; gap: 8px; font-size: 0.875rem; cursor: pointer; }
+.checkbox-row { display: inline-flex; align-items: center; gap: 8px; font-size: .875rem; cursor: pointer; }
 </style>

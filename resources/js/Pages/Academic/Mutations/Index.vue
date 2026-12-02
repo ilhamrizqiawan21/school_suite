@@ -112,7 +112,7 @@ const statusTone = (status: string): 'neutral' | 'info' | 'warning' | 'success' 
                 </div>
             </div>
 
-            <div class="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-5">
+            <div class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-5">
                 <StateFeedback
                     v-if="mutations.length === 0"
                     state="empty"
@@ -122,7 +122,7 @@ const statusTone = (status: string): 'neutral' | 'info' | 'warning' | 'success' 
 
                 <div v-else class="overflow-x-auto">
                     <table class="min-w-full divide-y divide-slate-200 text-sm">
-                        <thead class="bg-[var(--surface-subtle)] text-center text-xs font-semibold uppercase text-[var(--ink-faint)]">
+                        <thead class="bg-[var(--surface-subtle)] text-center text-xs font-semibold text-[var(--ink-faint)]">
                             <tr>
                                 <th class="px-3 py-2.5">Kode &amp; Jenis</th>
                                 <th class="px-3 py-2.5">Siswa</th>
@@ -183,7 +183,7 @@ const statusTone = (status: string): 'neutral' | 'info' | 'warning' | 'success' 
         </div>
 
         <div v-if="selected" role="dialog" aria-modal="true" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4" @click.self="selected = null" @keydown.esc="selected = null">
-            <div class="w-full max-w-md rounded-xl bg-[var(--surface)] p-5 shadow-xl space-y-4">
+            <div class="w-full max-w-md rounded-lg bg-[var(--surface)] p-5 shadow-xl space-y-4">
                 <h3 class="text-base font-semibold">
                     {{ modalMode === 'decide' ? `Putuskan Mutasi ${selected.mutation_code}` : `Cabut Mutasi ${selected.mutation_code}` }}
                 </h3>

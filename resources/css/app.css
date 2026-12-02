@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './fonts.css';
 @import './shell.css';
 @import './typography.css';
 @import './settings.css';
@@ -21,11 +22,11 @@
 .password-field input { flex: 1; min-width: 0; }
 @media (max-width: 600px) { .admin-form-overlay { padding: .5rem; } .admin-form-dialog { padding: .75rem; max-height: calc(100dvh - 1rem); } }
 
-.app-toast { position: fixed; z-index: 100; right: max(20px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); display: flex; align-items: flex-start; gap: 12px; width: min(440px, calc(100vw - 32px)); padding: 14px 16px; color: #fff; background: #26344d; border: 1px solid #26344d; border-radius: 12px; box-shadow: var(--shadow-md); font-size: var(--type-md); overflow-wrap: anywhere; }
+.app-toast { position: fixed; z-index: 100; right: max(20px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); display: flex; align-items: flex-start; gap: 12px; width: min(440px, calc(100vw - 32px)); padding: 14px 16px; color: #fff; background: #26344d; border: 1px solid #26344d; border-radius: 8px; box-shadow: var(--shadow-md); font-size: var(--type-md); overflow-wrap: anywhere; }
 .app-toast--error { color: var(--red); background: var(--red-soft); border-color: var(--delete-line); }
 .app-toast-mark { display: grid; place-items: center; flex: 0 0 22px; width: 22px; height: 22px; color: #bde2d1; font-weight: var(--weight-bold); }
 .app-toast--error .app-toast-mark { color: var(--red); }
-.app-toast button { margin-left: auto; padding: 0 4px; color: inherit; background: none; border: 0; font-size: 22px; line-height: 1; }
+.app-toast button { margin-left: auto; padding: 0 4px; color: inherit; background: none; border: 0; font-size: 1.5rem; line-height: 1; }
 .app-toast button:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
 @media (max-width: 600px) { .app-toast { right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); left: 16px; width: auto; } }
 
@@ -326,15 +327,11 @@ html[data-theme='dark'] .dashboard-view { color: var(--ink) !important; }
 html[data-theme='dark'] .dashboard-view .intro-kicker,
 html[data-theme='dark'] .dashboard-view .intro-row p,
 html[data-theme='dark'] .dashboard-view .workflow-count,
-html[data-theme='dark'] .dashboard-view .metric-item span,
-html[data-theme='dark'] .dashboard-view .metric-item small { color: var(--ink-soft) !important; }
 html[data-theme='dark'] .dashboard-view .intro-row h1,
 html[data-theme='dark'] .dashboard-view .section-heading h2,
 html[data-theme='dark'] .dashboard-view .metric-head > span:first-child,
-html[data-theme='dark'] .dashboard-view .metric-item strong,
 html[data-theme='dark'] .dashboard-view .workflow-copy strong { color: var(--ink) !important; }
 html[data-theme='dark'] .dashboard-view .date-stamp,
-html[data-theme='dark'] .dashboard-view .metric-item { color: var(--ink); background: var(--surface) !important; border-color: var(--line) !important; }
 html[data-theme='dark'] .dashboard-view .insight-panel { color: var(--ink); background: var(--surface-subtle) !important; border-color: var(--line) !important; }
 html[data-theme='dark'] .dashboard-view .insight-heading h2,
 html[data-theme='dark'] .dashboard-view .signal-line strong,

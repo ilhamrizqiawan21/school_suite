@@ -158,7 +158,7 @@ watch(() => configurePinForm.wasSuccessful, (success) => { if (success) configur
                 </AppButton>
             </header>
 
-            <details v-if="canConfigurePin" class="security-pin-configuration rounded-xl border border-[var(--line)] bg-[var(--surface)] p-5">
+            <details v-if="canConfigurePin" class="security-pin-configuration rounded-lg border border-[var(--line)] bg-[var(--surface)] p-5">
                 <summary>Konfigurasi PIN Pos Jaga</summary>
                 <AppButton variant="primary" type="button" @click="showGatePinEditor = true">Ubah PIN pos jaga</AppButton>
 <Teleport to="body"><div v-if="showGatePinEditor" class="admin-form-overlay" role="dialog" aria-modal="true" aria-label="Ubah PIN pos jaga" @click.self="requestGatePinEditorClose" @keydown.esc.stop.prevent="requestGatePinEditorClose"><div class="admin-form-dialog"><header class="admin-form-header"><h2>Ubah PIN pos jaga</h2><AppButton type="button" icon="close" icon-only aria-label="Tutup ubah pin pos jaga" title="Tutup formulir" :disabled="configurePinForm.processing" @click="requestGatePinEditorClose" /></header>
@@ -187,26 +187,26 @@ watch(() => configurePinForm.wasSuccessful, (success) => { if (success) configur
 </div></div></Teleport>
             </details>
 
-            <div v-if="!unlocked" class="operations-pin-panel mx-auto max-w-md rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-6 shadow-sm space-y-5">
+            <div v-if="!unlocked" class="operations-pin-panel mx-auto max-w-md rounded-lg border border-[var(--line)] bg-[var(--surface)] p-6 shadow-sm space-y-5">
                 <div class="text-center space-y-1">
                     <div class="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
                         <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 7v6c0 5 3.4 9.4 8 10 4.6-.6 8-5 8-10V7l-8-4Z"/><path d="m9.5 12 1.7 1.7 3.8-3.8"/></svg>
                     </div>
-                    <h2 class="text-lg font-extrabold tracking-wide text-[var(--ink)] uppercase">AKSES POS JAGA</h2>
+                    <h2 class="text-lg font-bold text-[var(--ink)] ">AKSES POS JAGA</h2>
                     <p class="text-xs font-semibold text-[var(--ink-faint)]">Scan Kartu Izin Siswa di Gerbang</p>
                     <p class="text-xs text-[var(--ink-faint)]">Masukkan PIN Keamanan Satpam</p>
                 </div>
 
                 <div
                     v-if="!hasPin"
-                    class="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900"
+                    class="rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900"
                 >
                     <p class="font-semibold">PIN Pos Jaga belum dikonfigurasi</p>
                     <p class="mt-0.5">Minta Admin atau Operator sekolah mengatur PIN Pos Jaga terlebih dahulu.</p>
                 </div>
 
                 <div class="space-y-4">
-                    <div class="rounded-xl border border-[var(--line)] bg-[var(--surface-subtle)] px-4 py-3 text-center font-mono text-2xl tracking-[0.4em] text-[var(--ink)]">
+                    <div class="rounded-lg border border-[var(--line)] bg-[var(--surface-subtle)] px-4 py-3 text-center font-mono text-2xl tracking-[0.4em] text-[var(--ink)]">
                         {{ pinForm.pin ? '•'.repeat(pinForm.pin.length) : '' }}
                     </div>
                     <p v-if="pinForm.errors.pin" class="text-center text-sm font-medium text-rose-600">
@@ -218,14 +218,14 @@ watch(() => configurePinForm.wasSuccessful, (success) => { if (success) configur
                             v-for="digit in ['1', '2', '3', '4', '5', '6', '7', '8', '9']"
                             :key="digit"
                             type="button"
-                            class="rounded-xl border border-[var(--line)] bg-[var(--surface)] py-3 text-lg font-bold text-[var(--ink)] hover:bg-[var(--surface-strong)]"
+                            class="rounded-lg border border-[var(--line)] bg-[var(--surface)] py-3 text-lg font-bold text-[var(--ink)] hover:bg-[var(--surface-strong)]"
                             @click="appendDigit(digit)"
                         >
                             {{ digit }}
                         </button>
                         <button
                             type="button"
-                            class="rounded-xl border border-rose-100 bg-rose-50 py-3 text-sm font-bold text-rose-700 hover:bg-rose-100"
+                            class="rounded-lg border border-rose-100 bg-rose-50 py-3 text-sm font-bold text-rose-700 hover:bg-rose-100"
                             aria-label="Hapus PIN"
                             @click="backspacePin"
                         >
@@ -233,14 +233,14 @@ watch(() => configurePinForm.wasSuccessful, (success) => { if (success) configur
                         </button>
                         <button
                             type="button"
-                            class="rounded-xl border border-[var(--line)] bg-[var(--surface)] py-3 text-lg font-bold text-[var(--ink)] hover:bg-[var(--surface-strong)]"
+                            class="rounded-lg border border-[var(--line)] bg-[var(--surface)] py-3 text-lg font-bold text-[var(--ink)] hover:bg-[var(--surface-strong)]"
                             @click="appendDigit('0')"
                         >
                             0
                         </button>
                         <button
                             type="button"
-                            class="rounded-xl border border-emerald-600 bg-emerald-600 py-3 text-lg font-bold text-white hover:bg-emerald-700 disabled:opacity-50"
+                            class="rounded-lg border border-emerald-600 bg-emerald-600 py-3 text-lg font-bold text-white hover:bg-emerald-700 disabled:opacity-50"
                             :disabled="pinForm.processing || !hasPin || pinForm.pin.length < 4"
                             aria-label="Buka Panel Pos Jaga"
                             @click="submitPinUnlock"
@@ -256,7 +256,7 @@ watch(() => configurePinForm.wasSuccessful, (success) => { if (success) configur
             </div>
 
             <div v-else class="space-y-6">
-                <div class="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-5 space-y-4">
+                <div class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-5 space-y-4">
                     <div class="operations-scan-panel">
                         <h2 class="text-base font-semibold text-[var(--ink)]">Pindai / Input Kode Pass Gerbang</h2>
                         <p>Validasi surat jalan keluar atau kembali ke madrasah.</p>
@@ -271,7 +271,7 @@ watch(() => configurePinForm.wasSuccessful, (success) => { if (success) configur
                                     v-model="scanCode"
                                     type="text"
                                     placeholder="GP-ABCD1234"
-                                    class="w-full rounded-lg border border-[var(--line)] px-3 py-2 font-mono text-sm uppercase"
+                                    class="w-full rounded-lg border border-[var(--line)] px-3 py-2 font-mono text-sm "
                                     @keydown.enter.prevent="submitScan"
                                 />
                             </FormField>
@@ -302,7 +302,7 @@ watch(() => configurePinForm.wasSuccessful, (success) => { if (success) configur
 
                     <div
                         v-if="scanFeedback"
-                        class="rounded-xl border p-4"
+                        class="rounded-lg border p-4"
                         :class="
                             scanFeedback.status === 'rejected'
                                 ? 'border-rose-200 bg-rose-50 text-rose-900'
@@ -319,7 +319,7 @@ watch(() => configurePinForm.wasSuccessful, (success) => { if (success) configur
                     </div>
                 </div>
 
-                <div class="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-5 space-y-4">
+                <div class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-5 space-y-4">
                     <h2 class="text-base font-semibold text-[var(--ink)]">Antrean Pass Aktif & Terbaru</h2>
 
                     <StateFeedback
@@ -331,7 +331,7 @@ watch(() => configurePinForm.wasSuccessful, (success) => { if (success) configur
 
                     <div v-else class="overflow-x-auto">
                         <table class="min-w-full divide-y divide-slate-200 text-sm">
-                            <thead class="bg-[var(--surface-subtle)] text-center text-xs font-semibold uppercase text-[var(--ink-faint)]">
+                            <thead class="bg-[var(--surface-subtle)] text-center text-xs font-semibold text-[var(--ink-faint)]">
                                 <tr>
                                     <th class="px-3 py-2.5">Kode Pass</th>
                                     <th class="px-3 py-2.5">Siswa</th>

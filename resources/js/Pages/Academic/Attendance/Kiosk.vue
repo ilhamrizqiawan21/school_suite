@@ -803,8 +803,8 @@ onBeforeUnmount(() => {
 
 .kiosk-brand-copy h1 {
     margin: 0 0 2px;
-    font-size: 20px;
-    font-weight: 800;
+    font-size: 1.25rem;
+    font-weight: 700;
     letter-spacing: -0.3px;
     color: #ffffff;
     line-height: 1.2;
@@ -812,7 +812,7 @@ onBeforeUnmount(() => {
 
 .kiosk-brand-copy p {
     margin: 0;
-    font-size: 13px;
+    font-size: .875rem;
     color: #10b981;
     font-weight: 600;
     display: flex;
@@ -841,8 +841,8 @@ onBeforeUnmount(() => {
     background: rgba(16, 185, 129, 0.2);
     color: #34d399;
     padding: 2px 8px;
-    border-radius: 12px;
-    font-size: 10.5px;
+    border-radius: 8px;
+    font-size: .75rem;
     font-weight: 700;
     border: 1px solid rgba(52, 211, 153, 0.3);
 }
@@ -857,8 +857,8 @@ onBeforeUnmount(() => {
 
 .kiosk-clock-time {
     font-family: 'JetBrains Mono', ui-monospace, monospace;
-    font-size: 32px;
-    font-weight: 800;
+    font-size: 1.875rem;
+    font-weight: 700;
     color: #ffffff;
     line-height: 1;
     letter-spacing: -1px;
@@ -866,11 +866,11 @@ onBeforeUnmount(() => {
 
 .kiosk-clock-time .sec {
     color: #10b981;
-    font-size: 22px;
+    font-size: 1.5rem;
 }
 
 .kiosk-clock-date {
-    font-size: 12.5px;
+    font-size: .75rem;
     color: #94a3b8;
     margin-top: 4px;
     font-weight: 500;
@@ -889,8 +889,8 @@ onBeforeUnmount(() => {
     border: 1px solid rgba(255, 255, 255, 0.08);
     color: #f8fafc;
     padding: 8px 14px;
-    border-radius: 10px;
-    font-size: 12.5px;
+    border-radius: 8px;
+    font-size: .75rem;
     font-weight: 600;
     line-height: normal;
     cursor: pointer;
@@ -958,7 +958,7 @@ onBeforeUnmount(() => {
     background: rgba(6, 182, 212, 0.15);
     border: 1px solid rgba(6, 182, 212, 0.35);
     color: #bae6fd;
-    font-size: 12.5px;
+    font-size: .75rem;
     font-weight: 600;
 }
 
@@ -974,8 +974,8 @@ onBeforeUnmount(() => {
     padding: 4px 10px;
     background: #f59e0b;
     color: #090e17;
-    font-size: 11px;
-    font-weight: 800;
+    font-size: .75rem;
+    font-weight: 700;
     cursor: pointer;
 }
 
@@ -983,7 +983,7 @@ onBeforeUnmount(() => {
     background: rgba(15, 23, 42, 0.9);
     border: 1px solid rgba(255, 255, 255, 0.08);
     box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.05);
-    border-radius: 28px;
+    border-radius: 8px;
     width: 100%;
     max-width: 680px;
     padding: 40px 36px;
@@ -1021,8 +1021,8 @@ onBeforeUnmount(() => {
 
 .idle-title {
     margin: 0 0 10px;
-    font-size: 26px;
-    font-weight: 800;
+    font-size: 1.5rem;
+    font-weight: 700;
     color: #ffffff;
     letter-spacing: -0.5px;
     line-height: 1.25;
@@ -1030,7 +1030,7 @@ onBeforeUnmount(() => {
 
 .idle-desc {
     margin: 0 auto 24px;
-    font-size: 15px;
+    font-size: 1rem;
     color: #94a3b8;
     line-height: 1.5;
     max-width: 460px;
@@ -1043,8 +1043,8 @@ onBeforeUnmount(() => {
     background: rgba(255, 255, 255, 0.04);
     border: 1px solid rgba(255, 255, 255, 0.08);
     padding: 8px 18px;
-    border-radius: 30px;
-    font-size: 13px;
+    border-radius: 8px;
+    font-size: .875rem;
     font-weight: 600;
     line-height: normal;
     color: #cbd5e1;
@@ -1068,12 +1068,10 @@ onBeforeUnmount(() => {
     align-items: center;
     gap: 8px;
     padding: 8px 22px;
-    border-radius: 30px;
-    font-size: 15px;
-    font-weight: 800;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 700;
     line-height: normal;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
     margin-bottom: 24px;
 }
 
@@ -1111,7 +1109,7 @@ onBeforeUnmount(() => {
     gap: 24px;
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 20px;
+    border-radius: 8px;
     padding: 20px 24px;
     text-align: left;
     margin-bottom: 24px;
@@ -1120,7 +1118,7 @@ onBeforeUnmount(() => {
 .student-avatar {
     width: 100px;
     height: 100px;
-    border-radius: 18px;
+    border-radius: 8px;
     object-fit: cover;
     flex-shrink: 0;
     border: 2px solid rgba(255, 255, 255, 0.15);
@@ -1130,14 +1128,14 @@ onBeforeUnmount(() => {
 
 .student-info h2 {
     margin: 0 0 4px;
-    font-size: 22px;
-    font-weight: 800;
+    font-size: 1.5rem;
+    font-weight: 700;
     color: #ffffff;
     line-height: 1.2;
 }
 
 .meta-tag {
-    font-size: 14px;
+    font-size: .875rem;
     color: #94a3b8;
     margin-bottom: 8px;
     display: flex;
@@ -1155,7 +1153,7 @@ onBeforeUnmount(() => {
     border: 1px solid rgba(56, 189, 248, 0.3);
     padding: 3px 10px;
     border-radius: 8px;
-    font-size: 12px;
+    font-size: .75rem;
     font-weight: 700;
     line-height: normal;
     display: inline-block;
@@ -1166,7 +1164,7 @@ onBeforeUnmount(() => {
     justify-content: space-around;
     padding: 16px;
     background: rgba(0, 0, 0, 0.25);
-    border-radius: 14px;
+    border-radius: 8px;
     border: 1px solid rgba(255, 255, 255, 0.04);
     margin-bottom: 20px;
 }
@@ -1176,17 +1174,15 @@ onBeforeUnmount(() => {
 }
 
 .meta-col .label {
-    font-size: 11.5px;
+    font-size: .75rem;
     color: #94a3b8;
-    text-transform: uppercase;
     font-weight: 700;
-    letter-spacing: 0.5px;
     margin-bottom: 4px;
 }
 
 .meta-col .val {
     font-family: 'JetBrains Mono', ui-monospace, monospace;
-    font-size: 18px;
+    font-size: 1.125rem;
     font-weight: 700;
     color: #ffffff;
 }
@@ -1195,7 +1191,7 @@ onBeforeUnmount(() => {
 
 .result-message-text {
     margin: 0;
-    font-size: 14px;
+    font-size: .875rem;
     color: #94a3b8;
     font-style: italic;
 }
@@ -1208,7 +1204,7 @@ onBeforeUnmount(() => {
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    font-size: 13px;
+    font-size: .875rem;
     z-index: 10;
 }
 
@@ -1227,13 +1223,13 @@ onBeforeUnmount(() => {
     display: flex;
     align-items: center;
     gap: 6px;
-    font-size: 12px;
+    font-size: .75rem;
     line-height: normal;
     color: #f8fafc;
 }
 
 .stat-pill .num {
-    font-weight: 800;
+    font-weight: 700;
     color: #ffffff;
     font-family: 'JetBrains Mono', ui-monospace, monospace;
 }
@@ -1248,7 +1244,7 @@ onBeforeUnmount(() => {
 
 .kiosk-footer-mode {
     color: #94a3b8;
-    font-size: 12px;
+    font-size: .75rem;
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -1271,7 +1267,7 @@ onBeforeUnmount(() => {
 .modal-box {
     background: #0f172a;
     border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 20px;
+    border-radius: 8px;
     width: 100%;
     max-width: 440px;
     padding: 24px;
@@ -1281,8 +1277,8 @@ onBeforeUnmount(() => {
 
 .modal-box h3 {
     margin: 0 0 6px;
-    font-size: 18px;
-    font-weight: 800;
+    font-size: 1.125rem;
+    font-weight: 700;
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -1294,12 +1290,12 @@ onBeforeUnmount(() => {
 
 .modal-box p {
     margin: 0 0 14px;
-    font-size: 13px;
+    font-size: .875rem;
     color: #94a3b8;
 }
 
 .qr-reader-wrap {
-    border-radius: 12px;
+    border-radius: 8px;
     overflow: hidden;
     margin-bottom: 12px;
     background: #020617;
@@ -1322,11 +1318,11 @@ onBeforeUnmount(() => {
     flex: 1;
     min-width: 0;
     padding: 9px 12px;
-    border-radius: 10px;
+    border-radius: 8px;
     border: 1px solid rgba(255, 255, 255, 0.15);
     background: #1e293b;
     color: #ffffff;
-    font-size: 13px;
+    font-size: .875rem;
 }
 
 .gate-actions {

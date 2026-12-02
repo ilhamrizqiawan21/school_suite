@@ -89,8 +89,8 @@ const submit = () => form.put('/ganti-password', { onSuccess: () => form.reset()
 
 <style scoped>
 .password-page { min-height: 100vh; display: grid; place-items: center; padding: 1.5rem; background: var(--canvas); }
-.password-card { width: min(480px, 100%); display: grid; gap: 1.1rem; padding: clamp(1.5rem, 4vw, 2.5rem); border: 1px solid var(--line); border-radius: 1.25rem; background: var(--surface); box-shadow: 0 20px 60px rgb(15 23 42 / .08); }
-.shield { width: 3.25rem; height: 3.25rem; display: grid; place-items: center; border-radius: 1rem; background: var(--primary-soft); color: var(--primary-strong); }
+.password-card { width: min(480px, 100%); display: grid; gap: 1.1rem; padding: clamp(1.5rem, 4vw, 2.5rem); border: 1px solid var(--line); border-radius: 8px; background: var(--surface); box-shadow: 0 20px 60px rgb(15 23 42 / .08); }
+.shield { width: 3.25rem; height: 3.25rem; display: grid; place-items: center; border-radius: 8px; background: var(--primary-soft); color: var(--primary-strong); }
 .shield svg { width: 1.75rem; height: 1.75rem; }
 .password-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .back-link { color: var(--ink-soft); font-size: var(--type-sm); font-weight: var(--weight-semibold); text-decoration: none; }
@@ -101,7 +101,7 @@ const submit = () => form.put('/ganti-password', { onSuccess: () => form.reset()
 .password-card p { color: var(--ink-soft); line-height: 1.6; }
 .password-card .eyebrow { color: var(--primary-strong); }
 .password-card label { display: grid; gap: .45rem; color: var(--ink); font-size: var(--type-sm); font-weight: var(--weight-semibold); }
-.password-card input { min-height: 48px; padding: .7rem .85rem; border: 1px solid var(--line-strong); border-radius: .7rem; color: var(--ink); background: var(--surface); }
+.password-card input { min-height: 48px; padding: .7rem .85rem; border: 1px solid var(--line-strong); border-radius: 8px; color: var(--ink); background: var(--surface); }
 .password-input-wrap { display: flex; align-items: center; position: relative; }
 .password-input-wrap input { width: 100%; padding-right: 3rem; }
 .password-card .eye-toggle { position: absolute; right: .35rem; display: grid; place-items: center; width: 2.35rem; height: 2.35rem; min-height: 0; padding: .45rem; color: var(--ink-soft); background: transparent; border-radius: .5rem; }

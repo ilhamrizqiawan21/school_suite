@@ -165,7 +165,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', closeActiveDialog));
                 <div
                     v-for="scheme in props.schemes"
                     :key="scheme.id"
-                    class="scheme-panel bg-[var(--surface)] rounded-xl border border-[var(--line)] shadow-xs overflow-hidden"
+                    class="scheme-panel bg-[var(--surface)] rounded-lg border border-[var(--line)] shadow-xs overflow-hidden"
                 >
                     <div class="p-5 border-b border-[var(--line)] flex flex-wrap items-center justify-between gap-4 bg-slate-50/50">
                         <div class="space-y-1">
@@ -200,7 +200,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', closeActiveDialog));
                     <!-- Komponen Bobot -->
                     <div class="p-5">
                         <div class="flex items-center justify-between mb-3">
-                            <h3 class="text-meta font-semibold uppercase tracking-wider text-[var(--ink-soft)]">
+                            <h3 class="text-meta font-semibold text-[var(--ink-soft)]">
                                 Komponen Penilaian & Bobot Persentase
                             </h3>
                             <div class="space-y-1 text-meta font-bold text-right">
@@ -213,7 +213,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', closeActiveDialog));
 
                         <div class="overflow-x-auto table-scroll" tabindex="0" role="region" aria-label="Tabel data">
                             <table class="app-table w-full text-left text-sm text-[var(--ink-soft)]">
-                                <thead class="bg-[var(--surface-subtle)] text-[var(--ink-soft)] text-meta uppercase font-semibold">
+                                <thead class="bg-[var(--surface-subtle)] text-[var(--ink-soft)] text-meta font-semibold">
                                     <tr>
                                         <th scope="col" class="py-2.5 px-3 w-12 text-center">Urutan</th>
                                         <th scope="col" class="py-2.5 px-3 w-28">Kode</th>
@@ -246,7 +246,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', closeActiveDialog));
                     </div>
                 </div>
 
-                <div v-if="props.schemes.length === 0" class="bg-[var(--surface)] p-12 rounded-xl border border-[var(--line)] text-center">
+                <div v-if="props.schemes.length === 0" class="bg-[var(--surface)] p-12 rounded-lg border border-[var(--line)] text-center">
                     <p class="text-[var(--ink-soft)] text-sm">Belum ada skema penilaian yang dibuat.</p>
                 </div>
             </div>
@@ -256,7 +256,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', closeActiveDialog));
                 v-if="props.can_manage && isCreateSchemeOpen"
                 class="scheme-backdrop fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4"
             >
-                <div class="scheme-dialog bg-[var(--surface)] rounded-xl shadow-xl max-h-[90vh] max-w-lg w-full overflow-y-auto p-6 space-y-4" role="dialog" aria-modal="true" aria-labelledby="new-scheme-title">
+                <div class="scheme-dialog bg-[var(--surface)] rounded-lg shadow-xl max-h-[90vh] max-w-lg w-full overflow-y-auto p-6 space-y-4" role="dialog" aria-modal="true" aria-labelledby="new-scheme-title">
                     <div class="flex items-center justify-between">
                         <h2 id="new-scheme-title" class="text-lg font-bold text-[var(--ink)]">Buat Skema Penilaian Baru</h2>
                         <AppButton variant="secondary"
@@ -291,7 +291,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', closeActiveDialog));
                                 type="text"
                                 required
                                 placeholder="KM-2024"
-                                class="w-full rounded-lg border-[var(--line)] text-sm focus:border-indigo-500 focus:ring-indigo-500 uppercase"
+                                class="w-full rounded-lg border-[var(--line)] text-sm focus:border-indigo-500 focus:ring-indigo-500 "
                             />
                             <p class="text-meta text-[var(--ink-soft)] mt-1">Jika kode sama sudah ada, versi akan otomatis dinaikkan (+1).</p>
                             <p v-if="schemeForm.errors.code" class="mt-1 text-sm text-red-600">{{ schemeForm.errors.code }}</p>
@@ -361,7 +361,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', closeActiveDialog));
             </div>
 
             <div v-if="props.can_manage && bindingComponent" class="scheme-backdrop fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
-                <form class="scheme-dialog bg-[var(--surface)] rounded-xl shadow-xl max-h-[90vh] max-w-lg w-full overflow-y-auto p-6 space-y-4" role="dialog" aria-modal="true" aria-labelledby="binding-title" @submit.prevent="submitBinding">
+                <form class="scheme-dialog bg-[var(--surface)] rounded-lg shadow-xl max-h-[90vh] max-w-lg w-full overflow-y-auto p-6 space-y-4" role="dialog" aria-modal="true" aria-labelledby="binding-title" @submit.prevent="submitBinding">
                     <h2 id="binding-title" class="text-lg font-bold text-[var(--ink)]">Petakan {{ bindingComponent.component.name }}</h2>
                     <p class="text-sm text-[var(--ink-soft)]">Pilih mata pelajaran asal nilai komponen ini. Komponen yang sudah dipetakan tidak dapat dipindah ke mata pelajaran lain.</p>
                     <label for="binding-assignment" class="block text-sm font-semibold text-[var(--ink-soft)]">Kelas & Mata Pelajaran</label>
@@ -382,7 +382,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', closeActiveDialog));
                 v-if="props.can_manage && isCreateComponentOpen"
                 class="scheme-backdrop fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4"
             >
-                <div class="scheme-dialog bg-[var(--surface)] rounded-xl shadow-xl max-h-[90vh] max-w-lg w-full overflow-y-auto p-6 space-y-4" role="dialog" aria-modal="true" aria-labelledby="new-component-title">
+                <div class="scheme-dialog bg-[var(--surface)] rounded-lg shadow-xl max-h-[90vh] max-w-lg w-full overflow-y-auto p-6 space-y-4" role="dialog" aria-modal="true" aria-labelledby="new-component-title">
                     <div class="flex items-center justify-between">
                         <h2 id="new-component-title" class="text-lg font-bold text-[var(--ink)]">Tambah Komponen Penilaian</h2>
                         <AppButton variant="secondary"
@@ -424,7 +424,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', closeActiveDialog));
                                     type="text"
                                     required
                                     placeholder="F1 / UTS / UAS"
-                                    class="w-full rounded-lg border-[var(--line)] text-sm focus:border-indigo-500 focus:ring-indigo-500 uppercase"
+                                    class="w-full rounded-lg border-[var(--line)] text-sm focus:border-indigo-500 focus:ring-indigo-500 "
                                 />
                                 <p v-if="componentForm.errors.code" class="mt-1 text-sm text-red-600">{{ componentForm.errors.code }}</p>
                             </div>

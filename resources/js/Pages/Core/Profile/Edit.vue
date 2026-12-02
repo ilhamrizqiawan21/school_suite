@@ -166,7 +166,7 @@ const submit = () => form.post('/profil', {
     gap: 2rem;
     padding: .5rem 0 .75rem;
 }
-.profile-header .eyebrow { margin: 0 0 .5rem; color: var(--primary); font-size: var(--type-meta); letter-spacing: .04em; text-transform: none; }
+.profile-header .eyebrow { margin: 0 0 .5rem; color: var(--primary); font-size: var(--type-meta); text-transform: none; }
 .profile-header h1 { margin: 0; color: var(--ink); font-size: var(--type-3xl); font-weight: var(--weight-bold); letter-spacing: -.04em; }
 .profile-header p:not(.eyebrow) { margin: .5rem 0 0; color: var(--ink-soft); font-size: var(--type-md); }
 
@@ -195,10 +195,10 @@ const submit = () => form.post('/profil', {
     place-items: center;
     overflow: hidden;
     border: 1px solid color-mix(in srgb, var(--primary) 20%, var(--line));
-    border-radius: 30px;
+    border-radius: 8px;
     background: var(--primary-soft);
     color: var(--primary);
-    font-size: 1.65rem;
+    font-size: 1.5rem;
     font-weight: var(--weight-heavy);
 }
 
@@ -242,7 +242,7 @@ const submit = () => form.post('/profil', {
     gap: .45rem;
     padding: .65rem;
     border: 1px dashed var(--line-strong, var(--line));
-    border-radius: .7rem;
+    border-radius: 8px;
     background: var(--surface);
 }
 
@@ -312,7 +312,7 @@ const submit = () => form.post('/profil', {
     min-height: 44px;
     width: 100%;
     border: 1px solid var(--line);
-    border-radius: .7rem;
+    border-radius: 8px;
     background: var(--surface);
     color: var(--ink);
     padding: .7rem .8rem;
@@ -385,8 +385,8 @@ const submit = () => form.post('/profil', {
     .avatar-preview {
         width: 72px;
         height: 72px;
-        border-radius: 20px;
-        font-size: 1.2rem;
+        border-radius: 8px;
+        font-size: 1.25rem;
     }
 
     .profile-form {

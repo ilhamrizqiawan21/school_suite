@@ -21,6 +21,9 @@ html[data-theme='dark'] { color-scheme: dark; }
 
 html[data-admin-branding] {
     --school-primary: var(--admin-primary);
+    --topbar-accent: var(--admin-accent, #fbc128);
+    --topbar-ribbon-bg: color-mix(in srgb, var(--admin-primary) 42%, #022018);
+    --topbar-ribbon-border: color-mix(in srgb, var(--admin-primary) 55%, #022018);
     --font-ui: var(--admin-font);
     --button-radius: var(--admin-radius);
     --radius-sm: var(--admin-radius);

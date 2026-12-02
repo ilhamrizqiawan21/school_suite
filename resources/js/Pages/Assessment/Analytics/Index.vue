@@ -131,7 +131,7 @@ function formatDate(value: string) {
                 <AppButton icon="excel" as="a" :href="exportUrl" class="analytics-export-btn inline-flex min-h-10 items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path stroke-linecap="round" stroke-linejoin="round" d="M14 2v6h6M8 13l4 4m0-4l-4 4"/></svg>Ekspor XLSX</AppButton>
             </header>
 
-            <form @submit.prevent="applyFilters" class="analytics-filters rounded-xl border border-[var(--line)] bg-[var(--surface)] p-4 sm:p-5">
+            <form @submit.prevent="applyFilters" class="analytics-filters rounded-lg border border-[var(--line)] bg-[var(--surface)] p-4 sm:p-5">
                 <div class="analytics-exam-filter">
                     <label class="text-meta font-medium text-[var(--ink-soft)]">Hasil ujian
                         <select v-model="filterForm.exam_id" aria-describedby="exam-filter-help" class="mt-1 w-full rounded-lg border border-[var(--line-strong)] bg-[var(--surface)] text-sm text-[var(--ink)]"><option value="">Pilih ujian</option><option v-for="exam in exams" :key="exam.id" :value="exam.id">{{ exam.title }} · {{ labelExamStatus(exam.status) }} · {{ formatDate(exam.starts_at) }}</option></select>
@@ -174,19 +174,19 @@ function formatDate(value: string) {
             </form>
 
             <section class="analytics-summary grid gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label="Ringkasan analisis">
-                <article class="analytics-kpi-primary rounded-xl p-4 sm:p-5"><p class="analytics-kpi-label text-sm">Soal aktif sesuai filter</p><p class="mt-2 text-3xl font-semibold text-[var(--ink)]">{{ bank.total }}</p><p class="analytics-kpi-note mt-1 text-meta">Bank soal dalam cakupan Anda</p></article>
-                <article class="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-4 sm:p-5"><p class="text-sm text-[var(--ink-soft)]">Pengerjaan ujian</p><p class="mt-2 text-3xl font-semibold text-[var(--ink)]">{{ exam_results.exam ? exam_results.total_attempts : '—' }}</p><p class="mt-1 text-meta text-[var(--ink-soft)]">Semua status pengumpulan</p></article>
-                <article class="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-4 sm:p-5"><p class="text-sm text-[var(--ink-soft)]">Pengerjaan dinilai</p><p class="mt-2 text-3xl font-semibold text-[var(--ink)]">{{ exam_results.available ? exam_results.graded_attempts : '—' }}</p><p class="mt-1 text-meta text-[var(--ink-soft)]">Hasil yang sudah diterbitkan</p></article>
-                <article class="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-4 sm:p-5"><p class="text-sm text-[var(--ink-soft)]">Rata-rata nilai</p><p class="mt-2 text-3xl font-semibold text-[var(--ink)]">{{ exam_results.available ? (exam_results.average_score ?? '—') : '—' }}<span v-if="exam_results.available && exam_results.average_score !== null" class="ml-1 text-sm font-normal text-[var(--ink-soft)]">/ 100</span></p><p class="mt-1 text-meta text-[var(--ink-soft)]">Berdasarkan hasil yang dinilai</p></article>
+                <article class="analytics-kpi-primary rounded-lg p-4 sm:p-5"><p class="analytics-kpi-label text-sm">Soal aktif sesuai filter</p><p class="mt-2 text-3xl font-semibold text-[var(--ink)]">{{ bank.total }}</p><p class="analytics-kpi-note mt-1 text-meta">Bank soal dalam cakupan Anda</p></article>
+                <article class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-4 sm:p-5"><p class="text-sm text-[var(--ink-soft)]">Pengerjaan ujian</p><p class="mt-2 text-3xl font-semibold text-[var(--ink)]">{{ exam_results.exam ? exam_results.total_attempts : '—' }}</p><p class="mt-1 text-meta text-[var(--ink-soft)]">Semua status pengumpulan</p></article>
+                <article class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-4 sm:p-5"><p class="text-sm text-[var(--ink-soft)]">Pengerjaan dinilai</p><p class="mt-2 text-3xl font-semibold text-[var(--ink)]">{{ exam_results.available ? exam_results.graded_attempts : '—' }}</p><p class="mt-1 text-meta text-[var(--ink-soft)]">Hasil yang sudah diterbitkan</p></article>
+                <article class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-4 sm:p-5"><p class="text-sm text-[var(--ink-soft)]">Rata-rata nilai</p><p class="mt-2 text-3xl font-semibold text-[var(--ink)]">{{ exam_results.available ? (exam_results.average_score ?? '—') : '—' }}<span v-if="exam_results.available && exam_results.average_score !== null" class="ml-1 text-sm font-normal text-[var(--ink-soft)]">/ 100</span></p><p class="mt-1 text-meta text-[var(--ink-soft)]">Berdasarkan hasil yang dinilai</p></article>
             </section>
 
-            <section v-if="!hasQuestionData" class="rounded-xl border border-dashed border-[var(--line-strong)] bg-[var(--surface)] px-5 py-10 text-center">
+            <section v-if="!hasQuestionData" class="rounded-lg border border-dashed border-[var(--line-strong)] bg-[var(--surface)] px-5 py-10 text-center">
                 <h2 class="font-semibold text-[var(--ink)]">Belum ada soal untuk filter ini</h2>
                 <p class="mx-auto mt-1 max-w-lg text-sm text-[var(--ink-soft)]">Ubah atau reset filter untuk melihat ringkasan bank soal. Data ujian tetap mengikuti pilihan ujian di atas.</p>
                 <AppButton variant="secondary" v-if="activeFilterCount" type="button" class="mt-4" @click="resetFilters">Reset semua filter</AppButton>
             </section>
             <section v-else class="analytics-charts" aria-label="Komposisi bank soal">
-                <article v-for="chart in charts" :key="chart.title" class="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-4 sm:p-5">
+                <article v-for="chart in charts" :key="chart.title" class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-4 sm:p-5">
                     <h2 class="font-semibold text-[var(--ink)]">{{ chart.title }}</h2>
                     <p v-if="!chart.rows.length" class="mt-4 rounded-lg bg-[var(--surface-subtle)] p-3 text-sm text-[var(--ink-soft)]">Belum ada rincian untuk filter ini.</p>
                     <div v-for="row in chart.rows" :key="row.label" class="mt-4">
@@ -196,7 +196,7 @@ function formatDate(value: string) {
                 </article>
             </section>
 
-            <section class="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-4 sm:p-5">
+            <section class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-4 sm:p-5">
                 <div><h2 class="font-semibold text-[var(--ink)]">Distribusi nilai</h2><p v-if="exam_results.exam" class="mt-1 text-sm text-[var(--ink-soft)]">{{ exam_results.exam.title }} · nilai pada skala 0–100</p></div>
                 <p v-if="!exam_results.exam" class="mt-4 rounded-lg bg-[var(--surface-subtle)] p-3 text-sm text-[var(--ink-soft)]">Pilih ujian lalu terapkan filter untuk melihat ringkasan nilainya.</p>
                 <p v-else-if="!exam_results.available" class="analytics-warning-note mt-4 rounded-lg p-3 text-sm leading-relaxed">Hasil ujian ini belum diterbitkan. Distribusi nilai dan analisis butir akan muncul setelah guru menerbitkan hasil.</p>
@@ -210,13 +210,13 @@ function formatDate(value: string) {
                 </div>
             </section>
 
-            <section v-if="exam_results.available && exam_results.items" class="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-4 sm:p-5">
+            <section v-if="exam_results.available && exam_results.items" class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-4 sm:p-5">
                 <div><h2 class="font-semibold text-[var(--ink)]">Analisis per butir</h2><p class="mt-1 text-meta leading-relaxed text-[var(--ink-soft)]">Rasio benar hanya tersedia untuk soal objektif. Rata-rata poin menghitung attempt tanpa skor butir sebagai nol. Nama siswa dan isi jawaban tidak ditampilkan.</p></div>
                 <p class="mt-3 text-meta text-[var(--ink-soft)] lg:hidden">Geser tabel ke samping untuk melihat semua kolom.</p>
                 <div class="mt-4 min-w-0 overflow-x-auto table-scroll rounded-lg border border-[var(--line)]" tabindex="0" role="region" aria-label="Analisis per butir">
                     <table class="app-table analytics-item-table w-full min-w-[820px] table-fixed text-left text-sm">
                         <colgroup><col class="w-[42%]"><col class="w-[15%]"><col class="w-[13%]"><col class="w-[14%]"><col class="w-[16%]"></colgroup>
-                        <thead class="bg-[var(--surface-subtle)] text-meta uppercase tracking-wide text-[var(--ink-soft)]"><tr><th scope="col" class="px-3 py-3">Butir</th><th scope="col" class="px-3 py-3">Tipe</th><th scope="col" class="px-3 py-3">Terjawab</th><th scope="col" class="px-3 py-3">Benar</th><th scope="col" class="px-3 py-3">Rata-rata poin</th></tr></thead>
+                        <thead class="bg-[var(--surface-subtle)] text-meta text-[var(--ink-soft)]"><tr><th scope="col" class="px-3 py-3">Butir</th><th scope="col" class="px-3 py-3">Tipe</th><th scope="col" class="px-3 py-3">Terjawab</th><th scope="col" class="px-3 py-3">Benar</th><th scope="col" class="px-3 py-3">Rata-rata poin</th></tr></thead>
                         <tbody>
                             <tr v-for="item in exam_results.items" :key="item.question_id" class="border-t border-[var(--line)] align-top"><td class="whitespace-normal break-words px-3 py-3 text-[var(--ink)] [overflow-wrap:anywhere]">{{ item.prompt }}</td><td class="whitespace-normal break-words px-3 py-3 text-[var(--ink-soft)]">{{ labelType(item.type) }}</td><td class="whitespace-nowrap px-3 py-3 tabular-nums text-[var(--ink)]">{{ item.answered }}/{{ item.attempts }}</td><td class="whitespace-nowrap px-3 py-3 tabular-nums text-[var(--ink)]">{{ item.correct_rate === null ? '—' : `${item.correct_count} (${item.correct_rate}%)` }}</td><td class="whitespace-normal break-words px-3 py-3 tabular-nums text-[var(--ink)]">{{ item.average_points === null ? '—' : `${item.average_points} / ${item.max_points} (${item.average_percent}%)` }}</td></tr>
                             <tr v-if="!exam_results.items.length"><td colspan="5" class="px-3 py-6 text-center text-[var(--ink-soft)]">Ujian ini belum memiliki butir soal.</td></tr>

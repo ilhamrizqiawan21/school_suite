@@ -208,20 +208,20 @@ const requestRevokeClose = useConfirmedDialogClose(revokeForm, () => { revokingC
 .workspace-head h1 { margin: 0; font-size: 1.5rem; }
 .workspace-head p { margin: .25rem 0 0; color: var(--ink-soft, #536174); }
 .grid-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
-.panel-card { background: var(--surface, #fff); border: 1px solid var(--line, #dee4ee); border-radius: 14px; padding: 1.15rem; display: grid; gap: 1rem; }
-.panel-card h2 { margin: 0; font-size: 1.05rem; }
+.panel-card { background: var(--surface, #fff); border: 1px solid var(--line, #dee4ee); border-radius: 8px; padding: 1.15rem; display: grid; gap: 1rem; }
+.panel-card h2 { margin: 0; font-size: 1rem; }
 .form-stack { display: grid; gap: .85rem; }
-.inline-check { display: flex; align-items: center; gap: .5rem; font-size: .9rem; }
+.inline-check { display: flex; align-items: center; gap: .5rem; font-size: .875rem; }
 .filter-bar { display: flex; flex-wrap: wrap; gap: .6rem; }
 .filter-bar input { flex: 1 1 260px; min-height: 40px; padding: .4rem .75rem; border: 1px solid var(--line-strong, #c8d1df); border-radius: 8px; }
 .table-wrap { overflow-x: auto; }
 .data-table { width: 100%; border-collapse: collapse; font-size: .875rem; }
 .data-table th, .data-table td { padding: .7rem .65rem; border-bottom: 1px solid var(--line, #dee4ee); text-align: left; }
-.sub-text { font-size: .78rem; color: var(--ink-soft, #536174); margin-top: .15rem; }
+.sub-text { font-size: .75rem; color: var(--ink-soft, #536174); margin-top: .15rem; }
 .modal-backdrop { position: fixed; inset: 0; background: rgb(15 23 42 / 55%); display: grid; place-items: center; padding: 1rem; z-index: 60; }
-.modal-card { width: min(460px, 100%); background: var(--surface, #fff); border-radius: 16px; padding: 1.35rem; display: grid; gap: 1rem; }
+.modal-card { width: min(460px, 100%); background: var(--surface, #fff); border-radius: 8px; padding: 1.35rem; display: grid; gap: 1rem; }
 .modal-head { display: flex; justify-content: space-between; align-items: center; }
-.modal-head h2 { margin: 0; font-size: 1.1rem; }
+.modal-head h2 { margin: 0; font-size: 1.125rem; }
 .close-btn { min-width: 40px; min-height: 40px; border: 0; background: transparent; font-size: 1.5rem; cursor: pointer; }
 .modal-footer { display: flex; justify-content: flex-end; }
 </style>

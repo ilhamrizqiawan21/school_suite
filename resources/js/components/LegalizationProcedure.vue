@@ -52,7 +52,7 @@ const displaySchoolName = computed(() => props.schoolName.toUpperCase());
                                         </div>
                                     </div>
                                     <div class="sop-content-wrap">
-                                        <div class="font-weight-bold mb-1" style="color: #0369a1; font-size: 14.5px;">Kedatangan Pemohon ke Ruang Tata Usaha</div>
+                                        <div class="font-weight-bold mb-1" style="color: #0369a1; font-size: .875rem;">Kedatangan Pemohon ke Ruang Tata Usaha</div>
                                         <div>Pemohon datang langsung ke ruang <strong>Tata Usaha (TU) {{ displaySchoolName }}</strong> pada hari dan jam kerja yang telah ditentukan, atau dapat mengirimkan <strong>perwakilan resmi</strong>.</div>
                                     </div>
                                 </div>
@@ -81,7 +81,7 @@ const displaySchoolName = computed(() => props.schoolName.toUpperCase());
                                         </div>
                                     </div>
                                     <div class="sop-content-wrap">
-                                        <div class="font-weight-bold mb-1" style="color: #0369a1; font-size: 14.5px;">Penyerahan Dokumen Persyaratan</div>
+                                        <div class="font-weight-bold mb-1" style="color: #0369a1; font-size: .875rem;">Penyerahan Dokumen Persyaratan</div>
                                         <div class="mb-1">Pemohon menyerahkan dokumen kelengkapan sesuai ketentuan:</div>
                                         <div class="sop-sub-item">
                                             <span class="sop-badge-num">1</span>
@@ -118,7 +118,7 @@ const displaySchoolName = computed(() => props.schoolName.toUpperCase());
                                         </div>
                                     </div>
                                     <div class="sop-content-wrap">
-                                        <div class="font-weight-bold mb-1" style="color: #0369a1; font-size: 14.5px;">Verifikasi Dokumen oleh Petugas TU</div>
+                                        <div class="font-weight-bold mb-1" style="color: #0369a1; font-size: .875rem;">Verifikasi Dokumen oleh Petugas TU</div>
                                         <div>Petugas Tata Usaha memeriksa dan memverifikasi keabsahan fisik Ijazah Asli dengan salinan fotokopi, serta mencocokkan data pada <strong>Buku Induk Siswa / Database Sekolah</strong>.</div>
                                     </div>
                                     <div class="sop-estimasi-box">
@@ -157,7 +157,7 @@ const displaySchoolName = computed(() => props.schoolName.toUpperCase());
                                         </div>
                                     </div>
                                     <div class="sop-content-wrap">
-                                        <div class="font-weight-bold mb-1" style="color: #0369a1; font-size: 14.5px;">Pencatatan Permohonan di Buku Register</div>
+                                        <div class="font-weight-bold mb-1" style="color: #0369a1; font-size: .875rem;">Pencatatan Permohonan di Buku Register</div>
                                         <div>Setelah dokumen dinyatakan lengkap dan valid, petugas TU mencatat permohonan legalisir ke dalam <strong>Buku Register Pelayanan Legalisir Ijazah</strong> untuk penomoran dan arsip dokumentasi resmi.</div>
                                     </div>
                                 </div>
@@ -190,7 +190,7 @@ const displaySchoolName = computed(() => props.schoolName.toUpperCase());
                                         </div>
                                     </div>
                                     <div class="sop-content-wrap">
-                                        <div class="font-weight-bold mb-1" style="color: #0369a1; font-size: 14.5px;">Proses Legalisir Resmi</div>
+                                        <div class="font-weight-bold mb-1" style="color: #0369a1; font-size: .875rem;">Proses Legalisir Resmi</div>
                                         <div>Dokumen salinan fotokopi ijazah dibubuhi <strong>cap/stempel resmi basah {{ displaySchoolName }}</strong> dan ditandatangani oleh <strong>Kepala Madrasah/Sekolah</strong> atau pejabat yang berwenang.</div>
                                     </div>
                                     <div class="sop-estimasi-box">
@@ -224,7 +224,7 @@ const displaySchoolName = computed(() => props.schoolName.toUpperCase());
                                         </div>
                                     </div>
                                     <div class="sop-content-wrap">
-                                        <div class="font-weight-bold mb-1" style="color: #15803d; font-size: 14.5px;">Pengambilan Hasil Legalisir Sah</div>
+                                        <div class="font-weight-bold mb-1" style="color: #15803d; font-size: .875rem;">Pengambilan Hasil Legalisir Sah</div>
                                         <div>Pemohon atau perwakilan mengambil kembali <strong>Ijazah Asli</strong> beserta dokumen fotokopi yang telah selesai dilegalisir secara sah sesuai dengan jumlah permohonan yang diserahkan.</div>
                                     </div>
                                 </div>
@@ -234,7 +234,7 @@ const displaySchoolName = computed(() => props.schoolName.toUpperCase());
                                     <i class="fa-solid fa-shield-halved fa-2x mr-3 text-success" aria-hidden="true"></i>
                                     <div>
                                         <strong>PELAYANAN BEBAS BIAYA (GRATIS):</strong>
-                                        <span class="d-block" style="font-size: 12.5px; opacity: 0.9;">Seluruh proses pengesahan &amp; legalisir ijazah di {{ displaySchoolName }} adalah <strong>Rp 0,- (Bebas Pungli)</strong>.</span>
+                                        <span class="d-block" style="font-size: .75rem; opacity: 0.9;">Seluruh proses pengesahan &amp; legalisir ijazah di {{ displaySchoolName }} adalah <strong>Rp 0,- (Bebas Pungli)</strong>.</span>
                                     </div>
                                 </div>
                             </div>
