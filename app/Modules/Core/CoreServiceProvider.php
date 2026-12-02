@@ -8,6 +8,8 @@ use App\Models\User;
 use App\Modules\Core\Application\Policies\SchoolPolicy;
 use App\Modules\Core\Application\Policies\UserPolicy;
 use App\Modules\Core\Infrastructure\Models\School;
+use App\Modules\Core\Interface\Console\MigratePublicContentSettings;
+use App\Modules\Core\Interface\Console\PrunePublicContentMedia;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 
@@ -28,5 +30,15 @@ class CoreServiceProvider extends ServiceProvider
     {
         Gate::policy(User::class, UserPolicy::class);
         Gate::policy(School::class, SchoolPolicy::class);
+
+        Gate::define('public-content.edit', static fn (User $user): bool => $user->is_active && $user->hasRole(['admin', 'operator']));
+        Gate::define('public-content.publish', static fn (User $user): bool => $user->is_active && $user->hasRole('admin'));
+
+        if ($this->app->runningInConsole()) {
+            $this->commands([
+                MigratePublicContentSettings::class,
+                PrunePublicContentMedia::class,
+            ]);
+        }
     }
 }
