@@ -2,6 +2,55 @@
 
 Dokumen kerja ini diisi ulang oleh Gemini untuk perubahan yang diserahkan untuk review.
 
+## Review Claude — U1, U2, U3 — 3 Desember 2026 — DITERIMA dengan tindak lanjut
+
+U1 (`bab0918`), U2 (`d8e0659`), dan U3 (`2fdc213`) sudah di-commit dan di-push; catatan "belum di-commit" di bawah sudah tidak berlaku. Migration paritas/konten publik dan `npm run build` sudah dijalankan ulang secara lokal tanpa galat.
+
+**Diterima:**
+- K1: tidak ada lagi kicker/eyebrow sebelum `h1` di halaman admin; header tanpa kartu; jarak 24 px terpusat.
+- K2/K3: "Akses cepat" dihapus, tidak ada `→` di Dasbor, "Kabar sekolah" membaca pengumuman nyata (`latestAnnouncements`), tangkapan dasbor operator tersedia.
+- K4/K5: `.app-table` (header tint 8%/16%, baris 40 px, aksi 32×32), `StatusBadge` 22 px, `TablePagination` bersama; aksi memakai `aria-label` + `title`.
+
+**Tindak lanjut (jangan dikerjakan di U4 kecuali disebut di prompt U4):**
+1. **Paginasi lama masih di 7 halaman** (`v-html="link.label"`): `Academic/Journals/Index.vue`, `Academic/Students/Ledger/Index.vue`, `Academic/TeacherOperations/Leave.vue`, `Assessment/QuestionBank/Index.vue`, `Assessment/QuestionPacks/Index.vue`, `Assessment/QuestionShares/Index.vue`, `Learning/Progress.vue`. Ganti ke `TablePagination` di **U7**.
+2. **Rombel** (`Academic/Classes/Index.vue`) berupa kartu, bukan tabel, jadi K4 tidak berlaku; badge di kartunya belum memakai `StatusBadge`. Masukkan ke **U7**.
+3. **Eyebrow di judul seksi** (`<p class="eyebrow">` sebelum `h2/h3`, ±73 tempat, mis. Journals, Settings, Lifecycle, dialog OnlineClasses) masih ada. K1 hanya mengatur judul halaman; bersihkan bersama `uppercase` di **U7** (K13).
+4. `position: sticky` pada `.app-table th` tidak berefek karena tabel berada di dalam `.table-scroll` tanpa tinggi maksimum. Tidak berbahaya; biarkan kecuali ada keputusan memberi tabel tinggi maksimum.
+5. Warna mentah kecil yang tersisa: label "Anda" `text-blue-700` di `Core/Users/Index.vue`. Masukkan ke **U7**.
+
+**Langkah berikutnya:** Paket U4 (lihat prompt di bawah).
+
+## Prompt Paket U4 — untuk Gemini
+
+```text
+[Tempel blok "Pembuka" dari docs/UI_STANDARDISASI_ADMIN.md §6 terlebih dahulu.]
+
+Paket U4. Terapkan K6 (tombol), K7 (form), dan K8 (dialog, konfirmasi, toast) dari docs/UI_STANDARDISASI_ADMIN.md. Lingkup hanya panel admin: resources/js di luar Pages/Public, Pages/Auth, components/Public*, dan Welcome.vue.
+
+Kondisi awal yang sudah diperiksa Claude:
+- resources/css/buttons.css: --button-radius masih 8px (target 6px). Tinggi 36/32/40 sudah ada; tombol memakai min-height + height:auto, jadi pastikan tinggi aktualnya 36/32, tidak membesar.
+- resources/css/app.css baris .app-toast: masih hex #fff dan #26344d. Ganti ke token, tambahkan ikon status (success/destructive/info), tombol tutup 32×32, posisi bawah-kanan tetap, dan prefers-reduced-motion.
+- ConfirmDialog.vue sudah punya Esc, focus trap, dan fokus kembali ke pemicu. Jadikan pola acuan. ActionConfirmationHost.vue dan .admin-form-dialog (dipakai di 18 halaman) belum diperiksa: samakan perilakunya (Esc, fokus kembali, radius 8, judul text-lg 600, aksi kanan dengan primer paling kanan, transisi 200 ms).
+- Placeholder berkata "Contoh" di panel admin: Pages/Core/School/Edit.vue dan Pages/Integration/Settings/Index.vue. Ganti dengan placeholder format (mis. "08xx-xxxx-xxxx", "nama@sekolah.sch.id"). Halaman Pages/Public/* JANGAN disentuh (masuk U6).
+
+Tugas:
+1. K6: AppButton.vue, ButtonIcon.vue, RowActionButton.vue, buttons.css. Radius 6, text-sm 500, ikon 16 px. Keadaan lengkap: hover, active scale(.98), focus-visible ring primary 2 px dengan offset, disabled, loading yang mencegah kirim ganda (prop loading → disabled + aria-busy). Hapus panah dekoratif di label tombol. Tombol ekspor Excel/PDF icon-only wajib tooltip.
+2. K7: FormField.vue dan input/select/textarea global. Tinggi 36, radius 6, label text-sm 500 di atas (jarak 6 px), jarak antar-field 16, bantuan/galat text-xs. Galat ditampilkan di bawah field yang salah (aria-describedby + aria-invalid), bukan blok merah umum di atas form. Seragamkan tampilan select asli (panah dan tinggi sama) di Filter Data siswa. Pindahkan aturan kolom pencarian topbar ke komponennya dan hapus !important di .kp-search > input (AppLayout.vue) serta konflik dengan html[data-theme='dark'] input di app.css.
+3. K8: seperti kondisi awal di atas.
+
+Jangan dikerjakan di U4: paginasi lama, Rombel, eyebrow judul seksi, empty state (U5), login (U5), teks/placeholder halaman publik (U6), pembersihan CSS umum (U7).
+
+Acceptance:
+- Tombol 36/32 px dan radius 6 terukur lewat Playwright (getBoundingClientRect + getComputedStyle) di Data siswa, Pengguna, SPMB, dan Situs Publik.
+- grep 'placeholder="[^"]*[Cc]ontoh' di lingkup admin = 0.
+- grep '#26344d' di resources = 0.
+- Uji keyboard pada ConfirmDialog, ActionConfirmationHost, dan minimal 3 .admin-form-dialog (Data siswa: tambah/ubah, Pengguna: ubah, Situs Publik: SectionEditorDialog): Tab berputar di dalam dialog, Esc menutup, fokus kembali ke tombol pemicu. Laporkan hasil per dialog.
+- Satu form dengan galat validasi server (mis. simpan Data siswa dengan NIS kosong) menampilkan galat di bawah field, bukan di atas.
+- Toast sukses dan gagal ditangkap di terang dan gelap.
+- npm run build lulus; tangkapan layar 1440×900 terang/gelap dan 390×844 terang di output/playwright/ui-standar/u4/; 0 galat konsol.
+- Tulis bagian "Paket U4" di docs/HANDOFF.md: daftar berkas, bukti, keputusan yang menyimpang, risiko tersisa. Jangan commit.
+```
+
 ## Ringkasan Penutupan Sesi — 3 Desember 2026
 - **Paket selesai di sesi ini (siap review, belum di-commit):**
   - **U1 (K1):** Header halaman tanpa kartu di seluruh panel admin, jarak terpusat `24 px`, penghapusan seluruh kicker/eyebrow sebelum `h1`, dan pemindahan selektor periode SPMB ke baris aksi.
