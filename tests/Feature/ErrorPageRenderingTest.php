@@ -18,8 +18,8 @@ class ErrorPageRenderingTest extends TestCase
                 'exception' => new \RuntimeException('PRIVATE_INTERNAL_EXCEPTION'),
             ])->render();
 
-            $this->assertStringContainsString('ERROR '.$status, $html);
-            $this->assertStringContainsString('Kembali ke dashboard', $html);
+            $this->assertStringContainsString($status.' — ', $html);
+            $this->assertStringContainsString($status === 500 ? 'Coba lagi' : 'Kembali ke Beranda', $html);
             $this->assertStringContainsString('noindex, nofollow', $html);
             $this->assertStringNotContainsString('PRIVATE_INTERNAL_EXCEPTION', $html);
         }
@@ -30,6 +30,6 @@ class ErrorPageRenderingTest extends TestCase
         $this->get('/missing-blueprint-page')
             ->assertNotFound()
             ->assertSee('Halaman tidak ditemukan')
-            ->assertSee('Kembali ke dashboard');
+            ->assertSee('Kembali ke Beranda');
     }
 }

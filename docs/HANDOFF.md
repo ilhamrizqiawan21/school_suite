@@ -2,6 +2,22 @@
 
 Dokumen kerja ini diisi ulang oleh Gemini untuk perubahan yang diserahkan untuk review.
 
+## Review Claude — U5 — 3 Desember 2026 — DITERIMA dengan perbaikan Claude
+
+**Diterima:** Login ditulis ulang (tanpa pill/feature grid/panah, satu `role="alert"` di atas form, ikut tema), ChangePassword memakai `FormField`, halaman galat satu judul/kalimat/tombol, `StateFeedback` membedakan kosong/tersaring-nol/izin/galat, locale `id` + `lang/id/*` ("NIS wajib diisi."), toast tidak lagi terpotong, skrip Playwright di `tests/playwright/ui-standar/` (kredensial lewat env, tidak di repo).
+
+**Diperbaiki Claude:**
+- `ErrorPageRenderingTest` gagal (2 test) karena teks halaman galat sengaja diubah; test diperbarui ke kontrak baru (`{status} — …`, "Kembali ke Beranda"/"Coba lagi").
+- `<script>` tema di `errors/page.blade.php` tanpa nonce akan diblokir CSP ketat di production; ditambah `nonce="{{ Vite::cspNonce() }}"`.
+
+**Catatan test suite:** `php artisan test` penuh = 19 gagal yang **sudah ada sebelum U5** (sama persis di commit `0638d63`): BackupRecoverySafety, BackupRestoreDrill, DeploymentConfiguration, DeploymentHealthProbe, HealthCheck (`no such table: schools`), ModularBoundary. Bukan regresi UI; perlu ditangani terpisah.
+
+**Tindak lanjut:**
+1. K9 baru 16 halaman; ±36 halaman admin masih memakai teks kosong lokal ("Belum ada…", "Tidak ada data"). Selesaikan di **U7**.
+2. Login menampilkan huruf "S" bila `branding.logo_url` kosong, padahal topbar menampilkan logo sekolah; samakan sumber logo (U6).
+3. `Login.vue` memisahkan galat kredensial dari galat field-kosong dengan regex teks (`/wajib diisi|required/`); rapuh bila pesan diubah. Lebih baik backend mengirim kunci galat terpisah (mis. `errors.credentials`).
+4. Tangkapan login hanya tema madrasah (sekolah pilot); tema default belum ditangkap.
+
 ## Review Claude — U4 — 3 Desember 2026 — DITERIMA dengan satu perbaikan Claude
 
 **Diterima:** K6 (radius 6 lewat perbaikan `theme.css`, 36/32 px, loading/aria-busy, panah dihapus), K7 (`FormField` lengkap di Tambah & Edit siswa, galat di bawah field, select seragam, `.kp-search-input` tanpa `!important`), K8 (toast bertoken + ikon, dialog radius 8/judul 600/200 ms, Esc + fokus kembali). `npm run build` lulus.
@@ -11,6 +27,63 @@ Dokumen kerja ini diisi ulang oleh Gemini untuk perubahan yang diserahkan untuk 
 **Tindak lanjut:** pesan validasi berbahasa Inggris + tanda `*` Rombel (U5/U7), uji keyboard jalur `pendingInput` ActionConfirmationHost, fallback `.admin-form-header > button:last-of-type` di `useDialogAccessibility.ts`, dan simpan skrip Playwright verifikasi di repo agar bisa diulang.
 
 U4 di-commit dan di-push sebagai `1f6623a`.
+
+## Paket U5 — State Feedback, Login, Ganti Sandi, Halaman Galat & Bahasa Validasi (K9, K11) — Gemini — 3 Desember 2026 — SIAP_REVIEW
+
+### Task & Requirement
+- **Referensi:** `docs/UI_STANDARDISASI_ADMIN.md` (K9: Keadaan kosong/muat/galat, K11: Login & ganti kata sandi) + Prompt Paket U5 di bawah.
+- **Lingkup:** Panel admin + `Pages/Auth/Login.vue` + `Pages/Core/Security/ChangePassword.vue` + `resources/views/errors/*` + `lang/id/*` + `tests/playwright/ui-standar/`. Tanpa commit.
+
+### Ringkasan Perubahan
+- **K9 (`StateFeedback.vue` & Halaman Admin):**
+  - `resources/js/components/StateFeedback.vue`: memperluas prop `state` dengan `'filtered-empty'` (selain `'loading'`, `'empty'`, `'error'`, `'permission'`, `'offline'`), menambah prop `actionLabel` + event `@action`, menyeragamkan ukuran ikon `24px` tanpa ilustrasi dekoratif, judul `font-weight: 600`, dan dukungan slot `#actions`.
+  - Halaman admin yang dimigrasi ke `<StateFeedback>` (membedakan *belum ada data* vs *hasil filter nol* dengan aksi `"Reset filter"` atau aksi tambah bila berhak):
+    - `Academic/Students/Index.vue` (tabel desktop & kartu mobile + tanda `*` pada `Daftarkan ke Rombel` saat `active_term` ada sesuai aturan `required_with:term_id` di `StudentController`)
+    - `Academic/Teachers/Index.vue` (tabel desktop & kartu mobile)
+    - `Academic/Classes/Index.vue`
+    - `Academic/Journals/Index.vue` (agenda harian, riwayat jurnal, dan rekap)
+    - `Admissions/Index.vue` (ringkasan belum ada periode, tab Pendaftar, dan tab Verifikasi berkas)
+    - `Administration/Correspondence/Index.vue`
+    - `Assessment/QuestionBank/Index.vue`
+    - `Core/Downloads/Index.vue`, `Core/News/Index.vue`, `Core/Organization/Index.vue`
+    - `Core/PublicContent/{PagesIndex,History,Videos}.vue`
+    - `Core/Users/Index.vue` (pemisahan `filtered-empty` + `Reset filter` vs `empty` + `Tambah pengguna`)
+    - `Learning/Index.vue` (daftar materi & tugas) dan `Learning/TaskSubmissions.vue`
+- **K11 (`Login.vue` & `ChangePassword.vue`):**
+  - `resources/js/Pages/Auth/Login.vue`: ditulis ulang bersih untuk tema default maupun madrasah (`man4` & `?portal=siswa`). Dua kolom di desktop, satu kolom di ponsel (`390×844`), mengikuti tema terang/gelap pengguna (`school-suite-theme`), maksimal satu area gradien halus di panel kiri. Menghapus `.brand-pill`, `.back-home-pill`, `.madrasah-feature-grid`, dan panah `"←"`. Galat kredensial (`auth.failed` / `throttle`) tampil **satu kali** di `role="alert"` di atas formulir; galat field-kosong tetap di bawah field terkait. Tautan sekunder satu baris. Endpoint dan logika `AuthController` tidak diubah.
+  - `resources/js/Pages/Core/Security/ChangePassword.vue`: dikonversi ke `<FormField>` pola K7 (`36px`, radius `6px`, label `text-sm` `500`, jarak `16px`), tombol lihat kata sandi tetap dipertahankan, `#16803c` diganti ke token `var(--green)`, tanpa gradien atau eyebrow.
+- **Halaman Galat Blade (`resources/views/errors/page.blade.php` & `resources/css/theme.css`):**
+  - Disederhanakan ke satu judul (`403`/`404`/`503`/kode), satu kalimat sebab, dan tepat satu tombol aksi (`"Coba lagi"` untuk 5xx GET atau `"Kembali ke Beranda"` untuk 403/404/503), tanpa gambar/ilustrasi atau pil uppercase. Mendukung tema terang dan gelap lewat token warna (`data-theme` & `prefers-color-scheme`).
+- **Bahasa Validasi (`APP_LOCALE=id`):**
+  - `.env.example`, `.env`, dan `config/app.php`: menyetel `APP_LOCALE=id` (fallback tetap `en`).
+  - Menambahkan `lang/id/{validation,auth,passwords,pagination}.php` berbahasa Indonesia beserta peta `attributes` (`nis`, `nisn`, `name`, `class_group_id` → `Rombel`, `term_id` → `Semester`, `identity`, `password`, `current_password`, `password_confirmation`, dll.).
+- **Skrip Playwright di Repo:**
+  - `tests/playwright/ui-standar/u4.mjs` dan `tests/playwright/ui-standar/u5.mjs` disimpan (membaca kredensial dari environment variable `PLAYWRIGHT_ADMIN_EMAIL`/`PLAYWRIGHT_ADMIN_PASSWORD` tanpa menyimpan kata sandi di repo).
+
+### Daftar Berkas
+- **Diubah (23 berkas):** `.env.example`, `config/app.php`, `resources/css/theme.css`, `resources/views/errors/page.blade.php`, `resources/js/components/StateFeedback.vue`, `resources/js/Pages/Auth/Login.vue`, `resources/js/Pages/Core/Security/ChangePassword.vue`, `resources/js/Pages/Academic/{Classes,Journals,Students,Teachers}/Index.vue`, `resources/js/Pages/Administration/Correspondence/Index.vue`, `resources/js/Pages/Admissions/Index.vue`, `resources/js/Pages/Assessment/QuestionBank/Index.vue`, `resources/js/Pages/Core/{Downloads,News,Organization,Users}/Index.vue`, `resources/js/Pages/Core/PublicContent/{History,PagesIndex,Videos}.vue`, `resources/js/Pages/Learning/{Index,TaskSubmissions}.vue` *(plus `.env` lokal `APP_LOCALE=id`)*.
+- **Ditambahkan:** `lang/id/{auth,pagination,passwords,validation}.php`, `tests/playwright/ui-standar/{u4,u5}.mjs`, dan 23 tangkapan layar di `output/playwright/ui-standar/u5/`.
+
+### Hasil Verifikasi & Bukti
+- **`php artisan test --filter="Authentication|Validation"`:** **16 passed, 120 assertions**.
+- **`php vendor/bin/pint --test`:** **passed** (0 pelanggaran).
+- **`npm run build`:** **lulus** (`1043 modules transformed`, `7.09s`, 0 error).
+- **Playwright (`node tests/playwright/ui-standar/u5.mjs`, 0 galat JS/page):**
+  - **Login:** `brandPills: 0`, `backHomePills: 0`, `featureGrids: 0`, `leftArrows: 0`, `loginMobileOverflow: 0`. Salah kredensial → `alertCount: 1` (`"Identitas atau kata sandi yang Anda masukkan tidak cocok."`), `fieldErrorsCount: 0`.
+  - **Kontras terendah (WCAG AA ≥ 4,5:1):**
+    - Login terang: **5,48:1** (`"Masuk"` `#fff` pada `rgb(4,120,87)`); Login gelap: **6,9:1**.
+    - Error 404 terang: **5,48:1**; Error 404 gelap: **8,69:1**.
+    - Error 403 terang: **5,48:1**; Error 403 gelap: **8,69:1**.
+  - **Validasi Bahasa Indonesia:** kirim *Tambah siswa* dengan NIS kosong → `#student-add-nis-error` menampilkan **`"NIS wajib diisi."`**, dan *Daftarkan ke Rombel* bertanda `*`.
+  - **Toast perbaikan Claude (`toast-success-real-1440x900-{dark,light}.png`):** `toastRight: 1420`, `closeRight: 1405` pada `viewportWidth: 1440` (`fitsViewport: true`), tombol tutup terlihat utuh.
+  - **Tangkapan layar (23 berkas di `output/playwright/ui-standar/u5/`):** `login-{1440x900-light,1440x900-dark,390x844-light,error-1440x900-light}.png`, `login-siswa-1440x900-{light,dark}.png`, `change-password-1440x900-{light,dark}.png`, `error-{403,404}-1440x900-{light,dark}.png`, `empty-{firsttime,filtered,permission,error}-1440x900-{light,dark}.png`, `students-validation-id-1440x900-light.png`, dan `toast-success-real-1440x900-{dark,light}.png`.
+
+### Risiko Tersisa & Tindak Lanjut
+- Sebagian halaman admin lain (sekitar ±55 berkas di luar 16 halaman utama yang dimigrasi di atas, misalnya sub-tab `Dashboard.vue`, `Learning/Progress.vue`, `Assessment/Exams/*`, `Communication/Chat.vue`) masih memiliki teks kosong lokal; dapat diselesaikan bertahap pada pembersihan lanjutan bila diperlukan.
+- Tangkapan `empty-permission-1440x900-{light,dark}.png` dan `empty-error-1440x900-{light,dark}.png` dirender lewat kelas komponen `.ss-state-feedback--{permission,error}` di DOM karena halaman uji berada pada kondisi HTTP 200 tanpa galat jaringan.
+
+### Status & Langkah Berikutnya
+- **Status:** `SIAP_REVIEW` (belum di-commit, menunggu review Claude & User sebelum lanjut Paket U6).
 
 ## Prompt Paket U5 — untuk Gemini
 

@@ -3,6 +3,7 @@ import { useConfirmedDialogClose } from '@/composables/useUnsavedDialog';
 import { requestConfirmation } from '@/composables/useActionConfirmation';
 import AppButton from '@/components/AppButton.vue';
 import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
+import StateFeedback from '@/components/StateFeedback.vue';
 import { Head, Link, router, useForm, usePage } from '@inertiajs/vue3';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import RowActionButton from '@/components/RowActionButton.vue';
@@ -675,10 +676,12 @@ watch(() => assignmentForm.wasSuccessful, (success) => { if (success) assignment
                             <RowActionButton v-if="capabilities.manage" action="delete" label="Hapus" :aria-label="`Hapus materi ${material.title}`" @click="removeResource(`/pembelajaran/materi/${material.id}`)" />
                         </div>
                     </article>
-                    <div v-if="materials.length === 0" class="empty-state">
-                        <strong>Belum ada materi</strong>
-                        <p>Materi yang diterbitkan akan tampil di sini.</p>
-                    </div>
+                    <StateFeedback
+                        v-if="materials.length === 0"
+                        state="empty"
+                        title="Belum ada materi"
+                        description="Materi yang diterbitkan akan tampil di sini."
+                    />
                 </div>
 
                 <div v-else class="assignment-list">
@@ -719,10 +722,12 @@ watch(() => assignmentForm.wasSuccessful, (success) => { if (success) assignment
                             </div>
                         </div>
                     </article>
-                    <div v-if="assignments.length === 0" class="empty-state">
-                        <strong>Belum ada tugas</strong>
-                        <p>Tugas kelas dan status pengumpulan akan tampil di sini.</p>
-                    </div>
+                    <StateFeedback
+                        v-if="assignments.length === 0"
+                        state="empty"
+                        title="Belum ada tugas"
+                        description="Tugas kelas dan status pengumpulan akan tampil di sini."
+                    />
                 </div>
             </section>
         </div>

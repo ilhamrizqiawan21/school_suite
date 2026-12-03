@@ -3,6 +3,7 @@ import { requestConfirmation } from '@/composables/useActionConfirmation';
 import AppButton from '@/components/AppButton.vue';
 import FormField from '@/components/FormField.vue';
 import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
+import StateFeedback from '@/components/StateFeedback.vue';
 import StatusBadge from '@/components/StatusBadge.vue';
 import TablePagination from '@/components/TablePagination.vue';
 import { Head, router, useForm, usePage } from '@inertiajs/vue3';
@@ -439,8 +440,14 @@ const deleteStudent = async (student: Student) => {
                                 </td>
                             </tr>
                             <tr v-if="students.data.length === 0">
-                                <td :colspan="can_manage ? 8 : 6" class="px-5 py-12 text-center text-[var(--ink-soft)]">
-                                    Tidak ada data siswa yang cocok dengan filter.
+                                <td :colspan="can_manage ? 8 : 6" class="p-4">
+                                    <StateFeedback
+                                        :state="(filters.search || filters.status || filters.class_group_id) ? 'filtered-empty' : 'empty'"
+                                        :title="(filters.search || filters.status || filters.class_group_id) ? 'Tidak ada data siswa yang cocok' : 'Belum ada data siswa'"
+                                        :description="(filters.search || filters.status || filters.class_group_id) ? 'Tidak ada data siswa yang sesuai dengan pencarian atau filter saat ini.' : 'Belum ada data siswa yang terdaftar di sekolah ini.'"
+                                        :action-label="(filters.search || filters.status || filters.class_group_id) ? 'Reset filter' : (can_manage ? 'Tambah siswa' : undefined)"
+                                        @action="(filters.search || filters.status || filters.class_group_id) ? resetFilters() : (showAddModal = true)"
+                                    />
                                 </td>
                             </tr>
                         </tbody>
@@ -467,7 +474,14 @@ const deleteStudent = async (student: Student) => {
                             <AppButton variant="danger" icon-only icon="delete" type="button" class="student-mobile-delete" :aria-label="`Hapus data ${s.name}`" :title="`Hapus data ${s.name}`" @click="deleteStudent(s)"></AppButton>
                         </div></div>
                     </article>
-                    <p v-if="students.data.length === 0" class="student-mobile-empty">Tidak ada data siswa yang cocok dengan filter.</p>
+                    <StateFeedback
+                        v-if="students.data.length === 0"
+                        :state="(filters.search || filters.status || filters.class_group_id) ? 'filtered-empty' : 'empty'"
+                        :title="(filters.search || filters.status || filters.class_group_id) ? 'Tidak ada data siswa yang cocok' : 'Belum ada data siswa'"
+                        :description="(filters.search || filters.status || filters.class_group_id) ? 'Tidak ada data siswa yang sesuai dengan pencarian atau filter saat ini.' : 'Belum ada data siswa yang terdaftar di sekolah ini.'"
+                        :action-label="(filters.search || filters.status || filters.class_group_id) ? 'Reset filter' : (can_manage ? 'Tambah siswa' : undefined)"
+                        @action="(filters.search || filters.status || filters.class_group_id) ? resetFilters() : (showAddModal = true)"
+                    />
                 </div>
 
                 <!-- Pagination footer -->
@@ -504,7 +518,7 @@ const deleteStudent = async (student: Student) => {
                                 <option value="P">Perempuan (P)</option>
                             </select>
                         </FormField>
-                        <FormField id="student-add-class" label="Daftarkan ke Rombel" :error="form.errors.class_group_id" v-slot="{ inputId, describedBy, invalid }">
+                        <FormField id="student-add-class" label="Daftarkan ke Rombel" :required="Boolean(active_term)" :error="form.errors.class_group_id" v-slot="{ inputId, describedBy, invalid }">
                             <select :id="inputId" v-model="form.class_group_id" :aria-invalid="invalid" :aria-describedby="describedBy">
                                 <option value="">(Belum Ditempatkan)</option>
                                 <option v-for="c in classes" :key="c.id" :value="String(c.id)">Kelas {{ c.name }}</option>

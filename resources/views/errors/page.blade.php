@@ -1,10 +1,12 @@
 @php
     $copy = match ($status) {
-        403 => ['Akses tidak diizinkan', 'Akun Anda tidak memiliki izin untuk membuka halaman ini. Hubungi administrator sekolah bila diperlukan.'],
-        404 => ['Halaman tidak ditemukan', 'Halaman yang Anda cari mungkin telah dipindahkan, dihapus, atau alamatnya tidak sesuai.'],
-        503 => ['Sistem sedang pemeliharaan', 'Layanan sedang tidak tersedia. Silakan periksa kembali beberapa saat lagi.'],
-        default => ['Terjadi kesalahan sistem', 'Sistem gagal memproses permintaan Anda. Silakan coba kembali beberapa saat lagi.'],
+        403 => ['403 — Akses tidak diizinkan', 'Akun Anda tidak memiliki izin untuk membuka halaman ini. Hubungi administrator sekolah bila diperlukan.'],
+        404 => ['404 — Halaman tidak ditemukan', 'Halaman yang Anda cari mungkin telah dipindahkan, dihapus, atau alamatnya tidak sesuai.'],
+        503 => ['503 — Sistem sedang pemeliharaan', 'Layanan sedang tidak tersedia untuk sementara. Silakan periksa kembali beberapa saat lagi.'],
+        default => [$status.' — Terjadi kesalahan sistem', 'Sistem gagal memproses permintaan Anda. Silakan coba kembali beberapa saat lagi.'],
     };
+    $isRetry = $status >= 500 && $status !== 503 && request()->isMethod('GET');
+    $homeUrl = auth()->check() ? url('/dashboard') : url('/');
 @endphp
 <!doctype html>
 <html lang="id">
@@ -12,22 +14,30 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
-    <title>{{ $status }} — {{ $copy[0] }}</title>
+    <title>{{ $copy[0] }}</title>
+    <script nonce="{{ \Illuminate\Support\Facades\Vite::cspNonce() }}">
+        try {
+            const t = localStorage.getItem('school-suite-theme');
+            if (t === 'dark' || t === 'light') {
+                document.documentElement.setAttribute('data-theme', t);
+            } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        } catch (e) {}
+    </script>
     @vite(['resources/css/app.css'])
 </head>
 <body class="error-page">
     <main class="error-panel error-panel--{{ $status }}" aria-labelledby="error-title">
-        <img src="{{ asset('madrasah-theme/images/logo-kemenag.png') }}" width="48" height="48" alt="Kementerian Agama">
-        <p class="error-code">ERROR {{ $status }}</p>
         <h1 id="error-title">{{ $copy[0] }}</h1>
         <p class="error-description">{{ $copy[1] }}</p>
-        <nav class="error-actions" aria-label="Pemulihan halaman">
-            @if ($status >= 500 && request()->isMethod('GET'))
-                <a class="error-action error-action--primary" href="{{ request()->url() }}">Periksa ulang status</a>
+        <div class="error-actions">
+            @if ($isRetry)
+                <a class="error-action error-action--primary" href="{{ request()->fullUrl() }}">Coba lagi</a>
+            @else
+                <a class="error-action error-action--primary" href="{{ $homeUrl }}">Kembali ke Beranda</a>
             @endif
-            <a class="error-action {{ $status < 500 ? 'error-action--primary' : '' }}" href="{{ url('/dashboard') }}">Kembali ke dashboard</a>
-            <a class="error-action" href="{{ url('/') }}">Halaman utama</a>
-        </nav>
+        </div>
     </main>
 </body>
 </html>

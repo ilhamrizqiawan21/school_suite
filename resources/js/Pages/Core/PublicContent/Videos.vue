@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import AppButton from '@/components/AppButton.vue';
+import StateFeedback from '@/components/StateFeedback.vue';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import StatusBadge from '@/components/StatusBadge.vue';
 import { Head, router, useForm, usePage } from '@inertiajs/vue3';
@@ -134,10 +135,12 @@ const moveVideo = (index: number, delta: -1 | 1) => {
                     </table>
                 </div>
 
-                <div v-else class="empty-state">
-                    <h2>Belum ada video</h2>
-                    <p>Tambahkan tautan video YouTube resmi sekolah untuk ditampilkan di galeri video.</p>
-                </div>
+                <StateFeedback
+                    v-else
+                    state="empty"
+                    title="Belum ada video"
+                    description="Tambahkan tautan video YouTube resmi sekolah untuk ditampilkan di galeri video."
+                />
             </section>
 
             <Teleport to="body">

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import AppButton from '@/components/AppButton.vue';
+import StateFeedback from '@/components/StateFeedback.vue';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import { useUnsavedDialog } from '@/composables/useUnsavedDialog';
 import { Head, useForm, usePage } from '@inertiajs/vue3';
@@ -138,7 +139,12 @@ const confirmRemoveMember = () => {
                         <div class="member-actions"><AppButton variant="secondary" size="sm" icon="edit" type="button" @click="edit(member)">Ubah</AppButton><AppButton variant="danger" size="sm" icon="delete" type="button" @click="remove(member)">Hapus</AppButton></div>
                     </article>
                 </div>
-                <div v-else class="empty-state"><strong>Struktur organisasi belum diisi.</strong><p>Tambahkan pimpinan utama untuk mulai membangun hierarki sekolah.</p></div>
+                <StateFeedback
+                    v-else
+                    state="empty"
+                    title="Struktur organisasi belum diisi"
+                    description="Tambahkan pimpinan utama untuk mulai membangun hierarki sekolah."
+                />
             </section>
             <ConfirmDialog
                 :open="pendingDeleteMember !== null"

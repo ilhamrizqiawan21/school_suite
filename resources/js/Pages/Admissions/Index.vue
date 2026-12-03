@@ -4,6 +4,7 @@ import { usePage } from '@inertiajs/vue3';
 const validationPage = usePage();
 import AppButton from '@/components/AppButton.vue';
 import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
+import StateFeedback from '@/components/StateFeedback.vue';
 import StatusBadge from '@/components/StatusBadge.vue';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { Head, Link, router, useForm } from '@inertiajs/vue3';
@@ -661,12 +662,16 @@ watch(() => committeeForm.wasSuccessful, (success) => { if (success) committeeFo
                         </article>
                     </div>
                 </template>
-                <section v-else class="overview-empty-state">
-                    <span class="empty-state-mark" aria-hidden="true">＋</span>
-                    <h2>Belum ada periode untuk ditinjau</h2>
-                    <p>Buat periode pendaftaran terlebih dahulu melalui Pengaturan untuk membuka pendaftaran.</p>
-                    <Link href="/spmb/pengaturan" class="overview-period-link">Buka Pengaturan <span aria-hidden="true">↗</span></Link>
-                </section>
+                <StateFeedback
+                    v-else
+                    state="empty"
+                    title="Belum ada periode untuk ditinjau"
+                    description="Buat periode pendaftaran terlebih dahulu melalui Pengaturan untuk membuka pendaftaran."
+                >
+                    <template #actions>
+                        <Link href="/spmb/pengaturan" class="ui-button ui-button--primary ui-button--md">Buka Pengaturan</Link>
+                    </template>
+                </StateFeedback>
             </section>
 
             <!-- HEADER FOR OTHER WORKSPACES -->
@@ -851,7 +856,14 @@ watch(() => committeeForm.wasSuccessful, (success) => { if (success) committeeFo
                                 </tbody>
                             </table>
                         </div>
-                        <p v-else class="empty-state">{{ hasApplicantFilters ? 'Tidak ada pendaftar yang cocok dengan filter ini.' : 'Belum ada pendaftar pada periode ini.' }}</p>
+                        <StateFeedback
+                            v-else
+                            :state="hasApplicantFilters ? 'filtered-empty' : 'empty'"
+                            :title="hasApplicantFilters ? 'Tidak ada pendaftar yang cocok' : 'Belum ada pendaftar'"
+                            :description="hasApplicantFilters ? 'Tidak ada pendaftar yang sesuai dengan filter saat ini.' : 'Belum ada pendaftar pada periode ini.'"
+                            :action-label="hasApplicantFilters ? 'Reset filter' : undefined"
+                            @action="resetApplicantFilters"
+                        />
                     </div>
                 </section>
 
@@ -937,7 +949,14 @@ watch(() => committeeForm.wasSuccessful, (success) => { if (success) committeeFo
                                 </tbody>
                             </table>
                         </div>
-                        <p v-else class="empty-state">{{ hasDocumentFilters ? 'Tidak ada pendaftar yang cocok dengan filter ini.' : 'Belum ada pendaftar untuk diverifikasi.' }}</p>
+                        <StateFeedback
+                            v-else
+                            :state="hasDocumentFilters ? 'filtered-empty' : 'empty'"
+                            :title="hasDocumentFilters ? 'Tidak ada pendaftar yang cocok' : 'Belum ada berkas untuk diverifikasi'"
+                            :description="hasDocumentFilters ? 'Tidak ada pendaftar yang sesuai dengan filter berkas saat ini.' : 'Belum ada pendaftar yang perlu diverifikasi pada periode ini.'"
+                            :action-label="hasDocumentFilters ? 'Reset filter' : undefined"
+                            @action="resetDocumentFilters"
+                        />
                     </div>
                 </section>
             </template>

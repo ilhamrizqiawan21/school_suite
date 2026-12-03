@@ -3,6 +3,7 @@ import { requestConfirmation } from '@/composables/useActionConfirmation';
 import { watchPostEffect, onUnmounted } from 'vue';
 import AppButton from '@/components/AppButton.vue';
 import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
+import StateFeedback from '@/components/StateFeedback.vue';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { Head, Link, router, useForm, usePage } from '@inertiajs/vue3';
 import { computed, nextTick, reactive, ref, watch } from 'vue';
@@ -749,7 +750,14 @@ onUnmounted(() => document.removeEventListener('keydown', trapDialogFocus));
                         </tbody>
                     </table>
                 </div>
-                <p v-else class="empty-state">{{ search ? 'Tidak ada surat yang cocok dengan pencarian.' : 'Belum ada surat pada filter ini. Surat yang dicatat akan muncul di sini.' }}</p>
+                <StateFeedback
+                    v-else
+                    :state="search ? 'filtered-empty' : 'empty'"
+                    :title="search ? 'Tidak ada surat yang cocok' : 'Belum ada surat'"
+                    :description="search ? 'Tidak ada surat yang sesuai dengan pencarian saat ini.' : 'Surat yang dicatat akan muncul di sini.'"
+                    :action-label="search ? 'Reset filter' : undefined"
+                    @action="search = ''"
+                />
                 <div v-if="filteredRecords.length" class="table-footer">
                     <span class="table-count">Menampilkan {{ visibleRecords.length }} dari {{ filteredRecords.length }} surat</span>
                     <div v-if="pageCount > 1" class="pagination">

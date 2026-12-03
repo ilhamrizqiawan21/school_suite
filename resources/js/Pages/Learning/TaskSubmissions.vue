@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
 import AppButton from '@/components/AppButton.vue';
+import StateFeedback from '@/components/StateFeedback.vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import AppLayout from '../../layouts/AppLayout.vue';
@@ -142,7 +143,17 @@ const formatDate = (value?: string | null) => value ? new Intl.DateTimeFormat('i
                                 <td>{{ row.score ?? '—' }}</td>
                                 <td><AppButton variant="secondary" v-if="row.id" class="secondary-button compact" type="button" @click="openDetail(row)">{{ row.score === null || row.score === undefined ? 'Buka' : 'Ubah nilai' }}</AppButton></td>
                             </tr>
-                            <tr v-if="filteredSubmissions.length === 0"><td colspan="6" class="empty-state">Tidak ada data yang sesuai dengan filter.</td></tr>
+                            <tr v-if="filteredSubmissions.length === 0">
+                                <td colspan="6" class="p-4">
+                                    <StateFeedback
+                                        :state="(search || statusFilter !== 'all') ? 'filtered-empty' : 'empty'"
+                                        :title="(search || statusFilter !== 'all') ? 'Tidak ada pengumpulan yang cocok' : 'Belum ada pengumpulan'"
+                                        :description="(search || statusFilter !== 'all') ? 'Tidak ada data yang sesuai dengan filter atau pencarian saat ini.' : 'Belum ada siswa yang mengumpulkan tugas ini.'"
+                                        :action-label="(search || statusFilter !== 'all') ? 'Reset filter' : undefined"
+                                        @action="search = ''; statusFilter = 'all'"
+                                    />
+                                </td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>

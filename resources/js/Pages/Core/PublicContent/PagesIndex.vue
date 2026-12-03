@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
 import AppButton from '@/components/AppButton.vue';
+import StateFeedback from '@/components/StateFeedback.vue';
 import StatusBadge from '@/components/StatusBadge.vue';
 import DraftStatusBar from '@/components/public-content/DraftStatusBar.vue';
 import type { DraftStatus, PublicPageSummary } from '@/components/public-content/types';
@@ -135,10 +136,14 @@ const formatDate = (iso: string | null) => {
                     </table>
                 </div>
 
-                <div v-else class="empty-state">
-                    <h2>Tidak ada halaman yang cocok</h2>
-                    <p>Ubah kata kunci pencarian atau pilih filter lain untuk melihat halaman.</p>
-                </div>
+                <StateFeedback
+                    v-else
+                    state="filtered-empty"
+                    title="Tidak ada halaman yang cocok"
+                    description="Ubah kata kunci pencarian atau pilih filter lain untuk melihat halaman."
+                    action-label="Reset filter"
+                    @action="search = ''; statusFilter = 'all'"
+                />
             </section>
         </main>
     </AppLayout>

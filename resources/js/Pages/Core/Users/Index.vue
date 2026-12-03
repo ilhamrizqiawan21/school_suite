@@ -291,8 +291,14 @@ const confirmDeleteUser = () => {
                                 </td>
                             </tr>
                             <tr v-if="users.data.length === 0">
-                                <td colspan="5" class="py-8 text-center text-[var(--ink-soft)]">
-                                    <StateFeedback state="empty" :title="users.total ? 'Pengguna tidak ditemukan' : 'Belum ada pengguna'" description="Ubah filter pencarian atau tambahkan akun sesuai kewenangan Anda." />
+                                <td colspan="5" class="p-4">
+                                    <StateFeedback
+                                        :state="(filters.search || filters.role || filters.status) ? 'filtered-empty' : 'empty'"
+                                        :title="(filters.search || filters.role || filters.status) ? 'Pengguna tidak ditemukan' : 'Belum ada pengguna'"
+                                        :description="(filters.search || filters.role || filters.status) ? 'Tidak ada pengguna yang sesuai dengan filter atau pencarian saat ini.' : 'Belum ada akun pengguna terdaftar di sekolah ini.'"
+                                        :action-label="(filters.search || filters.role || filters.status) ? 'Reset filter' : (can_create ? 'Tambah pengguna' : undefined)"
+                                        @action="(filters.search || filters.role || filters.status) ? resetFilters() : openCreate()"
+                                    />
                                 </td>
                             </tr>
                         </tbody>

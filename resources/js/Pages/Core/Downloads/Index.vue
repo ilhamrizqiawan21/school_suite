@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import AppButton from '@/components/AppButton.vue';
+import StateFeedback from '@/components/StateFeedback.vue';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import { Head, router, useForm, usePage } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
@@ -212,10 +213,12 @@ const formatSize = (bytes: number) => `${Math.max(1, Math.round(bytes / 1024))} 
                             </tr>
                         </tbody>
                     </table>
-                    <div v-else class="empty-state">
-                        <strong>Belum ada dokumen pusat unduh</strong>
-                        <p>Unggah berkas resmi agar pengunjung dapat mengunduhnya dari halaman Pusat Unduh.</p>
-                    </div>
+                    <StateFeedback
+                        v-else
+                        state="empty"
+                        title="Belum ada dokumen pusat unduh"
+                        description="Unggah berkas resmi agar pengunjung dapat mengunduhnya dari halaman Pusat Unduh."
+                    />
                 </div>
             </section>
 
