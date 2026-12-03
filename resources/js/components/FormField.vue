@@ -43,7 +43,8 @@ const describedBy = computed(() => [errorId.value, hintId.value].filter(Boolean)
 <style scoped>
 .ss-form-field {
     display: grid;
-    gap: .4rem;
+    align-content: start;
+    gap: 6px;
     min-width: 0;
 }
 
@@ -52,8 +53,8 @@ const describedBy = computed(() => [errorId.value, hintId.value].filter(Boolean)
     align-items: center;
     gap: .25rem;
     color: var(--ink, #172033);
-    font-size: var(--type-label, .875rem);
-    font-weight: var(--weight-semibold, 600);
+    font-size: var(--type-sm, .875rem);
+    font-weight: var(--weight-medium, 500);
     line-height: 1.35;
 }
 
@@ -66,15 +67,25 @@ const describedBy = computed(() => [errorId.value, hintId.value].filter(Boolean)
 .ss-form-field__control :deep(select),
 .ss-form-field__control :deep(textarea) {
     width: 100%;
-    min-height: var(--control-height-lg, 44px);
-    padding: .55rem .8rem;
+    min-height: var(--control-height-sm, 36px);
+    padding: 6px 12px;
     color: var(--ink, #172033);
     background: var(--surface, #ffffff);
     border: 1px solid var(--line-strong, #c8d1df);
-    border-radius: var(--radius-sm, 8px);
+    border-radius: 6px;
     font: inherit;
     font-size: var(--type-sm, .875rem);
     transition: border-color .16s ease, box-shadow .16s ease;
+}
+
+.ss-form-field__control :deep(input:not([type='checkbox']):not([type='radio']):not([type='file'])),
+.ss-form-field__control :deep(select:not([multiple])) {
+    height: var(--control-height-sm, 36px);
+}
+
+.ss-form-field__control :deep(textarea) {
+    min-height: 84px;
+    padding: 8px 12px;
 }
 
 .ss-form-field__control :deep(input:focus-visible),
@@ -94,15 +105,15 @@ const describedBy = computed(() => [errorId.value, hintId.value].filter(Boolean)
 .ss-form-field__hint {
     margin: 0;
     color: var(--ink-soft, #536174);
-    font-size: var(--type-caption, .75rem);
+    font-size: var(--type-xs, .75rem);
     line-height: 1.45;
 }
 
 .ss-form-field__error {
     margin: 0;
     color: var(--red, #b13f38);
-    font-size: var(--type-caption, .75rem);
-    font-weight: var(--weight-semibold, 600);
+    font-size: var(--type-xs, .75rem);
+    font-weight: var(--weight-medium, 500);
     line-height: 1.45;
 }
 </style>

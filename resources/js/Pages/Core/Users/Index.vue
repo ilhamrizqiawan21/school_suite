@@ -201,7 +201,7 @@ const confirmDeleteUser = () => {
         <div class="view user-page space-y-6">
             <Head title="Manajemen Pengguna" />
             <section v-if="detailUser" class="user-detail space-y-5">
-                <div class="page-heading"><h1>Detail Pengguna: {{ detailUser.name }}</h1><div class="flex flex-wrap gap-2"><AppButton variant="secondary" @click="detailUser = null">← Kembali</AppButton><AppButton v-if="detailUser.can_update" icon="edit" @click="openEditModal(detailUser)">Edit data</AppButton></div></div>
+                <div class="page-heading"><h1>Detail Pengguna: {{ detailUser.name }}</h1><div class="flex flex-wrap gap-2"><AppButton variant="secondary" @click="detailUser = null">Kembali</AppButton><AppButton v-if="detailUser.can_update" icon="edit" @click="openEditModal(detailUser)">Edit data</AppButton></div></div>
                 <section class="panel user-detail-panel"><h2>Informasi akun & peran</h2><dl class="user-detail-grid"><div><dt>Nama lengkap</dt><dd>{{ detailUser.name }}</dd></div><div><dt>Peran</dt><dd>{{ detailUser.role?.label ?? 'Tanpa peran' }}</dd></div><div><dt>Status</dt><dd>{{ detailUser.is_active ? 'Aktif' : 'Nonaktif' }}</dd></div><div><dt>Email</dt><dd>{{ detailUser.email }}</dd></div><div><dt>Username</dt><dd>{{ detailUser.username || '—' }}</dd></div><div><dt>Nomor telepon</dt><dd>{{ detailUser.phone || '—' }}</dd></div></dl></section>
             </section>
             <template v-if="!detailUser">

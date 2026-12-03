@@ -324,6 +324,7 @@ onBeforeUnmount(() => {
                         <input
                             ref="searchInput"
                             v-model="searchQuery"
+                            class="kp-search-input"
                             type="search"
                             role="combobox"
                             aria-autocomplete="list"
@@ -388,9 +389,13 @@ onBeforeUnmount(() => {
         </div>
         <div v-if="toasts.length" class="app-toast-stack" role="region" aria-label="Notifikasi sistem" aria-live="polite">
             <div v-for="item in toasts" :key="item.id" class="app-toast" :class="`app-toast--${item.kind}`" :role="item.kind === 'error' ? 'alert' : 'status'">
-                <span class="app-toast-mark" aria-hidden="true">{{ item.kind === 'success' ? '✓' : '!' }}</span>
-                <span>{{ item.message }}</span>
-                <AppButton variant="secondary" size="sm" icon-only type="button" aria-label="Tutup notifikasi" title="Tutup notifikasi" @click="dismissToast(item.id)">×</AppButton>
+                <span class="app-toast-mark" aria-hidden="true">
+                    <svg v-if="item.kind === 'success'" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
+                    <svg v-else-if="item.kind === 'error'" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+                    <svg v-else viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                </span>
+                <span class="app-toast-message">{{ item.message }}</span>
+                <AppButton variant="ghost" size="sm" icon="close" icon-only type="button" class="app-toast-close" aria-label="Tutup notifikasi" title="Tutup notifikasi" @click="dismissToast(item.id)">Tutup</AppButton>
             </div>
         </div>
     </div>
@@ -445,21 +450,29 @@ onBeforeUnmount(() => {
 .kp-brand-mark img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .kp-brand .brand-copy strong { color: #ffffff; font-size: .875rem; font-weight: 700; }
 .kp-brand .brand-copy small { color: var(--topbar-ribbon-muted, rgba(255, 255, 255, 0.72)); font-size: .75rem; }
-.kp-search {
+.kp-topbar-ribbon .kp-search {
     flex: 0 1 320px;
     min-width: 200px;
-    background: rgba(255, 255, 255, 0.1) !important;
-    border: 1px solid rgba(255, 255, 255, 0.18) !important;
-    border-radius: 8px;
+    height: var(--control-height-sm, 36px);
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 6px;
     color: rgba(255, 255, 255, 0.85);
 }
-.kp-search.is-focused {
-    background: rgba(255, 255, 255, 0.16) !important;
-    border-color: var(--topbar-accent, #fbc128) !important;
+.kp-topbar-ribbon .kp-search.is-focused {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: var(--topbar-accent, #fbc128);
 }
-.kp-search > svg { color: rgba(255, 255, 255, 0.75); }
-.kp-search > input { color: #ffffff !important; background: transparent !important; border: 0 !important; box-shadow: none !important; }
-.kp-search > input::placeholder { color: rgba(255, 255, 255, 0.65); }
+.kp-topbar-ribbon .kp-search > svg { color: rgba(255, 255, 255, 0.75); }
+.kp-topbar-ribbon .kp-search .kp-search-input {
+    height: auto;
+    min-height: 0;
+    color: #ffffff;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+}
+.kp-topbar-ribbon .kp-search .kp-search-input::placeholder { color: rgba(255, 255, 255, 0.65); }
 .kp-period {
     background: transparent !important;
     border: 0 !important;
@@ -516,13 +529,13 @@ onBeforeUnmount(() => {
     .workspace-footer { justify-content: center; padding: 14px 16px; }
     .workspace-footer > span { display: none; }
 }
-.app-toast-stack { position: fixed; top: 112px; right: 20px; bottom: auto; z-index: 130; display: grid; gap: 8px; width: min(380px, calc(100vw - 24px)); pointer-events: none; }
-.app-toast-stack .app-toast { pointer-events: auto; position: static; }
+.app-toast-stack { position: fixed; top: auto; right: max(20px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); z-index: 130; display: grid; gap: 8px; width: min(440px, calc(100vw - 32px)); pointer-events: none; }
+.app-toast-stack .app-toast { pointer-events: auto; position: static; width: auto; }
 .connection-notice { padding: .75rem 1rem; margin: 0 0 1rem; border: 1px solid var(--gold); border-radius: var(--radius-sm); background: var(--gold-soft); color: var(--gold); }
 .brand-copy { min-width: 0; }
 .topbar-spacer { flex: 1; }
 .topbar-user { display: flex; flex: 0 0 auto; align-items: center; }
 @media (max-width: 1023px) { .topbar-user :deep(.profile-copy) { display: none; } }
-@media (max-width: 720px) { .app-toast-stack { right: 12px; left: 12px; width: auto; top: 68px; } }
+@media (max-width: 720px) { .app-toast-stack { top: auto; right: 12px; bottom: max(16px, env(safe-area-inset-bottom)); left: 12px; width: auto; } }
 </style>
 

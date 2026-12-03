@@ -57,7 +57,7 @@ const submit = () => form.put('/ganti-password', { onSuccess: () => form.reset()
                         <path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4" />
                     </svg>
                 </div>
-                <Link v-if="!must_change_password" href="/profil" class="back-link">← Kembali ke Profil</Link>
+                <Link v-if="!must_change_password" href="/profil" class="back-link">Kembali ke Profil</Link>
             </div>
             <div class="password-intro">
                 <h1>Ganti kata sandi</h1>

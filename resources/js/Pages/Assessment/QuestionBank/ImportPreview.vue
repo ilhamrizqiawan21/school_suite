@@ -50,7 +50,7 @@ async function confirmImport() {
                     <ul v-if="row.errors.length"><li v-for="error in row.errors" :key="error">{{ error }}</li></ul>
                 </article>
                 <p v-if="!pagedRows.length" class="empty-state">Tidak ada baris pada filter ini.</p>
-                <nav v-if="pageCount > 1" class="pagination" aria-label="Halaman preview impor"><button type="button" :disabled="page === 1" @click="page--">← Sebelumnya</button><span>Halaman {{ page }} / {{ pageCount }}</span><button type="button" :disabled="page === pageCount" @click="page++">Berikutnya →</button></nav>
+                <nav v-if="pageCount > 1" class="pagination" aria-label="Halaman preview impor"><button type="button" :disabled="page === 1" @click="page--">Sebelumnya</button><span>Halaman {{ page }} / {{ pageCount }}</span><button type="button" :disabled="page === pageCount" @click="page++">Berikutnya</button></nav>
             </section>
             <footer class="actions">
                 <Link href="/penilaian/bank-soal" class="secondary-button ui-button ui-button--secondary ui-button--md">Batal</Link>

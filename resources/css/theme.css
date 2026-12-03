@@ -25,7 +25,7 @@ html[data-admin-branding] {
     --topbar-ribbon-bg: color-mix(in srgb, var(--admin-primary) 42%, #022018);
     --topbar-ribbon-border: color-mix(in srgb, var(--admin-primary) 55%, #022018);
     --font-ui: var(--admin-font);
-    --button-radius: var(--admin-radius);
+    --button-radius: 6px;
     --radius-sm: var(--admin-radius);
     --radius-md: var(--admin-radius);
     --radius-lg: var(--admin-radius);

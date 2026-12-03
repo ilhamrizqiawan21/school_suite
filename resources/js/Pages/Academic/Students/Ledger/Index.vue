@@ -355,7 +355,7 @@ const requestQuickClose = useConfirmedDialogClose(quickForm, () => { editingStud
                                                     Isi Cepat Buku Induk · {{ student.name }} (NIS {{ student.nis }})
                                                 </strong>
                                                 <Link :href="`/akademik/buku-induk/${student.id}`" class="text-xs font-semibold text-blue-700 hover:underline">
-                                                    Buka formulir lengkap &amp; dokumen →
+                                                    Buka formulir lengkap &amp; dokumen
                                                 </Link>
                                             </div>
                                             <label class="grid gap-1 text-xs font-semibold text-[var(--ink-soft)]">

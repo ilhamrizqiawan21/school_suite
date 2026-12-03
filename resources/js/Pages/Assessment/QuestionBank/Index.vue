@@ -227,7 +227,7 @@ watch(() => importForm.wasSuccessful, (success) => { if (success) importForm.def
                     <label>Kategori<select v-model="filterForm.category_id"><option value="">Semua kategori</option><option v-for="category in categories" :key="category.id" :value="String(category.id)">{{ category.name }}</option></select></label>
                     <label>Tag<select v-model="filterForm.tag_id"><option value="">Semua tag</option><option v-for="tag in tags" :key="tag.id" :value="String(tag.id)">{{ tag.name }}</option></select></label>
                     <label>Status<select v-model="filterForm.status"><option value="active">Aktif</option><option value="archived">Arsip</option><option value="all">Semua</option></select></label>
-                    <AppButton variant="primary" type="submit" class="primary-button filter-button">Terapkan filter <span aria-hidden="true">→</span></AppButton>
+                    <AppButton variant="primary" type="submit" class="primary-button filter-button">Terapkan filter</AppButton>
                 </form>
             </section>
 

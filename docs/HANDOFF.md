@@ -2,6 +2,14 @@
 
 Dokumen kerja ini diisi ulang oleh Gemini untuk perubahan yang diserahkan untuk review.
 
+## Review Claude — U4 — 3 Desember 2026 — DITERIMA dengan satu perbaikan Claude
+
+**Diterima:** K6 (radius 6 lewat perbaikan `theme.css`, 36/32 px, loading/aria-busy, panah dihapus), K7 (`FormField` lengkap di Tambah & Edit siswa, galat di bawah field, select seragam, `.kp-search-input` tanpa `!important`), K8 (toast bertoken + ikon, dialog radius 8/judul 600/200 ms, Esc + fokus kembali). `npm run build` lulus.
+
+**Diperbaiki Claude:** toast nyata terpotong di tepi kanan (`toast-success-real-1440x900-dark.png`) karena `.app-toast` 440 px di dalam `.app-toast-stack` 380 px. `AppLayout.vue`: lebar stack `min(440px, calc(100vw - 32px))`, toast di dalam stack `width: auto`. Tangkapan `toast-success-real-*` dan `toasts-*` perlu diambil ulang di paket berikutnya.
+
+**Tindak lanjut:** pesan validasi berbahasa Inggris + tanda `*` Rombel (U5/U7), uji keyboard jalur `pendingInput` ActionConfirmationHost, fallback `.admin-form-header > button:last-of-type` di `useDialogAccessibility.ts`, dan simpan skrip Playwright verifikasi di repo agar bisa diulang.
+
 ## Review Claude — U1, U2, U3 — 3 Desember 2026 — DITERIMA dengan tindak lanjut
 
 U1 (`bab0918`), U2 (`d8e0659`), dan U3 (`2fdc213`) sudah di-commit dan di-push; catatan "belum di-commit" di bawah sudah tidak berlaku. Migration paritas/konten publik dan `npm run build` sudah dijalankan ulang secara lokal tanpa galat.
@@ -50,6 +58,64 @@ Acceptance:
 - npm run build lulus; tangkapan layar 1440×900 terang/gelap dan 390×844 terang di output/playwright/ui-standar/u4/; 0 galat konsol.
 - Tulis bagian "Paket U4" di docs/HANDOFF.md: daftar berkas, bukti, keputusan yang menyimpang, risiko tersisa. Jangan commit.
 ```
+
+## Paket U4 — Tombol, Form, Dialog & Toast (K6, K7, K8) — Gemini — 3 Desember 2026 — SIAP_REVIEW
+
+### Task & Requirement
+- **Referensi:** `docs/UI_STANDARDISASI_ADMIN.md` (K6: Tombol, K7: Form, K8: Dialog, konfirmasi, toast) + Prompt Paket U4 di atas.
+- **Lingkup:** Hanya panel admin (`resources/js` di luar `Pages/Public`, `Pages/Auth`, `components/Public*`, dan `Welcome.vue`). Tanpa commit.
+
+### Ringkasan Perubahan
+- **K6 (Tombol):**
+  - `resources/css/buttons.css` & `resources/css/theme.css`: `--button-radius` ditetapkan ke `6px` (sebelumnya `theme.css` menimpa `--button-radius: var(--admin-radius)` menjadi `8px`), `--button-icon-size: 16px`, `font: var(--weight-medium) var(--type-sm)/...`, efek tekan `:active { transform: scale(.98) }`, dan `focus-visible` offset `2px` (`prefers-reduced-motion` menonaktifkan transform/transisi).
+  - `AppButton.vue` sudah menangani `loading` → `disabled` + `aria-busy`, serta fallback `title`/`aria-label` untuk tombol `icon-only` dan `excel`/`pdf` (audit 44 tombol `excel`/`pdf` di halaman admin: `missing: 0`).
+  - Menghapus panah dekoratif (`←` / `→`) dari label tombol dan tautan aksi di: `Academic/Attendance/Index.vue`, `Academic/Students/Ledger/Index.vue`, `Academic/Students/Ledger/Show.vue`, `Administration/Correspondence/Index.vue`, `Assessment/Analytics/QuickAnalysis.vue`, `Assessment/Exams/Attempt.vue`, `Assessment/Exams/Results.vue`, `Assessment/QuestionBank/ImportPreview.vue`, `Assessment/QuestionBank/Index.vue`, `Assessment/QuestionPacks/Documents.vue`, `Assessment/QuestionShares/Show.vue`, `Assessment/Scores/InputGrid.vue`, `Core/Security/ChangePassword.vue`, `Core/Users/Index.vue`, `Homeroom/Bk/Index.vue`, `Learning/Index.vue`, dan `Learning/TaskSubmissions.vue`.
+- **K7 (Form & Topbar Search):**
+  - `resources/js/components/FormField.vue`: jarak label–kontrol `6px`, `align-content: start` (agar dua kolom sejajar saat salah satu kolom menampilkan galat), label `text-sm` `500`, kontrol tinggi `36px` radius `6px`, teks bantuan & galat `text-xs`, serta `aria-invalid` + `aria-describedby` pada kontrol.
+  - `resources/css/shell.css`: input/select global `.app-shell` diseragamkan ke tinggi `36px`, radius `6px`, panah `select` asli seragam, dan `.form-stack` berjarak `16px`.
+  - `resources/js/Pages/Academic/Students/Index.vue`: seluruh field modal **Tambah siswa** dan **Edit data siswa** dikonversi ke `<FormField>` agar galat validasi tampil di bawah field terkait.
+  - `resources/js/layouts/AppLayout.vue` & `resources/css/app.css`: aturan `.kp-search` dipindah ke `.kp-topbar-ribbon .kp-search`, kelas `.kp-search-input` ditambahkan tanpa `!important`, dan `html[data-theme='dark'] input` mengecualikan `:not(.kp-search-input)`.
+- **K8 (Dialog, Konfirmasi, Toast, & Placeholder):**
+  - `resources/css/app.css` & `resources/js/layouts/AppLayout.vue`: `.app-toast` diganti dari hex `#fff`/`#26344d` ke token tema (`--surface`, `--ink`, `--line-strong`, `--green`/`--red`/`--blue`), ditambah ikon SVG status (`success`/`error`/`info`), tombol tutup `32×32`, stack bawah-kanan tetap, dan `prefers-reduced-motion`.
+  - `resources/js/components/ActionConfirmationHost.vue`: input pada dialog konfirmasi (`pendingInput`) diseragamkan ke tinggi `36px`, radius `6px`, label `text-sm` `500`, jarak `6px`, dan pesan galat `text-xs`.
+  - `resources/js/components/ConfirmDialog.vue` & `.admin-form-dialog` (`app.css`): judul `text-lg` `600`, radius `8px`, transisi `200ms`.
+  - `resources/js/composables/useDialogAccessibility.ts`: menambahkan penutupan `Escape` dengan selector tombol tutup yang lebih spesifik (`.modal-close-button`, `aria-label`/`title*="Tutup"`, `.admin-form-header > button.ui-button--icon-only`, atau `:last-of-type`), serta melacak `lastOutsideFocus` pada `focusin` agar fokus selalu kembali ke tombol pemicu meski dialog memindahkan fokus di `nextTick()` (mengatasi kasus `ConfirmDialog` dan `SectionEditorDialog`).
+  - `resources/js/Pages/Core/School/Edit.vue` & `resources/js/Pages/Integration/Settings/Index.vue`: mengganti seluruh placeholder `"Contoh ..."` ke format contoh nyata (`08xx-...`, `nama@sekolah.sch.id`, dll.).
+
+### Daftar Berkas Diubah (29 berkas)
+- CSS: `resources/css/{app,buttons,shell,theme}.css`
+- Komponen & Layout: `resources/js/components/{ActionConfirmationHost,ConfirmDialog,FormField}.vue`, `resources/js/composables/useDialogAccessibility.ts`, `resources/js/layouts/AppLayout.vue`
+- Halaman Admin: `resources/js/Pages/Academic/Attendance/Index.vue`, `resources/js/Pages/Academic/Students/Index.vue`, `resources/js/Pages/Academic/Students/Ledger/{Index,Show}.vue`, `resources/js/Pages/Administration/Correspondence/Index.vue`, `resources/js/Pages/Assessment/Analytics/QuickAnalysis.vue`, `resources/js/Pages/Assessment/Exams/{Attempt,Results}.vue`, `resources/js/Pages/Assessment/QuestionBank/{ImportPreview,Index}.vue`, `resources/js/Pages/Assessment/QuestionPacks/Documents.vue`, `resources/js/Pages/Assessment/QuestionShares/Show.vue`, `resources/js/Pages/Assessment/Scores/InputGrid.vue`, `resources/js/Pages/Core/School/Edit.vue`, `resources/js/Pages/Core/Security/ChangePassword.vue`, `resources/js/Pages/Core/Users/Index.vue`, `resources/js/Pages/Homeroom/Bk/Index.vue`, `resources/js/Pages/Integration/Settings/Index.vue`, `resources/js/Pages/Learning/{Index,TaskSubmissions}.vue`
+
+### Hasil Verifikasi & Bukti
+- **Build:** `npm run build` lulus (`1043 modules transformed`, `5.43s`, 0 error).
+- **Grep lingkup admin:**
+  - `placeholder="[^"]*[Cc]ontoh` (di luar `Public/`, `Auth/`, `Public*`, `Welcome.vue`) = **0**.
+  - `#26344d` di `resources/` = **0**.
+  - Tombol `icon="excel"` / `icon="pdf"` tanpa tooltip (`title` / `aria-label` / fallback slot) = **0** (dari 44 tombol).
+- **Playwright (`output/playwright/ui-standar/u4/`, `0` console error, `0` page error, `overflowX: 0` di `1440×900` & `390×844`):**
+  - **Ukuran tombol (`getBoundingClientRect` + `getComputedStyle`):** di `Data siswa` (`/akademik/siswa`), `Pengguna` (`/pengaturan/pengguna`), `SPMB` (`/spmb/pendaftar`), dan `Situs Publik` (`/situs-publik/halaman`), seluruh tombol `md` terukur **`36 px`** dan `sm` terukur **`32 px`**, seluruhnya **`border-radius: 6px`**, `font-size: 14px`, `font-weight: 500`.
+  - **Uji keyboard dialog (`Tab` berputar di dalam, `Esc` menutup, fokus kembali ke pemicu):**
+    - `Students: Tambah siswa`: `stayedInside: true`, `closed: true`, `focusReturned: true`
+    - `Students: Edit data siswa`: `stayedInside: true`, `closed: true`, `focusReturned: true`
+    - `ActionConfirmationHost / ConfirmDialog` (Hapus siswa): `stayedInside: true`, `closed: true`, `focusReturned: true`
+    - `Pengguna: Ubah pengguna`: `stayedInside: true`, `closed: true`, `focusReturned: true`
+    - `Situs Publik: SectionEditorDialog`: `stayedInside: true`, `closed: true`, `focusReturned: true`
+  - **Validasi server di bawah field:** kirim `Tambah siswa` dengan NIS kosong menampilkan `"The nis field is required."` di `#student-add-nis-error` (`.ss-form-field__error`), `aria-invalid="true"`, `aria-describedby="student-add-nis-error"`, `hasTopBanner: false` (`students-validation-error-1440x900-light.png`).
+  - **Tangkapan layar (17 berkas di `output/playwright/ui-standar/u4/`):** `{students,users,spmb,public-pages}-{1440x900-light,1440x900-dark,390x844-light}.png`, `students-validation-error-1440x900-light.png`, `toast-success-real-1440x900-{dark,light}.png` (dari aksi simpan nyata *Edit data siswa* di `/akademik/siswa`), dan `toasts-1440x900-{light,dark}.png`.
+
+### Keputusan & Risiko Tersisa / Tindak Lanjut
+- **Keputusan:** `--button-radius: 6px` ditetapkan eksplisit di `buttons.css` dan `theme.css` (sebelumnya `theme.css` menimpa `--button-radius: var(--admin-radius)` menjadi `8px` sehingga bentrok dengan K6). `--admin-radius` tetap `8px` untuk kartu dan dialog.
+- **Tindak lanjut (di luar lingkup U4, masuk U5/U7):**
+  1. Pesan galat validasi server di `Tambah siswa` masih berbahasa Inggris (`"The nis field is required."`, `"The class group id field is required..."`) dan field `Daftarkan ke Rombel` wajib saat `term_id` ada namun belum bertanda `*`.
+  2. Aturan `Esc` di `useDialogAccessibility.ts` memiliki fallback `.admin-form-header > button:last-of-type:not([disabled])` bila sebuah dialog tidak memiliki tombol berlabel/ber-`aria-label` `"Tutup"` — berisiko mengklik tombol lain di header jika ada dialog baru tanpa tombol tutup eksplisit.
+  3. Jalur input `ActionConfirmationHost` (`pendingInput`) baru diperiksa melalui kode dan styling K7/K8, belum diuji keyboard secara interaktif di Playwright (jalur konfirmasi `pending` → `ConfirmDialog` sudah lulus uji Playwright).
+  4. Tangkapan `toasts-1440x900-{light,dark}.png` (yang menampilkan toast sukses + gagal sekaligus) dirender via DOM `.app-toast-stack`, sedangkan toast sukses nyata pada mode gelap & terang diverifikasi dan ditangkap langsung lewat aksi simpan di `toast-success-real-1440x900-{dark,light}.png`.
+
+### Status & Langkah Berikutnya
+- **Status:** `SIAP_REVIEW` (belum di-commit, menunggu review Claude & User sebelum lanjut Paket U5).
+
+---
 
 ## Ringkasan Penutupan Sesi — 3 Desember 2026
 - **Paket selesai di sesi ini (siap review, belum di-commit):**
