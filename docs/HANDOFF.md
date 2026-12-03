@@ -10,6 +10,42 @@ Dokumen kerja ini diisi ulang oleh Gemini untuk perubahan yang diserahkan untuk 
 
 **Tindak lanjut:** pesan validasi berbahasa Inggris + tanda `*` Rombel (U5/U7), uji keyboard jalur `pendingInput` ActionConfirmationHost, fallback `.admin-form-header > button:last-of-type` di `useDialogAccessibility.ts`, dan simpan skrip Playwright verifikasi di repo agar bisa diulang.
 
+U4 di-commit dan di-push sebagai `1f6623a`.
+
+## Prompt Paket U5 — untuk Gemini
+
+```text
+[Tempel blok "Pembuka" dari docs/UI_STANDARDISASI_ADMIN.md §6 terlebih dahulu.]
+
+Paket U5. Terapkan K9 (keadaan kosong/muat/galat) dan K11 (login dan ganti kata sandi) dari docs/UI_STANDARDISASI_ADMIN.md, ditambah bahasa pesan validasi. Lingkup: panel admin + Pages/Auth/Login.vue + Pages/Core/Security/ChangePassword.vue + resources/views/errors/*. Jangan sentuh Pages/Public, components/Public*, Welcome.vue.
+
+Kondisi awal yang sudah diperiksa Claude:
+- StateFeedback.vue sudah punya state loading (skeleton), empty, error, permission, offline. Dipakai di 27 halaman; ±71 halaman admin lain masih menulis teks kosong sendiri ("Belum ada…", "Tidak ada data", "…tidak ditemukan").
+- Login.vue (508 baris) punya cabang tema madrasah (`man4`) dengan .brand-pill, .back-home-pill berpanah "←", dan .madrasah-feature-grid berisi 8 kartu fitur; semuanya dilarang K11. Galat kredensial sekarang tampil di bawah input identity/password (role="alert" per field), padahal K11 meminta satu galat di atas formulir.
+- APP_LOCALE=en dan lang/id hanya berisi public.php, sehingga galat validasi tampil sebagai "The nis field is required.".
+- Halaman galat 403/404/500/503 ada di resources/views/errors (Blade).
+
+Tugas:
+1. K9: perluas StateFeedback agar membedakan empty-pertama-kali, tersaring-nol (aksi "Reset filter"), dan izin-ditolak. Terapkan ke semua tabel/daftar admin yang memakai teks kosong lokal. Setiap empty state menyebut sebab + tepat satu aksi (atau tanpa aksi bila peran tidak berhak). Ikon 24 px, tanpa ilustrasi. Galat: apa yang gagal + "Coba lagi".
+2. K11 Login: tulis ulang sesuai K11 untuk kedua tema (default dan madrasah). Dua kolom di desktop, satu kolom di ponsel, ikut tema terang/gelap pengguna, maksimal satu area gradien. Hapus pill, feature grid, dan panah. Galat kredensial (auth.failed / throttle) tampil sekali dalam role="alert" di atas formulir; galat field-kosong boleh tetap di bawah field. Tautan sekunder satu baris. Jangan ubah endpoint, nama field, atau logika LoginController.
+3. ChangePassword.vue: pola form K7 (FormField), tombol lihat kata sandi, galat di bawah field, tanpa gradien/eyebrow.
+4. Halaman galat Blade 403/404/500/503: satu judul, satu kalimat sebab, satu tombol ("Kembali ke Beranda" / "Coba lagi"), ikut token warna, tanpa ilustrasi.
+5. Bahasa: set APP_LOCALE=id (APP_FALLBACK_LOCALE tetap en) di .env.example dan config, tambahkan lang/id/{validation,auth,passwords,pagination}.php berbahasa Indonesia, dan isi `attributes` untuk field umum (nis, nisn, name, class_group_id → "rombel", identity, password, dst.). Beri tanda * pada "Daftarkan ke Rombel" di Data siswa bila memang wajib saat semester aktif ada (cek StoreStudentRequest/controller; jangan ubah aturan validasinya).
+
+Jangan dikerjakan di U5: label/seed DEMO dan placeholder publik (U6), paginasi lama, Rombel kartu, eyebrow judul seksi, pembersihan CSS (U7).
+
+Acceptance:
+- Login: tidak ada .brand-pill, .back-home-pill, .madrasah-feature-grid, atau "←"; tangkapan default dan madrasah (?portal=siswa juga) di 1440×900 terang/gelap dan 390×844 terang; kredensial salah → tepat satu elemen role="alert" di atas formulir.
+- Kontras teks ≥ 4,5:1 di login dan halaman galat, terang dan gelap (laporkan rasio terendah).
+- Daftar semua halaman yang diubah ke StateFeedback; tangkapan minimal 4 empty state (pertama kali, tersaring-nol, izin ditolak, galat) terang dan gelap.
+- Simpan Data siswa dengan NIS kosong → "NIS wajib diisi." (bukan bahasa Inggris).
+- Tangkapan 403 dan 404 terang/gelap.
+- Ambil ulang toast-success-real-1440x900-{light,dark}.png (perbaikan lebar toast Claude) dan pastikan tombol tutup terlihat.
+- SIMPAN skrip Playwright verifikasi di tests/playwright/ui-standar/u5.mjs (dan salin skrip U4 bila masih ada) agar Claude bisa menjalankan ulang.
+- php artisan test --filter='Authentication|Validation' lulus, vendor/bin/pint --test lulus, npm run build lulus, 0 galat konsol.
+- Tulis bagian "Paket U5" di docs/HANDOFF.md: daftar berkas, bukti, keputusan yang menyimpang, risiko tersisa. Jangan commit.
+```
+
 ## Review Claude — U1, U2, U3 — 3 Desember 2026 — DITERIMA dengan tindak lanjut
 
 U1 (`bab0918`), U2 (`d8e0659`), dan U3 (`2fdc213`) sudah di-commit dan di-push; catatan "belum di-commit" di bawah sudah tidak berlaku. Migration paritas/konten publik dan `npm run build` sudah dijalankan ulang secara lokal tanpa galat.
