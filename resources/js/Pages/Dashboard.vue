@@ -441,7 +441,7 @@ const principalAttendanceDataSummary = computed(() => principalTrend.value.filte
                     <Link v-for="action in [adminActions[1], adminActions[3], adminActions[6]]" :key="action.href" :href="action.href" class="admin-priority-link">
                         <span class="admin-priority-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path :d="action.icon" /></svg></span>
                         <span><strong>{{ action.title }}</strong><small>{{ action.description }}</small></span>
-                        <span class="admin-priority-arrow" aria-hidden="true">→</span>
+                        <span class="admin-priority-arrow" aria-hidden="true"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></span>
                     </Link>
                 </section>
                 <section class="admin-priority-panel" aria-labelledby="admin-news-title">
@@ -450,33 +450,6 @@ const principalAttendanceDataSummary = computed(() => principalTrend.value.filte
                     <p v-else class="admin-priority-empty">Belum ada pengumuman terbit.</p>
                 </section>
             </div>
-
-            <section v-if="isAdmin" class="admin-actions-section" aria-labelledby="admin-actions-title">
-                <div class="section-heading">
-                    <div><span class="eyebrow">Administrasi sekolah</span><h2 id="admin-actions-title">Akses cepat</h2></div>
-                    <span class="workflow-count">{{ adminActions.length }} menu</span>
-                </div>
-                <div class="admin-action-groups">
-                    <article v-for="group in adminActionGroups" :key="group.title" class="admin-action-group">
-                        <header>
-                            <div class="admin-action-group-head">
-                                <h3>{{ group.title }}</h3>
-                                <span class="admin-action-group-count">{{ group.actions.length }} menu</span>
-                            </div>
-                            <p>{{ group.description }}</p>
-                        </header>
-                        <ul class="admin-action-list">
-                            <li v-for="action in group.actions" :key="action.href">
-                                <Link :href="action.href" class="admin-action-link">
-                                    <span class="admin-action-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path :d="action.icon" /></svg></span>
-                                    <span class="admin-action-copy"><strong>{{ action.title }}</strong><small>{{ action.description }}</small></span>
-                                    <span class="admin-action-arrow" aria-hidden="true">↗</span>
-                                </Link>
-                            </li>
-                        </ul>
-                    </article>
-                </div>
-            </section>
 
             <section v-if="isTeacher && teacherOverview" class="teacher-overview" aria-label="Kegiatan mengajar hari ini">
                 <div v-if="!teacherOverview.has_teacher_profile || !teacherOverview.has_active_term" class="teacher-notice">{{ !teacherOverview.has_teacher_profile ? 'Akun Anda belum terhubung dengan data guru. Hubungi operator sekolah untuk menghubungkannya.' : 'Belum ada semester aktif. Hubungi operator sekolah untuk menetapkan periode mengajar.' }}</div>
@@ -504,7 +477,7 @@ const principalAttendanceDataSummary = computed(() => principalTrend.value.filte
                     <Link v-for="(action, index) in studentPriorities" :key="action.href" :href="action.href" class="workspace-priority" :class="{ 'workspace-primary': index === 0 }">
                         <span class="workspace-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path :d="action.icon" /></svg></span>
                         <span class="workspace-priority-copy"><strong>{{ action.title }}</strong><small>{{ action.count === undefined ? action.detail : `${action.count} ${action.detail}` }}</small></span>
-                        <span aria-hidden="true">→</span>
+                        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
                     </Link>
                 </div>
             </section>
@@ -515,7 +488,7 @@ const principalAttendanceDataSummary = computed(() => principalTrend.value.filte
                     <Link v-for="action in actions" :key="action.href" :href="action.href" class="workspace-priority">
                         <span class="workspace-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path :d="action.icon" /></svg></span>
                         <span class="workspace-priority-copy"><strong>{{ action.title }}</strong><small>{{ action.description }}</small></span>
-                        <span aria-hidden="true">→</span>
+                        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
                     </Link>
                 </div>
             </section>
@@ -687,8 +660,8 @@ const principalAttendanceDataSummary = computed(() => principalTrend.value.filte
 <style scoped>
 .teacher-shortcuts{margin-top:1.5rem}.teacher-shortcuts h2{font-size:1.125rem;font-weight: var(--weight-bold);margin-bottom:.8rem}.teacher-shortcuts>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}.teacher-shortcuts a{display:grid;gap:.5rem;min-width:0;padding:1rem;border:1px solid var(--line);border-radius:8px;background: var(--surface);text-decoration:none}.teacher-shortcuts strong{font-size:var(--type-md);color:var(--blue)}.teacher-shortcuts span{font-size:var(--type-meta);color:var(--ink-soft);line-height:1.6}@media(max-width:600px){.teacher-shortcuts>div{grid-template-columns:1fr}}
 .teacher-overview{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:1rem}.teacher-day,.teacher-attention{min-width:0;padding:1.3rem;border:1px solid var(--line);border-radius:8px;background:var(--surface)}.teacher-day header{display:flex;align-items:start;justify-content:space-between;gap:1rem;flex-wrap:wrap}.teacher-day h2,.teacher-attention h2{font-size:1.125rem;font-weight: var(--weight-bold);margin:.4rem 0}.teacher-day header a,.teacher-links a{color:var(--blue);font-size:var(--type-sm);font-weight: var(--weight-semibold)}.teacher-context,.teacher-empty{color:var(--ink-soft);font-size:var(--type-sm);line-height:1.6;margin:.7rem 0}.teacher-empty{padding:1.3rem 0}.teacher-schedule{padding:0;list-style:none;margin:1rem 0}.teacher-schedule li{display:flex;align-items:start;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--line)}.teacher-time{flex:0 0 auto;font-size:var(--type-sm);color:var(--blue)}.teacher-schedule li>div{min-width:0;display:grid;gap:.35rem;font-size:var(--type-md);overflow-wrap:anywhere}.teacher-schedule span{font-size:var(--type-meta);color:var(--ink-soft)}.teacher-links{display:flex;flex-wrap:wrap;gap:.75rem 1rem;margin-top:1rem}.teacher-attendance-action{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1rem;margin:1rem 0;padding:.9rem 1rem;border:1px solid color-mix(in srgb,var(--blue) 22%,var(--line));border-radius:8px;background:color-mix(in srgb,var(--blue) 6%,var(--surface))}.teacher-attendance-action>div{display:grid;gap:.2rem;flex:1;min-width:10rem}.teacher-attendance-action .eyebrow{margin:0}.teacher-attendance-action strong{font-size:var(--type-md);color:var(--ink)}.teacher-attendance-action small{color:var(--ink-soft);font-size:var(--type-meta);line-height:1.4}.teacher-attendance-saved{padding:.5rem .7rem;border-radius:999px;background:var(--green-soft);color:var(--green);font-size:var(--type-meta);font-weight: var(--weight-bold)}.teacher-attendance-link{color:var(--blue);font-size:var(--type-meta);font-weight:var(--weight-bold);text-decoration:none}.teacher-attendance-link:hover{text-decoration:underline}.teacher-attention>a{display:flex;gap:.8rem;align-items:start;padding:1.2rem 0;color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}.teacher-attention>a>strong{font-size:1.875rem;line-height:1;color:var(--blue)}.teacher-attention>a>span{flex:1;min-width:0;font-size:var(--type-md);font-weight: var(--weight-semibold)}.teacher-attention small{display:block;margin-top:.4rem;color:var(--ink-soft);font-size:var(--type-meta);font-weight:var(--weight-regular);line-height:1.5}.teacher-notice{grid-column:1/-1;padding:1rem;background:var(--gold-soft);border-radius:8px;font-size:var(--type-sm);line-height:1.6}@media(max-width:950px){.teacher-overview{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){.teacher-schedule li{flex-direction:column;gap:.4rem}.teacher-day,.teacher-attention{padding:1rem}.teacher-attendance-action{align-items:stretch}.teacher-attendance-button{width:100%;text-align:center}.teacher-attendance-link{width:100%;text-align:center}}
-.dashboard-view { width: 100%; max-width: 1320px; margin: 0 auto; color: var(--ink); }
-.dashboard-intro { padding: 8px 2px 27px; }
+.dashboard-view { width: 100%; max-width: none; margin: 0; color: var(--ink); }
+.dashboard-intro { padding: 0; margin-bottom: 24px; }
 .intro-kicker { display: flex; align-items: center; gap: 8px; color: var(--ink-soft); font-size: var(--type-meta); font-weight: var(--weight-semibold); }
 .live-pip { width: 7px; height: 7px; background: var(--green); border-radius: 50%; box-shadow: 0 0 0 4px var(--green-soft); }.slash { color: var(--ink-faint); }
 .intro-row { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-top: 18px; }.intro-row h1 { margin: 0; color: var(--ink); font-size: var(--type-2xl); font-weight: var(--weight-semibold); letter-spacing: -.045em; line-height: 1.03; }.intro-row p { max-width: 540px; margin: 12px 0 0; color: var(--ink-soft); font-size: var(--type-sm); line-height: 1.7; }
@@ -1102,7 +1075,7 @@ const principalAttendanceDataSummary = computed(() => principalTrend.value.filte
 }
 
 /* Calm Academic dashboard panels. */
-.is-admin-dashboard .dashboard-intro { min-height: 0; padding: 0 0 1.5rem; color: var(--ink); background: transparent; border: 0; border-radius: 0; box-shadow: none; }
+.is-admin-dashboard .dashboard-intro { min-height: 0; padding: 0; margin-bottom: 24px; color: var(--ink); background: transparent; border: 0; border-radius: 0; box-shadow: none; }
 .is-admin-dashboard .dashboard-intro::before,
 .is-admin-dashboard .dashboard-intro::after { display: none; }
 .is-admin-dashboard .intro-kicker { color: var(--ink-soft); font-size: var(--type-meta); font-weight: var(--weight-medium); letter-spacing: 0; text-transform: none; }
@@ -1110,7 +1083,7 @@ const principalAttendanceDataSummary = computed(() => principalTrend.value.filte
 .is-admin-dashboard .intro-row { margin-top: 1.4rem; }
 .is-admin-dashboard .intro-row h1 { color: var(--ink); font-size: var(--type-2xl); line-height: 1.2; }
 .is-admin-dashboard .intro-row p { margin-top: .4rem; color: var(--ink-soft); font-size: var(--type-md); }
-.is-admin-dashboard .date-stamp { color: var(--ink-soft); background: var(--surface); border-color: var(--line); box-shadow: none; }
+.is-admin-dashboard .date-stamp { color: var(--ink-soft); background: transparent; border: 0; box-shadow: none; }
 .is-admin-dashboard .date-stamp span { font-size: var(--type-meta); }
 .is-admin-dashboard .metrics-first { margin-top: .5rem; }
 .is-admin-dashboard .admin-priority-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr); gap: 1.25rem; margin-top: 1.5rem; }
@@ -1124,7 +1097,7 @@ const principalAttendanceDataSummary = computed(() => principalTrend.value.filte
 .is-admin-dashboard .admin-priority-link small { display: block; }
 .is-admin-dashboard .admin-priority-link strong { font-size: var(--type-md); }
 .is-admin-dashboard .admin-priority-link small { margin-top: .2rem; color: var(--ink-soft); font-size: var(--type-meta); line-height: 1.4; }
-.is-admin-dashboard .admin-priority-arrow { margin-left: auto; padding: .4rem .7rem; color: var(--primary); background: var(--primary-soft); border-radius: 8px; }
+.is-admin-dashboard .admin-priority-arrow { flex: 0 0 auto; margin-left: auto; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; color: var(--primary); background: var(--primary-soft); border-radius: 8px; }
 .is-admin-dashboard .admin-priority-link:hover strong,
 .is-admin-dashboard .admin-priority-link:focus-visible strong { color: var(--primary); text-decoration: underline; }
 .is-admin-dashboard .admin-priority-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }

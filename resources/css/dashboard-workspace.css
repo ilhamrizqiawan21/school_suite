@@ -13,8 +13,8 @@
 .dashboard-workspace .intro-row { margin-top: 0; align-items: center; gap: 1rem; }
 .dashboard-workspace .intro-row h1 { font-size: var(--type-2xl); font-weight: var(--weight-semibold); line-height: 1.333; color: var(--ink); letter-spacing: -.01em; }
 .dashboard-workspace .intro-row p { margin-top: 4px; font-size: var(--type-sm); line-height: 1.5; }
-.dashboard-workspace .date-stamp { flex-shrink: 0; display: inline-flex; align-items: center; padding: .35rem .75rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow-sm); }
-.dashboard-workspace .date-stamp span { color: var(--ink-soft); font-size: var(--type-meta); font-weight: var(--weight-semibold); white-space: nowrap; text-align: right; }
+.dashboard-workspace .date-stamp { flex-shrink: 0; display: inline-flex; align-items: center; padding: 0; background: transparent; border: 0; border-radius: 0; box-shadow: none; }
+.dashboard-workspace .date-stamp span { color: var(--ink-soft); font-size: var(--type-sm); font-weight: var(--weight-medium); white-space: nowrap; text-align: right; }
 
 .workspace-today { padding: 1.25rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
 .workspace-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .75rem; margin-bottom: 1rem; }

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import AppButton from '@/components/AppButton.vue';
+import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
 import AppLayout from '@/layouts/AppLayout.vue';
 import QuickAnalysis from './QuickAnalysis.vue';
 import { Head, router } from '@inertiajs/vue3';
@@ -173,11 +174,35 @@ function formatDate(value: string) {
                 </details>
             </form>
 
-            <section class="analytics-summary grid gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label="Ringkasan analisis">
-                <article class="analytics-kpi-primary rounded-lg p-4 sm:p-5"><p class="analytics-kpi-label text-sm">Soal aktif sesuai filter</p><p class="mt-2 text-3xl font-semibold text-[var(--ink)]">{{ bank.total }}</p><p class="analytics-kpi-note mt-1 text-meta">Bank soal dalam cakupan Anda</p></article>
-                <article class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-4 sm:p-5"><p class="text-sm text-[var(--ink-soft)]">Pengerjaan ujian</p><p class="mt-2 text-3xl font-semibold text-[var(--ink)]">{{ exam_results.exam ? exam_results.total_attempts : '—' }}</p><p class="mt-1 text-meta text-[var(--ink-soft)]">Semua status pengumpulan</p></article>
-                <article class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-4 sm:p-5"><p class="text-sm text-[var(--ink-soft)]">Pengerjaan dinilai</p><p class="mt-2 text-3xl font-semibold text-[var(--ink)]">{{ exam_results.available ? exam_results.graded_attempts : '—' }}</p><p class="mt-1 text-meta text-[var(--ink-soft)]">Hasil yang sudah diterbitkan</p></article>
-                <article class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-4 sm:p-5"><p class="text-sm text-[var(--ink-soft)]">Rata-rata nilai</p><p class="mt-2 text-3xl font-semibold text-[var(--ink)]">{{ exam_results.available ? (exam_results.average_score ?? '—') : '—' }}<span v-if="exam_results.available && exam_results.average_score !== null" class="ml-1 text-sm font-normal text-[var(--ink-soft)]">/ 100</span></p><p class="mt-1 text-meta text-[var(--ink-soft)]">Berdasarkan hasil yang dinilai</p></article>
+            <section class="ss-summary-grid" aria-label="Ringkasan analisis">
+                <MetricSummaryCard
+                    label="Soal aktif sesuai filter"
+                    :value="bank.total ?? '—'"
+                    note="Bank soal dalam cakupan Anda"
+                    tone="violet"
+                    icon="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                />
+                <MetricSummaryCard
+                    label="Pengerjaan ujian"
+                    :value="exam_results.exam ? exam_results.total_attempts : '—'"
+                    note="Semua status pengumpulan"
+                    tone="blue"
+                    icon="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"
+                />
+                <MetricSummaryCard
+                    label="Pengerjaan dinilai"
+                    :value="exam_results.available ? exam_results.graded_attempts : '—'"
+                    note="Hasil yang sudah diterbitkan"
+                    tone="green"
+                    icon="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                />
+                <MetricSummaryCard
+                    label="Rata-rata nilai"
+                    :value="exam_results.available && exam_results.average_score !== null ? `${exam_results.average_score} / 100` : '—'"
+                    note="Berdasarkan hasil yang dinilai"
+                    tone="amber"
+                    icon="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"
+                />
             </section>
 
             <section v-if="!hasQuestionData" class="rounded-lg border border-dashed border-[var(--line-strong)] bg-[var(--surface)] px-5 py-10 text-center">

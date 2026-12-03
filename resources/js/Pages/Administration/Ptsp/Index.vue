@@ -248,12 +248,12 @@ const catalogCounts = computed(() => ({
                 </div>
             </header>
 
-            <div class="kpi-grid">
+            <div class="ss-summary-grid ss-summary-grid--5" aria-label="Ringkasan antrean PTSP">
                 <MetricSummaryCard label="Menunggu Verifikasi" :value="summary.submitted" tone="blue" icon="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2" />
                 <MetricSummaryCard label="Sedang Diproses" :value="summary.in_review" tone="violet" icon="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                 <MetricSummaryCard label="Menunggu Perbaikan" :value="summary.needs_revision" tone="amber" icon="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
                 <MetricSummaryCard label="Siap Diambil" :value="summary.approved" tone="green" icon="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                <MetricSummaryCard label="Selesai" :value="summary.completed" tone="green" icon="M5 13l4 4L19 7" />
+                <MetricSummaryCard label="Selesai" :value="summary.completed" tone="slate" icon="M5 13l4 4L19 7" />
             </div>
 
             <section v-if="activeTab === 'queue'" class="panel-card">

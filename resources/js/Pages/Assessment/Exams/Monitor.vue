@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { requestActionInput, requestConfirmation } from '@/composables/useActionConfirmation';
 import AppButton from '@/components/AppButton.vue';
+import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { Head, Link, router } from '@inertiajs/vue3';
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
@@ -60,7 +61,36 @@ onBeforeUnmount(() => { if (poller) window.clearInterval(poller); });
                 <div class="hero-actions"><Link class="secondary-button ui-button ui-button--secondary ui-button--md" :href="`/ujian/${exam.id}/hasil`">Lihat hasil</Link><AppButton variant="secondary" class="secondary-button" type="button" :disabled="refreshing" @click="refresh">{{ refreshing ? 'Memuat…' : 'Segarkan' }}</AppButton></div>
             </section>
             <section class="monitor-meta"><span><strong>Jadwal</strong> {{ formatDate(exam.starts_at) }} — {{ formatDate(exam.ends_at) }}</span><span><strong>Durasi</strong> {{ exam.duration_minutes }} menit</span><span><strong>Batas pelanggaran</strong> {{ exam.max_violations }} kali</span></section>
-            <section class="monitor-stats"><div class="stat stat-total"><span>Total siswa</span><strong>{{ snapshot.summary.total ?? 0 }}</strong><small>Peserta pada rombel ujian</small></div><div class="stat stat-online"><span>Online</span><strong>{{ snapshot.summary.online ?? 0 }}</strong><small>Heartbeat &lt; 45 detik</small></div><div class="stat stat-finished"><span>Selesai</span><strong>{{ snapshot.summary.finished ?? 0 }}</strong><small>Jawaban sudah dikirim</small></div><div class="stat stat-locked"><span>Terkunci</span><strong>{{ snapshot.summary.locked ?? 0 }}</strong><small>Melewati batas pelanggaran</small></div></section>
+            <section class="ss-summary-grid" aria-label="Ringkasan pengawasan ujian">
+                <MetricSummaryCard
+                    label="Total siswa"
+                    :value="snapshot.summary.total ?? 0"
+                    note="Peserta pada rombel ujian"
+                    tone="blue"
+                    icon="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"
+                />
+                <MetricSummaryCard
+                    label="Online"
+                    :value="snapshot.summary.online ?? 0"
+                    note="Heartbeat < 45 detik"
+                    tone="green"
+                    icon="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"
+                />
+                <MetricSummaryCard
+                    label="Selesai"
+                    :value="snapshot.summary.finished ?? 0"
+                    note="Jawaban sudah dikirim"
+                    tone="violet"
+                    icon="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                />
+                <MetricSummaryCard
+                    label="Terkunci"
+                    :value="snapshot.summary.locked ?? 0"
+                    note="Melewati batas pelanggaran"
+                    tone="rose"
+                    icon="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+                />
+            </section>
             <section class="panel monitor-panel">
                 <div class="panel-heading"><div><p class="eyebrow">Status peserta</p><h2>Daftar siswa</h2><p>{{ filteredStudents.length }} dari {{ snapshot.students.length }} siswa ditampilkan · diperbarui {{ formatDate(server_now) }}</p></div><div class="filters"><input v-model="search" class="search-control" type="search" aria-label="Cari siswa" placeholder="Cari nama atau NIS" /><select v-model="status" aria-label="Filter status"><option value="all">Semua status</option><option value="online">Online</option><option value="offline">Offline</option><option value="not_started">Belum masuk</option><option value="locked">Terkunci</option><option value="finished">Selesai</option></select></div></div>
                 <div class="student-table-wrap table-scroll" tabindex="0" role="region" aria-label="Monitoring ujian"><table class="app-table student-table"><thead><tr><th scope="col">Siswa</th><th scope="col">Status</th><th scope="col">Progres</th><th scope="col">Pelanggaran</th><th scope="col">Sisa sesi</th><th scope="col">Aksi</th></tr></thead><tbody><tr v-for="student in filteredStudents" :key="student.enrollment_id"><td><strong>{{ student.name }}</strong><small>{{ student.nis || 'NIS belum diisi' }}</small></td><td><span class="status-pill" :class="`status-${student.status}`"><i />{{ statusLabel(student.status) }}</span><small>{{ statusHint(student) }}</small></td><td><div class="progress-copy"><b>{{ student.answered }}/{{ student.total_questions }}</b><span>{{ progress(student) }}%</span></div><div class="progress-track"><span :style="{ width: `${progress(student)}%` }" /></div></td><td><strong :class="{ danger: student.violation_count >= exam.max_violations }">{{ student.violation_count }}/{{ exam.max_violations }}</strong></td><td>{{ student.status === 'online' || student.status === 'offline' || student.status === 'locked' ? formatDate(student.expires_at) : '—' }}</td><td><div class="row-actions" v-if="student.attempt_id"><AppButton variant="secondary" v-if="student.status === 'locked'" class="action-button success" type="button" @click="unlock(student)">Buka kunci</AppButton><AppButton variant="secondary" v-if="student.status === 'online' || student.status === 'offline' || student.status === 'locked'" class="action-button" type="button" @click="extend(student)">+ Waktu</AppButton><AppButton variant="danger" v-if="student.status === 'online' || student.status === 'offline' || student.status === 'locked'" class="action-button danger-button" type="button" @click="forceFinish(student)">Paksa selesai</AppButton><span v-if="student.status === 'finished'" class="muted">Selesai</span></div><span v-else class="muted">Belum ada sesi</span></td></tr><tr v-if="!filteredStudents.length"><td colspan="6" class="empty-state">Tidak ada siswa yang sesuai filter.</td></tr></tbody></table></div>

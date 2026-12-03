@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
 import QrScanPanel from '@/components/QrScanPanel.vue';
 import OperationsLayout from '@/layouts/OperationsLayout.vue';
 import { Head, Link } from '@inertiajs/vue3';
@@ -682,34 +683,43 @@ onBeforeUnmount(() => {
             </main>
 
             <footer class="kiosk-footer-man4">
-                <div class="stats-pills">
-                    <div class="stat-pill">
-                        <span>Total Siswa:</span>
-                        <span class="num">{{ stats.total_students.toLocaleString('id-ID') }}</span>
-                    </div>
-                    <div class="stat-pill success">
-                        <i class="fa-solid fa-user-check" aria-hidden="true"></i>
-                        <span>Hadir:</span>
-                        <span class="num">{{ stats.present.toLocaleString('id-ID') }}</span>
-                    </div>
-                    <div class="stat-pill success">
-                        <span>Tepat Waktu:</span>
-                        <span class="num">{{ stats.on_time.toLocaleString('id-ID') }}</span>
-                    </div>
-                    <div class="stat-pill warning">
-                        <i class="fa-solid fa-user-clock" aria-hidden="true"></i>
-                        <span>Terlambat:</span>
-                        <span class="num">{{ stats.late.toLocaleString('id-ID') }}</span>
-                    </div>
-                    <div class="stat-pill info">
-                        <i class="fa-solid fa-person-walking-arrow-right" aria-hidden="true"></i>
-                        <span>Sudah Pulang:</span>
-                        <span class="num">{{ stats.checked_out.toLocaleString('id-ID') }}</span>
-                    </div>
-                    <div class="stat-pill danger">
-                        <span>Belum Hadir:</span>
-                        <span class="num">{{ stats.absent.toLocaleString('id-ID') }}</span>
-                    </div>
+                <div class="ss-summary-grid kiosk-summary-grid" aria-label="Statistik presensi hari ini">
+                    <MetricSummaryCard
+                        label="Total Siswa"
+                        :value="stats.total_students.toLocaleString('id-ID')"
+                        tone="blue"
+                        icon="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"
+                    />
+                    <MetricSummaryCard
+                        label="Hadir"
+                        :value="stats.present.toLocaleString('id-ID')"
+                        tone="green"
+                        icon="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                    />
+                    <MetricSummaryCard
+                        label="Tepat Waktu"
+                        :value="stats.on_time.toLocaleString('id-ID')"
+                        tone="violet"
+                        icon="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                    />
+                    <MetricSummaryCard
+                        label="Terlambat"
+                        :value="stats.late.toLocaleString('id-ID')"
+                        tone="amber"
+                        icon="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"
+                    />
+                    <MetricSummaryCard
+                        label="Sudah Pulang"
+                        :value="stats.checked_out.toLocaleString('id-ID')"
+                        tone="slate"
+                        icon="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
+                    />
+                    <MetricSummaryCard
+                        label="Belum Hadir"
+                        :value="stats.absent.toLocaleString('id-ID')"
+                        tone="rose"
+                        icon="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"
+                    />
                 </div>
 
                 <div class="kiosk-footer-mode">
@@ -1197,50 +1207,39 @@ onBeforeUnmount(() => {
 }
 
 .kiosk-footer-man4 {
+    --surface: rgba(15, 23, 42, 0.92);
+    --surface-subtle: rgba(30, 41, 59, 0.92);
+    --ink: #f8fafc;
+    --ink-soft: #cbd5e1;
+    --ink-faint: #94a3b8;
+    --line: rgba(255, 255, 255, 0.14);
     padding: 14px 28px;
     background: rgba(15, 23, 42, 0.95);
     border-top: 1px solid rgba(255, 255, 255, 0.08);
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
     font-size: .875rem;
     z-index: 10;
 }
 
-.stats-pills {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
+.kiosk-summary-grid {
+    width: 100%;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
 }
 
-.stat-pill {
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    padding: 5px 12px;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: .75rem;
-    line-height: normal;
-    color: #f8fafc;
+@media (max-width: 1100px) {
+    .kiosk-summary-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
 }
 
-.stat-pill .num {
-    font-weight: 700;
-    color: #ffffff;
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
+@media (max-width: 640px) {
+    .kiosk-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
-
-.stat-pill.success .num,
-.stat-pill.success i { color: #34d399; }
-.stat-pill.warning .num,
-.stat-pill.warning i { color: #fbbf24; }
-.stat-pill.info .num,
-.stat-pill.info i { color: #38bdf8; }
-.stat-pill.danger .num { color: #f87171; }
 
 .kiosk-footer-mode {
     color: #94a3b8;

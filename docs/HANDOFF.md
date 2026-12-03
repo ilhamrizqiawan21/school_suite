@@ -2,6 +2,40 @@
 
 Dokumen kerja ini diisi ulang oleh Gemini untuk perubahan yang diserahkan untuk review.
 
+## Paket U2 — Kartu Ringkasan Sisa & Dasbor (K2, K3) — Gemini — 3 Desember 2026 — SIAP_REVIEW
+
+### Task & Requirement
+- **Referensi:** `docs/UI_STANDARDISASI_ADMIN.md` (K2: Kartu ringkasan & K3: Dasbor, Paket U2) + instruksi tambahan:
+  - Ganti kartu ringkasan sisa ke `MetricSummaryCard`: Monitor Ujian (`Assessment/Exams/Monitor.vue`), Analitik Soal (`Assessment/Analytics/Index.vue`), Kiosk Presensi (`Academic/Attendance/Kiosk.vue`), PTSP (`Administration/Ptsp/Index.vue`), dan Buku Tamu (`Administration/Guestbook/Index.vue`).
+  - Di Dasbor (`Dashboard.vue`), hapus bagian **"Akses cepat"** dan ganti panah teks **"→"** dengan ikon `chevron-right` (16 px).
+- **Batasan:** Tidak mengubah gaya `MetricSummaryCard.vue`, tanpa commit, tanpa masuk U3.
+
+### Ringkasan Perubahan
+- **Kartu Ringkasan (`MetricSummaryCard` + `.ss-summary-grid`):**
+  - `resources/js/Pages/Assessment/Exams/Monitor.vue`: 4 kartu `.monitor-stats` diganti ke `.ss-summary-grid` + `MetricSummaryCard` (`blue`, `green`, `violet`, `rose`).
+  - `resources/js/Pages/Assessment/Analytics/Index.vue`: 4 kartu `.analytics-summary` diganti ke `.ss-summary-grid` + `MetricSummaryCard` (`violet`, `blue`, `green`, `amber`).
+  - `resources/js/Pages/Academic/Attendance/Kiosk.vue`: 6 `.stat-pill` di footer diganti ke `.ss-summary-grid.kiosk-summary-grid` + `MetricSummaryCard` (`blue`, `green`, `violet`, `amber`, `slate`, `rose`); token tema gelap kios (`--surface`, `--surface-subtle`, `--ink`, `--ink-soft`, `--ink-faint`, `--line`) disetel ulang di `.kiosk-footer-man4`, susunan `repeat(6, minmax(0, 1fr))` di layar lebar (`3×2` di ≤1100 px, `2×3` di ≤640 px), dan keterangan `.kiosk-footer-mode` dipindah ke baris tersendiri di bawah.
+  - `resources/css/app.css` & `resources/js/Pages/Administration/Ptsp/Index.vue`: `.ss-summary-grid--5` ditambahkan di `app.css` dan dipakai di PTSP agar 5 kartu tampil sebaris tanpa 4+1, serta kartu ke-5 (`Selesai`) memakai `tone="slate"`.
+  - `resources/js/Pages/Administration/Guestbook/Index.vue`: `.kpi-grid` diseragamkan ke `.ss-summary-grid`.
+- **Dasbor (`resources/js/Pages/Dashboard.vue`, `resources/css/dashboard-workspace.css`):**
+  - Bagian `<section v-if="isAdmin" class="admin-actions-section">` (**Akses cepat**) dihapus.
+  - Ikon `chevron-right` dibungkus `<span class="admin-priority-arrow">` (`width: 32px; height: 32px; padding: 0;`) agar tidak terhimpit padding pada `<svg>` (`20×20` px terlihat jelas di terang & gelap); seluruh `"→"` diganti ikon SVG `chevron-right`.
+  - `.dashboard-view` (`max-width: none; margin: 0;`) dan `.dashboard-intro` (`padding: 0; margin-bottom: 24px;`) disamakan agar gutter Dasbor `24 px` sejajar halaman lain.
+  - `.date-stamp` diubah menjadi teks biasa di kanan (tanpa kapsul/border/background).
+
+### Hasil Verifikasi
+- **Build:** `npm run build` lulus (`1040 modules transformed`, `5.27s`, 0 error).
+- **Playwright (`output/playwright/ui-standar/u2/`, `overflowX: 0`, `errorCount: 0`):**
+  - `dashboard-admin-1440x900-light.png` & `dashboard-admin-1440x900-dark.png`: `h1Left: 24`, `arrowSvgWidth: 20`, `arrowSvgHeight: 20`, `arrowStroke: "rgb(4, 120, 87)"`, ikon `chevron-right` terlihat jelas di terang & gelap.
+  - `dashboard-admin-390x844-light.png`, `dashboard-teacher-1440x900-light.png`, `dashboard-teacher-390x844-light.png`, `dashboard-student-1440x900-light.png`, `dashboard-student-390x844-light.png`.
+  - `kiosk-1440x900-light.png` (`cardBg: "rgba(15, 23, 42, 0.92)"`, `cols: 6`) & `kiosk-390x844-light.png`.
+  - `ptsp-1440x900-light.png` (`cols: 5`) & `ptsp-390x844-light.png`.
+  - `analytics-1440x900-light.png`, `guestbook-1440x900-light.png`, `exam-monitor-1440x900-light.png`.
+  - **Operator belum terverifikasi:** akun `operator` di DB lokal tidak melewati halaman login saat diuji.
+
+### Status & Langkah Berikutnya
+- **Status:** `SIAP_REVIEW` (menunggu review Claude & User sebelum lanjut ke Paket U3).
+
 ## Paket U1 — Judul Halaman & Gutter (K1) — Gemini — 3 Desember 2026 — SIAP_REVIEW
 
 ### Task & Requirement

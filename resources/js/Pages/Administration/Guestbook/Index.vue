@@ -95,7 +95,7 @@ const formatDate = (iso?: string | null) => iso ? new Intl.DateTimeFormat('id-ID
                 </div>
             </header>
 
-            <div class="kpi-grid">
+            <div class="ss-summary-grid" aria-label="Ringkasan buku tamu">
                 <MetricSummaryCard label="Kunjungan Hari Ini" :value="summary.today_total" tone="blue" icon="M16 7a4 4 0 11-8 0 4 4 0 018 0zM4 20a8 8 0 0116 0" />
                 <MetricSummaryCard label="Tamu Masih Di Sekolah" :value="summary.active_inside" tone="amber" icon="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                 <MetricSummaryCard label="Sudah Pulang Hari Ini" :value="summary.checked_out_today" tone="green" icon="M5 13l4 4L19 7" />
