@@ -248,7 +248,6 @@ const deleteStudent = async (student: Student) => {
             <!-- Header bar -->
             <div class="page-heading compact-heading">
                 <div>
-                    <p class="student-page-kicker">Akademik · Data kesiswaan</p>
                     <h1 class="student-page-title">Data siswa</h1>
                     <p class="student-page-summary">
                         {{ can_manage ? 'Kelola data induk siswa, penempatan rombel semester aktif, dan impor massal.' : 'Lihat data induk siswa dan penempatan rombel semester aktif.' }}
@@ -730,7 +729,6 @@ const deleteStudent = async (student: Student) => {
 .student-mobile-password { margin-top: .75rem; color: var(--ink-soft); font-size: var(--type-meta); }
 
 .student-header-actions { display: flex; align-items: center; justify-content: flex-end; gap: .5rem; flex-wrap: wrap; }
-.student-page :deep(.page-heading) { margin-bottom: 0; }
 .student-page :deep(.toolbar) { gap: .75rem; }
 .modal-close-button { flex: 0 0 auto; }
 .student-table { min-width: 920px; }

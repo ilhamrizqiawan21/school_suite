@@ -23,7 +23,6 @@ const url = (type: string) => classId.value ? `/laporan/${type}?class_group_id=$
         <div class="view space-y-6 reporting-page">
             <header class="page-heading reporting-hero">
                 <div>
-                    <p class="eyebrow">Ringkasan pimpinan · {{ active_term?.name ?? 'Belum ada semester aktif' }}</p>
                     <h1>Pelaporan &amp; ekspor</h1>
                     <p>Ringkasan operasional sekolah dan ekspor data berbasis semester aktif.</p>
                 </div>
@@ -110,9 +109,7 @@ const url = (type: string) => classId.value ? `/laporan/${type}?class_group_id=$
 </template>
 <style scoped>
 .reporting-page { max-width: 1440px; margin-inline: auto; }
-.reporting-hero { margin-bottom: 0; }
-.reporting-hero .eyebrow { margin: 0; color: var(--primary); font-size: var(--type-meta); font-weight: var(--weight-bold); }
-.reporting-hero h1 { margin: .25rem 0; color: var(--ink); font-size: var(--type-3xl); font-weight: var(--weight-bold); letter-spacing: -.035em; }
+.reporting-hero h1 { margin: 0; color: var(--ink); font-size: var(--type-2xl); font-weight: var(--weight-semibold); letter-spacing: -.01em; line-height: 1.333; }
 .reporting-hero > div > p:last-child { max-width: 62ch; margin: 0; color: var(--ink-soft); font-size: var(--type-sm); line-height: 1.55; }
 .class-picker { display: grid; gap: .35rem; min-width: 210px; color: var(--ink-soft); font-size: var(--type-meta); font-weight: var(--weight-bold); }
 .reporting-hero select { min-height: 42px; min-width: 180px; padding: .55rem .75rem; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); color: var(--ink); }

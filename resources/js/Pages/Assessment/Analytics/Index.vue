@@ -257,8 +257,8 @@ function formatDate(value: string) {
 .analytics-heading h1 {
     margin: 0;
     color: var(--ink);
-    font-size: var(--type-3xl);
-    font-weight: var(--weight-bold);
+    font-size: var(--type-2xl);
+    font-weight: var(--weight-semibold);
     letter-spacing: -.035em;
     line-height: 1.25;
 }

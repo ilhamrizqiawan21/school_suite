@@ -245,7 +245,6 @@ watch(() => documentForm.wasSuccessful, (success) => { if (success) documentForm
         <main class="view space-y-5">
             <section class="hero-card">
                 <div>
-                    <p class="eyebrow">Data kesiswaan · Buku induk peserta didik</p>
                     <h1>{{ student.name }}</h1>
                     <p>
                         NIS {{ student.nis }}

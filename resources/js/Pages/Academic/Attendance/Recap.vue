@@ -48,7 +48,6 @@ const exportUrl = () => `/akademik/presensi/rekap/export?class_group_id=${c.valu
         <div class="view space-y-6">
             <section class="page-heading recap-hero">
                 <div>
-                    <p class="eyebrow">Analitik kehadiran</p>
                     <h1>Rekap absensi siswa</h1>
                     <p>Tinjau kehadiran per rombel dan rentang tanggal, lalu unduh data spreadsheet.</p>
                 </div>
@@ -108,8 +107,8 @@ const exportUrl = () => `/akademik/presensi/rekap/export?class_group_id=${c.valu
 .recap-hero h1 {
     margin: .2rem 0 .35rem;
     color: var(--ink);
-    font-size: var(--type-3xl);
-    font-weight: var(--weight-bold);
+    font-size: var(--type-2xl);
+    font-weight: var(--weight-semibold);
     letter-spacing: -.035em;
 }
 .recap-hero p:not(.eyebrow) {

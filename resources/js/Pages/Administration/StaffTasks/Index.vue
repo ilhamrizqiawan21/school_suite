@@ -115,7 +115,6 @@ const requestTaskClose = useConfirmedDialogClose(form, () => { showForm.value = 
         <div class="view space-y-6 staff-tasks-page">
             <section class="page-heading staff-task-hero">
                 <div>
-                    <p class="eyebrow">Tata usaha</p>
                     <h1>Tugas staf</h1>
                 </div>
                 <div v-if="can_manage" class="staff-task-hero-actions"><AppButton variant="primary" icon="plus" type="button" class="primary-button" @click="openCreate">Tambah tugas</AppButton></div>
@@ -218,7 +217,7 @@ const requestTaskClose = useConfirmedDialogClose(form, () => { showForm.value = 
 .staff-tasks-page { --task-ink: var(--ink); --task-muted: var(--ink-soft); --task-line: var(--line); }
 .staff-task-hero { margin-bottom: 0; }
 .staff-task-hero .eyebrow { margin: 0; color: var(--primary); font-size: var(--type-meta); font-weight: var(--weight-bold); }
-.staff-task-hero h1 { margin: .25rem 0 0; color: var(--ink); font-size: var(--type-3xl); font-weight: var(--weight-bold); letter-spacing: -.035em; }
+.staff-task-hero h1 { margin: .25rem 0 0; color: var(--ink); font-size: var(--type-2xl); font-weight: var(--weight-semibold); letter-spacing: -.035em; }
 .staff-task-hero-actions { display: flex; align-items: center; gap: .6rem; }
 .task-error-list { background: var(--red-soft); color: var(--red); border: 1px solid color-mix(in srgb, var(--red) 28%, var(--line)); }
 .task-empty-icon { background: var(--primary-soft); color: var(--primary); }

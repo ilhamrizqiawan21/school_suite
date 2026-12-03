@@ -186,7 +186,6 @@ const submitImport = () => {
         <div class="view teacher-page space-y-5">
             <div class="page-heading compact-heading">
                 <div>
-                    <p class="teacher-page-kicker">Akademik · Sumber daya sekolah</p>
                     <h1 class="teacher-page-title">Data guru</h1>
 
                 </div>
@@ -540,9 +539,8 @@ const submitImport = () => {
 .teacher-list-heading h2 { margin: 0; color: var(--ink); font-size: var(--type-md); font-weight: var(--weight-bold); }
 .teacher-list-heading span { padding: .25rem .65rem; color: var(--primary); background: var(--primary-soft); border-radius: 8px; font-size: var(--type-meta); }
 .teacher-page { min-width: 0; }
-.teacher-page :deep(.page-heading) { margin-bottom: 0; }
 .teacher-page-kicker { margin: 0 0 .3rem; color: var(--primary); font-size: var(--type-meta); font-weight: var(--weight-bold); }
-.teacher-page-title { margin: 0; color: var(--ink); font-size: clamp(1.55rem, 2.4vw, 2rem); font-weight: var(--weight-bold); letter-spacing: -.035em; line-height: 1.12; }
+.teacher-page-title { margin: 0; color: var(--ink); font-size: var(--type-2xl); font-weight: var(--weight-semibold); letter-spacing: -.01em; line-height: 1.333; }
 .teacher-page-summary { max-width: 620px; margin: .45rem 0 0; color: var(--ink-soft); font-size: var(--type-md); line-height: 1.55; }
 .teacher-header-actions { display: flex; align-items: center; justify-content: flex-end; gap: .5rem; flex-wrap: wrap; }
 .teacher-summary-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }

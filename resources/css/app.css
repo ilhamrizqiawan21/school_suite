@@ -350,17 +350,68 @@ html[data-theme='dark'] .student-table tbody tr:hover .student-actions-cell { ba
 
 /* Keep primary actions readable when component or utility styles overlap. */
 
-/* Shared shell for page headers that use the hero-card pattern. */
-.hero-card {
+/* Single-source cardless page header for hero-card, page-heading, compact-heading, and local variants (K1). */
+.hero-card,
+.page-heading,
+.compact-heading {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1.25rem;
-    padding: 1.35rem 1.5rem;
-    background: linear-gradient(135deg, var(--surface) 0%, var(--primary-soft) 180%);
-    border: 1px solid var(--line);
-    border-radius: var(--card-radius-featured);
-    box-shadow: var(--shadow-sm);
+    gap: 16px;
+    margin-bottom: 24px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+:is(
+    .hero-card,
+    .page-heading,
+    .compact-heading,
+    .lifecycle-hero,
+    .reporting-hero,
+    .school-heading,
+    .spmb-overview-heading,
+    .communication-hero,
+    .bank-hero,
+    .exam-hero,
+    .pack-hero,
+    .journal-hero,
+    .attitude-header,
+    .reports-heading,
+    .ledger-heading,
+    .analysis-heading,
+    .sharing-hero
+) {
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.app-main .view > :is(
+    .hero-card,
+    .page-heading,
+    .compact-heading,
+    .lifecycle-hero,
+    .reporting-hero,
+    .school-heading,
+    .spmb-overview-heading,
+    .communication-hero,
+    .bank-hero,
+    .exam-hero,
+    .pack-hero,
+    .journal-hero,
+    .attitude-header,
+    .reports-heading,
+    .ledger-heading,
+    .analysis-heading,
+    .sharing-hero
+) {
+    margin-bottom: 24px;
 }
 
 .hero-card .hero-actions,
@@ -439,21 +490,24 @@ html[data-theme='dark'] .security-page ~ .modal-backdrop .modal-card textarea {
     border-color: var(--line-strong) !important;
 }
 
-.hero-card h1 {
-    margin: .35rem 0 .4rem;
+.hero-card h1,
+.page-heading h1,
+.compact-heading h1 {
+    margin: 0;
     color: var(--ink);
-    font-size: var(--type-3xl);
-    font-weight: var(--weight-bold);
-    letter-spacing: -.045em;
-    line-height: 1.1;
+    font-size: var(--type-2xl);
+    font-weight: var(--weight-semibold);
+    letter-spacing: -.01em;
+    line-height: 1.333;
 }
 
-.hero-card p:not(.eyebrow) {
+.hero-card p:not(.eyebrow),
+.page-heading p:not(.eyebrow) {
     max-width: 68ch;
-    margin: 0;
+    margin: 4px 0 0;
     color: var(--ink-soft);
     font-size: var(--type-sm);
-    line-height: 1.6;
+    line-height: 1.55;
 }
 
 .content-grid {
@@ -465,18 +519,6 @@ html[data-theme='dark'] .security-page ~ .modal-backdrop .modal-card textarea {
     grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
 }
 
-/* Shared heading surface for the lower Admin menus. This keeps compact pages
- * from looking like unstyled documents while preserving their local actions. */
-.page-heading {
-    align-items: center;
-    margin-bottom: 1.5rem;
-    padding: 1.25rem 1.5rem;
-    background: linear-gradient(135deg, var(--surface) 0%, var(--surface-subtle) 100%);
-    border: 1px solid var(--line);
-    border-radius: var(--card-radius);
-    box-shadow: var(--shadow-sm);
-}
-
 .page-heading > div:first-child {
     flex: 1 1 auto;
     min-width: 0;
@@ -484,19 +526,6 @@ html[data-theme='dark'] .security-page ~ .modal-backdrop .modal-card textarea {
 
 .page-heading > :last-child:not(:first-child) {
     flex: 0 0 auto;
-}
-
-.page-heading h1,
-.compact-heading h1 {
-    color: var(--ink);
-    font-size: var(--type-3xl);
-    font-weight: var(--weight-bold);
-}
-
-.page-heading p:not(.eyebrow) {
-    max-width: 68ch;
-    color: var(--ink-soft);
-    line-height: 1.55;
 }
 
 @media (max-width: 760px) {
@@ -513,7 +542,7 @@ html[data-theme='dark'] .security-page ~ .modal-backdrop .modal-card textarea {
     .page-heading {
         align-items: stretch;
         flex-direction: column;
-        padding: 1.1rem 1.15rem;
+        padding: 0;
     }
 
     .page-heading > :last-child {

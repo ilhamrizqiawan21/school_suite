@@ -134,7 +134,6 @@ const submitAssignHomeroom = () => {
         <div class="view class-page space-y-5">
             <div class="page-heading compact-heading">
                 <div>
-                    <p class="class-page-kicker">Akademik · Struktur kelas</p>
                     <h1 class="class-page-title">Rombongan belajar</h1>
                     <p class="class-page-summary">Atur rombel, kapasitas siswa, dan penetapan wali kelas untuk setiap tahun ajaran.</p>
                 </div>
@@ -349,7 +348,7 @@ const submitAssignHomeroom = () => {
 .class-page { min-width: 0; }
 .class-page select { max-width: 100%; }
 .class-page-kicker { margin: 0 0 .3rem; color: var(--primary); font-size: var(--type-meta); font-weight: var(--weight-bold); }
-.class-page-title { margin: 0; color: var(--ink); font-size: clamp(1.55rem, 2.4vw, 2rem); font-weight: var(--weight-bold); letter-spacing: -.035em; line-height: 1.12; }
+.class-page-title { margin: 0; color: var(--ink); font-size: var(--type-2xl); font-weight: var(--weight-semibold); letter-spacing: -.01em; line-height: 1.333; }
 .class-page-summary { max-width: 620px; margin: .45rem 0 0; color: var(--ink-soft); font-size: var(--type-md); line-height: 1.55; }
 .class-page .page-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.25rem; }
 .class-page .page-heading > div:first-child { min-width: 0; }

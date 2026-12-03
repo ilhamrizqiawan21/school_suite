@@ -122,7 +122,6 @@ const requestEventClose = useConfirmedDialogClose(eventForm, () => { showEventFo
         <div class="view communication-page space-y-6">
             <header class="communication-hero">
                 <div>
-                    <p class="eyebrow">Pusat informasi sekolah</p>
                     <h1>Pengumuman & agenda</h1>
                     <p>Bagikan informasi sekolah, lihat jadwal kegiatan, dan pantau notifikasi Anda.</p>
                 </div>
@@ -258,11 +257,11 @@ const requestEventClose = useConfirmedDialogClose(eventForm, () => { showEventFo
     .comm-actions { width: 100%; }
     .timeline-event { flex-wrap: wrap; }
     .modal-actions { flex-wrap: wrap; }
-    .communication-page .communication-hero { align-items: stretch; padding: 1.1rem 1.15rem; }
+    .communication-page .communication-hero { align-items: stretch; }
 }
-.communication-page .communication-hero { padding: 1.25rem 1.5rem; background: linear-gradient(135deg, var(--surface) 0%, var(--surface-subtle) 100%); border: 1px solid var(--line); border-radius: var(--card-radius, 14px); box-shadow: var(--shadow-sm); }
+.communication-page .communication-hero { padding: 0; background: transparent; border: 0; border-radius: 0; box-shadow: none; }
 .communication-page .communication-hero .eyebrow { margin: 0 0 .5rem; color: var(--primary); font-size: var(--type-meta); font-weight: var(--weight-semibold); text-transform: none; }
-.communication-page .communication-hero h1 { margin: 0; color: var(--ink); font-size: var(--type-3xl); font-weight: var(--weight-bold); letter-spacing: -.04em; line-height: 1.2; }
+.communication-page .communication-hero h1 { margin: 0; color: var(--ink); font-size: var(--type-2xl); font-weight: var(--weight-semibold); letter-spacing: -.04em; line-height: 1.2; }
 .communication-page .communication-hero p:not(.eyebrow) { max-width: 600px; margin: .5rem 0 0; color: var(--ink-soft); font-size: var(--type-md); line-height: 1.55; }
 .communication-page > .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: none; }
 .modal-backdrop { display: grid; place-items: center; padding: 1rem; background: rgb(19 32 51 / 45%); backdrop-filter: blur(3px); }

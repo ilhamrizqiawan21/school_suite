@@ -75,7 +75,7 @@ function setStartDate() {
         <Head title="Izin & Cuti Guru" />
         <main class="view leave-page space-y-6">
             <section class="hero-card">
-                <div><p class="eyebrow">Administrasi akademik</p><h1>Izin &amp; cuti guru</h1><p>{{ can_review ? 'Tinjau pengajuan guru. Pengajuan yang disetujui akan dicatat otomatis pada absensi.' : 'Ajukan izin, sakit, cuti, atau dinas luar dan pantau keputusan sekolah.' }}</p></div>
+                <div><h1>Izin &amp; cuti guru</h1><p>{{ can_review ? 'Tinjau pengajuan guru. Pengajuan yang disetujui akan dicatat otomatis pada absensi.' : 'Ajukan izin, sakit, cuti, atau dinas luar dan pantau keputusan sekolah.' }}</p></div>
                 <div class="flex flex-wrap gap-2"><Link class="secondary-button ui-button ui-button--secondary ui-button--md" href="/akademik/absensi-guru">Absensi guru</Link><AppButton variant="primary" :loading="form.processing" v-if="can_apply" type="button" class="primary-button" :disabled="form.processing" @click="showForm ? closeForm() : showForm = true">{{ showForm ? 'Tutup formulir' : 'Ajukan izin/cuti' }}</AppButton></div>
             </section>
 

@@ -57,7 +57,6 @@ const filteredStudentSessions = computed(() => {
         <div class="view space-y-6 online-classes-page">
             <section class="hero-card online-hero" :class="{ 'student-online-hero': is_student }">
                 <div>
-                    <p class="eyebrow">{{ is_student ? 'Kelas saya' : 'Operasi akademik' }} · {{ term?.name ?? 'Belum ada semester aktif' }}</p>
                     <h1>{{ is_student ? 'Pertemuan daring' : 'Kelas & presensi daring' }}</h1>
                     <p>{{ is_student ? 'Lihat jadwal pertemuan kelas dan buka tautan saat waktunya belajar.' : 'Jadwalkan pertemuan, kelola tautan, status, dan kehadiran siswa.' }}</p>
                 </div>
@@ -195,7 +194,7 @@ const filteredStudentSessions = computed(() => {
 <style scoped>
 .online-hero { min-height: 0; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; padding: 1.35rem 1.5rem; color: var(--ink); }
 .online-hero > div { flex: 1 1 20rem; min-width: 0; }
-.online-hero h1 { color: var(--ink); font-size: var(--type-3xl); overflow-wrap: anywhere; }
+.online-hero h1 { color: var(--ink); font-size: var(--type-2xl); overflow-wrap: anywhere; }
 .online-hero p { color: var(--ink-soft); }
 .online-hero .eyebrow { color: var(--primary); font-size: var(--type-meta); font-weight: var(--weight-semibold); text-transform: none; }
 @media (max-width: 560px) { .online-hero { padding: 1.2rem; } .online-hero .primary-button { max-width: 100%; } }

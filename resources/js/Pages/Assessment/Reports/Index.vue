@@ -667,7 +667,7 @@ const singlePdfUrl = (reportId: number, scope: PdfScope = 'full') => {
 .module-tab:hover{color:var(--ink);background:var(--surface-soft,var(--surface))}
 .module-tab.is-active{background:var(--primary-soft);color:var(--primary-strong)}
 .reports-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;padding:0 0 .85rem;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.reports-heading h1{font-size:var(--type-3xl);font-weight:var(--weight-bold);color:var(--ink);letter-spacing:-.035em}
+.reports-heading h1{font-size: var(--type-2xl);font-weight: var(--weight-semibold);color:var(--ink);letter-spacing:-.035em}
 .reports-heading p,.register-toolbar p,.student-report-help{color:var(--ink-soft);font-size:var(--type-sm);margin-top:.35rem}
 .report-actions{display:flex;align-items:center;justify-content:flex-end;gap:.35rem;flex-wrap:nowrap}
 .pdf-chip-button{display:inline-flex;align-items:center;justify-content:center;height:30px;padding:0 .65rem;border-radius:.5rem;border:1px solid var(--line-strong);font-size:var(--type-meta);font-weight:var(--weight-semibold);text-decoration:none;white-space:nowrap;transition:background 150ms ease,border-color 150ms ease,color 150ms ease}

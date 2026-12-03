@@ -7,14 +7,15 @@
 .learning-page .hero-card,
 .learning-progress-page .hero-card {
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     justify-content: space-between;
-    gap: 1.5rem;
-    padding: 1.45rem 1.55rem;
-    background: linear-gradient(135deg, var(--surface) 0%, var(--primary-soft) 180%);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-sm);
+    gap: 16px;
+    margin-bottom: 24px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
 }
 
 .learning-page .hero-card > div:first-child,
@@ -26,30 +27,21 @@
     overflow-wrap: anywhere;
 }
 
-.learning-page .eyebrow,
-.learning-progress-page .eyebrow {
-    margin: 0 0 .55rem;
-    color: var(--primary) !important;
-    font-size: var(--type-meta);
-    font-weight: var(--weight-bold);
-    line-height: 1.3;
-}
-
 .learning-page .hero-card h1,
 .learning-progress-page .hero-card h1 {
     margin: 0;
-    color: var(--ink) !important;
-    font-size: var(--type-3xl);
-    font-weight: var(--weight-bold);
-    letter-spacing: -.045em;
-    line-height: 1.08;
+    color: var(--ink);
+    font-size: var(--type-2xl);
+    font-weight: var(--weight-semibold);
+    letter-spacing: -.01em;
+    line-height: 1.333;
 }
 
 .learning-page .hero-card p:not(.eyebrow),
 .learning-progress-page .hero-card p:not(.eyebrow) {
     max-width: 680px;
-    margin: .55rem 0 0;
-    color: var(--ink-soft) !important;
+    margin: 4px 0 0;
+    color: var(--ink-soft);
     font-size: var(--type-sm);
     line-height: 1.55;
 }
@@ -228,7 +220,7 @@
 
 .learning-progress-page .personal-attendance {
     color: var(--ink);
-    background: linear-gradient(135deg, var(--surface) 0%, var(--green-soft) 170%);
+    background: var(--surface);
     border-color: color-mix(in srgb, var(--green) 26%, var(--line));
 }
 

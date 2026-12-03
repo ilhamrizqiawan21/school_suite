@@ -56,7 +56,7 @@ onBeforeUnmount(() => { if (poller) window.clearInterval(poller); });
     <AppLayout>
         <main class="view space-y-6">
             <section class="hero-card monitor-hero">
-                <div><p class="eyebrow">Asesmen · Pengawasan CBT</p><h1>{{ exam.title }}</h1></div>
+                <div><h1>{{ exam.title }}</h1></div>
                 <div class="hero-actions"><Link class="secondary-button ui-button ui-button--secondary ui-button--md" :href="`/ujian/${exam.id}/hasil`">Lihat hasil</Link><AppButton variant="secondary" class="secondary-button" type="button" :disabled="refreshing" @click="refresh">{{ refreshing ? 'Memuat…' : 'Segarkan' }}</AppButton></div>
             </section>
             <section class="monitor-meta"><span><strong>Jadwal</strong> {{ formatDate(exam.starts_at) }} — {{ formatDate(exam.ends_at) }}</span><span><strong>Durasi</strong> {{ exam.duration_minutes }} menit</span><span><strong>Batas pelanggaran</strong> {{ exam.max_violations }} kali</span></section>

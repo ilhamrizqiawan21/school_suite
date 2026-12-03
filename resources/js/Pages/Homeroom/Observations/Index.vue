@@ -253,7 +253,7 @@ const requestObservationClose = useConfirmedDialogClose(form, () => { showAddMod
 </template>
 
 <style scoped>
-.observations-header { padding: clamp(1.25rem, 2.5vw, 2rem); border: 1px solid var(--line); border-radius: 8px; background: linear-gradient(135deg, var(--surface), var(--surface-subtle)); }
+.observations-header { padding: clamp(1.25rem, 2.5vw, 2rem); border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
 .observations-header h1, .observation-note h3 { color: var(--ink); }
 .observations-header p, .observation-note p { color: var(--ink-soft); line-height: 1.65; }
 .observations-header button, .observation-dialog button[type='submit'] { min-height: 44px; background: var(--primary-action); }

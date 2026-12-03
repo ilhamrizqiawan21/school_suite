@@ -111,7 +111,6 @@ const confirmDelete = () => {
         <main class="view integrity-admin-page">
             <section class="hero-card">
                 <div>
-                    <p class="eyebrow">Mutu layanan publik</p>
                     <h1>Zona Integritas & moderasi IKM</h1>
                     <p>Kelola maklumat pelayanan, 6 area perubahan WBK/WBBM, dan moderasi tanggapan Indeks Kepuasan Masyarakat.</p>
                 </div>
@@ -273,7 +272,7 @@ const confirmDelete = () => {
 .instrument-question { display: grid; gap: .75rem; padding: 1rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
 .instrument-editor legend { font-weight: 600; padding-inline: .5rem; }
 .integrity-admin-page { display: grid; gap: 1.25rem; max-width: 1100px; margin: auto; }
-.hero-card, .integrity-panel { padding: 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.integrity-panel { padding: 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
 .hero-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
 .metrics-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
 .metrics-bar > div { padding: .6rem .9rem; border-radius: 8px; background: var(--surface-subtle); border: 1px solid var(--line); display: grid; gap: .15rem; }

@@ -283,7 +283,6 @@ const deleteSchedule = async (id: number) => {
             <!-- Header Halaman -->
             <div class="page-heading compact-heading">
                 <div>
-                    <p class="schedule-page-kicker">Akademik · Kalender pembelajaran</p>
                     <h1 class="schedule-page-title">Jadwal pelajaran</h1>
                     <p class="schedule-page-summary">
                         {{ is_student ? 'Jadwal pelajaran mingguan kelasmu pada periode akademik aktif.' : 'Penyusunan dan pemantauan jadwal mingguan dengan deteksi benturan guru, rombel, dan ruang kelas.' }}
@@ -859,10 +858,10 @@ const deleteSchedule = async (id: number) => {
 
 /* Page Header & Actions */
 .schedule-page { min-width: 0; }
-.schedule-page :deep(.page-heading) { margin-bottom: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.25rem; align-items: center; }
+.schedule-page :deep(.page-heading) { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.25rem; align-items: center; }
 .schedule-page :deep(.page-heading > div:first-child) { min-width: 0; }
 .schedule-page-kicker { margin: 0 0 .3rem; color: var(--primary); font-size: var(--type-meta); font-weight: var(--weight-bold); }
-.schedule-page-title { margin: 0; color: var(--ink); font-size: clamp(1.55rem, 2.4vw, 2rem); font-weight: var(--weight-bold); letter-spacing: -.035em; line-height: 1.12; }
+.schedule-page-title { margin: 0; color: var(--ink); font-size: var(--type-2xl); font-weight: var(--weight-semibold); letter-spacing: -.01em; line-height: 1.333; }
 .schedule-page-summary { max-width: 65ch; margin: .4rem 0 0; color: var(--ink-soft); font-size: var(--type-sm); line-height: 1.55; }
 .schedule-heading-actions { display: flex; align-items: center; justify-content: flex-end; gap: .55rem; flex-wrap: wrap; }
 

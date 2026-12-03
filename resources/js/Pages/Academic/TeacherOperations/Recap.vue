@@ -18,7 +18,7 @@ function changeMonth(event: Event) {
         <Head title="Rekap Absensi Guru" />
         <main class="view teacher-recap-page space-y-6">
             <section class="hero-card teacher-recap-hero">
-                <div><p class="eyebrow">Administrasi akademik</p><h1>Rekap absensi guru</h1><p>Ringkasan kehadiran bulanan berdasarkan catatan sekolah.</p></div>
+                <div><h1>Rekap absensi guru</h1><p>Ringkasan kehadiran bulanan berdasarkan catatan sekolah.</p></div>
                 <div class="flex flex-wrap gap-2"><Link class="secondary-button ui-button ui-button--secondary ui-button--md" href="/akademik/absensi-guru">Kembali ke absensi</Link><AppButton variant="secondary" icon="pdf" as="a" class="file-action-button file-action-button--pdf" target="_blank" rel="noopener noreferrer" :href="`/akademik/absensi-guru/rekap/pdf?month=${month}`">Unduh PDF</AppButton></div>
             </section>
             <section class="panel flex flex-wrap items-end justify-between gap-4 p-5">
@@ -60,7 +60,7 @@ function changeMonth(event: Event) {
 <style scoped>
 .teacher-recap-page { color: var(--ink); }
 .teacher-recap-hero { min-height: 0; padding: 0 0 1.25rem; color: var(--ink); background: transparent; border: 0; border-radius: 0; box-shadow: none; }
-.teacher-recap-hero h1 { color: var(--ink); font-size: var(--type-3xl); }
+.teacher-recap-hero h1 { color: var(--ink); font-size: var(--type-2xl); }
 .teacher-recap-hero p { color: var(--ink-soft); }
 .teacher-recap-hero .eyebrow { color: var(--primary); font-size: var(--type-meta); font-weight: var(--weight-semibold); text-transform: none; }
 .teacher-recap-page .grade-summary > div { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }

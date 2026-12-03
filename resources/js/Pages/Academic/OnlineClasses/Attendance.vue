@@ -11,7 +11,7 @@ const submit = () => form.put(`/akademik/kelas-daring/${props.session.id}/presen
         <Head title="Presensi daring" />
         <div class="view online-attendance-page space-y-5">
             <header class="page-heading online-attendance-heading">
-                <div><p class="eyebrow">Kelas daring · Presensi</p><h1>{{ session.title }}</h1><p>{{ session.class_group?.name }} · {{ new Date(session.starts_at).toLocaleString('id-ID') }}</p></div>
+                <div><h1>{{ session.title }}</h1><p>{{ session.class_group?.name }} · {{ new Date(session.starts_at).toLocaleString('id-ID') }}</p></div>
                 <Link class="secondary-button ui-button ui-button--secondary ui-button--md" href="/akademik/kelas-daring">Kembali ke kelas daring</Link>
             </header>
             <form @submit.prevent="submit">
@@ -39,7 +39,7 @@ const submit = () => form.put(`/akademik/kelas-daring/${props.session.id}/presen
 </template>
 
 <style scoped>
-.online-attendance-heading h1 { margin: .3rem 0; color: var(--ink); font-size: var(--type-3xl); }
+.online-attendance-heading h1 { margin: .3rem 0; color: var(--ink); font-size: var(--type-2xl); }
 .online-attendance-heading p { color: var(--ink-soft); }
 .online-attendance-heading .eyebrow { color: var(--primary); font-size: var(--type-meta); font-weight: var(--weight-semibold); }
 .online-attendance-panel { overflow: hidden; border-radius: 8px; }

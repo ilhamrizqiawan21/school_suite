@@ -154,7 +154,6 @@ const requestQuickClose = useConfirmedDialogClose(quickForm, () => { editingStud
         <main class="view ledger-page space-y-5">
             <section class="page-heading compact-heading ledger-heading">
                 <div>
-                    <p class="ledger-kicker">Akademik · Data kesiswaan</p>
                     <h1 class="ledger-title">Buku Induk Siswa</h1>
                     <p class="ledger-summary">Kelola biodata buku induk standar, kelengkapan dokumen, impor/ekspor Excel massal, dan cetak buku induk resmi.</p>
                 </div>
@@ -425,9 +424,7 @@ const requestQuickClose = useConfirmedDialogClose(quickForm, () => { editingStud
 
 <style scoped>
 .ledger-page { min-width: 0; }
-.ledger-heading { margin-bottom: 0; }
-.ledger-kicker { margin: 0 0 .3rem; color: var(--primary); font-size: var(--type-meta); font-weight: var(--weight-bold); }
-.ledger-title { margin: 0; color: var(--ink); font-size: clamp(1.55rem, 2.4vw, 2rem); font-weight: var(--weight-bold); letter-spacing: -.035em; line-height: 1.12; }
+.ledger-title { margin: 0; color: var(--ink); font-size: var(--type-2xl); font-weight: var(--weight-semibold); letter-spacing: -.01em; line-height: 1.333; }
 .ledger-summary { max-width: 620px; margin: .45rem 0 0; color: var(--ink-soft); font-size: var(--type-md); line-height: 1.55; }
 .ledger-term-card { display: grid; gap: .3rem; min-width: 210px; padding: .8rem 1rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); text-align: center; }
 .ledger-term-card span { color: var(--ink-faint); font-size: var(--type-meta); }

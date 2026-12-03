@@ -2,6 +2,37 @@
 
 Dokumen kerja ini diisi ulang oleh Gemini untuk perubahan yang diserahkan untuk review.
 
+## Paket U1 — Judul Halaman & Gutter (K1) — Gemini — 3 Desember 2026 — SIAP_REVIEW
+
+### Task & Requirement
+- **Referensi:** `docs/UI_STANDARDISASI_ADMIN.md` (K1: Judul halaman & gutter, Paket U1) + revisi review U1 (header tanpa kartu, jarak terpusat 24 px, hapus seluruh kicker/eyebrow sebelum `h1`) + tangkapan `scores` peran guru dan siswa.
+- **Kriteria:**
+  - Judul halaman **tanpa kartu** di semua halaman (judul, deskripsi satu baris, aksi di kanan, latar transparan, tanpa border/padding kartu). Terapkan ke `.hero-card`, `.page-heading`, `.compact-heading`, dan varian lokalnya, termasuk selektor periode SPMB yang dipindah ke baris aksi.
+  - Jarak **24 px** antara header halaman dan konten pertama serta **16–24 px** antar-bagian lewat satu aturan terpusat.
+  - Seluruh judul halaman `h1` admin berukuran `24px` (`var(--type-2xl)`), `font-weight: 600` (`var(--weight-semibold)`), `line-height: 1.333`, `letter-spacing: -.01em`.
+  - Hapus **seluruh** kicker/eyebrow yang mendahului `h1` (`*kicker*`, `*eyebrow*`, `.eyebrow-row`).
+  - Tanpa commit, tanpa masuk U2, tanpa mengubah gaya `MetricSummaryCard.vue`.
+
+### Ringkasan Perubahan
+- **CSS Terpusat:**
+  - `resources/css/app.css`: `.hero-card`, `.page-heading`, `.compact-heading`, dan seluruh varian header lokal diseragamkan ke `padding: 0; background: transparent; border: 0; border-radius: 0; box-shadow: none;` dengan aturan jarak terpusat `margin-bottom: 24px`.
+  - `resources/css/shell.css`: `main` `max-width: 1440px; padding: 20px 24px 32px;` (`16px 16px 28px` mobile); `.page-heading` `margin-bottom: 24px`.
+  - `resources/css/settings.css`, `resources/css/learning.css`, `resources/css/dashboard-workspace.css`, `resources/css/modern-ui.css`, `resources/js/layouts/AppLayout.vue`: hapus kotak kartu/gradien pada `.settings-hero`, `.hero-card`, `.dashboard-intro`, hapus `max-width: 1370px`, dan hapus override `h1` `32px`/`700`.
+- **Halaman Vue Admin:**
+  - **Header tanpa kartu & hapus `margin-bottom: 0` lokal:** dibersihkan di `Academic/Students/Index.vue`, `Academic/Teachers/Index.vue`, `Academic/Schedules/Index.vue` (termasuk `.schedule-page-title` ke `24px`/`600`), `Academic/Classes/Index.vue` (`.class-page-title` ke `24px`/`600`), `Academic/Students/Ledger/Index.vue`, `Academic/Lifecycle/Index.vue` (hapus kelas `panel` & padding kartu), `Assessment/Reporting/Index.vue`, `Administration/Facilities/Index.vue`, `Communication/Index.vue`, `Core/Downloads/Index.vue`, `Core/Gallery/Index.vue`, `Core/Integrity/Index.vue`, `Core/News/Index.vue`, `Core/Organization/Index.vue`, `Core/School/Edit.vue`, dan `Learning/TaskShow.vue`.
+  - **SPMB (`resources/js/Pages/Admissions/Index.vue`):** `.overview-period-picker` dipindah ke baris aksi kanan tanpa kartu (`padding: 0; border: 0; background: transparent;`), dan `.spmb-overview` `gap: 1.25rem` (`20px`) dengan `margin-bottom: 4px` pada `.spmb-overview-heading` (total jarak header → banner `24px`).
+  - **Hapus seluruh kicker/eyebrow sebelum `h1`:** dihapus dari `Academic/Classes/Index.vue` (`class-page-kicker`), `Academic/Lifecycle/Index.vue` (`lifecycle-kicker`), `Academic/Schedules/Index.vue` (`schedule-page-kicker`), `Academic/Students/Ledger/Index.vue` (`ledger-kicker`), `Academic/Teachers/Index.vue` (`teacher-page-kicker`), `Assessment/Attitudes/Index.vue` (`attitude-eyebrow`), `Assessment/QuestionBank/Index.vue` (`eyebrow-row`), `Assessment/Reports/Ledger.vue` (`ledger-eyebrow`), `Learning/Progress.vue` (`progress-hero__eyebrow-row`), `Dashboard.vue` (`intro-kicker`), dan `Academic/Students/Index.vue` (`student-page-kicker`).
+
+### Hasil Verifikasi
+- **Build:** `npm run build` lulus (`1040 modules transformed`, `6.21s`, 0 error).
+- **Check kicker/eyebrow sebelum `h1`:** `0` sisa di seluruh berkas Vue admin (`resources/js/Pages/`, di luar `Public/` dan `Auth/`).
+- **Playwright (`output/playwright/ui-standar/u1/`):**
+  - `spmb-1440x900-light.png`, `students-1440x900-light.png`, `lifecycle-1440x900-light.png`, `schedules-1440x900-light.png`, `dashboard-1440x900-light.png`, `teachers-1440x900-light.png`, `classes-1440x900-light.png`: seluruhnya `h1Size: "24px"`, `h1Weight: "600"`, `hdrBg: "rgba(0, 0, 0, 0)"`, `hdrBorder: "0px"`, `hdrPadTop: "0px"`, `gap: 24`, `kickers: 0`, `overflowX: 0`, `errorCount: 0`.
+  - Tangkapan peran guru (`scores-teacher-1440x900-light.png`) dan siswa (`scores-student-1440x900-light.png`) juga tersedia di folder yang sama.
+
+### Status & Langkah Berikutnya
+- **Status:** `SIAP_REVIEW` (revisi U1 selesai, belum di-commit, menunggu review Claude & User sebelum commit dan lanjut ke Paket U2).
+
 ## Paket U0 — Verifikasi Lapisan Dasar UI Admin (Font, Token, & 104 Berkas) — Gemini — 3 Desember 2026 — SIAP_REVIEW
 
 Acuan: [UI_STANDARDISASI_ADMIN.md](UI_STANDARDISASI_ADMIN.md#0-status-lapisan-dasar-sudah-dikerjakan-claude-belum-diverifikasi-visual-menyeluruh) (§0, §3, §6 Paket U0).
@@ -10,9 +41,10 @@ Acuan: [UI_STANDARDISASI_ADMIN.md](UI_STANDARDISASI_ADMIN.md#0-status-lapisan-da
 1. **Build & Font (`Plus Jakarta Sans`):**
    - `npm run build` lulus (`1040 modules transformed`, `plus-jakarta-sans-latin-wght-normal.woff2` dan `plus-jakarta-sans-latin-ext-wght-normal.woff2` masuk ke `public/build/assets/`).
    - Verifikasi Playwright `document.fonts` pada seluruh kelompok halaman melaporkan `"Plus Jakarta Sans"` berstatus **`loaded`** dengan `computed font-family: "Plus Jakarta Sans", ...`.
-2. **Audit Playwright lintas kelompok halaman §3 (`1440×900` terang, `1280×720` gelap, `390×844` terang):**
-   - Total **52 pengecekan viewport/tema** mencakup 23 rute admin + 5 rute guru/wali kelas + login & halaman 404.
-   - **0 galat konsol JS/runtime** pada seluruh rute yang sesuai hak akses peran, dan **0 tombol/badge terpotong** (`clippedCount: 0`).
+2. **Audit Playwright lintas kelompok halaman §3 (`1440×900` terang, `1280×720` gelap, `390×844` terang) pasca-perubahan `MetricSummaryCard` & `Admissions/Index.vue`:**
+   - Total **47 pengecekan viewport/tema** pada 21 rute admin (`dashboard`, `students`, `teachers`, `classes`, `schedules`, `student-lifecycle`, `spmb`, `spmb-applicants`, `cbt`, `reports`, `bk`, `communication`, `library`, `public-pages`, `public-home`, `public-videos`, `public-catalog`, `public-history`, `users`, `school`, `integrations`) + 5 rute guru/wali kelas + login & halaman 404.
+   - Uji navigasi `/spmb/pendaftar` → klik `Beranda` → `/dashboard`: `spmbDialogTriggered: false` (dialog "Perubahan formulir belum disimpan" tidak muncul).
+   - **0 galat konsol JS/runtime**, **0 overflow horizontal** (`overflows: []`), **0 tombol/badge terpotong** (`clipped: []`), dan seluruh rute mengembalikan HTTP **200**.
 3. **Regresi yang ditemukan & diperbaiki pada Paket U0:**
    - **Overflow horizontal mobile pada `/situs-publik/halaman` (`390×844`):** semula meluber `289px` ke kanan karena anak grid `.public-pages-view` tidak memiliki `min-width: 0` dan `.table-scroll` tidak memiliki `overflow-x: auto; max-width: 100%`. Diperbaiki di `resources/js/Pages/Core/PublicContent/PagesIndex.vue` (menambah `min-width: 0`, `.table-scroll`, serta grid 2 kolom & input `width: 100%` di `<=640px`). Setelah perbaikan: **`overflowX: 0`**.
    - **Input pencarian topbar pada mode gelap (`AppLayout.vue`):** menambah `background: transparent !important; border: 0 !important; box-shadow: none !important;` pada `.kp-search > input` di `resources/js/layouts/AppLayout.vue` (catatan kecil: aturan global `html[data-theme='dark'] input` di `app.css` masih lebih spesifik sehingga sedikit mewarnai latar input di mode gelap — dicatat untuk dibersihkan pada Paket U7 / K13).

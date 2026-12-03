@@ -180,7 +180,6 @@ onBeforeUnmount(() => { window.removeEventListener('beforeunload', warnBeforeUnl
         <div class="view attendance-page mx-auto w-full max-w-[1440px] space-y-5">
             <header class="page-heading compact-heading attendance-heading flex flex-wrap items-center justify-between gap-4">
                 <div>
-                    <p class="eyebrow">Akademik · Kehadiran siswa</p>
                     <h1 class="mt-1 text-2xl font-bold tracking-tight text-[var(--ink)]">Presensi siswa</h1>
                     <p class="mt-1 text-sm text-[var(--ink-soft)]">Pilih kelas, mata pelajaran, dan bulan. Buka sesi untuk mencatat presensi.</p>
                 </div>
@@ -314,11 +313,11 @@ onBeforeUnmount(() => { window.removeEventListener('beforeunload', warnBeforeUnl
 </template>
 <style scoped>
 .attendance-page { color: var(--ink); }
-.attendance-heading h1 { color: var(--ink); font-size: var(--type-3xl); }
+.attendance-heading h1 { color: var(--ink); font-size: var(--type-2xl); }
 .attendance-heading p:not(.eyebrow) { color: var(--ink-soft); }
 .attendance-heading .eyebrow { color: var(--primary); font-size: var(--type-meta); font-weight: var(--weight-semibold); text-transform: none; }
 .attendance-page .app-table thead th { text-align: center; }
-:global(html[data-theme='dark'] .attendance-page .attendance-save-bar) { background: var(--surface) !important; border-color: var(--line) !important; }
+:global(html[data-theme='dark'] .attendance-page .attendance-save-bar) { background: var(--surface); border-color: var(--line) !important; }
 :global(html[data-theme='dark'] .attendance-page .text-emerald-900) { color: var(--green) !important; }
 :global(html[data-theme='dark'] .attendance-page .text-amber-900) { color: var(--gold) !important; }
 :global(html[data-theme='dark'] .attendance-page .text-blue-900) { color: var(--blue) !important; }

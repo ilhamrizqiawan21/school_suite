@@ -527,7 +527,6 @@ const chart = computed(() => {
         <div class="journal-page">
             <header class="journal-hero">
                 <div>
-                    <p class="eyebrow">Aktivitas mengajar</p>
                     <h1>Jurnal harian guru</h1>
 
                 </div>
@@ -790,7 +789,7 @@ const chart = computed(() => {
 .journal-hero { display: flex; justify-content: space-between; gap: 28px; align-items: flex-end; padding: 0 0 24px; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
 .eyebrow { margin: 0 0 8px; color: var(--primary); font-size: var(--type-meta); font-weight: var(--weight-bold); }
 h1, h2, h3, p { margin-top: 0; }
-h1 { margin-bottom: 8px; font-size: var(--type-3xl); letter-spacing: -.04em; }
+h1 { margin-bottom: 8px; font-size: var(--type-2xl); letter-spacing: -.04em; }
 h2 { margin-bottom: 0; font-size: clamp(22px, 3vw, 32px); letter-spacing: -.03em; }
 h3 { margin-bottom: 6px; font-size: 1.125rem; }
 .hero-copy, .session-meta, .history-main p, .empty-state p { color: var(--ink-soft); }

@@ -646,7 +646,7 @@ const submitDispensation = () => {
 </template>
 
 <style scoped>
-.discipline-header { padding: clamp(1.25rem, 2.5vw, 2rem); border: 1px solid var(--line); border-radius: 8px; background: linear-gradient(135deg, var(--surface), var(--surface-subtle)); }
+.discipline-header { padding: clamp(1.25rem, 2.5vw, 2rem); border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
 .discipline-header h1 { color: var(--ink); }
 .discipline-header p { max-width: 60ch; color: var(--ink-soft); line-height: 1.65; }
 .discipline-header button { min-height: 44px; background: var(--primary-action); }

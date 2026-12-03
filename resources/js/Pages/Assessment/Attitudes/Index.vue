@@ -91,7 +91,6 @@ function submit() {
         <div class="attitude-page">
             <header class="attitude-header">
                 <div>
-                    <p class="attitude-eyebrow">Penilaian · {{ active_term?.name ?? 'Belum ada semester aktif' }}</p>
                     <h1>Penilaian Sikap</h1>
                     <p class="attitude-intro">Catat indikator sikap setiap siswa dengan skala 1–5. Rata-rata akan dihitung otomatis.</p>
                 </div>
@@ -180,7 +179,7 @@ function submit() {
 <style scoped>
 .attitude-page { --att-surface: var(--surface, #fff); --att-subtle: var(--surface-subtle, #f6f8fb); --att-ink: var(--ink, #17243a); --att-muted: var(--ink-soft, #607087); --att-line: var(--line, #dce3ed); --att-primary: var(--primary, #355ea8); display: grid; gap: 1rem; max-width: 1480px; margin: 0 auto; padding: clamp(1rem, 2.4vw, 2rem); padding-bottom: 6rem; color: var(--att-ink); }
 .attitude-header { display: flex; align-items: end; justify-content: space-between; gap: 1.5rem; padding: clamp(1.2rem, 2.5vw, 2rem); border: 1px solid var(--att-line); border-radius: 8px; background: linear-gradient(115deg, var(--att-surface), color-mix(in srgb, var(--att-primary) 8%, var(--att-surface))); }
-.attitude-header h1 { margin: .25rem 0 .4rem; font-size: var(--type-3xl); font-weight: var(--weight-bold); letter-spacing: -.04em; }
+.attitude-header h1 { margin: .25rem 0 .4rem; font-size: var(--type-2xl); font-weight: var(--weight-semibold); letter-spacing: -.04em; }
 .attitude-header p { margin: 0; color: var(--att-muted); line-height: 1.5; }
 .attitude-header .attitude-eyebrow { color: var(--att-primary); font-size: var(--type-meta); font-weight: var(--weight-semibold); }
 .class-picker { display: grid; flex: 0 0 min(260px, 32%); gap: .4rem; color: var(--att-muted); font-size: var(--type-meta); font-weight: var(--weight-bold); }
@@ -218,7 +217,7 @@ function submit() {
 html[data-theme='dark'] .average-high { color: #81d5ab; } html[data-theme='dark'] .average-mid { color: #f0c678; } html[data-theme='dark'] .average-low { color: #f2a0a0; }
 .attitude-page{padding:0;padding-bottom:5rem;max-width:1440px;gap:1.25rem}
 .attitude-header{align-items:flex-start;padding:0 0 .8rem;border:0;border-bottom:1px solid var(--att-line);border-radius:0;background:transparent}
-.attitude-header h1{font-size:var(--type-3xl)}
+.attitude-header h1{font-size: var(--type-2xl)}
 .attitude-header .attitude-eyebrow{font-size:var(--type-meta);}
 .scale-note{background:var(--att-surface)}
 @media(max-width:700px){.attitude-page{padding:0;padding-bottom:5rem}.attitude-header{padding:0 0 .8rem}}

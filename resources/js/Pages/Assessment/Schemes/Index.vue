@@ -139,7 +139,6 @@ onBeforeUnmount(() => window.removeEventListener('keydown', closeActiveDialog));
             <!-- Header Halaman -->
             <header class="page-heading compact-heading schemes-heading">
                 <div>
-                    <p class="eyebrow">Asesmen · Formula nilai</p>
                     <h1 class="text-2xl font-bold tracking-tight text-[var(--ink)]">Skema & Bobot Penilaian</h1>
                     <p class="text-sm text-[var(--ink-soft)] mt-1">
                         Konfigurasi formula pembobotan, aturan pembulatan, dan batas kelulusan KKTP berversi.
@@ -498,7 +497,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', closeActiveDialog));
 <style scoped>
 .schemes-page{max-width:1440px;margin-inline:auto}
 .schemes-heading{align-items:flex-start;padding:0 0 .8rem;border-bottom:1px solid var(--line)}
-.schemes-heading h1{margin:.25rem 0;color:var(--ink);font-size:var(--type-3xl);font-weight:var(--weight-bold);letter-spacing:-.035em}
+.schemes-heading h1{margin:.25rem 0;color:var(--ink);font-size: var(--type-2xl);font-weight: var(--weight-semibold);letter-spacing:-.035em}
 .schemes-heading p:not(.eyebrow){color:var(--ink-soft);line-height:1.55}
 .scheme-panel,.schemes-page .bg-white{background:var(--surface)}
 .schemes-page .bg-slate-50\/50,.schemes-page .bg-slate-50{background:var(--surface-subtle)}

@@ -512,7 +512,7 @@ onBeforeUnmount(() => {
     .blueprint-shell .kp-workspace { padding-top: 56px; }
     .kp-topbar-ribbon { padding: 0 14px; gap: 10px; }
     .kp-search, .kp-period { display: none; }
-    .blueprint-shell .kp-main { padding: 16px 14px 28px; }
+    .blueprint-shell .kp-main { padding: 16px 16px 28px; }
     .workspace-footer { justify-content: center; padding: 14px 16px; }
     .workspace-footer > span { display: none; }
 }

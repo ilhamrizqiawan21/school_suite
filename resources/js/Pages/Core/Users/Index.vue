@@ -392,7 +392,7 @@ const confirmDeleteUser = () => {
 </template>
 
 <style scoped>
-.user-page .page-heading h1 { color: var(--ink); font-size: var(--type-3xl); font-weight: var(--weight-bold); }
+.user-page .page-heading h1 { color: var(--ink); font-size: var(--type-2xl); font-weight: var(--weight-semibold); }
 .user-page .page-heading p { color: var(--ink-soft); }
 .user-detail-panel { min-height: 320px; padding: 24px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
 .user-detail-panel h2 { margin-bottom: 20px; font-size: 1.125rem; }

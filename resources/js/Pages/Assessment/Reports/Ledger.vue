@@ -167,7 +167,6 @@ const pdfPreviewUrl = computed(() => exportQuery.value ? `/penilaian/ledger/pdf?
 
             <header class="ledger-heading">
                 <div>
-                    <span class="ledger-eyebrow">REKAPITULASI NILAI KELAS</span>
                     <h1>Buku Ledger Nilai — {{ props.ledger.class_group?.name ?? 'Pilih Rombel' }}</h1>
                     <p>
                         {{ props.ledger.term?.academic_year_name ?? 'Tahun Pelajaran' }}
@@ -361,7 +360,7 @@ const pdfPreviewUrl = computed(() => exportQuery.value ? `/penilaian/ledger/pdf?
 .module-tab.is-active{background:var(--primary-soft);color:var(--primary-strong)}
 .ledger-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;padding:0 0 .85rem;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .ledger-eyebrow{display:block;color:var(--primary);font-size:var(--type-meta);font-weight:var(--weight-bold);}
-.ledger-heading h1{font-size:var(--type-2xl);font-weight:var(--weight-bold);color:var(--ink);letter-spacing:-.025em;margin-top:.15rem}
+.ledger-heading h1{font-size:var(--type-2xl);font-weight: var(--weight-semibold);color:var(--ink);letter-spacing:-.025em;margin-top:.15rem}
 .ledger-heading p{color:var(--ink-soft);font-size:var(--type-sm);margin-top:.3rem}
 .ledger-actions{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
 .ledger-panel{overflow:hidden}

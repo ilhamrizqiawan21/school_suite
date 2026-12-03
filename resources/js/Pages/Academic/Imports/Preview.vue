@@ -27,7 +27,6 @@ const confirmImport = () => {
         <main class="view import-preview">
             <section class="hero-card">
                 <div>
-                    <p class="eyebrow">Impor {{ entity }} · periksa sebelum menyimpan</p>
                     <h1>Preview hasil validasi</h1>
                     <p>{{ valid_count }} baris valid · {{ invalid_count }} baris perlu diperbaiki. Data belum disimpan.</p>
                 </div>

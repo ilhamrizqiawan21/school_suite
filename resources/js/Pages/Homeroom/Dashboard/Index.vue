@@ -241,7 +241,7 @@ const changeClass = () => {
     padding: clamp(1.25rem, 2.5vw, 2rem);
     border: 1px solid var(--line);
     border-radius: 8px;
-    background: linear-gradient(135deg, var(--surface), var(--surface-subtle));
+    background: var(--surface);
 }
 .homeroom-header h1 { color: var(--ink); }
 .homeroom-header h1 span { color: var(--primary-strong); }

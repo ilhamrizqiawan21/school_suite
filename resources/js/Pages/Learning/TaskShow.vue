@@ -70,7 +70,6 @@ watch(() => form.wasSuccessful, (success) => { if (success) form.defaults(); });
         <div class="view space-y-6 task-detail-page">
             <header class="page-heading">
                 <div>
-                    <p class="eyebrow">{{ assignment.subject }} · Kelas {{ assignment.class_group }}</p>
                     <h1>{{ assignment.title }}</h1>
                     <p>{{ assignment.teacher ? `Pengajar: ${assignment.teacher}` : 'Detail tugas pembelajaran' }}</p>
                 </div>
@@ -121,7 +120,7 @@ watch(() => form.wasSuccessful, (success) => { if (success) form.defaults(); });
 <style scoped>
 .task-detail-page { max-width: 980px; margin: 0 auto; }
 .page-heading, .section-heading, .heading-actions, .form-actions { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-.page-heading { flex-wrap: wrap; padding: 1.35rem 1.5rem; }
+.page-heading { flex-wrap: wrap; padding: 0; }
 .page-heading > div:first-child { min-width: 0; flex: 1 1 20rem; }
 .page-heading h1, .task-instructions p, .submission-content, .file-list a { overflow-wrap: anywhere; }
 .heading-actions, .form-actions { flex-wrap: wrap; }
@@ -150,5 +149,5 @@ watch(() => form.wasSuccessful, (success) => { if (success) form.defaults(); });
 .form-hint { margin: -.5rem 0 0; color: var(--ink-faint); font-size: var(--type-meta); }
 .form-error { color: var(--red); font-size: var(--type-meta); }
 .empty-state { padding: 2rem; color: var(--ink-soft); text-align: center; }
-@media (max-width: 700px) { .page-heading, .section-heading { align-items: flex-start; flex-direction: column; } .page-heading { padding: 1.2rem; } .page-heading > div:first-child { flex-basis: auto; } .task-meta-grid { grid-template-columns: 1fr; } .status-pill { margin-right: 0; } }
+@media (max-width: 700px) { .page-heading, .section-heading { align-items: flex-start; flex-direction: column; } .page-heading > div:first-child { flex-basis: auto; } .task-meta-grid { grid-template-columns: 1fr; } .status-pill { margin-right: 0; } }
 </style>

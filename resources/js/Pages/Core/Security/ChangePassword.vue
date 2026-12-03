@@ -60,7 +60,6 @@ const submit = () => form.put('/ganti-password', { onSuccess: () => form.reset()
                 <Link v-if="!must_change_password" href="/profil" class="back-link">← Kembali ke Profil</Link>
             </div>
             <div class="password-intro">
-                <p class="eyebrow">Keamanan akun</p>
                 <h1>Ganti kata sandi</h1>
                 <p>Gunakan minimal 10 karakter dengan huruf besar, huruf kecil, dan angka.</p>
             </div>
@@ -97,7 +96,7 @@ const submit = () => form.put('/ganti-password', { onSuccess: () => form.reset()
 .back-link:hover { color: var(--primary); text-decoration: underline; }
 .back-link:focus-visible { outline: 3px solid color-mix(in srgb, var(--primary) 42%, transparent); outline-offset: 2px; border-radius: .35rem; }
 .password-intro { display: grid; gap: .35rem; }
-.password-card h1 { font-size: var(--type-3xl); line-height: 1.15; font-weight: var(--weight-bold); color: var(--ink); }
+.password-card h1 { font-size: var(--type-2xl); line-height: 1.15; font-weight: var(--weight-semibold); color: var(--ink); }
 .password-card p { color: var(--ink-soft); line-height: 1.6; }
 .password-card .eyebrow { color: var(--primary-strong); }
 .password-card label { display: grid; gap: .45rem; color: var(--ink); font-size: var(--type-sm); font-weight: var(--weight-semibold); }

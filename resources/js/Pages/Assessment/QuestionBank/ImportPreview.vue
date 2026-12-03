@@ -35,7 +35,6 @@ async function confirmImport() {
         <main class="view import-page">
             <section class="hero-card">
                 <div>
-                    <p class="eyebrow">Impor XLSX · langkah 2 dari 2</p>
                     <h1>Periksa hasil validasi</h1>
                     <p>{{ valid_count }} baris valid · {{ invalid_count }} baris perlu diperbaiki. Periksa sebelum menyimpan.</p>
                     <label v-if="invalid_count"><input v-model="validOnly" type="checkbox" /> Lewati baris bermasalah, impor hanya baris valid</label>

@@ -143,7 +143,7 @@ onBeforeUnmount(() => { window.removeEventListener('beforeunload', warnBeforeUnl
         <Head title="Absensi Guru" />
         <main class="view attendance-page space-y-5">
             <section class="hero-card attendance-hero">
-                <div class="attendance-heading"><p class="eyebrow">Akademik · Kehadiran guru</p><h1>Presensi guru</h1><p>{{ can_manage_all ? 'Catat kehadiran harian, periksa izin, dan atur guru pengganti.' : 'Catat kehadiran harian dan periksa riwayat presensi Anda.' }}</p></div>
+                <div class="attendance-heading"><h1>Presensi guru</h1><p>{{ can_manage_all ? 'Catat kehadiran harian, periksa izin, dan atur guru pengganti.' : 'Catat kehadiran harian dan periksa riwayat presensi Anda.' }}</p></div>
                 <div class="attendance-heading-actions"><Link class="secondary-button ui-button ui-button--secondary ui-button--md" href="/akademik/absensi-guru/rekap">Rekap bulanan</Link><Link class="secondary-button ui-button ui-button--secondary ui-button--md" href="/akademik/izin-guru">Izin &amp; cuti</Link></div>
             </section>
             <p v-if="message" class="panel p-4" role="status">{{ message }}</p>
@@ -234,13 +234,13 @@ onBeforeUnmount(() => { window.removeEventListener('beforeunload', warnBeforeUnl
 <style scoped>
 .attendance-page { min-width: 0; }
 .attendance-hero { min-height: 0; padding: .5rem 1.25rem 1.25rem; color: var(--ink); background: transparent; border: 0; border-radius: 0; box-shadow: none; }
-.attendance-hero h1 { color: var(--ink); font-size: var(--type-3xl); }
+.attendance-hero h1 { color: var(--ink); font-size: var(--type-2xl); }
 .attendance-hero p { color: var(--ink-soft); }
 .attendance-hero .eyebrow { color: var(--primary); font-size: var(--type-meta); font-weight: var(--weight-semibold); text-transform: none; }
 .attendance-hero { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
 .attendance-heading { min-width: 0; }
 .attendance-heading .eyebrow { margin: 0 0 .4rem; }
-.attendance-heading h1 { margin: 0; font-weight: var(--weight-bold); line-height: 1.2; letter-spacing: -.035em; }
+.attendance-heading h1 { margin: 0; font-weight: var(--weight-semibold); line-height: 1.2; letter-spacing: -.035em; }
 .attendance-heading > p:last-child { max-width: 40rem; margin: .5rem 0 0; font-size: var(--type-md); line-height: 1.55; }
 .attendance-heading-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
 @media (max-width: 700px) { .attendance-heading-actions { width: 100%; } }

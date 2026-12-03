@@ -1604,11 +1604,11 @@ watch(() => committeeForm.wasSuccessful, (success) => { if (success) committeeFo
 </template>
 
 <style scoped>
-.spmb-overview { display: grid; gap: .85rem; }
-.spmb-overview-heading { display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap; }
+.spmb-overview { display: grid; gap: 1.25rem; }
+.spmb-overview-heading { display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap; margin-bottom: 4px; }
 .overview-heading-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem; }
 .spmb-kicker { margin: 0 0 .4rem; color: var(--primary); font-size: var(--type-meta); font-weight: var(--weight-semibold); }
-.spmb-overview-heading h1 { margin: 0; color: var(--ink); font-size: var(--type-3xl); font-weight: var(--weight-bold); letter-spacing: -.04em; line-height: 1.2; }
+.spmb-overview-heading h1 { margin: 0; color: var(--ink); font-size: var(--type-2xl); font-weight: var(--weight-semibold); letter-spacing: -.04em; line-height: 1.2; }
 .spmb-overview-heading p:not(.spmb-kicker) { margin: .45rem 0 0; color: var(--ink-soft); font-size: var(--type-md); }
 .overview-action-btn,
 .overview-period-link { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; min-height: 2.25rem; border: 1px solid var(--line-strong); border-radius: 8px; padding: .42rem .75rem; color: var(--ink); background: var(--surface); font-size: var(--type-sm); font-weight: var(--weight-semibold); text-decoration: none; white-space: nowrap; cursor: pointer; transition: border-color .15s ease, background .15s ease, color .15s ease; }
@@ -1616,9 +1616,9 @@ watch(() => committeeForm.wasSuccessful, (success) => { if (success) committeeFo
 .overview-period-link:hover,
 .overview-action-btn.is-active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
 .overview-status-dot { width: .5rem; height: .5rem; border-radius: 50%; background: var(--primary); flex-shrink: 0; }
-.overview-period-picker { display: flex; align-items: center; gap: 1rem; padding: .85rem 1rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
-.overview-period-picker label { color: var(--ink-soft); font-size: var(--type-sm); font-weight: var(--weight-semibold); }
-.overview-period-picker select { min-width: min(24rem, 100%); border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); padding: .62rem .75rem; color: var(--ink); }
+.overview-period-picker { display: flex; align-items: center; gap: .6rem; padding: 0; border: 0; border-radius: 0; background: transparent; }
+.overview-period-picker label { color: var(--ink-soft); font-size: var(--type-meta); font-weight: var(--weight-semibold); white-space: nowrap; }
+.overview-period-picker select { min-width: min(20rem, 100%); min-height: 36px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); padding: .42rem .75rem; color: var(--ink); font-size: var(--type-control); }
 .overview-period-banner { display: flex; align-items: center; justify-content: space-between; gap: .85rem; flex-wrap: wrap; padding: .95rem 1.15rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
 .overview-banner-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem; }
 .period-overline { color: var(--ink-soft); font-size: var(--type-sm); font-weight: var(--weight-semibold); }
@@ -1675,7 +1675,7 @@ watch(() => committeeForm.wasSuccessful, (success) => { if (success) committeeFo
 .admissions-page-header { display: grid; gap: 1.5rem; padding: .5rem 0 .25rem; }
 .admissions-page-header > div:first-child { min-width: 0; }
 .admissions-page-header .eyebrow { margin: 0 0 .5rem; color: var(--primary); font-size: var(--type-meta); font-weight: var(--weight-semibold); text-transform: none; }
-.admissions-page-header h1 { margin: 0; color: var(--ink); font-size: var(--type-3xl); font-weight: var(--weight-bold); letter-spacing: -.04em; line-height: 1.2; }
+.admissions-page-header h1 { margin: 0; color: var(--ink); font-size: var(--type-2xl); font-weight: var(--weight-semibold); letter-spacing: -.04em; line-height: 1.2; }
 .admissions-page-header p:not(.eyebrow) { max-width: 640px; margin: .5rem 0 0; color: var(--ink-soft); font-size: var(--type-md); line-height: 1.55; }
 .admissions-page-header .admissions-summary { width: 100%; min-width: 0; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; overflow: visible; background: transparent; border: 0; border-radius: 0; box-shadow: none; }
 

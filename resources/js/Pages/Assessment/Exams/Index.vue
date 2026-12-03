@@ -67,7 +67,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onEscape));
     <Head title="Ujian CBT" />
     <AppLayout title="Ujian / CBT">
         <div class="view exam-page space-y-6">
-            <header class="exam-hero"><div><p class="eyebrow">Asesmen · Computer based test</p><h1>{{ can_manage_question_bank ? 'Ujian & bank soal' : 'Ujian CBT' }}</h1><p>{{ is_student ? 'Lihat jadwal ujian kelasmu dan mulai saat periode ujian dibuka.' : 'Kelola jadwal, sumber soal, pengawasan, dan hasil ujian dari satu alur.' }}</p></div><div v-if="can_manage" class="actions"><Link v-if="can_manage_question_bank" class="secondary-button ui-button ui-button--secondary ui-button--md" href="/penilaian/bank-soal">Kelola bank soal</Link><AppButton variant="primary" class="primary-button" type="button" @click="showExamForm = true">+ Buat ujian</AppButton></div><div v-else-if="is_student" class="actions"><Link class="secondary-button ui-button ui-button--secondary ui-button--md" href="/akademik/jadwal">Jadwal saya</Link><Link class="secondary-button ui-button ui-button--secondary ui-button--md" href="/penilaian/rapor">Rapor saya</Link></div></header>
+            <header class="exam-hero"><div><h1>{{ can_manage_question_bank ? 'Ujian & bank soal' : 'Ujian CBT' }}</h1><p>{{ is_student ? 'Lihat jadwal ujian kelasmu dan mulai saat periode ujian dibuka.' : 'Kelola jadwal, sumber soal, pengawasan, dan hasil ujian dari satu alur.' }}</p></div><div v-if="can_manage" class="actions"><Link v-if="can_manage_question_bank" class="secondary-button ui-button ui-button--secondary ui-button--md" href="/penilaian/bank-soal">Kelola bank soal</Link><AppButton variant="primary" class="primary-button" type="button" @click="showExamForm = true">+ Buat ujian</AppButton></div><div v-else-if="is_student" class="actions"><Link class="secondary-button ui-button ui-button--secondary ui-button--md" href="/akademik/jadwal">Jadwal saya</Link><Link class="secondary-button ui-button ui-button--secondary ui-button--md" href="/penilaian/rapor">Rapor saya</Link></div></header>
             <section v-if="can_manage" class="ss-summary-grid" :class="{ 'ss-summary-grid--3': !can_manage_question_bank }">
                 <MetricSummaryCard
                     v-if="can_manage_question_bank"
@@ -301,7 +301,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onEscape));
     padding: 1.3rem;
     border: 1px solid var(--line-strong) !important;
     border-radius: 8px;
-    background: var(--surface) !important;
+    background: var(--surface);
     color: var(--ink) !important;
     box-shadow: 0 24px 70px rgba(15, 23, 42, .3);
 }
@@ -321,7 +321,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onEscape));
     border: 1px solid var(--line-strong) !important;
     border-radius: 8px;
     padding: .62rem;
-    background: var(--surface) !important;
+    background: var(--surface);
     color: var(--ink) !important;
 }
 
@@ -463,7 +463,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onEscape));
 }
 .exam-page{max-width:1440px;margin-inline:auto}
 .exam-hero{align-items:flex-start;padding:0 0 .8rem;border-bottom:1px solid var(--line)}
-.exam-hero h1{margin:.25rem 0;color:var(--ink);font-size:var(--type-3xl);font-weight:var(--weight-bold);letter-spacing:-.035em}
+.exam-hero h1{margin:.25rem 0;color:var(--ink);font-size: var(--type-2xl);font-weight: var(--weight-semibold);letter-spacing:-.035em}
 .exam-hero>div>p:last-child{max-width:62ch;color:var(--ink-soft);font-size:var(--type-sm);line-height:1.55}
 .grade-summary>div{position:relative;border-radius:var(--radius-md);box-shadow:var(--shadow-sm)}
 .grade-summary>div::before{position:absolute;inset:0 auto 0 0;width:3px;background:var(--primary);content:''}
@@ -479,11 +479,11 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onEscape));
 .status-results_published{background:var(--blue-soft);color:var(--blue)}
 .modal-backdrop{background:color-mix(in srgb,var(--ink) 58%,transparent)!important;backdrop-filter:none}
 .modal-card{border-radius:var(--radius-md)}
-.modal-heading{position:sticky;top:-1.3rem;z-index:1;padding:.35rem 0 .75rem;background:var(--surface);border-bottom:1px solid var(--line)}
-.modal-actions{position:sticky;bottom:-1.3rem;z-index:1;padding:.75rem 0 .35rem;background:var(--surface);border-top:1px solid var(--line)}
+.modal-heading{position:sticky;top:-1.3rem;z-index:1;padding:.35rem 0 .75rem;background: var(--surface);border-bottom:1px solid var(--line)}
+.modal-actions{position:sticky;bottom:-1.3rem;z-index:1;padding:.75rem 0 .35rem;background: var(--surface);border-top:1px solid var(--line)}
 .exam-search-shell{min-width:min(240px,100%)}
 .student-exam-pills{display:flex;flex-wrap:wrap;gap:.5rem;padding:.75rem 1.3rem;border-top:1px solid var(--line);background:var(--surface-subtle)}
-.exam-filter-pill{display:inline-flex;align-items:center;gap:.45rem;min-height:36px;padding:.4rem .82rem;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink-soft);font-size:var(--type-sm);font-weight:var(--weight-bold);cursor:pointer;transition:all .15s ease}
+.exam-filter-pill{display:inline-flex;align-items:center;gap:.45rem;min-height:36px;padding:.4rem .82rem;border-radius:999px;border:1px solid var(--line);background: var(--surface);color:var(--ink-soft);font-size:var(--type-sm);font-weight:var(--weight-bold);cursor:pointer;transition:all .15s ease}
 .exam-filter-pill:hover{border-color:var(--line-strong);color:var(--ink)}
 .exam-filter-pill.is-active{border-color:var(--primary);background:var(--primary-soft);color:var(--primary)}
 .exam-filter-pill b{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 .35rem;border-radius:999px;background:color-mix(in srgb,currentColor 12%,transparent);font-size:var(--type-meta);font-weight:var(--weight-bold)}

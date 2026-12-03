@@ -59,7 +59,6 @@ const requestRoomClose = useConfirmedDialogClose(roomForm, () => { showRoom.valu
         <div class="view space-y-6 chat-page">
             <section class="hero-card chat-hero">
                 <div>
-                    <p class="eyebrow">Komunikasi kelas</p>
                     <h1>{{ can_manage ? 'Chat kelas-mapel' : 'Diskusi Kelas' }}</h1>
                     <p>{{ can_manage ? 'Ruang diskusi terisolasi sesuai penugasan mengajar dan enrollment siswa.' : 'Diskusi pembelajaran bersama guru dan teman sekelas.' }}</p>
                 </div>

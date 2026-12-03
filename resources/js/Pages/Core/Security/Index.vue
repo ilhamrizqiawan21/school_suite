@@ -97,7 +97,7 @@ const requestBlockClose = useConfirmedDialogClose(form, () => { show.value = fal
     <AppLayout title="Keamanan">
         <Head title="Keamanan & Audit" />
         <main class="view space-y-6 security-page">
-            <section class="hero-card security-hero"><div><p class="eyebrow">Pengaturan sekolah</p><h1>Keamanan & audit</h1><p>Tinjau akses akun, blokir jaringan, dan riwayat aktivitas sekolah.</p></div><div class="actions"><Link href="/ganti-password" class="secondary-button ui-button ui-button--secondary ui-button--md">Ganti kata sandi saya</Link><AppButton variant="primary" v-if="can_manage" type="button" class="primary-button" @click="openBlock">Blokir IP</AppButton></div></section>
+            <section class="hero-card security-hero"><div><h1>Keamanan & audit</h1><p>Tinjau akses akun, blokir jaringan, dan riwayat aktivitas sekolah.</p></div><div class="actions"><Link href="/ganti-password" class="secondary-button ui-button ui-button--secondary ui-button--md">Ganti kata sandi saya</Link><AppButton variant="primary" v-if="can_manage" type="button" class="primary-button" @click="openBlock">Blokir IP</AppButton></div></section>
             <section class="panel security-panel">
                 <nav class="tabs" aria-label="Kategori keamanan"><button v-for="item in tabs" :key="item.key" type="button" :class="{ active: tab === item.key }" :aria-current="tab === item.key ? 'page' : undefined" @click="tab = item.key">{{ item.label }}</button></nav>
                 <p class="help">{{ help }} <span v-if="!can_manage">Anda memiliki akses untuk melihat catatan.</span></p>

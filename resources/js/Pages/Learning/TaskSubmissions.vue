@@ -111,7 +111,7 @@ const formatDate = (value?: string | null) => value ? new Intl.DateTimeFormat('i
         <Head :title="`Pengumpulan · ${assignment.title}`" />
         <div class="view space-y-6 task-submissions-page">
             <header class="page-heading">
-                <div><p class="eyebrow">Penilaian tugas · {{ assignment.subject }} · Kelas {{ assignment.class_group }}</p><h1>{{ assignment.title }}</h1><p>Periksa jawaban, beri nilai, dan kirim umpan balik kepada siswa.</p></div>
+                <div><h1>{{ assignment.title }}</h1><p>Periksa jawaban, beri nilai, dan kirim umpan balik kepada siswa.</p></div>
                 <div class="heading-actions"><Link class="secondary-button ui-button ui-button--secondary ui-button--md" :href="back_url">Kembali ke tugas</Link><Link class="primary-button ui-button ui-button--primary ui-button--md" :href="assignment_url">Detail tugas</Link></div>
             </header>
             <section class="ss-summary-grid ss-summary-grid--5" aria-label="Ringkasan pengumpulan">

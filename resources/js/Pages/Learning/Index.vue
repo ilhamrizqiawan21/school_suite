@@ -356,7 +356,6 @@ watch(() => assignmentForm.wasSuccessful, (success) => { if (success) assignment
         <div class="view space-y-6 learning-page" :class="{ 'student-learning-page': capabilities.submit }">
             <section class="hero-card compact-hero">
                 <div>
-                    <p class="eyebrow">{{ capabilities.submit ? 'Pembelajaran siswa' : (isMaterialSection && selectedMaterialClass ? 'Kelas & mapel' : 'Ruang pembelajaran') }} · {{ active_term?.name ?? 'Belum ada semester aktif' }}</p>
                     <h1>{{ capabilities.submit ? (selectedStudentAssignment ? `${selectedStudentAssignment.subject.name} · ${selectedStudentAssignment.class_group.name}` : (activeTab === 'materials' ? 'Materi pembelajaran' : 'Tugas saya')) : (isMaterialSection && selectedMaterialClass ? `${selectedMaterialClass.subject.name} · ${selectedMaterialClass.class_group.name}` : (activeTab === 'materials' ? 'Materi pembelajaran' : 'Tugas')) }}</h1>
                     <p>{{ capabilities.submit ? (activeTab === 'materials' ? 'Pilih mata pelajaran untuk melihat materi yang sesuai dengan kelasmu.' : 'Pantau tenggat, status pengumpulan, dan nilai tugas dari satu tempat.') : (activeTab === 'materials' ? 'Kelola materi pembelajaran untuk kelas ini dengan alur unggah dan unduh yang sederhana.' : 'Buat tugas, pantau pengumpulan siswa, dan beri nilai atau umpan balik.') }}</p>
                 </div>

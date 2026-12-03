@@ -499,7 +499,6 @@ onUnmounted(() => document.removeEventListener('keydown', trapDialogFocus));
 
             <header class="correspondence-heading">
                 <div>
-                    <p class="eyebrow">Administrasi sekolah · Tata Usaha</p>
                     <h1>{{ pageTitle }}</h1>
                 </div>
                 <div v-if="can_manage && props.filter !== 'archived'" class="correspondence-header-actions">
@@ -823,8 +822,8 @@ onUnmounted(() => document.removeEventListener('keydown', trapDialogFocus));
 .correspondence-heading h1 {
     margin: .25rem 0 .3rem;
     color: var(--ink);
-    font-size: var(--type-3xl);
-    font-weight: var(--weight-bold);
+    font-size: var(--type-2xl);
+    font-weight: var(--weight-semibold);
     letter-spacing: -.04em;
     line-height: 1.12;
 }

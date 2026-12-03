@@ -301,7 +301,6 @@ const printScores = () => window.print();
         <div class="view space-y-6 score-page">
             <div class="page-heading score-hero">
                 <div>
-                    <p class="eyebrow">Ruang penilaian <span v-if="active_term">· {{ active_term.name }}</span></p>
                     <h1>Input Nilai</h1>
 
                 </div>
@@ -619,9 +618,9 @@ const printScores = () => window.print();
 @media (max-width: 600px) { .score-summary { grid-template-columns: 1fr 1fr; gap: .55rem; } .score-summary-card { padding: .75rem; } .score-summary-card strong { font-size: 1.25rem; } .grade-toolbar { grid-template-columns: 1fr; } .score-toolbar-actions { grid-column: auto; align-items: stretch; flex-direction: column; } .score-filter-context { text-align: left; } .score-table-heading { align-items: flex-start; flex-direction: column; } .score-table-tools { width: 100%; justify-content: space-between; } .student-search { width: min(100%, 240px); } .workspace-tabs { margin-inline: -.15rem; } }
 .score-hero{align-items:center;margin-bottom:0;padding:1.25rem 1.5rem}
 .score-hero .eyebrow{margin:0 0 .25rem}
-.score-hero h1{margin:0;font-size:var(--type-3xl);font-weight:var(--weight-bold);letter-spacing:-.035em;line-height:1.15}
+.score-hero h1{margin:0;font-size: var(--type-2xl);font-weight: var(--weight-semibold);letter-spacing:-.035em;line-height:1.15}
 .score-hero>div>p:last-child{max-width:62ch;color:var(--ink-soft);font-size:var(--type-sm);line-height:1.55}
-.score-hero-context{background:var(--surface);border-color:var(--line);box-shadow:var(--shadow-sm)}
+.score-hero-context{background: var(--surface);border-color:var(--line);box-shadow:var(--shadow-sm)}
 .workspace-tabs{scrollbar-width:thin}
 @media(max-width:600px){.score-hero-actions{width:100%}.score-hero-actions .secondary-button{flex:1}}
 </style>

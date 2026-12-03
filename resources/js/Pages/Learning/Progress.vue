@@ -183,10 +183,6 @@ const studentGroupsList = computed<StudentProgressGroup[]>(() => props.student_g
             <!-- Header Hero -->
             <section class="hero-card compact-hero progress-hero">
                 <div class="progress-hero__copy">
-                    <div class="progress-hero__eyebrow-row">
-                        <p class="eyebrow">{{ is_student ? 'Ringkasan belajar saya' : 'Pemantauan Pembelajaran' }}</p>
-                        <span v-if="active_term" class="term-pill">{{ active_term.name }}</span>
-                    </div>
                     <h1>{{ is_student ? 'Progress Belajar Saya' : 'Progress Belajar Siswa' }}</h1>
                     <p>
                         {{
@@ -1002,7 +998,7 @@ const studentGroupsList = computed<StudentProgressGroup[]>(() => props.student_g
     flex-wrap: wrap;
     padding: 1rem 1.25rem;
     color: var(--ink);
-    background: linear-gradient(135deg, var(--surface) 0%, var(--green-soft) 170%);
+    background: var(--surface);
     border-color: color-mix(in srgb, var(--green) 26%, var(--line));
 }
 

@@ -128,7 +128,6 @@ const formatSize = (bytes: number) => `${Math.max(1, Math.round(bytes / 1024))} 
         <main class="view downloads-admin-page">
             <section class="hero-card">
                 <div>
-                    <p class="eyebrow">Publikasi dokumen</p>
                     <h1>Pusat unduh dokumen resmi</h1>
                     <p>Kelola formulir, kalender akademik, tata tertib, brosur, dan SOP layanan untuk halaman `/pusat-unduh`.</p>
                 </div>
@@ -292,7 +291,7 @@ const formatSize = (bytes: number) => `${Math.max(1, Math.round(bytes / 1024))} 
 
 <style scoped>
 .downloads-admin-page { display: grid; gap: 1.25rem; max-width: 1100px; margin: auto; }
-.hero-card, .downloads-panel { padding: 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.downloads-panel { padding: 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
 .hero-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
 .toolbar { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: 1rem; }
 .toolbar input, .toolbar select { min-height: 42px; padding: .55rem .8rem; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); color: var(--ink); font: inherit; }

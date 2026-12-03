@@ -63,7 +63,6 @@ const submit = () => form.post('/profil', {
         <div class="view profile-page">
             <header class="profile-header">
                 <div>
-                    <p class="eyebrow">Akun pribadi</p>
                     <h1>Profil saya</h1>
 
                 </div>
@@ -167,7 +166,7 @@ const submit = () => form.post('/profil', {
     padding: .5rem 0 .75rem;
 }
 .profile-header .eyebrow { margin: 0 0 .5rem; color: var(--primary); font-size: var(--type-meta); text-transform: none; }
-.profile-header h1 { margin: 0; color: var(--ink); font-size: var(--type-3xl); font-weight: var(--weight-bold); letter-spacing: -.04em; }
+.profile-header h1 { margin: 0; color: var(--ink); font-size: var(--type-2xl); font-weight: var(--weight-semibold); letter-spacing: -.04em; }
 .profile-header p:not(.eyebrow) { margin: .5rem 0 0; color: var(--ink-soft); font-size: var(--type-md); }
 
 .profile-panel {
