@@ -2,6 +2,7 @@
 import AppButton from '@/components/AppButton.vue';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import StateFeedback from '@/components/StateFeedback.vue';
+import StatusBadge from '@/components/StatusBadge.vue';
 import { useUnsavedDialog } from '@/composables/useUnsavedDialog';
 import { Head, router, useForm, usePage } from '@inertiajs/vue3';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
@@ -255,44 +256,38 @@ const confirmDeleteUser = () => {
                 <div class="overflow-x-auto table-scroll" tabindex="0" role="region" aria-label="Daftar pengguna">
                     <table class="app-table min-w-[680px] w-full text-left border-collapse text-meta">
                         <thead>
-                            <tr class="bg-[var(--surface-subtle)] border-b border-[var(--line)] text-[var(--ink-soft)] font-semibold ">
-                                <th scope="col" class="py-3 px-4">Nama Lengkap</th>
-                                <th scope="col" class="py-3 px-4">Akun</th>
-                                <th scope="col" class="py-3 px-4 text-center">Peran</th>
-                                <th scope="col" class="py-3 px-4 text-center">Status</th>
-                                <th scope="col" class="py-3 px-4 text-center">Aksi</th>
+                            <tr>
+                                <th scope="col">Nama Lengkap</th>
+                                <th scope="col">Akun</th>
+                                <th scope="col" class="is-status">Peran</th>
+                                <th scope="col" class="is-status">Status</th>
+                                <th scope="col" class="is-actions">Aksi</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-slate-100 text-[var(--ink-soft)]">
-                            <tr v-for="u in users.data" :key="u.id" class="hover:bg-slate-50/80 transition-colors">
-                                <td class="py-3 px-4 font-semibold text-[var(--ink)]">
+                        <tbody>
+                            <tr v-for="u in users.data" :key="u.id">
+                                <td class="font-semibold text-[var(--ink)]">
                                     {{ u.name }}<span v-if="u.id === current_user_id" class="ml-2 text-meta font-normal text-blue-700">Anda</span>
                                     <span v-if="u.phone" class="block text-meta font-normal text-[var(--ink-soft)]">{{ u.phone }}</span>
                                 </td>
-                                <td class="py-3 px-4">
+                                <td>
                                     <div class="font-medium text-[var(--ink)]">{{ u.email }}</div>
                                     <div v-if="u.username" class="text-meta text-[var(--ink-soft)]">@{{ u.username }}</div>
                                 </td>
-                                <td class="py-3 px-4 text-center">
-                                    <span class="inline-flex px-2 py-0.5 rounded-md font-medium text-meta bg-indigo-50 text-indigo-700 border border-indigo-100">
-                                        {{ u.role?.label ?? 'Tanpa Peran' }}
-                                    </span>
+                                <td class="is-status">
+                                    {{ u.role?.label ?? '—' }}
                                 </td>
-                                <td class="py-3 px-4 text-center">
-                                    <span
-                                        :class="[
-                                            'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-meta font-medium',
-                                            u.is_active ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600'
-                                        ]"
-                                    >
-                                        <span :class="['w-1.5 h-1.5 rounded-full', u.is_active ? 'bg-emerald-500' : 'bg-slate-400']"></span>
-                                        {{ u.is_active ? 'Aktif' : 'Nonaktif' }}
-                                    </span>
+                                <td class="is-status">
+                                    <StatusBadge :status="u.is_active ? 'active' : 'inactive'" />
                                 </td>
-                                <td class="py-3 px-4 text-center space-x-2">
-                                    <RowActionButton action="view" label="Lihat detail" :aria-label="`Lihat detail ${u.name}`" @click="openDetail(u)" />
-                                    <RowActionButton v-if="u.can_update" action="edit" label="Ubah" @click="openEditModal(u)" />
-                                    <RowActionButton v-if="u.can_delete" :disabled="deletingId !== null" action="delete" label="Hapus" @click="deleteUser(u)" />
+                                <td class="is-actions">
+                                    <div class="inline-grid grid-cols-3 gap-1.5 w-[108px] mx-auto justify-items-center">
+                                        <RowActionButton action="view" label="Lihat detail" :aria-label="`Lihat detail ${u.name}`" @click="openDetail(u)" />
+                                        <RowActionButton v-if="u.can_update" action="edit" label="Ubah" @click="openEditModal(u)" />
+                                        <span v-else class="w-8 h-8" aria-hidden="true" />
+                                        <RowActionButton v-if="u.can_delete" :disabled="deletingId !== null" action="delete" label="Hapus" @click="deleteUser(u)" />
+                                        <span v-else class="w-8 h-8" aria-hidden="true" />
+                                    </div>
                                 </td>
                             </tr>
                             <tr v-if="users.data.length === 0">

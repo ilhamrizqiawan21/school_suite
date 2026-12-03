@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import AppButton from '@/components/AppButton.vue';
+import StatusBadge from '@/components/StatusBadge.vue';
 import { Head, router, useForm, usePage } from '@inertiajs/vue3';
 import { ref } from 'vue';
 import AppLayout from '../../../layouts/AppLayout.vue';
@@ -91,7 +92,7 @@ const submit = () => {
 
             <section class="panel">
                 <div class="table-scroll">
-                    <table class="admin-table">
+                    <table class="app-table admin-table">
                         <thead>
                             <tr>
                                 <th class="text-center">Layanan</th>
@@ -108,14 +109,14 @@ const submit = () => {
                                     <div class="text-xs font-mono text-[var(--ink-soft)]">{{ entry.code }}</div>
                                 </td>
                                 <td class="text-center">{{ entry.label_override || '—' }}</td>
-                                <td class="text-center">
-                                    <button type="button" class="status-toggle" :class="entry.available ? 'is-open' : 'is-closed'" @click="toggleAvailable(entry)">
-                                        {{ entry.available ? 'Tersedia' : 'Pemeliharaan' }}
+                                <td class="is-status">
+                                    <button type="button" class="inline-flex cursor-pointer bg-transparent border-0 p-0" :title="entry.available ? 'Ubah ke Pemeliharaan' : 'Aktifkan layanan'" @click="toggleAvailable(entry)">
+                                        <StatusBadge :status="entry.available ? 'active' : 'maintenance'" :label="entry.available ? 'Tersedia' : 'Pemeliharaan'" />
                                     </button>
                                 </td>
                                 <td class="text-left text-xs text-[var(--ink-soft)]">{{ entry.maintenance_message || '—' }}</td>
-                                <td class="text-center">
-                                    <div class="inline-flex items-center gap-1">
+                                <td class="is-actions">
+                                    <div class="row-actions-group">
                                         <button type="button" class="icon-btn" :disabled="idx === 0" title="Naikkan urutan" aria-label="Naikkan urutan layanan" @click="moveEntry(idx, -1)">↑</button>
                                         <button type="button" class="icon-btn" :disabled="idx === entries.length - 1" title="Turunkan urutan" aria-label="Turunkan urutan layanan" @click="moveEntry(idx, 1)">↓</button>
                                         <AppButton type="button" variant="secondary" size="sm" icon="edit" icon-only title="Ubah layanan" aria-label="Ubah layanan" @click="openEdit(entry)" />

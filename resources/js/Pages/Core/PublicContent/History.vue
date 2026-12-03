@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import AppButton from '@/components/AppButton.vue';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
+import StatusBadge from '@/components/StatusBadge.vue';
 import DraftStatusBar from '@/components/public-content/DraftStatusBar.vue';
 import type { DraftStatus } from '@/components/public-content/types';
 import { Head, router, usePage } from '@inertiajs/vue3';
@@ -92,7 +93,7 @@ const formatDate = (iso: string | null) => {
 
             <section class="panel">
                 <div v-if="revisions.length" class="table-scroll">
-                    <table class="admin-table">
+                    <table class="app-table admin-table">
                         <thead>
                             <tr>
                                 <th class="text-center">Revisi</th>
@@ -111,8 +112,8 @@ const formatDate = (iso: string | null) => {
                                         dari #{{ rev.restored_from_revision_no }}
                                     </div>
                                 </td>
-                                <td class="text-center">
-                                    <span class="status-pill" :class="`is-${rev.status}`">{{ statusLabel(rev.status) }}</span>
+                                <td class="is-status">
+                                    <StatusBadge :status="rev.status" :label="statusLabel(rev.status)" />
                                 </td>
                                 <td class="text-center">{{ rev.published_by_name || rev.created_by_name }}</td>
                                 <td class="text-center text-xs text-[var(--ink-soft)]">

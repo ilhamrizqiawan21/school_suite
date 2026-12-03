@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import AppButton from '@/components/AppButton.vue';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
+import StatusBadge from '@/components/StatusBadge.vue';
 import { Head, router, useForm, usePage } from '@inertiajs/vue3';
 import { ref } from 'vue';
 import AppLayout from '../../../layouts/AppLayout.vue';
@@ -101,7 +102,7 @@ const moveVideo = (index: number, delta: -1 | 1) => {
 
             <section class="panel">
                 <div v-if="videos.length" class="table-scroll">
-                    <table class="admin-table">
+                    <table class="app-table admin-table">
                         <thead>
                             <tr>
                                 <th class="text-center">Judul Video</th>
@@ -119,9 +120,9 @@ const moveVideo = (index: number, delta: -1 | 1) => {
                                 </td>
                                 <td class="text-center font-mono text-xs">{{ video.youtube_id || '—' }}</td>
                                 <td class="text-center">{{ video.is_featured ? 'Ya' : '—' }}</td>
-                                <td class="text-center">{{ video.visible ? 'Tampil' : 'Tersembunyi' }}</td>
-                                <td class="text-center">
-                                    <div class="inline-flex items-center gap-1">
+                                <td class="is-status"><StatusBadge :status="video.visible ? 'active' : 'inactive'" :label="video.visible ? 'Tampil' : 'Tersembunyi'" /></td>
+                                <td class="is-actions">
+                                    <div class="row-actions-group">
                                         <button type="button" class="icon-btn" :disabled="idx === 0" title="Naikkan urutan" aria-label="Naikkan urutan video" @click="moveVideo(idx, -1)">↑</button>
                                         <button type="button" class="icon-btn" :disabled="idx === videos.length - 1" title="Turunkan urutan" aria-label="Turunkan urutan video" @click="moveVideo(idx, 1)">↓</button>
                                         <AppButton type="button" variant="secondary" size="sm" icon="edit" icon-only title="Ubah video" aria-label="Ubah video" @click="openEdit(video)" />

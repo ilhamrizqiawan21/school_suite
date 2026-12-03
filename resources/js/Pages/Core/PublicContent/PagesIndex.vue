@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
 import AppButton from '@/components/AppButton.vue';
+import StatusBadge from '@/components/StatusBadge.vue';
 import DraftStatusBar from '@/components/public-content/DraftStatusBar.vue';
 import type { DraftStatus, PublicPageSummary } from '@/components/public-content/types';
 import { Head, Link, usePage } from '@inertiajs/vue3';
@@ -75,7 +76,7 @@ const formatDate = (iso: string | null) => {
                 </div>
 
                 <div v-if="filteredPages.length" class="table-scroll">
-                    <table class="admin-table">
+                    <table class="app-table admin-table">
                         <thead>
                             <tr>
                                 <th class="text-center">Halaman</th>
@@ -97,14 +98,12 @@ const formatDate = (iso: string | null) => {
                                     <span>{{ item.section_count }}</span>
                                     <span v-if="item.hidden_count > 0" class="text-xs text-[var(--ink-soft)]"> ({{ item.hidden_count }} tersembunyi)</span>
                                 </td>
-                                <td class="text-center">
-                                    <span class="status-pill" :class="item.changed_count > 0 ? 'is-draft' : 'is-published'">
-                                        {{ item.changed_count > 0 ? 'Ada draft' : 'Terbit' }}
-                                    </span>
+                                <td class="is-status">
+                                    <StatusBadge :status="item.changed_count > 0 ? 'draft' : 'published'" :label="item.changed_count > 0 ? 'Ada draft' : 'Terbit'" />
                                 </td>
                                 <td class="text-center text-xs text-[var(--ink-soft)]">{{ formatDate(item.updated_at) }}</td>
-                                <td class="text-center">
-                                    <div class="inline-flex items-center justify-center gap-1">
+                                <td class="is-actions">
+                                    <div class="row-actions-group">
                                         <AppButton
                                             as="a"
                                             :href="`/situs-publik/halaman/${item.slug}`"

@@ -2,6 +2,8 @@
 import { requestConfirmation } from '@/composables/useActionConfirmation';
 import AppButton from '@/components/AppButton.vue';
 import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
+import StatusBadge from '@/components/StatusBadge.vue';
+import TablePagination from '@/components/TablePagination.vue';
 import { Head, router, useForm, usePage } from '@inertiajs/vue3';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import AppLayout from '../../../layouts/AppLayout.vue';
@@ -39,7 +41,7 @@ const temporaryCredential = computed(() => page.props.temporary_credential);
 const hideTemporaryCredential = ref(false);
 const activeFilter = ref(props.filters.is_active ?? '');
 const editingId = ref<number | null>(null);
-const accountLabels = { no_account: 'Belum ada akun', default: 'Wajib ganti sandi', changed: 'Sudah diubah', unavailable: 'Akun tidak tersedia' };
+const accountLabels = { no_account: 'Belum ada akun', default: 'Wajib ganti sandi', changed: 'Sandi sudah diganti', unavailable: 'Akun tidak tersedia' };
 const employmentOptions = [...new Set(['PNS', 'PPPK', 'GTT', ...props.employment_statuses])];
 const search = ref(props.filters.search || '');
 const selectedStatus = ref(props.filters.employment_status || '');
@@ -58,7 +60,7 @@ const retirementClasses = {
 } as const;
 const dateLabel = (value?: string | null) => value
     ? new Intl.DateTimeFormat('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }).format(new Date(`${value}T00:00:00`))
-    : '-';
+    : '—';
 
 const showAddModal = ref(false);
 const showImportModal = ref(false);
@@ -240,11 +242,6 @@ const submitImport = () => {
                     icon="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"
                 />
             </div>
-            <div class="teacher-retirement-summary" aria-label="Ringkasan masa pensiun">
-                <div><span>Perlu perhatian masa pensiun</span><strong>{{ retirement_stats.upcoming + retirement_stats.reached + retirement_stats.missing }}</strong></div>
-                <div><span>Pensiun dalam 1 tahun</span><strong class="is-warning">{{ retirement_stats.upcoming }}</strong></div>
-                <div><span>Tanggal lahir belum diisi</span><strong>{{ retirement_stats.missing }}</strong></div>
-            </div>
 
             <div class="toolbar panel teacher-filterbar">
                 <label class="table-search search-control-shell">
@@ -294,57 +291,55 @@ const submitImport = () => {
                                 <th scope="col" class="px-5 py-3.5">Status Pegawai</th>
                                 <th scope="col" class="px-5 py-3.5">Wali Kelas</th>
                                 <th scope="col" class="px-5 py-3.5">Status</th>
-                                <th scope="col" v-if="can_manage" class="teacher-actions-heading px-5 py-3.5">Akun & aksi</th>
+                                <th scope="col" v-if="can_manage" class="is-status px-5 py-3.5">Akun</th>
+                                <th scope="col" v-if="can_manage" class="teacher-actions-heading is-actions px-5 py-3.5">Aksi</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-slate-100 text-[var(--ink-soft)]">
                             <tr v-for="t in teachers.data" :key="t.id" class="teacher-data-row">
-                                <td class="px-5 py-3.5 font-medium text-[var(--ink)]">
+                                <td class="font-medium text-[var(--ink)]">
                                     <div>{{ t.name }}</div>
-                                    <div class="text-meta text-[var(--ink-soft)] font-normal">{{ t.nip || '-' }}</div>
+                                    <div class="text-meta text-[var(--ink-soft)] font-normal">{{ t.nip || '—' }}</div>
                                 </td>
-                                <td class="px-5 py-3.5">
-                                    <span :class="t.gender === 'L' ? 'text-blue-700 bg-blue-50 px-2 py-0.5 rounded-sm font-semibold' : 'text-pink-700 bg-pink-50 px-2 py-0.5 rounded-sm font-semibold'">
-                                        {{ t.gender }}
-                                    </span>
+                                <td class="text-center">
+                                    {{ t.gender }}
                                 </td>
-                                <td class="px-5 py-3.5 text-meta">
-                                    <div class="font-medium text-[var(--ink-soft)]">{{ dateLabel(t.retirement_date) }}</div>
-                                    <span :class="`inline-flex mt-1 items-center px-2 py-0.5 rounded-full font-medium ${retirementClasses[t.retirement_status ?? 'missing']}`">
-                                        {{ retirementLabels[t.retirement_status ?? 'missing'] }}
-                                    </span>
+                                <td class="text-center text-meta">
+                                    <template v-if="t.retirement_date">
+                                        <div class="text-[var(--ink-soft)]">{{ dateLabel(t.retirement_date) }}</div>
+                                        <StatusBadge v-if="t.retirement_status && t.retirement_status !== 'not_due'" :status="t.retirement_status === 'reached' ? 'rejected' : 'warning'" :label="retirementLabels[t.retirement_status]" />
+                                    </template>
+                                    <span v-else class="text-[var(--ink-faint)]">—</span>
                                 </td>
-                                <td class="px-5 py-3.5 text-meta text-[var(--ink-soft)]">
-                                    <div>{{ t.email || '-' }}</div>
-                                    <div class="text-[var(--ink-soft)]">{{ t.phone || '' }}</div>
+                                <td class="text-meta text-[var(--ink-soft)]">
+                                    <div>{{ t.email || '—' }}</div>
+                                    <div v-if="t.phone" class="text-[var(--ink-faint)]">{{ t.phone }}</div>
                                 </td>
-                                <td class="px-5 py-3.5">
-                                    <span class="inline-flex items-center px-2 py-0.5 rounded text-meta font-medium bg-[var(--surface-strong)] text-[var(--ink-soft)]">
-                                        {{ t.employment_status || '-' }}
-                                    </span>
+                                <td class="text-center">
+                                    {{ t.employment_status || '—' }}
                                 </td>
-                                <td class="px-5 py-3.5">
-                                    <span v-if="t.homeroom_class_groups && t.homeroom_class_groups.length > 0" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-meta font-medium bg-indigo-50 text-indigo-700 border border-indigo-200">
+                                <td class="text-center">
+                                    <span v-if="t.homeroom_class_groups && t.homeroom_class_groups.length > 0" class="text-[var(--ink)]">
                                         Kelas {{ t.homeroom_class_groups.map(group => group.name).join(', ') }}
                                     </span>
-                                    <span v-else class="text-meta text-[var(--ink-soft)]">
-                                        -
-                                    </span>
+                                    <span v-else class="text-[var(--ink-faint)]">—</span>
                                 </td>
-                                <td class="px-5 py-3.5">
-                                    <span :class="t.is_active ? 'text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full text-meta font-medium' : 'text-rose-700 bg-rose-50 px-2.5 py-1 rounded-full text-meta'">
-                                        {{ t.is_active ? 'Aktif' : 'Nonaktif' }}
-                                    </span>
+                                <td class="is-status">
+                                    <StatusBadge :status="t.is_active ? 'active' : 'inactive'" />
                                 </td>
-                                <td v-if="can_manage" class="teacher-actions-cell px-5 py-3.5">
-                                    <span class="teacher-account-status" :class="`is-${t.account_status ?? 'unavailable'}`">{{ accountLabels[t.account_status ?? 'unavailable'] }}</span>
-                                    <div class="teacher-row-actions">
+                                <td v-if="can_manage" class="is-status">
+                                    <StatusBadge :status="t.account_status ?? 'unavailable'" :label="accountLabels[t.account_status ?? 'unavailable']" />
+                                </td>
+                                <td v-if="can_manage" class="teacher-actions-cell is-actions">
+                                    <div class="row-actions-group">
                                         <AppButton variant="secondary" size="sm" icon-only icon="edit" type="button" class="teacher-row-action teacher-row-action-edit" :aria-label="`Ubah ${t.name}`" title="Ubah data guru" @click="openEdit(t)">
                                             <span class="sr-only">Ubah</span>
                                         </AppButton>
-                                        <AppButton variant="secondary" size="sm" icon-only type="button" class="teacher-row-action teacher-row-action-reset" :disabled="!['default', 'changed'].includes(t.account_status ?? '')" :aria-label="`Reset sandi ${t.name}`" title="Reset sandi" @click="resetPassword(t)"><template #icon><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" stroke-width="2" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10V7a4 4 0 118 0v3" /></svg></template>
-                                            <span class="sr-only">Reset sandi</span>
-                                        </AppButton>
+                                        <span class="inline-flex" :title="['default', 'changed'].includes(t.account_status ?? '') ? `Reset kata sandi akun ${t.name}` : `${t.name} belum memiliki akun — tidak dapat reset sandi`">
+                                            <AppButton variant="secondary" size="sm" icon-only type="button" class="teacher-row-action teacher-row-action-reset" :disabled="!['default', 'changed'].includes(t.account_status ?? '')" :aria-label="`Reset kata sandi akun ${t.name}`" :title="`Reset kata sandi akun ${t.name}`" @click="resetPassword(t)"><template #icon><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" stroke-width="2" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10V7a4 4 0 118 0v3" /></svg></template>
+                                                <span class="sr-only">Reset kata sandi</span>
+                                            </AppButton>
+                                        </span>
                                         <AppButton variant="danger" size="sm" icon-only icon="delete" type="button" class="teacher-row-action teacher-row-action-delete" :aria-label="`Hapus ${t.name}`" title="Hapus data guru" @click="deleteTeacher(t)">
                                             <span class="sr-only">Hapus</span>
                                         </AppButton>
@@ -352,7 +347,7 @@ const submitImport = () => {
                                 </td>
                             </tr>
                             <tr v-if="teachers.data.length === 0">
-                                <td :colspan="can_manage ? 8 : 7" class="px-5 py-12 text-center text-[var(--ink-soft)]">
+                                <td :colspan="can_manage ? 9 : 7" class="px-5 py-12 text-center text-[var(--ink-soft)]">
                                     Tidak ada data guru yang cocok dengan filter.
                                 </td>
                             </tr>
@@ -381,25 +376,7 @@ const submitImport = () => {
                     <p v-if="teachers.data.length === 0" class="teacher-mobile-empty">Tidak ada data guru yang cocok dengan filter.</p>
                 </div>
 
-                <div class="px-5 py-3.5 border-t border-[var(--line)] flex flex-wrap gap-3 items-center justify-between text-meta text-[var(--ink-soft)]">
-                    <div>Total {{ teachers.total }} guru</div>
-                    <div class="flex flex-wrap gap-1">
-                        <template v-for="(link, i) in teachers.links" :key="i">
-                            <span
-                                v-if="!link.url"
-                                v-html="link.label"
-                                class="px-2.5 py-1 text-slate-300 border border-transparent rounded-sm"
-                            />
-                            <a
-                                v-else
-                                :href="link.url"
-                                v-html="link.label"
-                                :class="link.active ? 'bg-indigo-600 text-white font-semibold' : 'text-slate-600 hover:bg-slate-100'"
-                                class="px-2.5 py-1 rounded-sm border border-[var(--line)] transition"
-                            />
-                        </template>
-                    </div>
-                </div>
+                <TablePagination :links="teachers.links" :summary="`Total ${teachers.total} guru`" />
             </div>
         </div>
 
@@ -566,8 +543,8 @@ const submitImport = () => {
 .teacher-table tbody tr { background: var(--surface); border-bottom: 1px solid var(--line); transition: background-color .18s ease, box-shadow .18s ease; }
 .teacher-table tbody tr:hover { background: color-mix(in srgb, var(--primary-soft) 48%, var(--surface)); box-shadow: inset 3px 0 0 var(--primary); }
 .teacher-table td { vertical-align: middle; }
-.teacher-actions-heading, .teacher-actions-cell { position: sticky; right: 0; width: 174px; min-width: 174px; }
-.teacher-actions-heading { z-index: 3; background: var(--surface-subtle); box-shadow: -8px 0 14px rgb(17 38 64 / 12%); }
+.teacher-actions-heading, .teacher-actions-cell { position: sticky; right: 0; width: 132px; min-width: 132px; }
+.teacher-actions-heading { z-index: 3; }
 .teacher-actions-cell { z-index: 2; background: var(--surface); box-shadow: -8px 0 14px rgb(24 48 78 / 8%); }
 .teacher-table tbody tr:hover .teacher-actions-cell { background: var(--surface-subtle) !important; }
 .teacher-account-status { display: inline-block; padding: .25rem .55rem; border-radius: 999px; color: var(--ink-soft); background: var(--surface-strong); font-size: var(--type-meta); line-height: 1.25; white-space: nowrap; }

@@ -2,6 +2,47 @@
 
 Dokumen kerja ini diisi ulang oleh Gemini untuk perubahan yang diserahkan untuk review.
 
+## Ringkasan Penutupan Sesi — 3 Desember 2026
+- **Paket selesai di sesi ini (siap review, belum di-commit):**
+  - **U1 (K1):** Header halaman tanpa kartu di seluruh panel admin, jarak terpusat `24 px`, penghapusan seluruh kicker/eyebrow sebelum `h1`, dan pemindahan selektor periode SPMB ke baris aksi.
+  - **U2 (K2, K3):** Penggantian kartu ringkasan sisa (`Monitor Ujian`, `Analitik Soal`, `Kios Presensi` tema gelap 6 kolom, `PTSP` `ss-summary-grid--5`, `Buku Tamu`) ke `MetricSummaryCard`; Dasbor tanpa `"Akses cepat"`, gutter `24 px`, tanggal teks biasa, dan ikon `chevron-right` terlihat di terang & gelap. *(Catatan: akun `operator` belum terverifikasi karena gagal melewati login pada DB lokal.)*
+  - **U3 (K4, K5):** `StatusBadge.vue` `22 px` (`12 px`, berat `500`), `.app-table` header bertint primary `8%`/`16%` & aksi `32×32`, `TablePagination.vue` berbahasa Indonesia `32 px` aktif `var(--primary)`, perbaikan tabel `Data siswa` (tooltip ikon kunci), `Data guru` (kolom `Akun` & `Aksi` terpisah, `"Sandi sudah diganti"`), `Manajemen Pengguna` (slot aksi sejajar), `SPMB Pendaftar` (kolom `Jalur` + 1 `StatusBadge` + ikon `view`, tidak terpotong), `Situs Publik`, dan kartu keamanan Dasbor.
+- **Build terakhir:** `npm run build` lulus (`1043 modules transformed`, `6.06s`, 0 error).
+- **Tangkapan layar:** tersimpan di `output/playwright/ui-standar/u1/`, `u2/`, dan `u3/`.
+- **Langkah berikutnya:** Review Claude/User atas U1–U3, commit sesuai arahan User/Claude, lalu lanjut **Paket U4 (K6–K8: Tombol, Form, Dialog, Toast)**.
+
+## Paket U3 — Tabel & Lencana Status (K4, K5) — Gemini — 3 Desember 2026 — SIAP_REVIEW
+
+### Task & Requirement
+- **Referensi:** `docs/UI_STANDARDISASI_ADMIN.md` (K4: Tabel & K5: Lencana status, Paket U3) + catatan tambahan:
+  - Tab SPMB berbentuk tombol bergaris dirapikan.
+  - Ikon "kunci" di Data siswa memiliki tooltip yang menyebut aksinya.
+  - Kartu "Keamanan akun" di Dasbor disamakan dengan kartu biasa (tanpa garis atas hijau tebal).
+- **Batasan:** Tanpa commit, tanpa masuk U4.
+
+### Ringkasan Perubahan
+- **Komponen & CSS Terpusat:**
+  - `resources/js/components/StatusBadge.vue`: tinggi diseragamkan ke `22px`, font `12px` (`var(--type-xs)`), berat `500` (`var(--weight-medium)`), radius pil; peta status ditambah (`graduated`, `transferred`, `withdrawn`, `changed`, `default`, `unavailable`, `unassigned`, `maintenance`, `failed`).
+  - `resources/js/components/TablePagination.vue`: komponen paginasi bersama berbahasa Indonesia (`Sebelumnya`/`Berikutnya`), tinggi `32px`, halaman aktif memakai warna `var(--primary)`.
+  - `resources/css/shell.css`: `.app-table th` memakai tint primary `8%` (`16%` di gelap), `14px`/`600`, `sticky top: 0`; `.app-table td` tinggi `40px`, padding `8px 12px`, hover tint tipis; `.app-table td.is-actions` tombol ikon seragam `32×32`.
+- **Halaman U3:**
+  - `resources/js/Pages/Academic/Students/Index.vue`: `NIS / NISN` satu baris (`s.nis / s.nisn`), `L/P` teks biasa, `StatusBadge` untuk Rombel/Status/Status sandi, `—` untuk sel kosong, tombol aksi `32×32`, ikon kunci dibungkus `span[title]` dengan tooltip eksplisit, dan memakai `TablePagination`.
+  - `resources/js/Pages/Academic/Teachers/Index.vue`: kolom `"Akun & aksi"` dipisah menjadi `"Akun"` (`StatusBadge`) dan `"Aksi"` (`32×32`), label akun `changed` diubah ke `"Sandi sudah diganti"`, header kolom aksi seragam, strip abu `.teacher-retirement-summary` dihapus, `Masa Pensiun` memakai `"—"` tanpa duplikasi badge, `Wali Kelas` berat `400`, dan memakai `TablePagination`.
+  - `resources/js/Pages/Core/Users/Index.vue`: header tabel memakai tint `.app-table th`, status memakai `StatusBadge`, dan kolom `Aksi` memakai slot grid tetap 3 kolom (`32px`) agar tombol sejajar vertikal di semua baris.
+  - `resources/js/Pages/Core/PublicContent/PagesIndex.vue`, `History.vue`, `Videos.vue`, `ServiceCatalog.vue`: tabel memakai `app-table`, status memakai `StatusBadge`, aksi memakai `.row-actions-group` `32×32`.
+  - `resources/js/Pages/Admissions/Index.vue`: 8 tab SPMB (`.spmb-tab-btn`) memakai `<button type="button">` segmented tab; kartu `"Diterima"` duplikat di tab Pendaftar dihapus; tabel Pendaftar memakai `app-table` dengan kolom `Jalur` (teks biasa) + `Status` (satu `StatusBadge` + tooltip jumlah berkas), tombol `Detail` ikon mata (`icon="view"`) `32×32`, dan kolom `Aksi` tidak terpotong.
+  - `resources/js/Pages/Dashboard.vue`: kartu "Keamanan akun" (`.login-card`) disamakan ke kartu biasa tanpa garis atas hijau tebal.
+
+### Hasil Verifikasi
+- **Build:** `npm run build` lulus (`1043 modules transformed`, `6.06s`, 0 error).
+- **Playwright (`output/playwright/ui-standar/u3/`, `fullPage: true` di `1440×900` & `390×844` terang, `overflowX: 0`, `errorCount: 0`):**
+  - `spmb-intake-1440x900-light.png` & `spmb-intake-390x844-light.png`: `actClip: false`, kolom `Jalur` + 1 `StatusBadge` + 3 ikon aksi `32×32`.
+  - `teachers-1440x900-light.png` & `teachers-390x844-light.png`: label `"Sandi sudah diganti"`, paginasi bersama.
+  - `students-1440x900-light.png` & `students-390x844-light.png`: `TablePagination` `Sebelumnya` / `1` (`32px`, `rgb(4, 120, 87)`) / `Berikutnya`.
+
+### Status & Langkah Berikutnya
+- **Status:** `SIAP_REVIEW` (menunggu review Claude & User sebelum lanjut ke Paket U4).
+
 ## Paket U2 — Kartu Ringkasan Sisa & Dasbor (K2, K3) — Gemini — 3 Desember 2026 — SIAP_REVIEW
 
 ### Task & Requirement

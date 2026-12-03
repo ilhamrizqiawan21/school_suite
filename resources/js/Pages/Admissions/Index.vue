@@ -4,6 +4,7 @@ import { usePage } from '@inertiajs/vue3';
 const validationPage = usePage();
 import AppButton from '@/components/AppButton.vue';
 import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
+import StatusBadge from '@/components/StatusBadge.vue';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { Head, Link, router, useForm } from '@inertiajs/vue3';
 import { computed, ref, watch } from 'vue';
@@ -718,12 +719,12 @@ watch(() => committeeForm.wasSuccessful, (success) => { if (success) committeeFo
             <template v-if="workspaceMode === 'intake'">
                 <div class="spmb-subnav-bar">
                     <nav class="spmb-workspace-tabs" aria-label="Mode tampilan pendaftar dan verifikasi">
-                        <AppButton variant="secondary" type="button" class="ui-tab-button spmb-tab-btn" :class="{ 'is-active': activeIntakeTab === 'all' }" @click="activeIntakeTab = 'all'">
+                        <button type="button" class="ui-tab-button spmb-tab-btn" :class="{ 'is-active': activeIntakeTab === 'all' }" @click="activeIntakeTab = 'all'">
                             Pendaftar ({{ applicants.length }})
-                        </AppButton>
-                        <AppButton variant="secondary" type="button" class="ui-tab-button spmb-tab-btn" :class="{ 'is-active': activeIntakeTab === 'documents' }" @click="activeIntakeTab = 'documents'">
+                        </button>
+                        <button type="button" class="ui-tab-button spmb-tab-btn" :class="{ 'is-active': activeIntakeTab === 'documents' }" @click="activeIntakeTab = 'documents'">
                             Verifikasi Berkas ({{ documentSummary.pending + documentSummary.needsRevision }} perlu cek)
-                        </AppButton>
+                        </button>
                     </nav>
                     <AppButton variant="primary" v-if="can_manage_applicants" class="primary-button" type="button" :aria-expanded="showApplicantForm" aria-controls="applicant-create-form" @click="showApplicantForm = !showApplicantForm">
                         {{ showApplicantForm ? 'Tutup form pendaftar' : '+ Tambah pendaftar' }}
@@ -763,7 +764,7 @@ watch(() => committeeForm.wasSuccessful, (success) => { if (success) committeeFo
                             icon="M12 9v4m0 4h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"
                         />
                         <MetricSummaryCard
-                            v-for="status in applicantStatusSummary.slice(1)"
+                            v-for="status in applicantStatusSummary.slice(1).filter((item) => item.value !== 'accepted')"
                             :key="status.value"
                             :label="status.label"
                             :value="applicants.filter((applicant) => applicant.status === status.value).length"
@@ -786,14 +787,15 @@ watch(() => committeeForm.wasSuccessful, (success) => { if (success) committeeFo
                         </div>
 
                         <div v-if="filteredApplicants.length" class="intake-table-wrap table-scroll" tabindex="0" role="region" aria-label="Tabel daftar pendaftar">
-                            <table class="intake-table">
+                            <table class="app-table intake-table">
                                 <thead>
                                     <tr>
                                         <th scope="col" class="col-no">No</th>
                                         <th scope="col">Nama Pendaftar</th>
                                         <th scope="col">Tanggal Daftar</th>
-                                        <th scope="col">Jalur & Status</th>
-                                        <th scope="col" class="col-actions">Aksi</th>
+                                        <th scope="col">Jalur</th>
+                                        <th scope="col" class="is-status">Status</th>
+                                        <th scope="col" class="col-actions is-actions">Aksi</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -806,38 +808,42 @@ watch(() => committeeForm.wasSuccessful, (success) => { if (success) committeeFo
                                             </div>
                                         </td>
                                         <td class="col-date">{{ formatDate(applicant.created_at) || '—' }}</td>
-                                        <td>
-                                            <div class="applicant-badge-cluster">
-                                                <span class="meta-chip">{{ applicant.track?.name || 'Belum pilih jalur' }}</span>
-                                                <span class="status-pill" :class="applicantDocumentSummary(applicant).className">{{ applicantDocumentSummary(applicant).label }} ({{ applicant.documents.length }})</span>
-                                                <span class="status-pill" :class="`status-${applicant.status}`">{{ applicantStatusLabel(applicant.status) }}</span>
-                                            </div>
+                                        <td class="text-center whitespace-nowrap">{{ applicant.track?.name || '—' }}</td>
+                                        <td class="is-status">
+                                            <StatusBadge
+                                                :status="applicant.status === 'accepted' || applicant.status === 're_registered' ? 'approved' : applicant.status === 'rejected' ? 'rejected' : applicant.status === 'needs_revision' || applicant.status === 'waitlisted' ? 'warning' : applicant.status === 'verified' ? 'active' : 'submitted'"
+                                                :label="applicantStatusLabel(applicant.status)"
+                                                :title="`${applicantDocumentSummary(applicant).label} (${applicant.documents.length})`"
+                                            />
                                         </td>
-                                        <td class="col-actions">
-                                            <div class="intake-action-group">
-                                                <AppButton variant="secondary" type="button" class="secondary-button btn-compact" @click="openApplicantDrawer(applicant)">
-                                                    Detail
-                                                </AppButton>
+                                        <td class="col-actions is-actions">
+                                            <div class="row-actions-group">
+                                                <AppButton
+                                                    variant="secondary"
+                                                    size="sm"
+                                                    icon="view"
+                                                    icon-only
+                                                    type="button"
+                                                    :title="`Lihat detail ${applicant.name}`"
+                                                    :aria-label="`Lihat detail ${applicant.name}`"
+                                                    @click="openApplicantDrawer(applicant)"
+                                                />
                                                 <template v-if="can_manage_applicants">
-                                                    <AppButton variant="secondary" icon-only icon="edit"
+                                                    <AppButton variant="secondary" size="sm" icon-only icon="edit"
                                                         type="button"
                                                         class="icon-action-btn is-edit"
                                                         :title="`Edit data ${applicant.name}`"
                                                         :aria-label="`Edit pendaftar ${applicant.name}`"
                                                         @click="openEditApplicantModal(applicant)"
-                                                    >
-
-                                                    </AppButton>
-                                                    <AppButton variant="danger" icon-only icon="delete"
+                                                    />
+                                                    <AppButton variant="danger" size="sm" icon-only icon="delete"
                                                         type="button"
                                                         class="icon-action-btn is-delete"
                                                         :disabled="!canDeleteApplicant(applicant)"
                                                         :title="canDeleteApplicant(applicant) ? `Hapus ${applicant.name}` : 'Pendaftar sudah daftar ulang tidak dapat dihapus'"
                                                         :aria-label="`Hapus pendaftar ${applicant.name}`"
                                                         @click="deleteApplicant(applicant)"
-                                                    >
-
-                                                    </AppButton>
+                                                    />
                                                 </template>
                                             </div>
                                         </td>
@@ -940,15 +946,15 @@ watch(() => committeeForm.wasSuccessful, (success) => { if (success) committeeFo
             <template v-if="workspaceMode === 'decision'">
                 <div class="spmb-subnav-bar">
                     <nav class="spmb-workspace-tabs" aria-label="Tahapan Seleksi dan Daftar Ulang">
-                        <AppButton variant="secondary" type="button" class="ui-tab-button spmb-tab-btn" :class="{ 'is-active': activeDecisionTab === 'selection' }" @click="activeDecisionTab = 'selection'">
+                        <button type="button" class="ui-tab-button spmb-tab-btn" :class="{ 'is-active': activeDecisionTab === 'selection' }" @click="activeDecisionTab = 'selection'">
                             1. Penilaian & Ranking ({{ selectionSummary.evaluated }}/{{ selectionSummary.applicants }})
-                        </AppButton>
-                        <AppButton variant="secondary" type="button" class="ui-tab-button spmb-tab-btn" :class="{ 'is-active': activeDecisionTab === 'announcement' }" @click="activeDecisionTab = 'announcement'">
+                        </button>
+                        <button type="button" class="ui-tab-button spmb-tab-btn" :class="{ 'is-active': activeDecisionTab === 'announcement' }" @click="activeDecisionTab = 'announcement'">
                             2. Pengumuman Kelulusan ({{ announcementSummary.accepted }} diterima)
-                        </AppButton>
-                        <AppButton variant="secondary" type="button" class="ui-tab-button spmb-tab-btn" :class="{ 'is-active': activeDecisionTab === 're-registration' }" @click="activeDecisionTab = 're-registration'">
+                        </button>
+                        <button type="button" class="ui-tab-button spmb-tab-btn" :class="{ 'is-active': activeDecisionTab === 're-registration' }" @click="activeDecisionTab = 're-registration'">
                             3. Daftar Ulang Siswa ({{ reRegistrationSummary.completed }}/{{ reRegistrationSummary.total }})
-                        </AppButton>
+                        </button>
                     </nav>
                     <AppButton variant="primary" v-if="can_manage_committee && activeDecisionTab === 'selection'" class="primary-button" type="button" @click="rankPeriod">
                         Hitung ranking
@@ -1215,15 +1221,15 @@ watch(() => committeeForm.wasSuccessful, (success) => { if (success) committeeFo
 
                 <div class="spmb-subnav-bar">
                     <nav class="spmb-workspace-tabs" aria-label="Bagian Pengaturan SPMB">
-                        <AppButton variant="secondary" type="button" class="ui-tab-button spmb-tab-btn" :class="{ 'is-active': activeSettingsTab === 'periods' }" @click="activeSettingsTab = 'periods'">
+                        <button type="button" class="ui-tab-button spmb-tab-btn" :class="{ 'is-active': activeSettingsTab === 'periods' }" @click="activeSettingsTab = 'periods'">
                             1. Periode & Juknis ({{ periods.length }})
-                        </AppButton>
-                        <AppButton variant="secondary" type="button" class="ui-tab-button spmb-tab-btn" :class="{ 'is-active': activeSettingsTab === 'tracks' }" @click="activeSettingsTab = 'tracks'">
+                        </button>
+                        <button type="button" class="ui-tab-button spmb-tab-btn" :class="{ 'is-active': activeSettingsTab === 'tracks' }" @click="activeSettingsTab = 'tracks'">
                             2. Jalur, Kuota, Berkas & Kriteria ({{ tracks.length }})
-                        </AppButton>
-                        <AppButton variant="secondary" type="button" class="ui-tab-button spmb-tab-btn" :class="{ 'is-active': activeSettingsTab === 'committee' }" @click="activeSettingsTab = 'committee'">
+                        </button>
+                        <button type="button" class="ui-tab-button spmb-tab-btn" :class="{ 'is-active': activeSettingsTab === 'committee' }" @click="activeSettingsTab = 'committee'">
                             3. Panitia & Jadwal ({{ committee.length }})
-                        </AppButton>
+                        </button>
                     </nav>
                 </div>
 
@@ -1950,8 +1956,10 @@ watch(() => committeeForm.wasSuccessful, (success) => { if (success) committeeFo
 .admissions-header-top { display: flex; align-items: end; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 .period-context-inline label { display: grid; gap: .35rem; color: var(--ink-soft); font-size: var(--type-meta); font-weight: var(--weight-semibold); }
 .period-context-inline select { min-width: min(22rem, 100%); min-height: 2.6rem; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); padding: .55rem .75rem; color: var(--ink); font-size: var(--type-control); }
-.spmb-workspace-tabs { display: inline-flex; flex-wrap: wrap; gap: .35rem; padding: .3rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-subtle); }
-.spmb-tab-btn.is-active { color: var(--primary); background: var(--surface); }
+.spmb-workspace-tabs { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-subtle); }
+.spmb-tab-btn { border: 0; background: transparent; padding: 6px 12px; border-radius: 6px; font-size: var(--type-sm); font-weight: var(--weight-medium); color: var(--ink-soft); cursor: pointer; transition: background .15s ease, color .15s ease; }
+.spmb-tab-btn:hover { color: var(--ink); }
+.spmb-tab-btn.is-active { color: var(--primary); background: var(--surface); box-shadow: var(--shadow-sm); font-weight: var(--weight-semibold); }
 
 .decision-compact-head { display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap; }
 .decision-compact-head h2 { margin: 0; font-size: var(--type-xl); color: var(--ink); }
@@ -1967,7 +1975,7 @@ watch(() => committeeForm.wasSuccessful, (success) => { if (success) committeeFo
 .admissions-compact-table th { padding: .6rem .75rem; border-bottom: 1px solid var(--line-strong); color: var(--ink-soft); font-size: var(--type-xs); font-weight: var(--weight-bold); text-align: center; white-space: nowrap; background: var(--surface-subtle); }
 .admissions-compact-table td { padding: .6rem .75rem; border-bottom: 1px solid var(--line); color: var(--ink); vertical-align: middle; }
 .admissions-compact-table tbody tr:hover { background: color-mix(in srgb, var(--primary-soft) 35%, transparent); }
-.admissions-compact-table .col-actions { text-align: right; white-space: nowrap; }
+.admissions-compact-table .col-actions { text-align: center; white-space: nowrap; width: 124px; }
 .table-applicant-cell { display: grid; gap: .1rem; }
 .table-applicant-cell strong { color: var(--ink); font-weight: var(--weight-semibold); }
 .table-applicant-cell small,
@@ -2061,7 +2069,7 @@ watch(() => committeeForm.wasSuccessful, (success) => { if (success) committeeFo
 .intake-table .col-date { white-space: nowrap; color: var(--ink-soft); font-size: var(--type-meta); font-weight: var(--weight-semibold); text-align: center; }
 .intake-table th:nth-child(4), .intake-table td:nth-child(4) { text-align: center; }
 .intake-table td:nth-child(4) .applicant-badge-cluster { justify-content: center; }
-.intake-table .col-actions { width: 1%; white-space: nowrap; text-align: center; }
+.intake-table .col-actions { width: 124px; min-width: 124px; white-space: nowrap; text-align: center; }
 .intake-applicant-cell { display: grid; gap: .18rem; min-width: 12rem; }
 .intake-applicant-cell strong { color: var(--ink); font-size: var(--type-sm); font-weight: var(--weight-bold); }
 .intake-applicant-cell small { color: var(--ink-soft); font-size: var(--type-meta); }

@@ -1003,21 +1003,14 @@ const principalAttendanceDataSummary = computed(() => principalTrend.value.filte
 }
 
 .is-admin-dashboard .admin-overview-card {
-    border-radius: 8px 8px 8px 7px;
-    box-shadow: 0 9px 22px rgba(19, 42, 63, .06);
+    border-radius: var(--card-radius);
+    box-shadow: none;
 }
 
 .is-admin-dashboard .announcement-card,
 .is-admin-dashboard .login-card {
     background: var(--surface);
-}
-
-.is-admin-dashboard .announcement-card {
-    border-top: 3px solid var(--primary);
-}
-
-.is-admin-dashboard .login-card {
-    border-top: 3px solid var(--green);
+    border-top: 1px solid var(--line);
 }
 
 .is-admin-dashboard .announcement-card .admin-card-icon {
@@ -1026,8 +1019,8 @@ const principalAttendanceDataSummary = computed(() => principalTrend.value.filte
 }
 
 .is-admin-dashboard .login-card .admin-card-icon {
-    color: var(--green);
-    background: var(--green-soft);
+    color: var(--primary-strong);
+    background: var(--primary-soft);
 }
 
 :global(.app-shell:has(.is-admin-dashboard) .nav-item.is-active) {

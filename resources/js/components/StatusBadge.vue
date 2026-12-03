@@ -28,6 +28,15 @@ const STATUS_MAP: Record<string, { label: string; tone: StatusTone; icon: string
     cancelled: { label: 'Dibatalkan', tone: 'danger', icon: 'M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636' },
     expired: { label: 'Kedaluwarsa', tone: 'neutral', icon: 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z' },
     inactive: { label: 'Nonaktif', tone: 'neutral', icon: 'M18 12H6' },
+    graduated: { label: 'Lulus', tone: 'info', icon: 'M12 14l9-5-9-5-9 5 9 5z' },
+    transferred: { label: 'Pindah', tone: 'warning', icon: 'M17 16l4-4m0 0l-4-4m4 4H7' },
+    withdrawn: { label: 'Keluar', tone: 'neutral', icon: 'M18 12H6' },
+    changed: { label: 'Sudah diganti', tone: 'success', icon: 'M5 13l4 4L19 7' },
+    default: { label: 'Perlu ganti sandi', tone: 'warning', icon: 'M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z' },
+    unavailable: { label: 'Belum ada akun', tone: 'neutral', icon: 'M18 12H6' },
+    unassigned: { label: 'Belum Ada Rombel', tone: 'warning', icon: 'M12 9v2m0 4h.01' },
+    maintenance: { label: 'Pemeliharaan', tone: 'warning', icon: 'M12 9v2m0 4h.01' },
+    failed: { label: 'Gagal', tone: 'danger', icon: 'M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z' },
 };
 
 const normalizedKey = computed(() => props.status.trim().toLowerCase());
@@ -54,24 +63,28 @@ const displayTone = computed(() => props.tone || resolved.value.tone);
 .ss-status-badge {
     display: inline-flex;
     align-items: center;
-    gap: .375rem;
-    padding: .25rem .625rem;
+    gap: .3rem;
+    min-height: 22px;
+    height: 22px;
+    padding: 0 8px;
     border-radius: var(--radius-pill, 999px);
-    font-size: var(--type-meta, .8125rem);
-    font-weight: var(--weight-semibold, 600);
-    line-height: 1.25;
+    font-size: var(--type-xs, 12px);
+    font-weight: var(--weight-medium, 500);
+    line-height: 1;
     white-space: nowrap;
     border: 1px solid transparent;
 }
 
 .ss-status-badge--sm {
-    padding: .15rem .5rem;
-    font-size: var(--type-caption, .75rem);
+    min-height: 22px;
+    height: 22px;
+    padding: 0 8px;
+    font-size: var(--type-xs, 12px);
 }
 
 .ss-status-badge__icon {
-    width: .9rem;
-    height: .9rem;
+    width: 12px;
+    height: 12px;
     flex: 0 0 auto;
 }
 

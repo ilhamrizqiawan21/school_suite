@@ -2,6 +2,8 @@
 import { requestConfirmation } from '@/composables/useActionConfirmation';
 import AppButton from '@/components/AppButton.vue';
 import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
+import StatusBadge from '@/components/StatusBadge.vue';
+import TablePagination from '@/components/TablePagination.vue';
 import { Head, router, useForm, usePage } from '@inertiajs/vue3';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import AppLayout from '../../../layouts/AppLayout.vue';
@@ -391,51 +393,45 @@ const deleteStudent = async (student: Student) => {
                         </thead>
                         <tbody class="divide-y divide-slate-100 text-[var(--ink-soft)]">
                             <tr v-for="s in students.data" :key="s.id" class="student-data-row">
-                                <td class="px-5 py-3.5 font-medium text-[var(--ink)]">
-                                    <div>{{ s.nis }}</div>
-                                    <div class="text-meta text-[var(--ink-soft)] font-normal">{{ s.nisn || '-' }}</div>
+                                <td class="text-center font-medium text-[var(--ink)] whitespace-nowrap">
+                                    {{ s.nisn ? `${s.nis} / ${s.nisn}` : s.nis }}
                                 </td>
-                                <td class="px-5 py-3.5 font-medium text-[var(--ink)]">
+                                <td class="font-medium text-[var(--ink)] max-w-[220px] truncate" :title="s.name">
                                     {{ s.name }}
                                 </td>
-                                <td class="px-5 py-3.5">
-                                    <span class="student-gender-badge" :class="s.gender === 'L' ? 'text-blue-700 bg-blue-50 px-2 py-0.5 rounded-sm font-semibold' : 'text-pink-700 bg-pink-50 px-2 py-0.5 rounded-sm font-semibold'">
-                                        {{ s.gender }}
-                                    </span>
+                                <td class="text-center">
+                                    {{ s.gender }}
                                 </td>
-                                <td class="px-5 py-3.5">
-                                    <span v-if="s.enrollments && s.enrollments.length > 0 && s.enrollments[0].class_group" class="student-enrollment-badge inline-flex items-center px-2.5 py-0.5 rounded-full text-meta font-medium bg-indigo-50 text-indigo-700 border border-indigo-200">
+                                <td class="is-status">
+                                    <span v-if="s.enrollments && s.enrollments.length > 0 && s.enrollments[0].class_group" class="font-medium text-[var(--ink)]">
                                         {{ s.enrollments[0].class_group.name }}
                                     </span>
-                                    <span v-else class="text-meta text-amber-800 bg-amber-50 px-2 py-0.5 rounded-sm">
-                                        Belum Ada Rombel
-                                    </span>
+                                    <StatusBadge v-else status="unassigned" label="Belum Ada Rombel" />
                                 </td>
-                                <td class="px-5 py-3.5 text-meta text-[var(--ink-soft)]">
-                                    <div>{{ s.parent_name || '-' }}</div>
-                                    <div class="text-[var(--ink-soft)]">{{ s.parent_phone || '' }}</div>
+                                <td class="text-meta text-[var(--ink-soft)]">
+                                    <span class="block truncate max-w-[200px]" :title="s.parent_name || undefined">{{ s.parent_name || '—' }}</span>
+                                    <span v-if="s.parent_phone" class="block text-[var(--ink-faint)]">{{ s.parent_phone }}</span>
                                 </td>
-                                <td class="px-5 py-3.5">
-                                    <span :class="s.status === 'active' ? 'text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full text-meta font-medium' : 'text-slate-600 bg-slate-100 px-2.5 py-1 rounded-full text-meta'">
-                                        {{ statusLabels[s.status] ?? s.status }}
-                                    </span>
+                                <td class="is-status">
+                                    <StatusBadge :status="s.status" :label="statusLabels[s.status] ?? s.status" />
                                 </td>
-                                <td v-if="can_manage" class="px-5 py-3.5"><span class="student-account-status" :class="`is-${s.account_status ?? 'unavailable'}`">{{ accountStatusLabels[s.account_status ?? 'unavailable'] }}</span></td>
-                                <td v-if="can_manage" class="student-actions-cell px-5 py-3.5">
-                                    <div class="student-row-actions">
-                                        <AppButton variant="secondary" size="sm" icon-only icon="edit" v-if="can_manage" type="button" class="student-row-action student-row-action-edit" :aria-label="`Edit data ${s.name}`" :title="`Edit data ${s.name}`" @click="openEdit(s)">
-
-                                            <span class="sr-only">Edit</span>
+                                <td v-if="can_manage" class="is-status">
+                                    <StatusBadge :status="s.account_status ?? 'unavailable'" :label="accountStatusLabels[s.account_status ?? 'unavailable']" />
+                                </td>
+                                <td v-if="can_manage" class="student-actions-cell is-actions">
+                                    <div class="row-actions-group">
+                                        <AppButton variant="secondary" size="sm" icon-only icon="edit" v-if="can_manage" type="button" class="student-row-action student-row-action-edit" :aria-label="`Ubah data ${s.name}`" :title="`Ubah data ${s.name}`" @click="openEdit(s)">
+                                            <span class="sr-only">Ubah</span>
                                         </AppButton>
-                                        <AppButton variant="secondary" size="sm" icon-only v-if="can_manage" type="button" class="student-row-action student-row-action-reset" :disabled="!s.user_id || !['default', 'changed'].includes(s.account_status ?? '')" :aria-label="s.user_id ? `Buat sandi sementara baru untuk ${s.name}` : `${s.name} belum memiliki akun`" :title="s.user_id ? `Buat sandi sementara baru untuk ${s.name}` : `${s.name} belum memiliki akun`" @click="resetPassword(s)"><template #icon><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
-                                                <rect x="5" y="10" width="14" height="10" rx="2" stroke-width="2" />
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10V7a4 4 0 118 0v3" />
-                                            </svg></template>
-
-                                            <span class="sr-only">Reset password</span>
-                                        </AppButton>
+                                        <span class="inline-flex" :title="s.user_id ? `Reset kata sandi akun ${s.name}` : `${s.name} belum memiliki akun — tidak dapat reset sandi`">
+                                            <AppButton variant="secondary" size="sm" icon-only v-if="can_manage" type="button" class="student-row-action student-row-action-reset" :disabled="!s.user_id || !['default', 'changed'].includes(s.account_status ?? '')" :aria-label="s.user_id ? `Reset kata sandi akun ${s.name}` : `${s.name} belum memiliki akun`" :title="s.user_id ? `Reset kata sandi akun ${s.name}` : `${s.name} belum memiliki akun`" @click="resetPassword(s)"><template #icon><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                                                    <rect x="5" y="10" width="14" height="10" rx="2" stroke-width="2" />
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10V7a4 4 0 118 0v3" />
+                                                </svg></template>
+                                                <span class="sr-only">Reset kata sandi</span>
+                                            </AppButton>
+                                        </span>
                                         <AppButton variant="danger" size="sm" icon-only icon="delete" v-if="can_manage" type="button" class="student-row-action student-row-action-delete" :aria-label="`Hapus data ${s.name}`" :title="`Hapus data ${s.name}`" @click="deleteStudent(s)">
-
                                             <span class="sr-only">Hapus</span>
                                         </AppButton>
                                     </div>
@@ -474,25 +470,7 @@ const deleteStudent = async (student: Student) => {
                 </div>
 
                 <!-- Pagination footer -->
-                <div class="table-footer">
-                    <div>Total {{ students.total }} siswa</div>
-                    <div class="flex gap-1">
-                        <template v-for="(link, i) in students.links" :key="i">
-                            <span
-                                v-if="!link.url"
-                                v-html="link.label"
-                                class="px-2.5 py-1 text-slate-300 border border-transparent rounded-sm"
-                            />
-                            <a
-                                v-else
-                                :href="link.url"
-                                v-html="link.label"
-                                :class="link.active ? 'bg-indigo-600 text-white font-semibold' : 'text-slate-600 hover:bg-slate-100'"
-                                class="px-2.5 py-1 rounded-sm border border-[var(--line)] transition"
-                            />
-                        </template>
-                    </div>
-                </div>
+                <TablePagination :links="students.links" :summary="`Total ${students.total} siswa`" />
             </div>
         </div>
 
