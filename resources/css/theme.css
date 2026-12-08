@@ -6,8 +6,8 @@
 .error-description { margin: 0; color: #475569; line-height: 1.6; }
 .error-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
 .error-action { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 8px 16px; border: 1px solid #cbd5e1; border-radius: 6px; color: inherit; text-decoration: none; font-size: 14px; }
-.error-action--primary { color: #fff; background: #047857; border-color: #047857; }
-.error-action:focus-visible { outline: 3px solid #059669; outline-offset: 3px; }
+.error-action--primary { color: #fff; background: var(--school-primary, #3157a4); border-color: var(--school-primary, #3157a4); }
+.error-action:focus-visible { outline: 3px solid var(--school-primary, #3157a4); outline-offset: 3px; }
 .error-panel--403 { border-color: #d97706; }
 .error-panel--500 { border-color: #dc2626; }
 @media (prefers-color-scheme: dark) {
@@ -15,15 +15,15 @@
     .error-panel { background: #0f172a; border-color: #334155; }
     .error-description { color: #cbd5e1; }
     .error-code, .error-action { border-color: #475569; }
-    .error-action--primary { background: #047857; border-color: #047857; }
+    .error-action--primary { background: var(--school-primary, #3157a4); border-color: var(--school-primary, #3157a4); }
 }
 html[data-theme='dark'] { color-scheme: dark; }
 
 html[data-admin-branding] {
     --school-primary: var(--admin-primary);
     --topbar-accent: var(--admin-accent, #fbc128);
-    --topbar-ribbon-bg: color-mix(in srgb, var(--admin-primary) 42%, #022018);
-    --topbar-ribbon-border: color-mix(in srgb, var(--admin-primary) 55%, #022018);
+    --topbar-ribbon-bg: color-mix(in srgb, var(--admin-primary) 42%, var(--mix-deep, #0b0f14));
+    --topbar-ribbon-border: color-mix(in srgb, var(--admin-primary) 55%, var(--mix-deep, #0b0f14));
     --font-ui: var(--admin-font);
     --button-radius: var(--admin-radius);
     --radius-sm: var(--admin-radius);

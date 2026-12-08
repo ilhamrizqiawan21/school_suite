@@ -86,7 +86,7 @@ const props = defineProps<{
     profileRevision: string;
     accreditationOptions: string[];
     timezoneOptions?: string[];
-    publicThemePresets: { value: string; label: string; description: string }[];
+    publicThemePresets: { value: string; label: string; description: string; tint?: number }[];
     publicHeroVariants: { value: string; label: string }[];
     publicContentRegistry?: ContentRegistry;
     publicContentLabels?: Record<string, string>;
@@ -99,10 +99,7 @@ const editorMode = props.editorMode ?? 'profile';
 const isPublicEditor = editorMode === 'public';
 const pageTitle = computed(() => isPublicEditor ? 'Editor Halaman Publik' : 'Profil Sekolah');
 const timezones = computed(() => props.timezoneOptions ?? ['Asia/Jakarta', 'Asia/Makassar', 'Asia/Jayapura']);
-const initialBaseColor = page.props.publicPortalTheme === 'madrasah'
-    && props.school.settings?.public_theme?.use_identity_color !== true
-    ? '#047857'
-    : (props.school.settings?.theme_primary ?? '#3157a4');
+const initialBaseColor = props.school.settings?.theme_primary ?? '#3157a4';
 const initialDraftBlocks = () => JSON.parse(JSON.stringify(props.publicContentRegistry?.draft ?? {
     'home.hero': {
         id: 'home.hero',
@@ -275,6 +272,13 @@ const form = useForm({
 
 const showResetThemeConfirm = ref(false);
 const activeContrastLabel = computed(() => whiteTextContrastLabel(form.theme_primary));
+const activePublicPreset = computed(() => props.publicThemePresets.find((item) => item.value === form.public_theme_preset));
+const activePublicTint = computed(() => activePublicPreset.value?.tint ?? (form.public_theme_preset === 'institutional' ? 4 : form.public_theme_preset === 'campus' ? 6 : 2.5));
+const publicPresetPreviewStyle = computed(() => ({
+    background: `color-mix(in srgb, ${form.theme_primary} ${activePublicTint.value}%, #ffffff)`,
+    borderColor: `color-mix(in srgb, ${form.theme_primary} 22%, #cbd5e1)`,
+    color: `color-mix(in srgb, ${form.theme_primary} 28%, #0b0f14)`,
+}));
 const baseColorPresets = [
     { name: 'Kemenag', color: '#047857' },
     { name: 'Emerald', color: '#277450' },
@@ -536,9 +540,17 @@ const submit = () => {
                         </div>
                     </section>
                     <section v-if="isPublicEditor" class="panel settings-section">
-                        <div class="section-heading"><h2>Tampilan situs publik</h2><p>Sesuaikan karakter halaman depan. Kosongkan teks sampul untuk memakai bawaan sistem.</p></div>
+                        <div class="section-heading"><h2>Nuansa situs publik</h2><p>Warna situs publik tetap mengikuti Warna dasar sekolah. Nuansa mengatur kelembutan latar dan gaya sampul bawaan.</p></div>
+                        <div class="admin-theme-preview" :style="publicPresetPreviewStyle" aria-label="Pratinjau nuansa situs publik">
+                            <strong>{{ activePublicPreset?.label || 'Editorial' }} · tint {{ activePublicTint }}%</strong>
+                            <span>Warna dasar {{ form.theme_primary.toUpperCase() }} · aksen {{ form.admin_theme.accent.toUpperCase() }}</span>
+                            <span :style="{ display: 'inline-flex', alignItems: 'center', gap: '8px' }">
+                                <span :style="{ width: '12px', height: '12px', borderRadius: '999px', background: form.admin_theme.accent, display: 'inline-block' }" aria-hidden="true"></span>
+                                <AppButton type="button" :style="{ background: form.theme_primary, color: '#fff' }">Pratinjau tombol</AppButton>
+                            </span>
+                        </div>
                         <div class="fields">
-                            <label><span>Preset warna</span><select v-model="form.public_theme_preset"><option v-for="preset in publicThemePresets" :key="preset.value" :value="preset.value">{{ preset.label }}</option></select><small>{{ publicThemePresets.find((item) => item.value === form.public_theme_preset)?.description }}</small><em v-if="form.errors.public_theme_preset">{{ form.errors.public_theme_preset }}</em></label>
+                            <label><span>Nuansa situs publik</span><select v-model="form.public_theme_preset"><option v-for="preset in publicThemePresets" :key="preset.value" :value="preset.value">{{ preset.label }}</option></select><small>{{ activePublicPreset?.description }}</small><em v-if="form.errors.public_theme_preset">{{ form.errors.public_theme_preset }}</em></label>
                             <label><span>Gaya foto sampul</span><select v-model="form.public_hero_variant"><option v-for="variant in publicHeroVariants" :key="variant.value" :value="variant.value">{{ variant.label }}</option></select><em v-if="form.errors.public_hero_variant">{{ form.errors.public_hero_variant }}</em></label>
                             <label class="wide"><span>Judul utama</span><input v-model="form.public_hero_title" maxlength="120" placeholder="Tempat belajar yang memberi ruang untuk" /><small>Bagian aksen diatur terpisah agar judul tetap mudah ditata.</small><em v-if="form.errors.public_hero_title">{{ form.errors.public_hero_title }}</em></label>
                             <label><span>Frasa aksen</span><input v-model="form.public_hero_accent" maxlength="80" placeholder="tumbuh bersama." /><em v-if="form.errors.public_hero_accent">{{ form.errors.public_hero_accent }}</em></label>

@@ -1,0 +1,71 @@
+- main [ref=f3e3]:
+  - region "Login portal sekolah" [ref=f3e4]:
+    - complementary [ref=f3e5]:
+      - generic [ref=f3e6]:
+        - generic [ref=f3e7]:
+          - generic [aria-hidden] [ref=f3e8]: S
+          - generic [ref=f3e9]:
+            - generic [ref=f3e10]: Sistem Informasi Akademik
+            - strong [ref=f3e11]: SMP Negeri 1 Percontohan Nusantara
+        - link "← Kembali ke Beranda" [ref=f3e12] [cursor=pointer]:
+          - /url: /
+      - generic [ref=f3e13]:
+        - paragraph [ref=f3e14]: Portal Satu Pintu Terpadu
+        - heading "Pusat Manajemen Database & Layanan Administrasi Digital" [level=1] [ref=f3e15]
+        - paragraph [ref=f3e16]: Kelola data kesiswaan, kepegawaian guru, mutasi, presensi terintegrasi, dan layanan madrasah dalam satu platform modern yang aman & cepat.
+        - generic [ref=f3e17]:
+          - generic [ref=f3e18]:
+            - strong [ref=f3e19]: Database & Siswa
+            - generic [ref=f3e20]: Data induk siswa, riwayat akademik, pelanggaran, dan presensi.
+          - generic [ref=f3e21]:
+            - strong [ref=f3e22]: Tenaga Pendidik
+            - generic [ref=f3e23]: Jurnal mengajar, absensi guru, dan administrasi kepegawaian.
+          - generic [ref=f3e24]:
+            - strong [ref=f3e25]: Lapor & PTSP
+            - generic [ref=f3e26]: Pengaduan madrasah, izin siswa, dan surat menyurat digital.
+          - generic [ref=f3e27]:
+            - strong [ref=f3e28]: Aman & Terenkripsi
+            - generic [ref=f3e29]: Sesi terproteksi, audit log aktivitas, dan hak akses bertingkat.
+      - generic [ref=f3e30]:
+        - link "← Kembali ke situs sekolah" [ref=f3e31] [cursor=pointer]:
+          - /url: /
+        - generic [ref=f3e32]:
+          - link "Portal Lapor" [ref=f3e33] [cursor=pointer]:
+            - /url: /layanan/lapor
+          - link "PTSP Online" [ref=f3e34] [cursor=pointer]:
+            - /url: /layanan/ptsp
+          - link "Perpustakaan" [ref=f3e35] [cursor=pointer]:
+            - /url: /perpustakaan
+          - link "Login Siswa" [ref=f3e36] [cursor=pointer]:
+            - /url: /login?portal=siswa
+    - region "Selamat Datang" [ref=f3e37]:
+      - generic [ref=f3e38]:
+        - link "Portal Utama" [ref=f3e39] [cursor=pointer]:
+          - /url: /
+        - heading "Selamat Datang" [level=2] [ref=f3e44]
+        - paragraph [ref=f3e45]: Masuk dengan kredensial akun Anda untuk mengakses sistem database.
+      - generic [ref=f3e46]:
+        - generic [ref=f3e47]: "● Akses Terpadu:"
+        - generic [ref=f3e48]:
+          - generic [ref=f3e49]: Admin
+          - generic [ref=f3e50]: Guru
+          - generic [ref=f3e51]: Staf TU
+      - generic [ref=f3e52]:
+        - generic [ref=f3e53]:
+          - generic [ref=f3e54]: Email atau nama pengguna
+          - textbox "Email atau nama pengguna" [active] [ref=f3e55]:
+            - /placeholder: nama@sekolah.sch.id
+        - generic [ref=f3e56]:
+          - generic [ref=f3e57]: Kata sandi
+          - generic [ref=f3e59]:
+            - textbox "Kata sandi" [ref=f3e60]:
+              - /placeholder: Masukkan kata sandi
+            - button "Tampilkan kata sandi" [ref=f3e61] [cursor=pointer]
+        - generic [ref=f3e65] [cursor=pointer]:
+          - checkbox "Ingat saya di perangkat ini" [ref=f3e66]
+          - generic [ref=f3e67]: Ingat saya di perangkat ini
+        - button "Masuk ke Dashboard" [ref=f3e68] [cursor=pointer]
+      - paragraph [ref=f3e70]:
+        - link "Masuk sebagai Siswa / Wali" [ref=f3e71] [cursor=pointer]:
+          - /url: /login?portal=siswa
+      - paragraph [ref=f3e72]: Lupa kata sandi? Hubungi operator atau wali kelas Anda.

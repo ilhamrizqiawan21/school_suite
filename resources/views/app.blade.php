@@ -15,12 +15,7 @@
         $schoolEmail = ($profile['email'] ?? null) ?: 'Email belum tersedia';
         $schoolLogo = ($profile['logo_url'] ?? null) ?: '/madrasah-theme/images/logo-kemenag.png';
         $madrasahFavicon = ($profile['favicon_url'] ?? null) ?: $schoolLogo;
-        // Keep untouched legacy records on the original Kemenag green. Once
-        // the profile saves a base color, that identity color drives the
-        // static Blade shell as well as the Inertia page.
-        $portalPrimary = data_get($shellData, 'profile.theme.use_identity_color', false)
-            ? data_get($shellData, 'profile.theme.primary', '#047857')
-            : '#047857';
+        $portalPrimary = data_get($shellData, 'profile.theme.primary', '#3157a4');
     } elseif ($isMadrasahTheme) {
         $madrasahFavicon = ($page['props']['branding']['favicon_url'] ?? null)
             ?: ($page['props']['branding']['logo_url'] ?? null)
@@ -69,9 +64,12 @@
         @if ($usesMadrasahShell)
             @include('public.madrasah.assets')
             <style nonce="{{ \Illuminate\Support\Facades\Vite::cspNonce() }}">
+                :root {
+                    --school-primary: {{ $portalPrimary }};
+                }
                 body.madrasah-inertia-shell {
                     --portal-primary: {{ $portalPrimary }};
-                    --portal-primary-deep: color-mix(in srgb, var(--portal-primary) 78%, #0f172a);
+                    --portal-primary-deep: color-mix(in srgb, var(--portal-primary) 78%, var(--mix-deep, #0b0f14));
                 }
                 body.madrasah-inertia-shell :is(.bg-kemenag-700, .bg-emerald-700, .bg-emerald-800) { background-color: var(--portal-primary) !important; }
                 body.madrasah-inertia-shell :is(.bg-kemenag-800, .bg-kemenag-900, .bg-kemenag-950, .bg-emerald-900, .bg-emerald-950) { background-color: var(--portal-primary-deep) !important; }
@@ -87,7 +85,7 @@
         @endif
         @inertiaHead
     </head>
-    <body data-portal-path="{{ request()->path() }}" data-portal-layout="{{ request()->is('profil-sekolah', 'direktori-gtk', 'berita*', 'prestasi', 'galeri*') ? 'catalogue' : (request()->path() === '/' ? 'home' : 'service') }}" @style($usesMadrasahShell ? '--portal-primary: '.($portalPrimary ?? '#047857').';' : null) @class(['font-sans antialiased bg-slate-50 text-slate-900', 'madrasah-inertia-shell' => $usesMadrasahShell])>
+    <body data-portal-path="{{ request()->path() }}" data-portal-layout="{{ request()->is('profil-sekolah', 'direktori-gtk', 'berita*', 'prestasi', 'galeri*') ? 'catalogue' : (request()->path() === '/' ? 'home' : 'service') }}" @style($usesMadrasahShell ? '--portal-primary: '.($portalPrimary ?? '#3157a4').';' : null) @class(['font-sans antialiased bg-slate-50 text-slate-900', 'madrasah-inertia-shell' => $usesMadrasahShell])>
         @if ($usesMadrasahShell)
             @include('public.madrasah.navigation', $shellData)
             <div id="main-content" tabindex="-1">

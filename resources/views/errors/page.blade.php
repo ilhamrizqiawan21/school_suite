@@ -5,6 +5,17 @@
         503 => ['Sistem sedang pemeliharaan', 'Layanan sedang tidak tersedia. Silakan periksa kembali beberapa saat lagi.'],
         default => ['Terjadi kesalahan sistem', 'Sistem gagal memproses permintaan Anda. Silakan coba kembali beberapa saat lagi.'],
     };
+
+    $errorPrimary = '#3157a4';
+    try {
+        $errorSchool = \App\Modules\Core\Infrastructure\Models\School::query()->orderBy('id')->first();
+        $candidatePrimary = $errorSchool ? data_get($errorSchool->settings, 'theme_primary') : null;
+        if (is_string($candidatePrimary) && preg_match('/^#[0-9a-fA-F]{6}$/', $candidatePrimary) === 1) {
+            $errorPrimary = $candidatePrimary;
+        }
+    } catch (\Throwable) {
+        // Fallback ke Academic Blue bila DB tidak tersedia saat galat 500/503.
+    }
 @endphp
 <!doctype html>
 <html lang="id">
@@ -14,6 +25,7 @@
     <meta name="robots" content="noindex, nofollow">
     <title>{{ $status }} — {{ $copy[0] }}</title>
     @vite(['resources/css/app.css'])
+    <style nonce="{{ \Illuminate\Support\Facades\Vite::cspNonce() }}">:root { --school-primary: {{ $errorPrimary }}; }</style>
 </head>
 <body class="error-page">
     <main class="error-panel error-panel--{{ $status }}" aria-labelledby="error-title">

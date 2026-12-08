@@ -270,6 +270,13 @@ class BrandingProfileTest extends TestCase
         $this->assertSame('Asia/Makassar', $this->school->timezone);
         $this->assertSame('Senin – Jumat, 07.30 – 16.00 WITA', data_get($this->school->settings, 'service_hours'));
         $this->assertSame('https://facebook.com/madrasah.contoh', data_get($this->school->settings, 'social_links.facebook'));
+        $this->assertSame('#277450', $this->school->adminTheme()['primary']);
+        $this->assertSame('#277450', $this->school->publicTheme()['primary']);
+        foreach (School::publicThemePresetOptions() as $preset) {
+            $this->assertArrayHasKey('tint', $preset);
+            $this->assertArrayNotHasKey('primary', $preset);
+            $this->assertArrayNotHasKey('paper', $preset);
+        }
 
         $registryAfterDraft = $this->school->publicContentRegistry();
         // Script tag is stripped; draft is updated while published remains unchanged

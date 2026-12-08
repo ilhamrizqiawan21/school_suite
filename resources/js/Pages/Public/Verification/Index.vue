@@ -74,7 +74,7 @@ const publicText = usePublicContentText();
 <template>
     <Head :title="`Verifikasi Siswa &amp; Dokumen — ${school.name}`" />
 
-    <div class="min-h-screen bg-[#f8f6f0]" :style="themeStyle">
+    <div class="min-h-screen bg-[var(--public-paper)]" :style="themeStyle">
         <PublicHeader :school="school" />
 
         <main class="mx-auto max-w-4xl px-4 py-10 space-y-6">

@@ -155,7 +155,7 @@ const publicText = usePublicContentText();
                     <legend class="alumni-legend"><i class="fa-solid fa-circle-user text-blue-600" aria-hidden="true"></i> {{ publicText("copy.vue_alumni_portal", "text_017", "1. Identitas Alumni") }}</legend>
                     <div class="alumni-fields">
                         <FormField id="al-nisn" :label="publicText('copy.vue_alumni_portal', 'label_10001', 'NISN / Nomor Induk')" :error="form.errors.nisn" :hint="publicText('copy.vue_alumni_portal', 'hint_10002', 'Jika belum memiliki NISN atau lupa nomornya, silakan dikosongkan.')">
-                            <input id="al-nisn" v-model="form.nisn" type="text" inputmode="numeric" :placeholder="publicText('copy.vue_alumni_portal', 'placeholder_031', 'Contoh: 0051234567')" />
+                            <input id="al-nisn" v-model="form.nisn" type="text" inputmode="numeric" :placeholder="publicText('copy.vue_alumni_portal', 'placeholder_031', '0051234567')" />
                         </FormField>
                         <FormField id="al-name" :label="publicText('copy.vue_alumni_portal', 'label_10003', 'Nama Lengkap Siswa / Alumni')" :error="form.errors.full_name" required>
                             <input id="al-name" v-model="form.full_name" type="text" :placeholder="publicText('copy.vue_alumni_portal', 'placeholder_032', 'Nama lengkap sesuai ijazah')" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
@@ -167,16 +167,16 @@ const publicText = usePublicContentText();
                             </select>
                         </FormField>
                         <FormField id="al-major" :label="publicText('copy.vue_alumni_portal', 'label_10005', 'Jurusan / Peminatan')">
-                            <input id="al-major" v-model="form.major_or_class" type="text" :placeholder="publicText('copy.vue_alumni_portal', 'placeholder_033', 'Contoh: MIPA / IPS / Keagamaan')" />
+                            <input id="al-major" v-model="form.major_or_class" type="text" :placeholder="publicText('copy.vue_alumni_portal', 'placeholder_033', 'MIPA / IPS / Keagamaan')" />
                         </FormField>
                         <FormField id="al-phone" :label="publicText('copy.vue_alumni_portal', 'label_10006', 'Nomor WhatsApp Aktif')" :error="form.errors.phone">
-                            <input id="al-phone" v-model="form.phone" type="tel" :placeholder="publicText('copy.vue_alumni_portal', 'placeholder_034', 'Contoh: 081234567890')" />
+                            <input id="al-phone" v-model="form.phone" type="tel" :placeholder="publicText('copy.vue_alumni_portal', 'placeholder_034', '081234567890')" />
                         </FormField>
                         <FormField id="al-email" :label="publicText('copy.vue_alumni_portal', 'label_10007', 'Alamat Email')" :error="form.errors.email">
                             <input id="al-email" v-model="form.email" type="email" :placeholder="publicText('copy.vue_alumni_portal', 'placeholder_10008', 'email@gmail.com')" />
                         </FormField>
                         <FormField id="al-diploma" :label="publicText('copy.vue_alumni_portal', 'label_10009', 'Nomor Seri Ijazah')" :error="form.errors.diploma_serial">
-                            <input id="al-diploma" v-model="form.diploma_serial" type="text" maxlength="100" :placeholder="publicText('copy.vue_alumni_portal', 'placeholder_035', 'Contoh: DN-01/MA/2026/001234')" />
+                            <input id="al-diploma" v-model="form.diploma_serial" type="text" maxlength="100" :placeholder="publicText('copy.vue_alumni_portal', 'placeholder_035', 'DN-01/MA/2026/001234')" />
                         </FormField>
                         <FormField id="al-proof" :label="publicText('copy.vue_alumni_portal', 'label_10010', 'Scan Ijazah / SKL Asli')" :error="form.errors.proof_file" :hint="publicText('copy.vue_alumni_portal', 'hint_10011', 'PDF / JPG / PNG / WebP, maks. 5 MB')">
                             <input id="al-proof" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp" @change="pickProof" />
@@ -192,20 +192,20 @@ const publicText = usePublicContentText();
                             </select>
                         </FormField>
                         <FormField id="al-inst" :label="publicText('copy.vue_alumni_portal', 'label_10013', 'Nama Perusahaan / Kampus / Nama Usaha')">
-                            <input id="al-inst" v-model="form.institution_or_company" type="text" :placeholder="publicText('copy.vue_alumni_portal', 'placeholder_036', 'Contoh: Universitas Lambung Mangkurat / PT. Telkom')" />
+                            <input id="al-inst" v-model="form.institution_or_company" type="text" :placeholder="publicText('copy.vue_alumni_portal', 'placeholder_036', 'Universitas Lambung Mangkurat / PT. Telkom')" />
                         </FormField>
                         <FormField id="al-pos" :label="publicText('copy.vue_alumni_portal', 'label_10014', 'Jabatan / Posisi / Program Studi')">
-                            <input id="al-pos" v-model="form.position_or_program" type="text" :placeholder="publicText('copy.vue_alumni_portal', 'placeholder_037', 'Contoh: Staff IT / S1 Teknik Informatika')" />
+                            <input id="al-pos" v-model="form.position_or_program" type="text" :placeholder="publicText('copy.vue_alumni_portal', 'placeholder_037', 'Staff IT / S1 Teknik Informatika')" />
                         </FormField>
                         <FormField id="al-location" :label="publicText('copy.vue_alumni_portal', 'label_10015', 'Kota / Lokasi Tempat Bekerja atau Kuliah')" :error="form.errors.activity_location">
-                            <input id="al-location" v-model="form.activity_location" type="text" maxlength="150" :placeholder="publicText('copy.vue_alumni_portal', 'placeholder_038', 'Contoh: Kota Domisili / Jakarta Selatan')" />
+                            <input id="al-location" v-model="form.activity_location" type="text" maxlength="150" :placeholder="publicText('copy.vue_alumni_portal', 'placeholder_038', 'Kota Domisili / Jakarta Selatan')" />
                         </FormField>
                     </div>
 
                     <h3 class="alumni-legend"><i class="fa-solid fa-share-nodes text-cyan-600" aria-hidden="true"></i> {{ publicText("copy.vue_alumni_portal", "text_021", "3. Kontak Tambahan & Media Sosial") }}</h3>
                     <div class="alumni-fields">
                         <FormField class="alumni-field-wide" id="al-residence" :label="publicText('copy.vue_alumni_portal', 'label_10016', 'Kota Domisili / Tempat Tinggal Sekarang')" :error="form.errors.residence_city">
-                            <input id="al-residence" v-model="form.residence_city" type="text" maxlength="150" :placeholder="publicText('copy.vue_alumni_portal', 'placeholder_039', 'Contoh: Kota, Provinsi')" />
+                            <input id="al-residence" v-model="form.residence_city" type="text" maxlength="150" :placeholder="publicText('copy.vue_alumni_portal', 'placeholder_039', 'Kota, Provinsi')" />
                         </FormField>
                         <FormField id="al-linkedin" :label="publicText('copy.vue_alumni_portal', 'label_10017', 'Profil LinkedIn')" :error="form.errors.linkedin_url">
                             <input id="al-linkedin" v-model="form.linkedin_url" type="url" maxlength="255" :placeholder="publicText('copy.vue_alumni_portal', 'placeholder_040', 'https://linkedin.com/in/username')" />
@@ -248,43 +248,43 @@ const publicText = usePublicContentText();
 <style scoped>
 .alumni-hero {
     padding: 45px 16px 50px;
-    border-radius: 0 0 32px 32px;
-    background: linear-gradient(120deg, #121720, #151e34 55%, #223775);
-    box-shadow: 0 15px 28px #121a3040;
+    border-radius: 0 0 var(--public-radius-md) var(--public-radius-md);
+    background: linear-gradient(135deg, var(--public-deep), var(--public-primary));
+    box-shadow: var(--public-shadow);
     text-align: center;
-    color: white;
+    color: var(--public-on-deep);
 }
-.alumni-hero-badge { display: inline-block; border: 1px solid #9e6926; border-radius: 999px; background: #a26b263b; padding: 5px 16px; color: #fde68a; font-size: 11px; font-weight: 800; text-transform: uppercase; }
-.alumni-hero h1 { margin: 10px 0 4px; color: white; font-size: clamp(22px, 3vw, 28px); font-weight: 800; text-transform: uppercase; }
-.alumni-hero-description { color: #93c5fd; font-size: 14px; }
+.alumni-hero-badge { display: inline-block; border: 1px solid color-mix(in srgb, var(--public-accent) 45%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--public-accent) 18%, transparent); padding: 5px 16px; color: var(--public-accent); font-size: var(--type-xs); font-weight: var(--weight-bold); }
+.alumni-hero h1 { margin: 10px 0 4px; color: var(--public-on-deep); font-size: clamp(22px, 3vw, 28px); font-weight: var(--weight-bold); }
+.alumni-hero-description { color: var(--public-on-deep-muted); font-size: var(--type-sm); }
 .alumni-container { width: 90%; max-width: 1200px; margin: 25px auto 0; padding-bottom: 40px; }
-.ika-kta-info { margin-block: 20px; padding: 16px; border: 1px solid #e2e8f0; border-radius: 12px; background: #f8fafc; }
-.ika-kta-info h3 { font-weight: 700; }
-.ika-kta-info p { color: #64748b; font-size: 14px; }
-.alumni-ika, .alumni-tabs, .alumni-panel { border: 1px solid #dce5f0; box-shadow: 0 10px 28px #1729440f; }
-.alumni-ika { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; border-radius: 20px; background: linear-gradient(120deg, #211e44, #141a2d 55%, #223775); padding: 24px 28px; color: white; }
-.alumni-ika span, .alumni-ika a { border-radius: 4px; background: #ffc107; color: #252027; }
-.alumni-ika span { padding: 2px 12px; text-transform: uppercase; font-size: 10px; font-weight: 700; }
-.alumni-ika h2, .alumni-panel h2 { font-size: 20px; font-weight: 600; }
-.alumni-ika p, .alumni-panel header p { font-size: 11px; color: #64748b; }
-.alumni-ika p { color: #bac4da; }
-.alumni-ika a { padding: 9px 16px; font-size: 13px; }
-.alumni-tabs { display: flex; flex-wrap: wrap; margin: 25px 0 35px; border-radius: 30px; padding: 6px; background: white; }
-.alumni-tabs a { flex: 1 1 max-content; border-radius: 24px; padding: 12px 14px; text-align: center; font-size: 14px; font-weight: 700; }
-.alumni-tabs a[aria-current] { background: linear-gradient(120deg, #2342aa, #3b7df1); color: white; }
-.alumni-panel { border-radius: 24px; background: white; padding: clamp(18px, 3.5vw, 35px); }
+.ika-kta-info { margin-block: 20px; padding: 16px; border: 1px solid var(--public-line); border-radius: var(--public-radius-md); background: var(--public-surface-alt); }
+.ika-kta-info h3 { font-weight: var(--weight-bold); }
+.ika-kta-info p { color: var(--public-muted); font-size: var(--type-sm); }
+.alumni-ika, .alumni-tabs, .alumni-panel { border: 1px solid var(--public-line); box-shadow: var(--public-shadow); }
+.alumni-ika { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; border-radius: var(--public-radius-md); background: var(--public-deep); padding: 24px 28px; color: var(--public-on-deep); }
+.alumni-ika span, .alumni-ika a { border-radius: var(--public-radius-sm); background: var(--public-accent); color: var(--mix-deep); }
+.alumni-ika span { padding: 2px 12px; font-size: var(--type-xs); font-weight: var(--weight-bold); }
+.alumni-ika h2, .alumni-panel h2 { font-size: var(--type-xl); font-weight: var(--weight-semibold); }
+.alumni-ika p, .alumni-panel header p { font-size: var(--type-xs); color: var(--public-muted); }
+.alumni-ika p { color: var(--public-on-deep-muted); }
+.alumni-ika a { padding: 9px 16px; font-size: var(--type-sm); }
+.alumni-tabs { display: flex; flex-wrap: wrap; margin: 25px 0 35px; border-radius: var(--public-radius-md); padding: 6px; background: var(--public-surface); }
+.alumni-tabs a { flex: 1 1 max-content; border-radius: var(--public-radius-sm); padding: 12px 14px; text-align: center; font-size: var(--type-sm); font-weight: var(--weight-bold); }
+.alumni-tabs a[aria-current] { background: var(--public-primary); color: var(--public-on-deep); }
+.alumni-panel { border-radius: var(--public-radius-md); background: var(--public-surface); padding: clamp(18px, 3.5vw, 35px); }
 .alumni-form-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
-.alumni-integration { display: inline-flex; align-items: center; gap: 5px; border: 1px solid #d7dce2; border-radius: 3px; background: #f7f8fa; padding: 4px 12px; color: #65717d; font-size: 10px; font-weight: 700; }
-.alumni-lookup { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 13px; margin: 20px 0 36px; padding: 14px 13px 13px 20px; border: 1px solid #bfd8ff; border-radius: 16px; background: linear-gradient(105deg, #eaf2ff, #dce8fa); }
-.alumni-lookup-icon { display: grid; width: 48px; height: 48px; place-items: center; border-radius: 12px; background: #397df1; color: white; font-size: 20px; }
-.alumni-lookup label { display: block; margin-bottom: 4px; font-size: 13px; font-weight: 700; }
+.alumni-integration { display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--public-line); border-radius: var(--public-radius-sm); background: var(--public-surface-alt); padding: 4px 12px; color: var(--public-muted); font-size: var(--type-xs); font-weight: var(--weight-bold); }
+.alumni-lookup { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 13px; margin: 20px 0 36px; padding: 14px 13px 13px 20px; border: 1px solid var(--public-line-strong); border-radius: var(--public-radius-md); background: var(--primary-soft); }
+.alumni-lookup-icon { display: grid; width: 48px; height: 48px; place-items: center; border-radius: var(--public-radius-sm); background: var(--public-primary); color: var(--public-on-deep); font-size: var(--type-xl); }
+.alumni-lookup label { display: block; margin-bottom: 4px; font-size: var(--type-sm); font-weight: var(--weight-bold); }
 .alumni-lookup-controls { display: flex; }
-.alumni-lookup input { flex: 1; min-width: 0; border: 1px solid #c4d1e1; border-radius: 12px 0 0 12px; background: white; padding: 12px 15px; font-size: 14px; }
-.alumni-lookup button { border-radius: 0 10px 10px 0; background: #007bff; padding: 12px 16px; color: white; font-size: 13px; font-weight: 700; }
-.alumni-legend { display: flex; align-items: center; gap: 8px; width: 100%; margin-bottom: 20px; padding: 0 0 12px; border-bottom: 1px solid #e2e8f0; font-weight: 800; }
+.alumni-lookup input { flex: 1; min-width: 0; border: 1px solid var(--public-line-strong); border-radius: var(--public-radius-sm) 0 0 var(--public-radius-sm); background: var(--public-surface); padding: 12px 15px; font-size: var(--type-sm); }
+.alumni-lookup button { border-radius: 0 var(--public-radius-sm) var(--public-radius-sm) 0; background: var(--public-primary); padding: 12px 16px; color: var(--public-on-deep); font-size: var(--type-sm); font-weight: var(--weight-bold); }
+.alumni-legend { display: flex; align-items: center; gap: 8px; width: 100%; margin-bottom: 20px; padding: 0 0 12px; border-bottom: 1px solid var(--public-line); font-weight: var(--weight-bold); }
 h3.alumni-legend { margin-top: 30px; }
 .alumni-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 30px; }
-.alumni-fields :is(input, select) { width: 100%; min-height: 48px; border: 1px solid #c4d1e1; border-radius: 12px; background: white; padding: 10px 15px; font-size: 14px; }
+.alumni-fields :is(input, select) { width: 100%; min-height: 48px; border: 1px solid var(--public-line-strong); border-radius: var(--public-radius-sm); background: var(--public-surface); padding: 10px 15px; font-size: var(--type-sm); }
 .alumni-fields input[type="file"] { padding: 4px; }
 .alumni-field-wide { grid-column: 1 / -1; }
 @media (max-width: 560px) {

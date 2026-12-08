@@ -83,16 +83,16 @@ const publicText = usePublicContentText();
 </template>
 
 <style scoped>
-.public-portal-page { min-height: 100vh; background: var(--public-surface, #f5f8fb); color: var(--public-ink, #173044); }
+.public-portal-page { min-height: 100vh; background: var(--public-paper); color: var(--public-ink); }
 .portal-container { width: min(1180px, calc(100% - 2rem)); margin-inline: auto; padding: 2.5rem 0 4rem; display: grid; gap: 1.5rem; }
 .portal-hero h1 { margin: .4rem 0 .65rem; font-size: clamp(2rem, 4vw, 3rem); }
-.portal-hero p { margin: 0; color: var(--public-muted, #526673); }
+.portal-hero p { margin: 0; color: var(--public-muted); }
 .portal-chips { display: flex; flex-wrap: wrap; gap: .5rem; }
-.portal-chip { min-height: 40px; padding: .4rem .85rem; border-radius: 999px; border: 1px solid var(--public-panel-border, #d8e2ee); background: #fff; color: var(--public-ink, #173044); font-weight: 600; cursor: pointer; }
-.portal-chip.is-active { background: var(--public-primary, #3157a4); border-color: var(--public-primary, #3157a4); color: #fff; }
+.portal-chip { min-height: 40px; padding: .4rem .85rem; border-radius: 999px; border: 1px solid var(--public-panel-border); background: var(--public-surface); color: var(--public-ink); font-weight: var(--weight-semibold); cursor: pointer; }
+.portal-chip.is-active { background: var(--public-primary); border-color: var(--public-primary); color: var(--public-on-deep); }
 .downloads-list { display: grid; gap: .85rem; }
-.download-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem 1.25rem; background: #fff; border: 1px solid var(--public-panel-border, #d8e2ee); border-radius: 14px; }
-.download-row__meta { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; font-size: .78rem; color: var(--public-muted, #526673); margin-bottom: .35rem; }
-.download-row h2 { margin: 0; font-size: 1.05rem; }
-.download-row p { margin: .25rem 0 0; color: var(--public-muted, #526673); font-size: .875rem; }
+.download-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem 1.25rem; background: var(--public-surface); border: 1px solid var(--public-panel-border); border-radius: var(--public-radius-md); }
+.download-row__meta { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; font-size: var(--type-xs); color: var(--public-muted); margin-bottom: .35rem; }
+.download-row h2 { margin: 0; font-size: var(--type-md); }
+.download-row p { margin: .25rem 0 0; color: var(--public-muted); font-size: var(--type-sm); }
 </style>

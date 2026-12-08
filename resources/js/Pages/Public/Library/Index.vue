@@ -105,7 +105,7 @@ const publicText = usePublicContentText();
 <template>
     <Head :title="`Perpustakaan — ${school.name}`" />
 
-    <div class="min-h-screen bg-[#f8f6f0]" data-madrasah-service="library" :style="themeStyle">
+    <div class="min-h-screen bg-[var(--public-paper)]" data-madrasah-service="library" :style="themeStyle">
         <PublicHeader :school="school" />
 
         <main class="mx-auto max-w-6xl px-4 py-10 space-y-6">

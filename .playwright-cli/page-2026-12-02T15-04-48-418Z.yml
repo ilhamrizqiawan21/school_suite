@@ -1,0 +1,172 @@
+- generic [active] [ref=f1e1]:
+  - link "Lewati ke konten utama" [ref=f1e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - complementary [ref=f1e3]:
+    - generic [ref=f1e4]:
+      - generic [ref=f1e5]:
+        - generic [ref=f1e6]:
+          - generic [ref=f1e7]: 
+          - text: "NPSN: 20109988"
+        - generic [ref=f1e8]:
+          - generic [ref=f1e9]: 
+          - text: Jl. Pendidikan Merdeka No. 45, Jakarta Pusat
+        - generic [ref=f1e10]:
+          - text: "Hari ini:"
+          - strong [ref=f1e11]: "1"
+          - text: kunjungan
+      - generic [ref=f1e12]:
+        - link "Dewan Guru & GTK" [ref=f1e13] [cursor=pointer]:
+          - /url: /direktori-gtk
+        - generic [ref=f1e14]: •
+        - link " Zona Integritas (WBK)" [ref=f1e15] [cursor=pointer]:
+          - /url: /#zona-integritas
+          - generic [ref=f1e16]: 
+          - text: Zona Integritas (WBK)
+  - banner [ref=f1e17]:
+    - generic [ref=f1e19]:
+      - link "Logo SMP Negeri 1 Percontohan Nusantara SMP Negeri 1 Percontohan Nusantara Portal Informasi & Akademik Terpadu" [ref=f1e20] [cursor=pointer]:
+        - /url: /
+        - img "Logo SMP Negeri 1 Percontohan Nusantara" [ref=f1e21]
+        - generic [ref=f1e22]:
+          - generic [ref=f1e23]: SMP Negeri 1 Percontohan Nusantara
+          - generic [ref=f1e24]: Portal Informasi & Akademik Terpadu
+      - navigation [ref=f1e25]:
+        - link "Beranda" [ref=f1e26] [cursor=pointer]:
+          - /url: /
+        - link "Visi & Misi" [ref=f1e27] [cursor=pointer]:
+          - /url: /profil-sekolah
+        - link "Guru & GTK" [ref=f1e28] [cursor=pointer]:
+          - /url: /direktori-gtk
+        - link " ZI-WBK" [ref=f1e29] [cursor=pointer]:
+          - /url: /#zona-integritas
+          - generic [ref=f1e30]: 
+          - text: ZI-WBK
+        - link "PTSP Digital" [ref=f1e31] [cursor=pointer]:
+          - /url: /layanan/ptsp
+        - link "Perpustakaan" [ref=f1e32] [cursor=pointer]:
+          - /url: /perpustakaan
+        - link "Alumni" [ref=f1e33] [cursor=pointer]:
+          - /url: /alumni
+        - link "Berita" [ref=f1e34] [cursor=pointer]:
+          - /url: /berita
+        - link "Prestasi" [ref=f1e35] [cursor=pointer]:
+          - /url: /prestasi
+        - link "Kontak" [ref=f1e36] [cursor=pointer]:
+          - /url: /#kontak
+      - link " Login Sistem" [ref=f1e38] [cursor=pointer]:
+        - /url: /login
+        - generic [ref=f1e39]: 
+        - generic [ref=f1e40]: Login Sistem
+  - text:                           
+  - generic [ref=f1e41]:
+    - generic [ref=f1e45]:
+      - generic [ref=f1e46]:
+        - generic [ref=f1e47]: 
+        - text: Kompas & Landasan Lembaga
+      - heading "Visi, Misi & Nilai Budaya Madrasah" [level=1] [ref=f1e48]
+      - paragraph [ref=f1e49]: Arah strategis dan komitmen kelembagaan SMP Negeri 1 Percontohan Nusantara dalam mencetak generasi cendekiawan muslim yang unggul, berakhlak mulia, dan siap memimpin peradaban masa depan.
+    - main [ref=f1e50]:
+      - generic [ref=f1e51]:
+        - generic [ref=f1e52]:
+          - generic [ref=f1e53]:
+            - generic [ref=f1e54]:
+              - generic [ref=f1e55]: 
+              - text: Visi Utama
+            - heading "Visi SMP Negeri 1 Percontohan Nusantara" [level=2] [ref=f1e56]
+            - paragraph [ref=f1e57]: "\"Menjadi sekolah yang menumbuhkan pelajar berkarakter, bernalar kritis, berdaya cipta, dan siap berkontribusi bagi lingkungan.\""
+          - generic [ref=f1e58]:
+            - generic [ref=f1e59]:
+              - generic [ref=f1e60]: 
+              - text: "Akreditasi:"
+              - strong [ref=f1e61]: Unggul
+            - generic [ref=f1e62]: BAN-S/M
+        - generic [ref=f1e63]:
+          - generic [ref=f1e64]:
+            - generic [ref=f1e65]:
+              - generic [ref=f1e66]: 
+              - text: Misi Strategis
+            - heading "Misi & Program Aksi Utama" [level=2] [ref=f1e67]
+            - generic [ref=f1e68]:
+              - generic [ref=f1e69]:
+                - generic [ref=f1e70]: "1"
+                - paragraph [ref=f1e71]: Menyelenggarakan pembelajaran yang berpihak pada murid.
+              - generic [ref=f1e72]:
+                - generic [ref=f1e73]: "2"
+                - paragraph [ref=f1e74]: Menguatkan karakter, literasi, numerasi, dan kecakapan abad ke-21.
+              - generic [ref=f1e75]:
+                - generic [ref=f1e76]: "3"
+                - paragraph [ref=f1e77]: Membangun kolaborasi sehat antara sekolah, keluarga, dan masyarakat.
+              - generic [ref=f1e78]:
+                - generic [ref=f1e79]: "4"
+                - paragraph [ref=f1e80]: Menciptakan lingkungan belajar yang aman, hijau, inklusif, dan menyenangkan.
+          - generic [ref=f1e81]:
+            - generic [ref=f1e82]: Panduan Pelaksanaan Kurikulum Merdeka
+            - link "Lihat Dewan Guru →" [ref=f1e83] [cursor=pointer]:
+              - /url: /direktori-gtk
+              - generic [ref=f1e84]: Lihat Dewan Guru
+              - text: →
+      - generic [ref=f1e85]:
+        - generic [ref=f1e86]:
+          - generic [ref=f1e87]: Etika Kerja ASN Kemenag
+          - heading "5 Nilai Budaya Kerja Kementerian Agama" [level=3] [ref=f1e88]
+          - paragraph [ref=f1e89]: Pondasi karakter dan integritas seluruh aparatur, pendidik, dan tenaga kependidikan SMP Negeri 1 Percontohan Nusantara.
+        - generic [ref=f1e90]:
+          - generic [ref=f1e91]:
+            - generic [ref=f1e92]: 
+            - heading "1. Integritas" [level=4] [ref=f1e94]
+            - paragraph [ref=f1e95]: Keselarasan antara hati, pikiran, perkataan, dan perbuatan yang baik dan benar serta anti-gratifikasi.
+          - generic [ref=f1e96]:
+            - generic [ref=f1e97]: 
+            - heading "2. Profesionalitas" [level=4] [ref=f1e99]
+            - paragraph [ref=f1e100]: Bekerja secara disiplin, kompeten, tepat waktu, dan memberikan mutu layanan terbaik bagi peserta didik.
+          - generic [ref=f1e101]:
+            - generic [ref=f1e102]: 
+            - heading "3. Inovasi" [level=4] [ref=f1e104]
+            - paragraph [ref=f1e105]: Menyempurnakan yang sudah ada dan mengkreasi hal baru demi kemajuan pembelajaran riset & digitalisasi.
+          - generic [ref=f1e106]:
+            - generic [ref=f1e107]: 
+            - heading "4. Tanggung Jawab" [level=4] [ref=f1e109]
+            - paragraph [ref=f1e110]: Bekerja secara tuntas dan konsekuen terhadap seluruh tugas pembinaan akademik dan moral santri.
+          - generic [ref=f1e111]:
+            - generic [ref=f1e112]: 
+            - heading "5. Keteladanan" [level=4] [ref=f1e114]
+            - paragraph [ref=f1e115]: Menjadi contoh yang baik bagi lingkungan madrasah, masyarakat luas, dan generasi muda penerus bangsa.
+      - generic [ref=f1e116]:
+        - generic [ref=f1e117]:
+          - text: Karakter Khas
+          - heading "4 Pilar Keunggulan SMP Negeri 1 Percontohan Nusantara" [level=3] [ref=f1e118]
+        - generic [ref=f1e119]:
+          - generic [ref=f1e120]:
+            - generic [ref=f1e121]: 
+            - heading "Madrasah Riset" [level=4] [ref=f1e123]
+            - paragraph [ref=f1e124]: Fokus pembimbingan karya tulis ilmiah remaja dan inovasi sains terapan.
+          - generic [ref=f1e125]:
+            - generic [ref=f1e126]: 
+            - heading "Program Keagamaan & Literasi" [level=4] [ref=f1e128]
+            - paragraph [ref=f1e129]: Pembiasaan sholat berjamaah, tahfidz Al-Qur'an teruji publik, dan pengkajian kitab kuning.
+          - generic [ref=f1e130]:
+            - generic [ref=f1e131]: 
+            - heading "Sekolah Adiwiyata" [level=4] [ref=f1e133]
+            - paragraph [ref=f1e134]: Ekosistem belajar asri, ramah anak, hijau, bebas asap rokok, serta pembiasaan pilah sampah.
+          - generic [ref=f1e135]:
+            - generic [ref=f1e136]: 
+            - heading "Zona Integritas (WBK)" [level=4] [ref=f1e138]
+            - paragraph [ref=f1e139]: Pelayanan terpadu digital tanpa antre, bebas pungli, transparan, dan berakuntabilitas tinggi.
+  - contentinfo [ref=f1e140]:
+    - generic [ref=f1e142]:
+      - paragraph [ref=f1e143]: © 2026 SMP Negeri 1 Percontohan Nusantara. Hak Cipta Dilindungi Undang-Undang.
+      - generic [ref=f1e144]:
+        - link "Beranda" [ref=f1e145] [cursor=pointer]:
+          - /url: /
+        - link "Dewan Guru" [ref=f1e146] [cursor=pointer]:
+          - /url: /direktori-gtk
+        - link "Zona Integritas" [ref=f1e147] [cursor=pointer]:
+          - /url: /#zona-integritas
+        - link "PTSP Digital" [ref=f1e148] [cursor=pointer]:
+          - /url: /layanan/ptsp
+  - generic [ref=f1e149]:
+    - button "Kembali ke atas" [disabled]:
+      - generic: 
+  - text:                       
+  - link "Hubungi layanan madrasah" [ref=f1e150] [cursor=pointer]:
+    - /url: /kontak

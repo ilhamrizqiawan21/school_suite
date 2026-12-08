@@ -166,8 +166,8 @@ const publicText = usePublicContentText();
             <header v-if="contentBlocks?.['guestbook.hero']?.visible !== false" class="portal-hero madrasah-service-hero guestbook-welcome">
                 <p class="madrasah-service-label"><i class="fa-solid fa-book-open" aria-hidden="true"></i> {{ contentBlocks?.['guestbook.hero']?.label ?? 'Resepsionis & Penerimaan Tamu' }}</p>
                 <h2 class="parity-guest-greeting">{{ contentBlocks?.['guestbook.hero']?.greeting ?? 'Selamat datang' }}</h2>
-                <h1>{{ publicText("copy.vue_services_guestbook", "text_001", "BUKU TAMU") }}</h1>
-                <h3 class="guestbook-school"><b>{{ school.name.toUpperCase() }}</b></h3>
+                <h1>{{ publicText("copy.vue_services_guestbook", "text_001", "Buku Tamu") }}</h1>
+                <h3 class="guestbook-school"><b>{{ school.name }}</b></h3>
                 <div class="parity-guest-emblem" aria-hidden="true">
                     <img :src="publicText('copy.vue_services_guestbook', 'src_019', '/madrasah-theme/images/guestbook/LOGO2.png')" :alt="publicText('copy.vue_services_guestbook', 'alt_020', 'Electronic Guestbook')" />
                 </div>
@@ -189,7 +189,7 @@ const publicText = usePublicContentText();
 
             <section class="portal-card guestbook-register" aria-labelledby="guestbook-register-title">
                 <div class="parity-heading-register">
-                    <h2 id="guestbook-register-title" class="service-form-title parity-register-badge">{{ publicText("copy.vue_services_guestbook", "text_007", "REGISTER TAMU") }}</h2>
+                    <h2 id="guestbook-register-title" class="service-form-title parity-register-badge">{{ publicText("copy.vue_services_guestbook", "text_007", "Register Tamu") }}</h2>
                 </div>
                 <div class="parity-form-register-inner">
                     <div class="parity-guestbook-split">
@@ -296,20 +296,20 @@ const publicText = usePublicContentText();
 </template>
 
 <style scoped>
-.public-portal-page { min-height: 100vh; background: var(--public-surface, #f5f8fb); color: var(--public-ink, #173044); }
+.public-portal-page { min-height: 100vh; background: var(--public-paper); color: var(--public-ink); }
 .parity-latar-bottom { position: fixed; bottom: 0; left: 0; right: 0; z-index: 0; opacity: 0.8; mix-blend-mode: overlay; pointer-events: none; }
 .parity-latar-bottom img { display: block; width: 100%; height: auto; }
 .portal-container { width: min(920px, calc(100% - 2rem)); margin-inline: auto; padding: 2.25rem 0 4rem; display: grid; gap: 1.5rem; }
 .portal-hero h1 { margin: .35rem 0 .45rem; font-size: clamp(1.75rem, 3.5vw, 2.5rem); line-height: 1.15; }
-.portal-hero p { margin: 0; color: var(--public-muted, #526673); max-width: 65ch; }
-.portal-card { background: #fff; border: 1px solid var(--public-panel-border, #d8e2ee); border-radius: 16px; padding: 1.5rem; }
+.portal-hero p { margin: 0; color: var(--public-muted); max-width: 65ch; }
+.portal-card { background: var(--public-surface); border: 1px solid var(--public-panel-border); border-radius: var(--public-radius-md); padding: 1.5rem; }
 .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
 .full-span { grid-column: 1 / -1; }
-.alert-banner { padding: .85rem 1rem; border-radius: 12px; background: #e1f2e8; color: #1b5c3e; border: 1px solid #b6dec9; font-weight: 600; }
-.slip-card { background: #eef4ff; border: 1px solid #bfdbfe; border-radius: 14px; padding: 1.1rem 1.25rem; display: grid; gap: .3rem; }
-.slip-code { font-size: 1.35rem; font-weight: 800; color: #1e3a8a; letter-spacing: .06em; }
+.alert-banner { padding: .85rem 1rem; border-radius: var(--public-radius-md); background: var(--green-soft); color: var(--green); border: 1px solid var(--green); font-weight: var(--weight-semibold); }
+.slip-card { background: var(--primary-soft); border: 1px solid var(--public-line-strong); border-radius: var(--public-radius-md); padding: 1.1rem 1.25rem; display: grid; gap: .3rem; }
+.slip-code { font-size: var(--type-xl); font-weight: var(--weight-bold); color: var(--public-primary); letter-spacing: .04em; }
 .slip-card p { margin: 0; }
-.guestbook-school { font-weight: 700; color: #fde68a !important; }
-.guestbook-highlights { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: .5rem; text-align: left; font-size: .85rem; }
-.guestbook-highlights li { display: flex; align-items: center; gap: .5rem; color: #d1fae5; }
+.guestbook-school { font-weight: var(--weight-bold); color: var(--public-accent) !important; }
+.guestbook-highlights { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: .5rem; text-align: left; font-size: var(--type-sm); }
+.guestbook-highlights li { display: flex; align-items: center; gap: .5rem; color: var(--public-on-deep-muted); }
 </style>

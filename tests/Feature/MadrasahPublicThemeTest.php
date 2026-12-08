@@ -155,4 +155,28 @@ class MadrasahPublicThemeTest extends TestCase
             );
         }
     }
+
+    public function test_madrasah_public_theme_follows_school_theme_primary_instead_of_fixed_green(): void
+    {
+        $this->school->update([
+            'settings' => array_merge($this->school->settings ?? [], [
+                'theme_primary' => '#7255ae',
+                'admin_theme' => ['primary' => '#7255ae'],
+            ]),
+        ]);
+
+        $this->get('/layanan/ptsp')
+            ->assertOk()
+            ->assertSee('--portal-primary: #7255ae;', false)
+            ->assertSee('--portal-identity: #7255ae;', false)
+            ->assertDontSee('--portal-identity: #047857;', false);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('--portal-identity: #7255ae;', false);
+
+        $this->get('/login')
+            ->assertOk()
+            ->assertSee('"theme_primary":"#7255ae"', false);
+    }
 }

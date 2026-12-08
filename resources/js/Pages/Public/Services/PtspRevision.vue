@@ -114,13 +114,13 @@ const publicText = usePublicContentText();
 </template>
 
 <style scoped>
-.public-portal-page { min-height: 100vh; background: var(--public-surface, #f5f8fb); color: var(--public-ink, #173044); }
+.public-portal-page { min-height: 100vh; background: var(--public-paper); color: var(--public-ink); }
 .portal-container { width: min(860px, calc(100% - 2rem)); margin-inline: auto; padding: 2.25rem 0 4rem; }
-.portal-card { background: #fff; border: 1px solid var(--public-panel-border, #d8e2ee); border-radius: 16px; padding: 1.5rem; display: grid; gap: 1.25rem; }
+.portal-card { background: var(--public-surface); border: 1px solid var(--public-panel-border); border-radius: var(--public-radius-md); padding: 1.5rem; display: grid; gap: 1.25rem; }
 .rev-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 1rem; }
-.rev-head h1 { margin: .2rem 0; font-size: 1.6rem; }
-.muted { color: var(--public-muted, #526673); margin: 0; }
-.revision-box { padding: .9rem 1rem; border-radius: 12px; background: #fff1d5; color: #80500d; }
+.rev-head h1 { margin: .2rem 0; font-size: var(--type-2xl); }
+.muted { color: var(--public-muted); margin: 0; }
+.revision-box { padding: .9rem 1rem; border-radius: var(--public-radius-md); background: var(--gold-soft); color: var(--gold); }
 .revision-box p { margin: .25rem 0 0; }
 .form-stack { display: grid; gap: 1rem; }
 .docs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }

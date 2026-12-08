@@ -1,26 +1,38 @@
 /* Public portfolio: stronger contrast, readable type, and explicit CTA states. */
+:root {
+    --brand-whatsapp: #25d366;
+    --brand-youtube: #ff0000;
+    --brand-instagram: #e4405f;
+    --brand-tiktok: #010101;
+    --brand-facebook: #1877f2;
+}
+
 .public-site {
-    --public-primary: #3157a4;
-    --public-accent: var(--public-primary);
-    --public-paper: color-mix(in srgb, var(--public-primary) 2.5%, var(--public-surface));
-    --public-surface: #ffffff;
-    --public-ink: #173044;
-    --public-muted: #526673;
-    --public-muted-strong: #405762;
+    --public-primary: var(--school-primary);
+    --public-accent: var(--admin-accent, var(--topbar-accent));
+    --public-tint: 2.5%;
+    --public-surface: var(--surface);
+    --public-paper: color-mix(in srgb, var(--public-primary) var(--public-tint), white);
+    --public-ink: color-mix(in srgb, var(--public-primary) 28%, var(--mix-deep));
+    --public-muted: color-mix(in srgb, var(--public-primary) 14%, var(--ink-soft));
+    --public-muted-strong: color-mix(in srgb, var(--public-primary) 20%, var(--ink));
     --public-surface-alt: color-mix(in srgb, var(--public-primary) 4%, var(--public-surface));
     --public-line: color-mix(in srgb, var(--public-ink) 14%, transparent);
     --public-line-strong: color-mix(in srgb, var(--public-ink) 22%, transparent);
-    --public-focus: color-mix(in srgb, var(--public-accent) 68%, white);
-    --public-deep: color-mix(in srgb, var(--public-primary) 45%, #14263c);
-    --public-deep-hover: color-mix(in srgb, var(--public-primary) 30%, #14263c);
-    --public-link: color-mix(in srgb, var(--public-primary) 40%, #14263c);
+    --public-focus: var(--public-primary);
+    --public-deep: color-mix(in srgb, var(--public-primary) 45%, var(--mix-deep));
+    --public-deep-hover: color-mix(in srgb, var(--public-primary) 32%, var(--mix-deep));
+    --public-link: color-mix(in srgb, var(--public-primary) 88%, var(--mix-deep));
     --public-gold: var(--public-accent);
-    --public-radius-sm: 10px;
-    --public-radius-md: 18px;
-    --public-radius-lg: 28px;
-    --public-shadow-soft: 0 12px 32px rgb(18 50 71 / 10%);
-    --public-shadow-deep: 0 24px 60px rgb(18 50 71 / 16%);
-    --public-transition: cubic-bezier(.2, .8, .2, 1);
+    --public-on-deep: var(--topbar-ribbon-ink);
+    --public-on-deep-muted: color-mix(in srgb, var(--topbar-ribbon-ink) 80%, var(--public-primary));
+    --public-radius-sm: var(--radius-sm);
+    --public-radius-md: var(--radius-md);
+    --public-radius-lg: 12px;
+    --public-shadow: var(--shadow-sm);
+    --public-shadow-soft: var(--public-shadow);
+    --public-shadow-deep: var(--public-shadow);
+    --public-transition: var(--ease);
     color: var(--public-ink);
     background-color: var(--public-paper);
     font-size: var(--type-md);
@@ -67,19 +79,19 @@
 
 .public-site .header-action,
 .public-site .login-link {
-    min-height: 44px !important;
+    min-height: 44px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     padding: .7rem 1.05rem;
-    color: #fff !important;
-    background: var(--public-deep) !important;
+    color: var(--public-on-deep);
+    background: var(--public-deep);
     border: 1px solid var(--public-deep);
-    border-radius: .55rem;
-    font-size: var(--type-md) !important;
+    border-radius: var(--public-radius-sm);
+    font-size: var(--type-md);
     font-weight: var(--weight-bold);
     line-height: 1;
-    box-shadow: 0 6px 16px rgb(18 50 71 / 14%);
+    box-shadow: var(--public-shadow);
 }
 
 .public-site .header-action:hover,
@@ -88,8 +100,8 @@
 .public-site .login-link:hover,
 .public-site .login-link:focus-visible,
 .public-site .login-link:active {
-    color: #fff !important;
-    background: var(--public-deep-hover) !important;
+    color: var(--public-on-deep);
+    background: var(--public-deep-hover);
     border-color: var(--public-deep-hover);
     transform: translateY(-1px);
 }
@@ -189,11 +201,11 @@ body .public-site .contact-card-main .card-link,
 body .public-site .message-section .quote-mark,
 body .public-site .hero-note span,
 body .public-site .status-panel > span {
-    color: color-mix(in srgb, var(--public-primary) 32%, #f7f5ef 68%) !important;
+    color: var(--public-on-deep-muted) !important;
 }
 
 body .public-site .life-card-feature p {
-    color: color-mix(in srgb, #f7f5ef 78%, transparent) !important;
+    color: var(--public-on-deep-muted) !important;
 }
 
 body .public-site.public-section-page .info-grid,
@@ -230,7 +242,7 @@ body .public-site.public-home .explore-grid {
 }
 
 body .public-site.public-news .card-image {
-    color: color-mix(in srgb, var(--public-primary) 32%, #f7f5ef 68%) !important;
+    color: var(--public-on-deep-muted) !important;
 }
 
 body .public-site .status-meta span,
@@ -273,12 +285,12 @@ body .public-site .status-badge.is-open {
 
 /* Public pages inherit each school's configured identity color. */
 .public-site {
-    --paper: var(--public-paper, #f2f6f9) !important;
-    --deep: var(--public-deep, #123247) !important;
-    --gold: var(--public-gold, var(--public-primary)) !important;
-    --ink: var(--public-ink, #173044) !important;
-    --muted: var(--public-muted, #526673) !important;
-    background: var(--public-paper, #f2f6f9) !important;
+    --paper: var(--public-paper);
+    --deep: var(--public-deep);
+    --gold: var(--public-gold);
+    --ink: var(--public-ink);
+    --muted: var(--public-muted);
+    background: var(--public-paper);
 }
 
 /* Shared landing-page finish: every public entry point uses the same brand surface. */
@@ -292,10 +304,10 @@ body .public-site .status-badge.is-open {
     margin: 2rem auto 0;
     padding: clamp(2rem, 4vw, 4rem);
     overflow: hidden;
-    color: #f7f5ef;
+    color: var(--public-on-deep);
     background: var(--public-primary);
     border-radius: var(--public-radius-lg);
-    box-shadow: var(--public-shadow-deep);
+    box-shadow: var(--public-shadow);
 }
 
 .public-site.public-section-page .section-hero::before,
@@ -305,7 +317,7 @@ body .public-site .status-badge.is-open {
     position: absolute;
     inset: 0 48% 0 0;
     z-index: -1;
-    background: color-mix(in srgb, var(--public-primary) 84%, #fff 16%);
+    background: color-mix(in srgb, var(--public-primary) 84%, white 16%);
     clip-path: polygon(0 0, 78% 0, 100% 100%, 0 100%);
     content: '';
     opacity: .42;
@@ -327,7 +339,7 @@ body .public-site .status-badge.is-open {
 .public-site.public-gallery .gallery-intro > p:last-child,
 .public-site.public-organization .page-intro .eyebrow,
 .public-site.public-organization .page-intro > p:last-child {
-    color: color-mix(in srgb, #f7f5ef 78%, transparent) !important;
+    color: var(--public-on-deep-muted) !important;
 }
 
 .public-site.public-section-page .section-hero h1,
@@ -335,7 +347,7 @@ body .public-site .status-badge.is-open {
 .public-site.public-gallery .gallery-intro h1,
 .public-site.public-organization .page-intro h1 {
     max-width: 860px;
-    color: #f7f5ef;
+    color: var(--public-on-deep);
 }
 
 .public-site.public-section-page .info-card,
@@ -466,7 +478,7 @@ body .public-site.school-profile .service-card {
     color: var(--public-ink);
     background: var(--public-surface) !important;
     border: 1px solid var(--public-line);
-    border-radius: 14px;
+    border-radius: var(--public-radius-md);
     box-shadow: none;
 }
 
@@ -493,7 +505,7 @@ body .public-site.public-gallery .album-images { background: var(--public-surfac
 body .public-site.public-news .news-card:hover,
 body .public-site.public-news .news-card:focus-visible,
 body .public-site.public-gallery .album-card:hover,
-body .public-site.public-gallery .album-card:focus-within { box-shadow: 0 8px 24px rgb(18 50 71 / 8%); transform: none; }
+body .public-site.public-gallery .album-card:focus-within { box-shadow: var(--public-shadow); transform: none; }
 
 body .public-site.school-profile .hero h1,
 body .public-site.school-profile .two-column h2,
@@ -507,15 +519,15 @@ body .public-site.school-profile .contact-footer h2 {
 }
 body .public-site.school-profile .hero h1 { font-size: clamp(2.2rem, 4vw, 3.8rem); }
 body .public-site.school-profile .hero-title-accent { color: var(--public-ink) !important; }
-body .public-site.school-profile .hero-visual { background: var(--public-surface-alt) !important; border: 1px solid var(--public-line); border-radius: 18px; }
-body .public-site.school-profile .hero-note { max-width: min(260px, 75%); padding: 1rem; color: var(--public-ink); background: var(--public-surface) !important; border: 1px solid var(--public-line); border-radius: 12px; }
+body .public-site.school-profile .hero-visual { background: var(--public-surface-alt) !important; border: 1px solid var(--public-line); border-radius: var(--public-radius-lg); }
+body .public-site.school-profile .hero-note { max-width: min(260px, 75%); padding: 1rem; color: var(--public-ink); background: var(--public-surface) !important; border: 1px solid var(--public-line); border-radius: var(--public-radius-md); }
 body .public-site.school-profile .hero-note span { color: var(--public-link) !important; }
 body .public-site.school-profile .hero-note small { color: var(--public-muted); }
 body .public-site.school-profile .hero-note strong { color: var(--public-ink); }
-body .public-site.school-profile .message-section { color: #fff; background: var(--public-deep); }
+body .public-site.school-profile .message-section { color: var(--public-on-deep); background: var(--public-deep); }
 body .public-site.school-profile .message-section .kicker,
 body .public-site.school-profile .message-section blockquote,
-body .public-site.school-profile .message-section cite { color: #fff !important; }
+body .public-site.school-profile .message-section cite { color: var(--public-on-deep) !important; }
 body .public-site.school-profile .orbit { border-color: var(--public-line) !important; }
 
 body .public-site.public-admissions .admissions-status h1,
@@ -573,7 +585,7 @@ body .public-site.public-organization .organization-card {
     background: var(--public-surface);
     border: 1px solid var(--public-line);
     border-top: 3px solid var(--public-primary);
-    border-radius: 14px;
+    border-radius: var(--public-radius-md);
     box-shadow: none;
 }
 body .public-site.public-organization .organization-card h2 { font-family: var(--font-ui); font-weight: var(--weight-bold); letter-spacing: -.02em; }
@@ -586,7 +598,7 @@ body .public-site.article-page article {
     padding: clamp(1.3rem, 3vw, 3rem);
     background: var(--public-surface);
     border: 1px solid var(--public-line);
-    border-radius: 18px;
+    border-radius: var(--public-radius-md);
 }
 body .public-site.article-page .back { color: var(--public-link); }
 body .public-site.article-page article > small { color: var(--public-muted); }
@@ -616,25 +628,23 @@ body .public-site.public-admissions :is(.period-card h3, .flow-grid h3) {
 body.madrasah-inertia-shell .madrasah-profile-hero {
     scroll-margin-top: 8rem;
     padding: clamp(1.5rem, 4vw, 3.5rem);
-    border: 1px solid #13634d;
-    border-radius: 1.25rem;
-    color: #fff;
-    background:
-        radial-gradient(circle, rgb(167 243 208 / 13%) 1px, transparent 1.5px) 0 0 / 20px 20px,
-        linear-gradient(135deg, #052e26, #0d5948 72%, #082f2a);
+    border: 1px solid var(--public-line);
+    border-radius: var(--public-radius-md);
+    color: var(--public-on-deep);
+    background: linear-gradient(135deg, var(--public-deep), var(--public-primary));
 }
 
 body.madrasah-inertia-shell .madrasah-profile-hero h1 {
-    color: #fff;
-    font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+    color: var(--public-on-deep);
+    font-family: var(--font-ui);
 }
 
 body.madrasah-inertia-shell .madrasah-profile-hero p {
-    color: #d1fae5;
+    color: var(--public-on-deep-muted);
 }
 
 body.madrasah-inertia-shell .madrasah-profile-hero :is(.eyebrow, .kicker, .hero-title-accent) {
-    color: #fcd34d;
+    color: var(--public-accent);
 }
 
 body.madrasah-inertia-shell :is(.public-section-page, .public-organization) > .madrasah-profile-hero {
@@ -644,20 +654,20 @@ body.madrasah-inertia-shell :is(.public-section-page, .public-organization) > .m
     padding: clamp(2rem, 5vw, 4rem) max(1rem, calc((100% - 1180px) / 2 + 1rem));
     border: 0;
     border-radius: 0;
-    background-color: #052e26;
+    background-color: var(--public-deep);
 }
 
 body.madrasah-inertia-shell :is(.public-section-page, .public-organization) > .madrasah-profile-hero .eyebrow {
     display: inline-block;
     padding: .25rem .65rem;
-    border: 1px solid rgb(167 243 208 / 45%);
-    border-radius: 999px;
-    background: rgb(16 185 129 / 16%);
-    color: #a7f3d0 !important;
+    border: 1px solid color-mix(in srgb, var(--public-on-deep) 35%, transparent);
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--public-primary) 24%, transparent);
+    color: var(--public-on-deep) !important;
 }
 
 body.madrasah-inertia-shell :is(.public-section-page, .public-organization) > .madrasah-profile-hero > p:last-child {
-    color: #d1fae5 !important;
+    color: var(--public-on-deep-muted) !important;
 }
 
 body.madrasah-inertia-shell .public-section-page > .section-content {
@@ -667,9 +677,9 @@ body.madrasah-inertia-shell .public-section-page > .section-content {
 
 body.madrasah-inertia-shell .public-section-page :is(.info-card, .life-card, .contact-card, .facility-card) {
     min-height: 0;
-    border-color: #dce7e3;
-    border-radius: 1rem;
-    background: #fff;
+    border-color: var(--public-line);
+    border-radius: var(--public-radius-md);
+    background: var(--public-surface);
 }
 
 body.madrasah-inertia-shell :is(.public-section-page .section-footer, .public-organization > footer, .identity-watermark) {
@@ -678,7 +688,7 @@ body.madrasah-inertia-shell :is(.public-section-page .section-footer, .public-or
 
 body.madrasah-inertia-shell .public-organization {
     padding: 0 0 3rem;
-    background: #f8fafc;
+    background: var(--public-paper);
 }
 
 body.madrasah-inertia-shell .public-organization .organization-tree {
@@ -687,19 +697,19 @@ body.madrasah-inertia-shell .public-organization .organization-tree {
 }
 
 body.madrasah-inertia-shell .public-organization .tree-flow {
-    background: #fff;
-    border-color: #dce7e3;
+    background: var(--public-surface);
+    border-color: var(--public-line);
 }
 
 body.madrasah-inertia-shell .article-page {
-    background: #f8fafc;
+    background: var(--public-paper);
     padding: 2rem 1rem 3rem;
 }
 
 body.madrasah-inertia-shell .article-page article {
     margin-top: 0;
-    background: #fff;
-    border-color: #dce7e3;
+    background: var(--public-surface);
+    border-color: var(--public-line);
 }
 
 body.madrasah-inertia-shell .public-section-page .facility-gallery {
@@ -707,10 +717,10 @@ body.madrasah-inertia-shell .public-section-page .facility-gallery {
 }
 
 body.madrasah-inertia-shell .public-section-page .facility-gallery h2 {
-    font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+    font-family: var(--font-ui);
     font-size: clamp(1.5rem, 3vw, 2rem);
-    font-weight: 800;
-    letter-spacing: -.025em;
+    font-weight: var(--weight-bold);
+    letter-spacing: -.02em;
 }
 
 body.madrasah-inertia-shell .public-section-page .facility-grid {
@@ -735,51 +745,32 @@ body.madrasah-inertia-shell :is(#sambutan, #arah) {
 /* Public service mastheads from the Madrasah portal. */
 [data-madrasah-service] .madrasah-service-label {
     color: var(--public-primary);
-    font-size: .75rem;
-    font-weight: 800;
-    letter-spacing: .045em;
-    text-transform: uppercase;
+    font-size: var(--type-xs);
+    font-weight: var(--weight-bold);
+    letter-spacing: .01em;
 }
 
 body.madrasah-inertia-shell [data-madrasah-service] {
-    --service-background: #f8fafc;
-    --service-hero: linear-gradient(135deg, #064e3b, #047857);
-    --service-on-hero: #fff;
-    --service-description: #d1fae5;
-    --service-label: #fef08a;
+    --service-background: var(--public-paper);
+    --service-hero: linear-gradient(135deg, var(--public-deep), var(--public-primary));
+    --service-on-hero: var(--public-on-deep);
+    --service-description: var(--public-on-deep-muted);
+    --service-label: var(--public-accent);
     min-height: 100vh;
     background: var(--service-background);
-    font-family: Inter, system-ui, sans-serif;
-}
-
-body.madrasah-inertia-shell [data-madrasah-service="legalization"] {
-    --service-hero: radial-gradient(ellipse at top, #0369a1, #0c4a6e 80%, #082f49);
-    --service-description: #e0f2fe;
-}
-
-body.madrasah-inertia-shell [data-madrasah-service="graduation"] {
-    --service-hero: linear-gradient(135deg, #0b1528, #11264c 45%, #1e40af);
-    --service-description: #dbeafe;
-}
-
-body.madrasah-inertia-shell [data-madrasah-service="mutation"] {
-    --service-hero: radial-gradient(ellipse at top, #0d5c3a, #064e3b 80%, #043829);
-}
-
-body.madrasah-inertia-shell [data-madrasah-service="alumni"] {
-    --service-hero: linear-gradient(135deg, #022c22, #065f46 50%, #011c16);
+    font-family: var(--font-ui);
 }
 
 body.madrasah-inertia-shell [data-madrasah-service="complaint"] {
-    --service-hero: radial-gradient(ellipse at top right, #fecdd3, #fff1f2 65%);
-    --service-on-hero: #0f172a;
-    --service-description: #475569;
-    --service-label: #9f1239;
+    --service-hero: var(--delete-soft);
+    --service-on-hero: var(--ink);
+    --service-description: var(--ink-soft);
+    --service-label: var(--delete);
 }
 
 body.madrasah-inertia-shell [data-madrasah-service] .madrasah-service-hero {
     padding: clamp(1.5rem, 4.5vw, 4.25rem);
-    border-radius: 1.25rem;
+    border-radius: var(--public-radius-md);
     color: var(--service-on-hero);
     background: var(--service-hero);
 }
@@ -788,10 +779,10 @@ body.madrasah-inertia-shell [data-madrasah-service] .madrasah-service-hero h1 {
     max-width: 24ch;
     margin: .6rem 0 .65rem;
     color: var(--service-on-hero);
-    font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+    font-family: var(--font-ui);
     font-size: clamp(1.85rem, 4.25vw, 3.3rem);
-    font-weight: 800;
-    letter-spacing: -.035em;
+    font-weight: var(--weight-bold);
+    letter-spacing: -.02em;
     line-height: 1.13;
 }
 
@@ -805,7 +796,7 @@ body.madrasah-inertia-shell [data-madrasah-service] .madrasah-service-hero .madr
     gap: .5rem;
     padding: .3rem .75rem;
     border: 1px solid currentColor;
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     color: var(--service-label);
 }
 
@@ -827,7 +818,7 @@ body.madrasah-inertia-shell [data-madrasah-service="guestbook"] .madrasah-servic
 }
 
 body.madrasah-inertia-shell [data-madrasah-service] .portal-card {
-    box-shadow: 0 8px 24px rgb(15 23 42 / 6%);
+    box-shadow: var(--public-shadow);
 }
 
 @media (max-width: 400px) {
@@ -862,10 +853,10 @@ body.madrasah-inertia-shell [data-madrasah-service="tracking"] .madrasah-service
 
 .service-form-title {
     margin: 0;
-    color: #0f172a;
+    color: var(--public-ink);
     font-size: clamp(1.1rem, 2vw, 1.35rem);
-    font-weight: 800;
-    letter-spacing: -.02em;
+    font-weight: var(--weight-bold);
+    letter-spacing: -.015em;
 }
 
 .service-tiles {
@@ -881,22 +872,22 @@ body.madrasah-inertia-shell [data-madrasah-service="tracking"] .madrasah-service
     display: grid;
     gap: .3rem;
     padding: 1rem;
-    border: 1px solid #dce7e3;
-    border-radius: .85rem;
-    background: #fff;
+    border: 1px solid var(--public-line);
+    border-radius: var(--public-radius-md);
+    background: var(--public-surface);
     line-height: 1.4;
 }
 
 .service-tiles :is(span, small) {
     display: block;
-    color: #475569;
-    font-size: .85rem;
+    color: var(--public-muted);
+    font-size: var(--type-sm);
 }
 
 .service-jump,
 .service-tiles > a {
     color: var(--public-primary);
-    font-weight: 700;
+    font-weight: var(--weight-bold);
 }
 
 .service-choice-group {
@@ -915,12 +906,12 @@ body.madrasah-inertia-shell [data-madrasah-service="tracking"] .madrasah-service
 
 .service-choice:has(input:checked) {
     border-color: var(--public-primary);
-    background: #ecfdf5;
+    background: var(--primary-soft);
 }
 
 body.madrasah-inertia-shell [data-madrasah-service="complaint"] .service-choice:has(input:checked) {
-    border-color: #be123c;
-    background: #fff1f2;
+    border-color: var(--delete);
+    background: var(--delete-soft);
 }
 
 [data-madrasah-service] [id]:is(section, div, form) {
@@ -951,25 +942,24 @@ body.madrasah-inertia-shell [data-madrasah-service="complaint"] .service-choice:
 
 .operations-scan-hero {
     padding: clamp(1rem, 3vw, 2rem);
-    border-radius: 1rem;
-    background: linear-gradient(125deg, #064e3b, #047857);
-    color: #fff;
+    border-radius: var(--public-radius-md);
+    background: linear-gradient(125deg, var(--public-deep), var(--public-primary));
+    color: var(--public-on-deep);
 }
 
 .operations-scan-hero h1 {
     margin-block: .25rem;
-    color: #fff;
+    color: var(--public-on-deep);
 }
 
 .operations-scan-hero p {
-    color: #d1fae5;
+    color: var(--public-on-deep-muted);
 }
 
 .operations-scan-label {
-    font-size: .75rem;
-    font-weight: 800;
-    letter-spacing: .06em;
-    text-transform: uppercase;
+    font-size: var(--type-xs);
+    font-weight: var(--weight-bold);
+    letter-spacing: .02em;
 }
 
 .operations-scan-panel {
@@ -977,19 +967,19 @@ body.madrasah-inertia-shell [data-madrasah-service="complaint"] .service-choice:
     gap: .65rem;
     min-width: 0;
     padding: 1rem;
-    border: 1px solid #d1fae5;
-    border-radius: .85rem;
-    background: #ecfdf5;
-    color: #064e3b;
+    border: 1px solid var(--public-line);
+    border-radius: var(--public-radius-md);
+    background: var(--primary-soft);
+    color: var(--public-ink);
 }
 
 .operations-scan-panel > p {
     margin: 0;
-    font-size: .875rem;
+    font-size: var(--type-sm);
 }
 
 .operations-pin-panel {
-    border-top: 4px solid #047857;
+    border-top: 4px solid var(--public-primary);
 }
 
 body.madrasah-inertia-shell {
@@ -1007,10 +997,10 @@ body.madrasah-inertia-shell > #main-content {
     width: min(42rem, calc(100% - 2rem));
     margin: 2rem auto;
     padding: 1rem 1.25rem;
-    border: 1px solid #dce7e3;
-    border-radius: .85rem;
-    background: #fff;
-    color: #065f46;
+    border: 1px solid var(--public-line);
+    border-radius: var(--public-radius-md);
+    background: var(--public-surface);
+    color: var(--public-ink);
 }
 
 .madrasah-loading-state a {

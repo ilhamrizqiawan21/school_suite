@@ -69,16 +69,16 @@ const publicText = usePublicContentText();
 </template>
 
 <style scoped>
-.public-portal-page { min-height: 100vh; background: var(--public-surface, #f5f8fb); color: var(--public-ink, #173044); }
+.public-portal-page { min-height: 100vh; background: var(--public-paper); color: var(--public-ink); }
 .portal-container { width: min(1180px, calc(100% - 2rem)); margin-inline: auto; padding: 2.5rem 0 4rem; display: grid; gap: 1.5rem; }
 .portal-hero h1 { margin: .4rem 0 .65rem; font-size: clamp(2rem, 4vw, 3rem); }
-.portal-hero p { margin: 0; color: var(--public-muted, #526673); }
-.prayer-card { display: grid; gap: 1rem; padding: 1.35rem; background: #fff; border: 1px solid var(--public-panel-border, #d8e2ee); border-radius: 16px; }
+.portal-hero p { margin: 0; color: var(--public-muted); }
+.prayer-card { display: grid; gap: 1rem; padding: 1.35rem; background: var(--public-surface); border: 1px solid var(--public-panel-border); border-radius: var(--public-radius-md); }
 .prayer-card__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem; }
 .prayer-card__head h2 { margin: .15rem 0 0; }
 .prayer-grid, .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: .85rem; }
-.prayer-slot { padding: .9rem; background: var(--public-surface, #f5f8fb); border-radius: 12px; display: grid; gap: .25rem; }
-.prayer-slot span { font-size: .8rem; color: var(--public-muted, #526673); }
-.prayer-slot strong { font-size: 1.25rem; color: var(--public-primary, #3157a4); }
-.stats-note { margin: 0; color: var(--public-muted, #526673); font-size: .875rem; }
+.prayer-slot { padding: .9rem; background: var(--public-surface-alt); border-radius: var(--public-radius-md); display: grid; gap: .25rem; }
+.prayer-slot span { font-size: var(--type-xs); color: var(--public-muted); }
+.prayer-slot strong { font-size: var(--type-xl); color: var(--public-primary); }
+.stats-note { margin: 0; color: var(--public-muted); font-size: var(--type-sm); }
 </style>

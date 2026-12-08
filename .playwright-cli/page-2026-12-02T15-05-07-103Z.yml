@@ -1,0 +1,448 @@
+- generic [active] [ref=f7e1]:
+  - complementary [ref=f7e2]:
+    - generic [ref=f7e3]:
+      - generic [ref=f7e4]:
+        - generic [ref=f7e5]:
+          - generic [ref=f7e6]: 
+          - text: SMP Negeri 1 Percontohan Nusantara
+        - generic [ref=f7e7]:
+          - generic [ref=f7e8]: 
+          - text: "Layanan Hari Ini:"
+          - generic [ref=f7e9]: TUTUP (Buka Besok 07.30 WITA)
+        - generic [ref=f7e10]:
+          - generic [ref=f7e11]: 
+          - text: 19 November 2026
+        - generic "Pengunjung sedang online di perpustakaan saat ini" [ref=f7e12]:
+          - generic [ref=f7e16]:
+            - text: "Online:"
+            - strong [ref=f7e17]: "2"
+            - text: User
+      - generic [ref=f7e18]:
+        - generic "Klik untuk lihat jadwal lengkap hari ini" [ref=f7e19] [cursor=pointer]:
+          - generic [ref=f7e20]: 
+          - generic [ref=f7e21]: "Waktu Sholat:"
+          - generic [ref=f7e22]: Subuh 05:04 WITA
+          - generic [ref=f7e23]: 
+        - link " Beranda Utama" [ref=f7e25] [cursor=pointer]:
+          - /url: /
+          - generic [ref=f7e26]: 
+          - generic [ref=f7e27]: Beranda Utama
+  - generic [ref=f7e29]:
+    - generic [ref=f7e30]:
+      - generic [ref=f7e31]: 
+      - text: Warta Pustaka
+    - generic [ref=f7e33]:
+      - generic [ref=f7e34]:
+        - generic [ref=f7e35]:
+          - generic [ref=f7e36]: 
+          - text: Iqra' Bismi Rabbikalladzi Khalaq — Membaca adalah kunci peradaban ilmu dan kemuliaan akhlak.
+        - generic [ref=f7e37]:
+          - generic [ref=f7e38]: 
+          - text: "E-Library 24 Jam: Tersedia ratusan judul e-book & modul Kurikulum Merdeka bebas baca online."
+        - generic [ref=f7e39]:
+          - generic [ref=f7e40]: 
+          - text: "Presensi Mandiri Cepat: Scan QR Code Kartu Pelajar atau masukkan NISN untuk absensi pengunjung."
+        - generic [ref=f7e41]:
+          - generic [ref=f7e42]: 
+          - text: "Layanan Bebas Pustaka Online: Cek tanggungan pinjaman buku kelulusan siswa secara mandiri tanpa antre."
+      - generic [aria-hidden] [ref=f7e43]:
+        - generic [ref=f7e44]:
+          - generic [ref=f7e45]: 
+          - text: Iqra' Bismi Rabbikalladzi Khalaq — Membaca adalah kunci peradaban ilmu dan kemuliaan akhlak.
+        - generic [ref=f7e46]:
+          - generic [ref=f7e47]: 
+          - text: "E-Library 24 Jam: Tersedia ratusan judul e-book & modul Kurikulum Merdeka bebas baca online."
+        - generic [ref=f7e48]:
+          - generic [ref=f7e49]: 
+          - text: "Presensi Mandiri Cepat: Scan QR Code Kartu Pelajar atau masukkan NISN untuk absensi pengunjung."
+        - generic [ref=f7e50]:
+          - generic [ref=f7e51]: 
+          - text: "Layanan Bebas Pustaka Online: Cek tanggungan pinjaman buku kelulusan siswa secara mandiri tanpa antre."
+  - banner [ref=f7e52]:
+    - generic [ref=f7e53]:
+      - link "Logo SMP Negeri 1 Percontohan Nusantara SMP Negeri 1 Percontohan Nusantara E-LIBRARY E-Perpustakaan Digital • Khazanah Literasi Madrasah" [ref=f7e54] [cursor=pointer]:
+        - /url: /perpustakaan
+        - img "Logo SMP Negeri 1 Percontohan Nusantara" [ref=f7e55]
+        - generic [ref=f7e56]:
+          - generic [ref=f7e57]:
+            - heading "SMP Negeri 1 Percontohan Nusantara" [level=1] [ref=f7e58]
+            - generic [ref=f7e59]: E-LIBRARY
+          - generic [ref=f7e60]: E-Perpustakaan Digital • Khazanah Literasi Madrasah
+      - generic [ref=f7e61]:
+        - button "" [ref=f7e62] [cursor=pointer]
+        - button " Buku Tamu" [ref=f7e64] [cursor=pointer]:
+          - generic [ref=f7e65]: 
+          - generic [ref=f7e66]: Buku Tamu
+        - button " Statistik" [ref=f7e67] [cursor=pointer]:
+          - generic [ref=f7e68]: 
+          - generic [ref=f7e69]: Statistik
+        - button " Login Siswa" [ref=f7e70] [cursor=pointer]:
+          - generic [ref=f7e71]: 
+          - generic [ref=f7e72]: Login Siswa
+        - link " Pustakawan" [ref=f7e73] [cursor=pointer]:
+          - /url: /login
+          - generic [ref=f7e74]: 
+          - generic [ref=f7e75]: Pustakawan
+        - text: 
+    - generic [ref=f7e77]:
+      - navigation [ref=f7e78]:
+        - link " Beranda Perpus" [ref=f7e79] [cursor=pointer]:
+          - /url: /perpustakaan
+          - generic [ref=f7e80]: 
+          - text: Beranda Perpus
+        - link " Semua Katalog (OPAC)" [ref=f7e81] [cursor=pointer]:
+          - /url: /perpustakaan
+          - generic [ref=f7e82]: 
+          - text: Semua Katalog (OPAC)
+        - link " E-Book Digital" [ref=f7e83] [cursor=pointer]:
+          - /url: /perpustakaan?ebook=1
+          - generic [ref=f7e85]: 
+          - text: E-Book Digital
+        - link " Kurikulum Merdeka" [ref=f7e86] [cursor=pointer]:
+          - /url: /perpustakaan?q=Kurikulum+Merdeka
+          - generic [ref=f7e87]: 
+          - text: Kurikulum Merdeka
+        - link " Referensi Islam" [ref=f7e88] [cursor=pointer]:
+          - /url: /perpustakaan?q=Agama
+          - generic [ref=f7e89]: 
+          - text: Referensi Islam
+        - generic [ref=f7e90]:
+          - button "Layanan Mandiri " [ref=f7e91] [cursor=pointer]:
+            - generic [ref=f7e92]: Layanan Mandiri
+            - generic [ref=f7e93]: 
+          - text:    
+        - link "Tata Tertib" [ref=f7e94] [cursor=pointer]:
+          - /url: /perpustakaan#tata-tertib
+        - link " Portal Madrasah" [ref=f7e95] [cursor=pointer]:
+          - /url: /
+          - generic [ref=f7e96]: 
+          - text: Portal Madrasah
+      - generic [ref=f7e97]:
+        - link " Tracking Berkas" [ref=f7e98] [cursor=pointer]:
+          - /url: /lacak
+          - generic [ref=f7e99]: 
+          - generic [ref=f7e100]: Tracking Berkas
+        - generic [ref=f7e101]: •
+        - link " Portal Siswa" [ref=f7e102] [cursor=pointer]:
+          - /url: /login?portal=siswa
+          - generic [ref=f7e103]: 
+          - generic [ref=f7e104]: Portal Siswa
+  - text:           
+  - generic [ref=f7e109]:
+    - generic [ref=f7e110]:
+      - generic [ref=f7e111]: Pusat Sumber Belajar & Khazanah Literasi Digital Madrasah
+      - heading "Membuka Cakrawala Ilmu, Menumbuhkan Karakter Mulia Melalui Literasi" [level=1] [ref=f7e114]
+      - paragraph [ref=f7e115]: Selamat datang di E-Perpustakaan Digital SMP Negeri 1 Percontohan Nusantara. Akses ribuan buku teks Kurikulum Merdeka, referensi keislaman, ensiklopedia, dan modul digital dengan fitur baca online interaktif, aman, dan terintegrasi 24 jam.
+      - generic [ref=f7e117]:
+        - generic [ref=f7e118]:
+          - generic [ref=f7e119]: 
+          - textbox "Ketik judul, penulis, penerbit, atau ISBN..." [ref=f7e120]
+        - combobox "Kategori koleksi" [ref=f7e122]:
+          - option "Semua Kategori" [selected]
+          - option "Buku Teks & Pelajaran"
+          - option "Referensi & Ensiklopedia"
+          - option "Fiksi & Sastra"
+          - option "Jurnal & Karya Ilmiah"
+          - option "Keagamaan & Kitab"
+          - option "Koleksi Digital (E-Book)"
+          - option "Koleksi Lainnya"
+        - button " Cari" [ref=f7e124] [cursor=pointer]:
+          - generic [ref=f7e125]: 
+          - generic [ref=f7e126]: Cari
+      - generic [ref=f7e127]:
+        - generic [ref=f7e128]: "Topik Cepat:"
+        - link "#KurikulumMerdeka" [ref=f7e129] [cursor=pointer]:
+          - /url: /perpustakaan?q=Kurikulum+Merdeka
+        - link "#PendidikanAgama" [ref=f7e130] [cursor=pointer]:
+          - /url: /perpustakaan?q=Agama
+        - link "#E-BookDigital" [ref=f7e131] [cursor=pointer]:
+          - /url: /perpustakaan?ebook=1
+        - link "#SainsTeknologi" [ref=f7e132] [cursor=pointer]:
+          - /url: /perpustakaan?q=Sains
+      - generic [ref=f7e133]:
+        - link " Buka E-Book Reader" [ref=f7e134] [cursor=pointer]:
+          - /url: /perpustakaan?ebook=1
+          - generic [ref=f7e135]: 
+          - generic [ref=f7e136]: Buka E-Book Reader
+        - button " Presensi Pengunjung" [ref=f7e137] [cursor=pointer]:
+          - generic [ref=f7e138]: 
+          - generic [ref=f7e139]: Presensi Pengunjung
+        - button " Cek Bebas Pustaka" [ref=f7e140] [cursor=pointer]:
+          - generic [ref=f7e141]: 
+          - generic [ref=f7e142]: Cek Bebas Pustaka
+      - generic [ref=f7e143]:
+        - generic [ref=f7e144]:
+          - generic [ref=f7e145]: "0"
+          - text: Judul Buku
+        - generic [ref=f7e146]:
+          - generic [ref=f7e147]: "0"
+          - text: Eksemplar Fisik
+        - generic [ref=f7e148]:
+          - generic [ref=f7e149]: "0"
+          - text: Klasifikasi Bidang
+        - generic "Klik untuk lihat grafik live" [ref=f7e150] [cursor=pointer]:
+          - generic [ref=f7e151]: "0"
+          - generic [ref=f7e152]:
+            - generic [ref=f7e153]: 
+            - text: Tamu Hari Ini
+    - generic [ref=f7e156]:
+      - img "Ruang Baca Modern SMP Negeri 1 Percontohan Nusantara" [ref=f7e157]
+      - generic [ref=f7e159]:
+        - generic [ref=f7e160]: 
+        - generic [ref=f7e162]:
+          - generic [ref=f7e163]: Akreditasi Pustaka
+          - text: OPAC 4.0 Terakreditasi
+      - generic [ref=f7e164]:
+        - generic [ref=f7e165]: 
+        - generic [ref=f7e167]:
+          - generic [ref=f7e168]: Keamanan Dokumen
+          - text: E-Reader Anti-Copy 100%
+  - generic [ref=f7e170]:
+    - generic [ref=f7e171]:
+      - generic [ref=f7e172]:
+        - generic [ref=f7e173]:
+          - generic [ref=f7e174]: 
+          - text: E-Layanan Terpadu
+        - heading "Pusat Layanan Digital Mandiri" [level=2] [ref=f7e175]
+        - paragraph [ref=f7e176]: Nikmati kemudahan presensi mandiri, pengecekan bebas pustaka kelulusan, dan pengajuan usulan buku baru secara cepat tanpa antre.
+      - generic [ref=f7e177]: Layanan Aktif 24 Jam
+    - generic [ref=f7e180]:
+      - generic [ref=f7e181] [cursor=pointer]:
+        - generic [ref=f7e182]:
+          - generic [ref=f7e183]: 
+          - heading "Presensi Buku Tamu" [level=3] [ref=f7e185]
+          - paragraph [ref=f7e186]: Scan barcode kartu pelajar atau masukkan NISN saat berkunjung ke perpustakaan.
+        - generic [ref=f7e187]:
+          - generic [ref=f7e188]: Isi Kehadiran
+          - generic [ref=f7e189]: 
+      - generic [ref=f7e190] [cursor=pointer]:
+        - generic [ref=f7e191]:
+          - generic [ref=f7e192]: 
+          - heading "Cek Bebas Pustaka" [level=3] [ref=f7e194]
+          - paragraph [ref=f7e195]: Verifikasi mandiri status tanggungan pinjaman buku untuk syarat kelulusan & mutasi.
+        - generic [ref=f7e196]:
+          - generic [ref=f7e197]: Cek Status Bebas
+          - generic [ref=f7e198]: 
+      - generic [ref=f7e199] [cursor=pointer]:
+        - generic [ref=f7e200]:
+          - generic [ref=f7e201]: 
+          - heading "Usul Pengadaan Buku" [level=3] [ref=f7e203]
+          - paragraph [ref=f7e204]: Rekomendasikan judul buku favorit yang Anda ingin ada di perpustakaan madrasah.
+        - generic [ref=f7e205]:
+          - generic [ref=f7e206]: Kirim Rekomendasi
+          - generic [ref=f7e207]: 
+      - generic [ref=f7e208] [cursor=pointer]:
+        - generic [ref=f7e209]:
+          - generic [ref=f7e210]: 
+          - heading "Statistik Kunjungan" [level=3] [ref=f7e212]
+          - paragraph [ref=f7e213]: Lihat data trafik kunjungan harian, jam sibuk, dan daftar siswa teraktif membaca.
+        - generic [ref=f7e214]:
+          - generic [ref=f7e215]: Lihat Grafik Live
+          - generic [ref=f7e216]: 
+  - generic [ref=f7e218]:
+    - generic [ref=f7e219]:
+      - generic [ref=f7e220]:
+        - generic [ref=f7e221]:
+          - generic [ref=f7e222]: 
+          - text: Klasifikasi Ilmu
+        - heading "Jelajahi Kategori Koleksi" [level=2] [ref=f7e223]
+      - link "Semua Kategori " [ref=f7e224] [cursor=pointer]:
+        - /url: /perpustakaan
+        - generic [ref=f7e225]: Semua Kategori
+        - generic [ref=f7e226]: 
+    - generic [ref=f7e227]:
+      - link " AGAMA 9 Judul" [ref=f7e228] [cursor=pointer]:
+        - /url: /perpustakaan?kat=1
+        - generic [ref=f7e229]: 
+        - heading "AGAMA" [level=4] [ref=f7e231]
+        - generic [ref=f7e232]: 9 Judul
+      - link " Fiksi & Sastra 6 Judul" [ref=f7e233] [cursor=pointer]:
+        - /url: /perpustakaan?kat=4
+        - generic [ref=f7e234]: 
+        - heading "Fiksi & Sastra" [level=4] [ref=f7e236]
+        - generic [ref=f7e237]: 6 Judul
+      - link " Buku Pelajaran Umum 6 Judul" [ref=f7e238] [cursor=pointer]:
+        - /url: /perpustakaan?kat=2
+        - generic [ref=f7e239]: 
+        - heading "Buku Pelajaran Umum" [level=4] [ref=f7e241]
+        - generic [ref=f7e242]: 6 Judul
+      - link " Teknologi & Komputer 4 Judul" [ref=f7e243] [cursor=pointer]:
+        - /url: /perpustakaan?kat=5
+        - generic [ref=f7e244]: 
+        - heading "Teknologi & Komputer" [level=4] [ref=f7e246]
+        - generic [ref=f7e247]: 4 Judul
+      - link " Karya Tulis & Majalah 3 Judul" [ref=f7e248] [cursor=pointer]:
+        - /url: /perpustakaan?kat=6
+        - generic [ref=f7e249]: 
+        - heading "Karya Tulis & Majalah" [level=4] [ref=f7e251]
+        - generic [ref=f7e252]: 3 Judul
+      - link " Kamus & Ensiklopedia 3 Judul" [ref=f7e253] [cursor=pointer]:
+        - /url: /perpustakaan?kat=3
+        - generic [ref=f7e254]: 
+        - heading "Kamus & Ensiklopedia" [level=4] [ref=f7e256]
+        - generic [ref=f7e257]: 3 Judul
+  - main [ref=f7e258]:
+    - generic [ref=f7e259]:
+      - generic [ref=f7e260]:
+        - generic [ref=f7e261]:
+          - generic [ref=f7e262]:
+            - generic [ref=f7e263]: 
+            - text: Katalog Pustaka Terpilih
+          - heading "Koleksi Buku & E-Book Terpadu" [level=2] [ref=f7e264]
+          - paragraph [ref=f7e265]: Rekomendasi bahan pustaka paling banyak dibaca, koleksi terbaru masuk, dan modul e-book digital bebas akses.
+        - tablist [ref=f7e266]:
+          - button " Terpopuler" [ref=f7e267] [cursor=pointer]:
+            - generic [ref=f7e268]: 
+            - text: Terpopuler
+          - button " Baru Masuk" [ref=f7e269] [cursor=pointer]:
+            - generic [ref=f7e270]: 
+            - text: Baru Masuk
+          - button " E-Book Bebas Baca" [ref=f7e271] [cursor=pointer]:
+            - generic [ref=f7e272]: 
+            - text: E-Book Bebas Baca
+      - status [ref=f7e275]: Belum ada koleksi yang sesuai.
+  - generic [ref=f7e278]:
+    - generic [ref=f7e280]:
+      - img "Pustakawan Madrasah" [ref=f7e281]
+      - generic [ref=f7e283]:
+        - generic [ref=f7e284]: Pustakawan & Pengelola
+        - heading "SMP Negeri 1 Percontohan Nusantara" [level=4] [ref=f7e285]
+        - paragraph [ref=f7e286]: Khazanah Sumber Belajar, Riset & Pengayaan Siswa
+    - generic [ref=f7e287]:
+      - generic [ref=f7e288]:
+        - generic [ref=f7e289]: 
+        - text: Budaya Literasi Madrasah
+      - heading "Membangun Generasi Emas Melalui Kegemaran Membaca" [level=2] [ref=f7e290]
+      - paragraph [ref=f7e291]: Perpustakaan SMP Negeri 1 Percontohan Nusantara bertransformasi menjadi pusat pembelajaran yang adaptif, menyediakan ribuan koleksi cetak maupun e-book digital yang dapat diakses secara mandiri oleh seluruh peserta didik dan tenaga kependidikan.
+      - generic [ref=f7e292]:
+        - generic [ref=f7e293]:
+          - generic [ref=f7e294]:
+            - generic [ref=f7e295]: 
+            - text: Ketentuan Peminjaman
+          - paragraph [ref=f7e296]: Maksimal pinjam 3 buku selama 7 hari kalender, dapat diperpanjang online melalui portal siswa.
+        - generic [ref=f7e297]:
+          - generic [ref=f7e298]:
+            - generic [ref=f7e299]: 
+            - text: Hak Cipta E-Book
+          - paragraph [ref=f7e300]: Modul dan karya ilmiah dilindungi sistem pembaca digital aman anti-copy dan anti-download.
+      - generic [ref=f7e301]:
+        - button " Presensi Tamu Hari Ini" [ref=f7e302] [cursor=pointer]:
+          - generic [ref=f7e303]: 
+          - text: Presensi Tamu Hari Ini
+        - link " Jelajah Modul Digital" [ref=f7e304] [cursor=pointer]:
+          - /url: /perpustakaan?ebook=1
+          - generic [ref=f7e305]: 
+          - text: Jelajah Modul Digital
+  - generic [ref=f7e307]:
+    - generic [ref=f7e308]:
+      - generic [ref=f7e309]: Gerakan Literasi Madrasah (GLM)
+      - heading "\"Iqra' — Membaca untuk Berakhlak, Berkarya, dan Memimpin\"" [level=3] [ref=f7e310]
+      - paragraph [ref=f7e311]: Perpustakaan Digital Terakreditasi siap mendampingi perjalanan akademik Anda.
+    - link " Baca E-Book Hari Ini" [ref=f7e313] [cursor=pointer]:
+      - /url: /perpustakaan?ebook=1
+      - generic [ref=f7e314]: 
+      - text: Baca E-Book Hari Ini
+  - contentinfo [ref=f7e315]:
+    - generic [ref=f7e316]:
+      - generic [ref=f7e317]:
+        - generic [ref=f7e318]:
+          - img "Logo SMP Negeri 1 Percontohan Nusantara" [ref=f7e319]
+          - generic [ref=f7e320]:
+            - heading "SMP Negeri 1 Percontohan Nusantara" [level=4] [ref=f7e321]
+            - generic [ref=f7e322]: E-Perpustakaan Digital Terpadu
+        - paragraph [ref=f7e323]: Pusat sumber belajar digital, katalog buku OPAC, dan layanan literasi terpadu untuk warga sekolah.
+        - generic [ref=f7e324]:
+          - generic [ref=f7e325]:
+            - generic [ref=f7e326]: 
+            - generic [ref=f7e327]: Jl. Pendidikan Merdeka No. 45, Jakarta Pusat
+          - generic [ref=f7e328]:
+            - generic [ref=f7e329]: 
+            - generic [ref=f7e330]: 021-5550199
+          - generic [ref=f7e331]:
+            - generic [ref=f7e332]: 
+            - generic [ref=f7e333]: info@smpn1percontohan.sch.id
+      - generic [ref=f7e334]:
+        - heading "Layanan Pustaka" [level=4] [ref=f7e335]
+        - list [ref=f7e336]:
+          - listitem [ref=f7e337]:
+            - link " Katalog Buku (OPAC)" [ref=f7e338] [cursor=pointer]:
+              - /url: /perpustakaan
+              - generic [ref=f7e339]: 
+              - text: Katalog Buku (OPAC)
+          - listitem [ref=f7e340]:
+            - link " Koleksi E-Book Digital" [ref=f7e341] [cursor=pointer]:
+              - /url: /perpustakaan?ebook=1
+              - generic [ref=f7e342]: 
+              - text: Koleksi E-Book Digital
+          - listitem [ref=f7e343]:
+            - link " Presensi Tamu (Scan QR)" [ref=f7e344] [cursor=pointer]:
+              - /url: javascript:void(0)
+              - generic [ref=f7e345]: 
+              - text: Presensi Tamu (Scan QR)
+          - listitem [ref=f7e346]:
+            - link " Cek Bebas Pustaka Online" [ref=f7e347] [cursor=pointer]:
+              - /url: javascript:void(0)
+              - generic [ref=f7e348]: 
+              - text: Cek Bebas Pustaka Online
+          - listitem [ref=f7e349]:
+            - link " Usulan Pengadaan Buku" [ref=f7e350] [cursor=pointer]:
+              - /url: javascript:void(0)
+              - generic [ref=f7e351]: 
+              - text: Usulan Pengadaan Buku
+          - listitem [ref=f7e352]:
+            - link " Grafik Statistik Kunjungan" [ref=f7e353] [cursor=pointer]:
+              - /url: javascript:void(0)
+              - generic [ref=f7e354]: 
+              - text: Grafik Statistik Kunjungan
+      - generic [ref=f7e355]:
+        - heading "Akses Siswa" [level=4] [ref=f7e356]
+        - list [ref=f7e357]:
+          - listitem [ref=f7e358]:
+            - link " Masuk Siswa" [ref=f7e359] [cursor=pointer]:
+              - /url: javascript:void(0)
+              - generic [ref=f7e360]: 
+              - text: Masuk Siswa
+          - listitem [ref=f7e361]:
+            - link " Portal Siswa" [ref=f7e362] [cursor=pointer]:
+              - /url: /login?portal=siswa
+              - generic [ref=f7e363]: 
+              - text: Portal Siswa
+          - listitem [ref=f7e364]:
+            - link " Layanan PTSP" [ref=f7e365] [cursor=pointer]:
+              - /url: /layanan/ptsp
+              - generic [ref=f7e366]: 
+              - text: Layanan PTSP
+          - listitem [ref=f7e367]:
+            - link " Lacak Berkas" [ref=f7e368] [cursor=pointer]:
+              - /url: /lacak
+              - generic [ref=f7e369]: 
+              - text: Lacak Berkas
+          - listitem [ref=f7e370]:
+            - link " Beranda Utama" [ref=f7e371] [cursor=pointer]:
+              - /url: /
+              - generic [ref=f7e372]: 
+              - text: Beranda Utama
+      - generic [ref=f7e373]:
+        - heading "Jam Layanan" [level=4] [ref=f7e374]
+        - generic [ref=f7e375]:
+          - generic [ref=f7e376]:
+            - generic [ref=f7e377]: "Status Hari Ini:"
+            - generic [ref=f7e378]: TUTUP
+          - generic [ref=f7e379]:
+            - generic [ref=f7e380]: Senin – Kamis
+            - generic [ref=f7e381]: 07.30 – 15.00 WITA
+          - generic [ref=f7e382]:
+            - generic [ref=f7e383]: Jum'at
+            - generic [ref=f7e384]: 07.30 – 11.30 WITA
+          - generic [ref=f7e385]:
+            - generic [ref=f7e386]: Sabtu – Minggu
+            - generic [ref=f7e387]: Libur
+    - generic [ref=f7e388]:
+      - generic [ref=f7e389]: © 2026 E-Perpustakaan SMP Negeri 1 Percontohan Nusantara. Seluruh hak cipta dilindungi.
+      - generic [ref=f7e390]: Kementerian Agama Republik Indonesia • Gerakan Literasi Madrasah (GLM)
+  - text:    
+  - button ""
+  - generic:
+    - generic: 
+    - generic: Operasi berhasil dilakukan!
+  - text:                                                                                            

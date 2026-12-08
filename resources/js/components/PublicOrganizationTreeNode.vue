@@ -53,18 +53,18 @@ const initial = computed(() => props.member.name.trim().charAt(0).toUpperCase() 
     align-items: center;
     width: min(330px, 100%);
     padding: 1rem 1.1rem;
-    color: #173044;
-    background: #fff;
-    border: 1px solid #ded7c9;
-    border-top: 4px solid #d4a74b;
-    border-radius: .75rem;
-    box-shadow: 0 12px 28px #183b5d0c;
+    color: var(--public-ink);
+    background: var(--public-surface);
+    border: 1px solid var(--public-line);
+    border-top: 4px solid var(--public-accent);
+    border-radius: var(--public-radius-md);
+    box-shadow: var(--public-shadow);
 }
 
 .organization-card-lead {
     width: min(380px, 100%);
-    border-top-color: #173044;
-    box-shadow: 0 16px 34px #183b5d16;
+    border-top-color: var(--public-primary);
+    box-shadow: var(--public-shadow);
 }
 
 .node-avatar {
@@ -73,11 +73,11 @@ const initial = computed(() => props.member.name.trim().charAt(0).toUpperCase() 
     width: 48px;
     height: 48px;
     overflow: hidden;
-    color: #173044;
-    background: #e7d39e;
+    color: var(--public-ink);
+    background: var(--primary-soft);
     border-radius: 50%;
     font-family: var(--font-ui);
-    font-size: 1.3rem;
+    font-size: var(--type-lg);
 }
 
 .node-avatar img {
@@ -93,26 +93,25 @@ const initial = computed(() => props.member.name.trim().charAt(0).toUpperCase() 
 .node-position {
     display: block;
     overflow: hidden;
-    color: #9a7329;
+    color: var(--public-link);
     font-size: var(--type-meta);
-    font-weight: var(--weight-bold);
-    letter-spacing: .05em;
+    font-weight: var(--weight-semibold);
+    letter-spacing: .01em;
     text-overflow: ellipsis;
-    text-transform: uppercase;
     white-space: nowrap;
 }
 
 .node-content h2 {
     margin: .25rem 0 0;
     font-family: var(--font-ui);
-    font-size: 1.18rem;
-    font-weight: var(--weight-regular);
-    line-height: 1.15;
+    font-size: var(--type-lg);
+    font-weight: var(--weight-semibold);
+    line-height: 1.25;
 }
 
 .node-content p {
     margin: .25rem 0 0;
-    color: #6d7c82;
+    color: var(--public-muted);
     font-size: var(--type-meta);
     line-height: 1.35;
 }
@@ -134,7 +133,7 @@ const initial = computed(() => props.member.name.trim().charAt(0).toUpperCase() 
     left: 50%;
     width: 2px;
     height: 1.7rem;
-    background: #d8c9ad;
+    background: var(--public-line-strong);
     content: '';
 }
 
@@ -143,7 +142,7 @@ const initial = computed(() => props.member.name.trim().charAt(0).toUpperCase() 
     top: 0;
     right: 10%;
     left: 10%;
-    border-top: 2px solid #d8c9ad;
+    border-top: 2px solid var(--public-line-strong);
     content: '';
 }
 
@@ -157,7 +156,7 @@ const initial = computed(() => props.member.name.trim().charAt(0).toUpperCase() 
     left: 50%;
     width: 2px;
     height: 1.5rem;
-    background: #d8c9ad;
+    background: var(--public-line-strong);
     content: '';
 }
 
@@ -168,7 +167,7 @@ const initial = computed(() => props.member.name.trim().charAt(0).toUpperCase() 
         width: calc(100% - 1.2rem);
         margin-left: 1.2rem;
         padding: 0 0 0 1.2rem;
-        border-left: 2px solid #d8c9ad;
+        border-left: 2px solid var(--public-line-strong);
     }
 
     .tree-children::before,
@@ -185,7 +184,7 @@ const initial = computed(() => props.member.name.trim().charAt(0).toUpperCase() 
         left: -1.2rem;
         width: 1.2rem;
         height: 2px;
-        background: #d8c9ad;
+        background: var(--public-line-strong);
     }
 }
 </style>

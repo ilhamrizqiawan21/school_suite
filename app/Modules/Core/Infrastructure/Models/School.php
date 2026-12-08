@@ -13,34 +13,25 @@ class School extends Model
 {
     use HasFactory;
 
-    /** @var array<string, array{label: string, description: string, primary: string, accent: string, surface: string, ink: string, muted: string}> */
+    /** @var array<string, array{label: string, description: string, tint: float, hero_variant_default: string}> */
     private const PUBLIC_THEME_PRESETS = [
         'editorial' => [
             'label' => 'Editorial',
-            'description' => 'Hangat, berkarakter, dan cocok untuk cerita sekolah.',
-            'primary' => '#3157a4',
-            'accent' => '#8a661f',
-            'surface' => '#f5f8fb',
-            'ink' => '#173044',
-            'muted' => '#526673',
+            'description' => 'Nuansa lembut dan bersih untuk cerita sekolah (warna mengikuti Warna dasar sekolah).',
+            'tint' => 2.5,
+            'hero_variant_default' => 'collage',
         ],
         'institutional' => [
             'label' => 'Institutional',
-            'description' => 'Tenang, tepercaya, dan terasa lebih formal.',
-            'primary' => '#277450',
-            'accent' => '#765716',
-            'surface' => '#f4faf7',
-            'ink' => '#18352b',
-            'muted' => '#557067',
+            'description' => 'Nuansa tenang dan tepercaya untuk profil formal (warna mengikuti Warna dasar sekolah).',
+            'tint' => 4.0,
+            'hero_variant_default' => 'single',
         ],
         'campus' => [
             'label' => 'Campus',
-            'description' => 'Segar, kreatif, dan lebih ekspresif untuk komunitas belajar.',
-            'primary' => '#7255ae',
-            'accent' => '#795725',
-            'surface' => '#f8f7fc',
-            'ink' => '#281d3f',
-            'muted' => '#655b72',
+            'description' => 'Nuansa lebih berkarakter untuk komunitas belajar (warna mengikuti Warna dasar sekolah).',
+            'tint' => 6.0,
+            'hero_variant_default' => 'collage',
         ],
     ];
 
@@ -84,7 +75,7 @@ class School extends Model
         ];
     }
 
-    /** @return list<array{value: string, label: string, description: string}> */
+    /** @return list<array{value: string, label: string, description: string, tint: float}> */
     public static function publicThemePresetOptions(): array
     {
         $options = [];
@@ -94,6 +85,7 @@ class School extends Model
                 'value' => $value,
                 'label' => $preset['label'],
                 'description' => $preset['description'],
+                'tint' => $preset['tint'],
             ];
         }
 
@@ -114,7 +106,7 @@ class School extends Model
     public function adminTheme(): array
     {
         return array_replace([
-            'primary' => '#047857', 'accent' => '#fbc128', 'success' => '#047857',
+            'primary' => '#3157a4', 'accent' => '#fbc128', 'success' => '#047857',
             'warning' => '#b45309', 'danger' => '#b91c1c',
             'font' => 'system', 'radius' => 8, 'density' => 'comfortable', 'navigation_default' => 'active',
         ], is_array(data_get($this->settings, 'admin_theme')) ? $this->settings['admin_theme'] : []);
@@ -128,17 +120,18 @@ class School extends Model
         $preset = is_string($selectedPreset) && array_key_exists($selectedPreset, self::PUBLIC_THEME_PRESETS)
             ? $selectedPreset
             : 'editorial';
-        $theme = self::PUBLIC_THEME_PRESETS[$preset];
+        $presetConfig = self::PUBLIC_THEME_PRESETS[$preset];
         $legacyPrimary = data_get($settings, 'theme_primary');
 
-        // The school's identity color is the source of truth for the public
-        // primary and accent colors, even when a public visual preset is selected.
-        // Presets still supply the supporting surface, ink, and muted tones.
-        if (is_string($legacyPrimary) && preg_match('/^#[0-9a-fA-F]{6}$/', $legacyPrimary) === 1) {
-            $theme['primary'] = $legacyPrimary;
-        }
+        // Satu sumber warna: primary dari Warna dasar sekolah, accent dari admin_theme.accent.
+        $primary = is_string($legacyPrimary) && preg_match('/^#[0-9a-fA-F]{6}$/', $legacyPrimary) === 1
+            ? $legacyPrimary
+            : '#3157a4';
 
-        $theme['accent'] = $theme['primary'];
+        $adminTheme = $this->adminTheme();
+        $accent = is_string($adminTheme['accent'] ?? null) && preg_match('/^#[0-9a-fA-F]{6}$/', $adminTheme['accent']) === 1
+            ? $adminTheme['accent']
+            : '#fbc128';
 
         $heroVariant = data_get($publicTheme, 'hero_variant');
         $hero = static fn (string $key): ?string => is_string(data_get($publicTheme, $key)) && trim((string) data_get($publicTheme, $key)) !== ''
@@ -147,15 +140,13 @@ class School extends Model
 
         return [
             'preset' => $preset,
-            'use_identity_color' => (bool) data_get($publicTheme, 'use_identity_color', false),
-            'primary' => $theme['primary'],
-            'accent' => $theme['accent'],
-            'surface' => $theme['surface'],
-            'ink' => $theme['ink'],
-            'muted' => $theme['muted'],
+            'tint' => $presetConfig['tint'],
+            'use_identity_color' => (bool) data_get($publicTheme, 'use_identity_color', true),
+            'primary' => $primary,
+            'accent' => $accent,
             'hero_variant' => is_string($heroVariant) && array_key_exists($heroVariant, self::PUBLIC_HERO_VARIANTS)
                 ? $heroVariant
-                : 'collage',
+                : $presetConfig['hero_variant_default'],
             'sections' => [
                 'explore' => data_get($publicTheme, 'show_explore', true) !== false,
                 'news' => data_get($publicTheme, 'show_news', true) !== false,

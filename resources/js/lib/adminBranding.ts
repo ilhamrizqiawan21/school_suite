@@ -11,7 +11,7 @@ export interface AdminTheme {
 }
 
 export const defaultAdminTheme: AdminTheme = {
-    primary: '#047857', accent: '#fbc128', success: '#047857', warning: '#b45309', danger: '#b91c1c',
+    primary: '#3157a4', accent: '#fbc128', success: '#047857', warning: '#b45309', danger: '#b91c1c',
     font: 'system', radius: 8, density: 'comfortable', navigation_default: 'active',
 };
 

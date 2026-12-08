@@ -1,0 +1,294 @@
+- generic [ref=f4e3]:
+  - link "Lewati ke konten utama" [ref=f4e4] [cursor=pointer]:
+    - /url: "#main-content"
+  - complementary "Menu navigasi" [ref=f4e5]:
+    - generic [ref=f4e6]:
+      - link "Buka beranda Laravel" [ref=f4e7] [cursor=pointer]:
+        - /url: /dashboard
+        - generic [ref=f4e10]:
+          - strong [ref=f4e11]: Laravel
+          - generic [ref=f4e12]: SMP Negeri 1 Percontohan Nusantara
+      - button "Tutup menu" [ref=f4e13] [cursor=pointer]
+    - navigation "Navigasi Utama" [ref=f4e18]:
+      - link "Beranda" [ref=f4e19] [cursor=pointer]:
+        - /url: /dashboard
+      - button "SPMB" [ref=f4e24] [cursor=pointer]
+      - button "Akademik" [ref=f4e31] [cursor=pointer]
+      - button "Pembelajaran" [ref=f4e38] [cursor=pointer]
+      - button "Penilaian & Rapor" [ref=f4e45] [cursor=pointer]
+      - button "Kesiswaan" [ref=f4e52] [cursor=pointer]
+      - button "Komunikasi" [ref=f4e59] [cursor=pointer]
+      - button "Tata Usaha" [ref=f4e66] [cursor=pointer]
+      - generic [ref=f4e72]:
+        - button "Situs Publik" [expanded] [ref=f4e73] [cursor=pointer]
+        - generic [ref=f4e79]:
+          - link "Halaman & Section" [ref=f4e80] [cursor=pointer]:
+            - /url: /situs-publik/halaman
+          - link "Berita & Prestasi" [ref=f4e84] [cursor=pointer]:
+            - /url: /situs-publik/berita
+          - link "Galeri Foto" [ref=f4e88] [cursor=pointer]:
+            - /url: /situs-publik/galeri
+          - link "Video" [ref=f4e92] [cursor=pointer]:
+            - /url: /situs-publik/video
+          - link "Pusat Unduh" [ref=f4e96] [cursor=pointer]:
+            - /url: /situs-publik/pusat-unduh
+          - link "Katalog E-Layanan" [ref=f4e100] [cursor=pointer]:
+            - /url: /situs-publik/katalog-layanan
+          - link "Zona Integritas & IKM" [ref=f4e104] [cursor=pointer]:
+            - /url: /situs-publik/zona-integritas
+          - link "Struktur Organisasi" [ref=f4e108] [cursor=pointer]:
+            - /url: /situs-publik/struktur-organisasi
+          - link "Riwayat & Jadwal Terbit" [ref=f4e112] [cursor=pointer]:
+            - /url: /situs-publik/riwayat
+      - button "Pengaturan" [ref=f4e117] [cursor=pointer]
+  - generic [ref=f4e123]:
+    - banner [ref=f4e124]:
+      - generic [ref=f4e125]:
+        - button "Buka atau tutup menu navigasi" [ref=f4e126] [cursor=pointer]
+        - link "Buka dashboard Laravel" [ref=f4e130] [cursor=pointer]:
+          - /url: /dashboard
+        - generic [ref=f4e133]:
+          - generic [ref=f4e137]: Cari di Laravel
+          - combobox "Cari menu sekolah" [ref=f4e138]
+        - button "Gunakan tema gelap" [ref=f4e139] [cursor=pointer]
+        - generic [ref=f4e144]:
+          - link "AP" [ref=f4e145] [cursor=pointer]:
+            - /url: /profil
+          - button "Keluar / Logout" [ref=f4e147] [cursor=pointer]
+    - main [ref=f4e150]:
+      - navigation "Breadcrumb" [ref=f4e151]:
+        - list [ref=f4e152]:
+          - listitem [ref=f4e153]:
+            - link "Beranda" [ref=f4e154] [cursor=pointer]:
+              - /url: /dashboard
+            - text: /
+          - listitem [ref=f4e155]:
+            - link "Situs Publik" [ref=f4e156] [cursor=pointer]:
+              - /url: /situs-publik/halaman
+            - text: /
+          - listitem [ref=f4e157]:
+            - link "Halaman & Section" [ref=f4e158] [cursor=pointer]:
+              - /url: /situs-publik/halaman
+            - text: /
+          - listitem [ref=f4e159]:
+            - generic [ref=f4e160]: Beranda
+      - main [ref=f4e161]:
+        - generic [ref=f4e163]:
+          - heading "Beranda" [level=1] [ref=f4e164]
+          - paragraph [ref=f4e165]: Halaman utama portal publik sekolah.
+        - region "Status draft situs publik" [ref=f4e166]:
+          - generic [ref=f4e167]:
+            - strong [ref=f4e171]: Draft · 67 perubahan belum terbit
+            - generic [ref=f4e172]: Belum ada revisi terbit
+          - generic [ref=f4e173]:
+            - link "Riwayat revisi" [ref=f4e174] [cursor=pointer]:
+              - /url: /situs-publik/riwayat
+            - link "Pratinjau draft" [ref=f4e175] [cursor=pointer]:
+              - /url: /?preview_draft=1
+            - button "Terbitkan perubahan" [ref=f4e177] [cursor=pointer]
+        - tablist "Bagian editor halaman" [ref=f4e179]:
+          - tab "Section halaman (12)" [selected] [ref=f4e180] [cursor=pointer]
+          - tab "SEO halaman" [ref=f4e181] [cursor=pointer]
+        - generic [ref=f4e182]:
+          - generic [ref=f4e183]:
+            - generic [ref=f4e184]:
+              - heading "Section halaman (12)" [level=2] [ref=f4e185]
+              - button "Tambah section" [ref=f4e186] [cursor=pointer]
+            - generic [ref=f4e190]:
+              - article [ref=f4e191]:
+                - generic [ref=f4e192]:
+                  - generic [ref=f4e193]: "01"
+                  - generic "Konten manual" [ref=f4e194]: K
+                  - generic [ref=f4e195]:
+                    - generic [ref=f4e196]:
+                      - strong [ref=f4e197]: Mencetak Generasi
+                      - generic [ref=f4e198]: Diubah
+                    - generic [ref=f4e199]: Konten manual · hero
+                  - generic [ref=f4e200]:
+                    - button "Tampil" [pressed] [ref=f4e201] [cursor=pointer]
+                    - button "Naikkan urutan section" [disabled] [ref=f4e202]: ↑
+                    - button "Turunkan urutan section" [ref=f4e203] [cursor=pointer]: ↓
+                    - button "Ubah section" [ref=f4e204] [cursor=pointer]
+                    - button "Hapus section" [ref=f4e208] [cursor=pointer]
+              - article [ref=f4e213]:
+                - generic [ref=f4e214]:
+                  - generic [ref=f4e215]: "02"
+                  - generic "Identitas sekolah" [ref=f4e216]: I
+                  - generic [ref=f4e217]:
+                    - generic [ref=f4e218]:
+                      - strong [ref=f4e219]: "Meneguhkan Eksistensi Madrasah Unggul: Berakar pada Nilai Keislaman, Bertumbuh dalam Sains & Teknologi, dan Mendunia dengan Karakter Mulia"
+                      - generic [ref=f4e220]: Diubah
+                    - generic [ref=f4e221]: Identitas sekolah · text
+                  - generic [ref=f4e222]:
+                    - button "Tampil" [pressed] [ref=f4e223] [cursor=pointer]
+                    - button "Naikkan urutan section" [ref=f4e224] [cursor=pointer]: ↑
+                    - button "Turunkan urutan section" [ref=f4e225] [cursor=pointer]: ↓
+                    - button "Ubah section" [ref=f4e226] [cursor=pointer]
+                    - button "Hapus section" [ref=f4e230] [cursor=pointer]
+              - article [ref=f4e235]:
+                - generic [ref=f4e236]:
+                  - generic [ref=f4e237]: "03"
+                  - generic "Identitas sekolah" [ref=f4e238]: I
+                  - generic [ref=f4e239]:
+                    - generic [ref=f4e240]:
+                      - strong [ref=f4e241]: zi
+                      - generic [ref=f4e242]: Diubah
+                    - generic [ref=f4e243]: Identitas sekolah · config
+                  - generic [ref=f4e244]:
+                    - button "Tampil" [pressed] [ref=f4e245] [cursor=pointer]
+                    - button "Naikkan urutan section" [ref=f4e246] [cursor=pointer]: ↑
+                    - button "Turunkan urutan section" [ref=f4e247] [cursor=pointer]: ↓
+                    - button "Ubah section" [ref=f4e248] [cursor=pointer]
+                    - button "Hapus section" [ref=f4e252] [cursor=pointer]
+              - article [ref=f4e257]:
+                - generic [ref=f4e258]:
+                  - generic [ref=f4e259]: "04"
+                  - generic "Konten manual" [ref=f4e260]: K
+                  - generic [ref=f4e261]:
+                    - generic [ref=f4e262]:
+                      - strong [ref=f4e263]: Layanan Terpadu Satu Pintu (PTSP)
+                      - generic [ref=f4e264]: Diubah
+                    - generic [ref=f4e265]: Konten manual · cards · 0 item
+                  - generic [ref=f4e266]:
+                    - button "Tampil" [pressed] [ref=f4e267] [cursor=pointer]
+                    - button "Naikkan urutan section" [ref=f4e268] [cursor=pointer]: ↑
+                    - button "Turunkan urutan section" [ref=f4e269] [cursor=pointer]: ↓
+                    - button "Item (0)" [ref=f4e270] [cursor=pointer]
+                    - button "Ubah section" [ref=f4e272] [cursor=pointer]
+                    - button "Hapus section" [ref=f4e276] [cursor=pointer]
+              - article [ref=f4e281]:
+                - generic [ref=f4e282]:
+                  - generic [ref=f4e283]: "05"
+                  - generic "Konten manual" [ref=f4e284]: K
+                  - generic [ref=f4e285]:
+                    - generic [ref=f4e286]:
+                      - strong [ref=f4e287]: Informasi terbaru untuk warga sekolah
+                      - generic [ref=f4e288]: Disembunyikan
+                      - generic [ref=f4e289]: Diubah
+                    - generic [ref=f4e290]: Konten manual · notice
+                  - generic [ref=f4e291]:
+                    - button "Tersembunyi" [ref=f4e292] [cursor=pointer]
+                    - button "Naikkan urutan section" [ref=f4e293] [cursor=pointer]: ↑
+                    - button "Turunkan urutan section" [ref=f4e294] [cursor=pointer]: ↓
+                    - button "Ubah section" [ref=f4e295] [cursor=pointer]
+                    - button "Hapus section" [ref=f4e299] [cursor=pointer]
+              - article [ref=f4e304]:
+                - generic [ref=f4e305]:
+                  - generic [ref=f4e306]: "06"
+                  - generic "Konten manual" [ref=f4e307]: K
+                  - generic [ref=f4e308]:
+                    - generic [ref=f4e309]:
+                      - strong [ref=f4e310]: Peminatan & Kurikulum Merdeka
+                      - generic [ref=f4e311]: Diubah
+                    - generic [ref=f4e312]: Konten manual · cards · 0 item
+                  - generic [ref=f4e313]:
+                    - button "Tampil" [pressed] [ref=f4e314] [cursor=pointer]
+                    - button "Naikkan urutan section" [ref=f4e315] [cursor=pointer]: ↑
+                    - button "Turunkan urutan section" [ref=f4e316] [cursor=pointer]: ↓
+                    - button "Item (0)" [ref=f4e317] [cursor=pointer]
+                    - button "Ubah section" [ref=f4e319] [cursor=pointer]
+                    - button "Hapus section" [ref=f4e323] [cursor=pointer]
+              - article [ref=f4e328]:
+                - generic [ref=f4e329]:
+                  - generic [ref=f4e330]: "07"
+                  - generic "Konten manual" [ref=f4e331]: K
+                  - generic [ref=f4e332]:
+                    - generic [ref=f4e333]:
+                      - strong [ref=f4e334]: Sarana & Prasarana Madrasah
+                      - generic [ref=f4e335]: Diubah
+                    - generic [ref=f4e336]: Konten manual · cards · 0 item
+                  - generic [ref=f4e337]:
+                    - button "Tampil" [pressed] [ref=f4e338] [cursor=pointer]
+                    - button "Naikkan urutan section" [ref=f4e339] [cursor=pointer]: ↑
+                    - button "Turunkan urutan section" [ref=f4e340] [cursor=pointer]: ↓
+                    - button "Item (0)" [ref=f4e341] [cursor=pointer]
+                    - button "Ubah section" [ref=f4e343] [cursor=pointer]
+                    - button "Hapus section" [ref=f4e347] [cursor=pointer]
+              - article [ref=f4e352]:
+                - generic [ref=f4e353]:
+                  - generic [ref=f4e354]: "08"
+                  - generic "Data otomatis" [ref=f4e355]: D
+                  - generic [ref=f4e356]:
+                    - generic [ref=f4e357]:
+                      - strong [ref=f4e358]: Warta & Agenda Terkini
+                      - generic [ref=f4e359]: Diubah
+                    - generic [ref=f4e360]: Data otomatis · collection
+                  - generic [ref=f4e361]:
+                    - button "Tampil" [pressed] [ref=f4e362] [cursor=pointer]
+                    - button "Naikkan urutan section" [ref=f4e363] [cursor=pointer]: ↑
+                    - button "Turunkan urutan section" [ref=f4e364] [cursor=pointer]: ↓
+                    - button "Ubah section" [ref=f4e365] [cursor=pointer]
+                    - button "Hapus section" [ref=f4e369] [cursor=pointer]
+              - article [ref=f4e374]:
+                - generic [ref=f4e375]:
+                  - generic [ref=f4e376]: "09"
+                  - generic "Data otomatis" [ref=f4e377]: D
+                  - generic [ref=f4e378]:
+                    - generic [ref=f4e379]:
+                      - strong [ref=f4e380]: Prestasi Gemilang Siswa
+                      - generic [ref=f4e381]: Diubah
+                    - generic [ref=f4e382]: Data otomatis · collection
+                  - generic [ref=f4e383]:
+                    - button "Tampil" [pressed] [ref=f4e384] [cursor=pointer]
+                    - button "Naikkan urutan section" [ref=f4e385] [cursor=pointer]: ↑
+                    - button "Turunkan urutan section" [ref=f4e386] [cursor=pointer]: ↓
+                    - button "Ubah section" [ref=f4e387] [cursor=pointer]
+                    - button "Hapus section" [ref=f4e391] [cursor=pointer]
+              - article [ref=f4e396]:
+                - generic [ref=f4e397]:
+                  - generic [ref=f4e398]: "10"
+                  - generic "Data otomatis" [ref=f4e399]: D
+                  - generic [ref=f4e400]:
+                    - generic [ref=f4e401]:
+                      - strong [ref=f4e402]: Galeri & Kegiatan Madrasah
+                      - generic [ref=f4e403]: Diubah
+                    - generic [ref=f4e404]: Data otomatis · collection
+                  - generic [ref=f4e405]:
+                    - button "Tampil" [pressed] [ref=f4e406] [cursor=pointer]
+                    - button "Naikkan urutan section" [ref=f4e407] [cursor=pointer]: ↑
+                    - button "Turunkan urutan section" [ref=f4e408] [cursor=pointer]: ↓
+                    - button "Ubah section" [ref=f4e409] [cursor=pointer]
+                    - button "Hapus section" [ref=f4e413] [cursor=pointer]
+              - article [ref=f4e418]:
+                - generic [ref=f4e419]:
+                  - generic [ref=f4e420]: "11"
+                  - generic "Konten manual" [ref=f4e421]: K
+                  - generic [ref=f4e422]:
+                    - generic [ref=f4e423]:
+                      - strong [ref=f4e424]: Terima Kasih atas Antusiasme & Kepercayaan Menuju SMP Negeri 1 Percontohan Nusantara
+                      - generic [ref=f4e425]: Diubah
+                    - generic [ref=f4e426]: Konten manual · text
+                  - generic [ref=f4e427]:
+                    - button "Tampil" [pressed] [ref=f4e428] [cursor=pointer]
+                    - button "Naikkan urutan section" [ref=f4e429] [cursor=pointer]: ↑
+                    - button "Turunkan urutan section" [ref=f4e430] [cursor=pointer]: ↓
+                    - button "Ubah section" [ref=f4e431] [cursor=pointer]
+                    - button "Hapus section" [ref=f4e435] [cursor=pointer]
+              - article [ref=f4e440]:
+                - generic [ref=f4e441]:
+                  - generic [ref=f4e442]: "12"
+                  - generic "Identitas sekolah" [ref=f4e443]: I
+                  - generic [ref=f4e444]:
+                    - generic [ref=f4e445]:
+                      - strong [ref=f4e446]: contact
+                      - generic [ref=f4e447]: Diubah
+                    - generic [ref=f4e448]: Identitas sekolah · text
+                  - generic [ref=f4e449]:
+                    - button "Tampil" [pressed] [ref=f4e450] [cursor=pointer]
+                    - button "Naikkan urutan section" [ref=f4e451] [cursor=pointer]: ↑
+                    - button "Turunkan urutan section" [disabled] [ref=f4e452]: ↓
+                    - button "Ubah section" [ref=f4e453] [cursor=pointer]
+                    - button "Hapus section" [ref=f4e457] [cursor=pointer]
+          - complementary [ref=f4e462]:
+            - heading "Ringkasan" [level=2] [ref=f4e463]
+            - generic [ref=f4e464]:
+              - generic [ref=f4e465]:
+                - term [ref=f4e466]: Tampil di website
+                - definition [ref=f4e467]: "11"
+              - generic [ref=f4e468]:
+                - term [ref=f4e469]: Disembunyikan
+                - definition [ref=f4e470]: "1"
+              - generic [ref=f4e471]:
+                - term [ref=f4e472]: Diubah di draft
+                - definition [ref=f4e473]: "12"
+    - contentinfo [ref=f4e474]: © 2026 Laravel

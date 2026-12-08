@@ -1,6 +1,6 @@
 # Protokol Review Codex — School Suite
 
-Codex berperan sebagai arsitek dan reviewer, bukan eksekutor utama fitur.
+Codex adalah tangan kanan Claude dan reviewer lapis pertama atas pekerjaan Gemini. Temuan P0–P2 diselesaikan sebelum diteruskan ke Claude untuk review akhir.
 
 ## Urutan review
 
@@ -10,6 +10,10 @@ Codex berperan sebagai arsitek dan reviewer, bukan eksekutor utama fitur.
 4. Periksa invariants periode, enrollment, skema nilai, snapshot, dan histori.
 5. Periksa kualitas serta cakupan tes; ulangi tes berisiko tinggi bila memungkinkan.
 6. Periksa UX gagal/kosong/loading dan aksesibilitas pada alur berubah.
+6a. Untuk perubahan UI, audit terhadap `docs/DESIGN.md`, `/home/ilhamzp/Projects/standar-ui-project/admin-panel-standards/rules/` yang relevan, dan Delivery Gate skill `antislop` (lihat bagian 3 `~/.codex/AGENTS.md`). Ambil screenshot Playwright desktop + mobile sebelum menilai; jangan menilai UI hanya dari diff.
+   - Pelanggaran Hard Gate antislop, warna/font/token di luar standar, atau komponen standar diduplikasi: **P1**.
+   - Pola slop tanpa tujuan (gradien, badge dekoratif, copy generik, helper text berlebihan), state hover/focus/empty hilang: **P2**.
+   - Ketidakkonsistenan kecil spacing/alignment: **P3**.
 7. Periksa dokumentasi, rollback, dan bukti handoff.
 
 ## Tingkat temuan

@@ -1,0 +1,262 @@
+- generic [ref=f3e3]:
+  - link "Lewati ke konten utama" [ref=f3e4] [cursor=pointer]:
+    - /url: "#main-content"
+  - complementary "Navigasi utama" [ref=f3e5]:
+    - navigation "Navigasi Utama" [ref=f3e7]:
+      - link "Beranda" [ref=f3e8] [cursor=pointer]:
+        - /url: /dashboard
+      - button "SPMB" [ref=f3e13] [cursor=pointer]
+      - button "Akademik" [ref=f3e20] [cursor=pointer]
+      - button "Pembelajaran" [ref=f3e27] [cursor=pointer]
+      - button "Penilaian & Rapor" [ref=f3e34] [cursor=pointer]
+      - button "Kesiswaan" [ref=f3e41] [cursor=pointer]
+      - button "Komunikasi" [ref=f3e48] [cursor=pointer]
+      - button "Tata Usaha" [ref=f3e55] [cursor=pointer]
+      - generic [ref=f3e61]:
+        - button "Situs Publik" [expanded] [ref=f3e62] [cursor=pointer]
+        - generic [ref=f3e68]:
+          - link "Halaman & Section" [ref=f3e69] [cursor=pointer]:
+            - /url: /situs-publik/halaman
+          - link "Berita & Prestasi" [ref=f3e73] [cursor=pointer]:
+            - /url: /situs-publik/berita
+          - link "Galeri Foto" [ref=f3e77] [cursor=pointer]:
+            - /url: /situs-publik/galeri
+          - link "Video" [ref=f3e81] [cursor=pointer]:
+            - /url: /situs-publik/video
+          - link "Pusat Unduh" [ref=f3e85] [cursor=pointer]:
+            - /url: /situs-publik/pusat-unduh
+          - link "Katalog E-Layanan" [ref=f3e89] [cursor=pointer]:
+            - /url: /situs-publik/katalog-layanan
+          - link "Zona Integritas & IKM" [ref=f3e93] [cursor=pointer]:
+            - /url: /situs-publik/zona-integritas
+          - link "Struktur Organisasi" [ref=f3e97] [cursor=pointer]:
+            - /url: /situs-publik/struktur-organisasi
+          - link "Riwayat & Jadwal Terbit" [ref=f3e101] [cursor=pointer]:
+            - /url: /situs-publik/riwayat
+      - button "Pengaturan" [ref=f3e106] [cursor=pointer]
+    - button "Ciutkan sidebar" [expanded] [ref=f3e112] [cursor=pointer]:
+      - generic [ref=f3e113]: «Ciutkan sidebar
+  - generic [ref=f3e114]:
+    - banner [ref=f3e115]:
+      - generic [ref=f3e116]:
+        - button "Buka atau tutup menu navigasi" [expanded] [ref=f3e117] [cursor=pointer]
+        - link "Buka dashboard Laravel" [ref=f3e121] [cursor=pointer]:
+          - /url: /dashboard
+          - generic [ref=f3e124]:
+            - strong [ref=f3e125]: Laravel
+            - generic [ref=f3e126]: SMP Negeri 1 Percontohan Nusantara
+        - generic [ref=f3e127]:
+          - generic [ref=f3e131]: Cari di Laravel
+          - combobox "Cari menu sekolah" [ref=f3e132]
+        - generic "Periode aktif" [ref=f3e133]:
+          - generic [ref=f3e135]:
+            - generic [ref=f3e136]: Tahun ajaran aktif
+            - strong [ref=f3e137]: 2026/2027 — Semester Ganjil
+        - button "Gunakan tema gelap" [ref=f3e138] [cursor=pointer]
+        - generic [ref=f3e143]:
+          - link "AP Administrator Pilot Administrator" [ref=f3e144] [cursor=pointer]:
+            - /url: /profil
+            - generic [ref=f3e145]: AP
+            - generic [ref=f3e146]:
+              - strong [ref=f3e147]: Administrator Pilot
+              - generic [ref=f3e148]: Administrator
+          - button "Keluar / Logout" [ref=f3e149] [cursor=pointer]
+    - main [ref=f3e152]:
+      - navigation "Breadcrumb" [ref=f3e153]:
+        - list [ref=f3e154]:
+          - listitem [ref=f3e155]:
+            - link "Beranda" [ref=f3e156] [cursor=pointer]:
+              - /url: /dashboard
+            - text: /
+          - listitem [ref=f3e157]:
+            - link "Situs Publik" [ref=f3e158] [cursor=pointer]:
+              - /url: /situs-publik/halaman
+            - text: /
+          - listitem [ref=f3e159]:
+            - generic [ref=f3e160]: Katalog E-Layanan
+      - main [ref=f3e161]:
+        - generic [ref=f3e163]:
+          - heading "Katalog E-Layanan" [level=1] [ref=f3e164]
+          - paragraph [ref=f3e165]: Atur ketersediaan layanan, pesan pemeliharaan, dan urutan tampilan di halaman publik.
+        - status [ref=f3e166]: Perubahan ketersediaan layanan langsung berlaku di situs publik.
+        - table [ref=f3e169]:
+          - rowgroup [ref=f3e170]:
+            - row [ref=f3e171]:
+              - columnheader "Layanan" [ref=f3e172]
+              - columnheader "Label Tampil" [ref=f3e173]
+              - columnheader "Status Layanan" [ref=f3e174]
+              - columnheader "Pesan Pemeliharaan" [ref=f3e175]
+              - columnheader "Aksi" [ref=f3e176]
+          - rowgroup [ref=f3e177]:
+            - row [ref=f3e178]:
+              - cell "Pelayanan Terpadu Satu Pintu (PTSP) ptsp" [ref=f3e179]:
+                - strong [ref=f3e180]: Pelayanan Terpadu Satu Pintu (PTSP)
+                - generic [ref=f3e181]: ptsp
+              - cell "—" [ref=f3e182]
+              - cell [ref=f3e183]:
+                - button "Tersedia" [ref=f3e184] [cursor=pointer]
+              - cell "—" [ref=f3e185]
+              - cell [ref=f3e186]:
+                - generic [ref=f3e187]:
+                  - button "Naikkan urutan layanan" [disabled] [ref=f3e188]: ↑
+                  - button "Turunkan urutan layanan" [ref=f3e189] [cursor=pointer]: ↓
+                  - button "Ubah layanan" [ref=f3e190] [cursor=pointer]
+            - row [ref=f3e194]:
+              - cell "Legalisir Ijazah & Dokumen legalization" [ref=f3e195]:
+                - strong [ref=f3e196]: Legalisir Ijazah & Dokumen
+                - generic [ref=f3e197]: legalization
+              - cell "—" [ref=f3e198]
+              - cell [ref=f3e199]:
+                - button "Tersedia" [ref=f3e200] [cursor=pointer]
+              - cell "—" [ref=f3e201]
+              - cell [ref=f3e202]:
+                - generic [ref=f3e203]:
+                  - button "Naikkan urutan layanan" [ref=f3e204] [cursor=pointer]: ↑
+                  - button "Turunkan urutan layanan" [ref=f3e205] [cursor=pointer]: ↓
+                  - button "Ubah layanan" [ref=f3e206] [cursor=pointer]
+            - row [ref=f3e210]:
+              - cell "Pengajuan Surat Dinas Masuk external_letter" [ref=f3e211]:
+                - strong [ref=f3e212]: Pengajuan Surat Dinas Masuk
+                - generic [ref=f3e213]: external_letter
+              - cell "—" [ref=f3e214]
+              - cell [ref=f3e215]:
+                - button "Tersedia" [ref=f3e216] [cursor=pointer]
+              - cell "—" [ref=f3e217]
+              - cell [ref=f3e218]:
+                - generic [ref=f3e219]:
+                  - button "Naikkan urutan layanan" [ref=f3e220] [cursor=pointer]: ↑
+                  - button "Turunkan urutan layanan" [ref=f3e221] [cursor=pointer]: ↓
+                  - button "Ubah layanan" [ref=f3e222] [cursor=pointer]
+            - row [ref=f3e226]:
+              - cell "Izin Siswa student_permit" [ref=f3e227]:
+                - strong [ref=f3e228]: Izin Siswa
+                - generic [ref=f3e229]: student_permit
+              - cell "—" [ref=f3e230]
+              - cell [ref=f3e231]:
+                - button "Tersedia" [ref=f3e232] [cursor=pointer]
+              - cell "—" [ref=f3e233]
+              - cell [ref=f3e234]:
+                - generic [ref=f3e235]:
+                  - button "Naikkan urutan layanan" [ref=f3e236] [cursor=pointer]: ↑
+                  - button "Turunkan urutan layanan" [ref=f3e237] [cursor=pointer]: ↓
+                  - button "Ubah layanan" [ref=f3e238] [cursor=pointer]
+            - row [ref=f3e242]:
+              - cell "Mutasi Siswa mutation" [ref=f3e243]:
+                - strong [ref=f3e244]: Mutasi Siswa
+                - generic [ref=f3e245]: mutation
+              - cell "—" [ref=f3e246]
+              - cell [ref=f3e247]:
+                - button "Tersedia" [ref=f3e248] [cursor=pointer]
+              - cell "—" [ref=f3e249]
+              - cell [ref=f3e250]:
+                - generic [ref=f3e251]:
+                  - button "Naikkan urutan layanan" [ref=f3e252] [cursor=pointer]: ↑
+                  - button "Turunkan urutan layanan" [ref=f3e253] [cursor=pointer]: ↓
+                  - button "Ubah layanan" [ref=f3e254] [cursor=pointer]
+            - row [ref=f3e258]:
+              - cell "Layanan Kelulusan & SKL graduation" [ref=f3e259]:
+                - strong [ref=f3e260]: Layanan Kelulusan & SKL
+                - generic [ref=f3e261]: graduation
+              - cell "—" [ref=f3e262]
+              - cell [ref=f3e263]:
+                - button "Tersedia" [ref=f3e264] [cursor=pointer]
+              - cell "—" [ref=f3e265]
+              - cell [ref=f3e266]:
+                - generic [ref=f3e267]:
+                  - button "Naikkan urutan layanan" [ref=f3e268] [cursor=pointer]: ↑
+                  - button "Turunkan urutan layanan" [ref=f3e269] [cursor=pointer]: ↓
+                  - button "Ubah layanan" [ref=f3e270] [cursor=pointer]
+            - row [ref=f3e274]:
+              - cell "Surat Kuasa Pengambilan Dokumen power_of_attorney" [ref=f3e275]:
+                - strong [ref=f3e276]: Surat Kuasa Pengambilan Dokumen
+                - generic [ref=f3e277]: power_of_attorney
+              - cell "—" [ref=f3e278]
+              - cell [ref=f3e279]:
+                - button "Tersedia" [ref=f3e280] [cursor=pointer]
+              - cell "—" [ref=f3e281]
+              - cell [ref=f3e282]:
+                - generic [ref=f3e283]:
+                  - button "Naikkan urutan layanan" [ref=f3e284] [cursor=pointer]: ↑
+                  - button "Turunkan urutan layanan" [ref=f3e285] [cursor=pointer]: ↓
+                  - button "Ubah layanan" [ref=f3e286] [cursor=pointer]
+            - row [ref=f3e290]:
+              - cell "Layanan Pengaduan Masyarakat complaint" [ref=f3e291]:
+                - strong [ref=f3e292]: Layanan Pengaduan Masyarakat
+                - generic [ref=f3e293]: complaint
+              - cell "—" [ref=f3e294]
+              - cell [ref=f3e295]:
+                - button "Tersedia" [ref=f3e296] [cursor=pointer]
+              - cell "—" [ref=f3e297]
+              - cell [ref=f3e298]:
+                - generic [ref=f3e299]:
+                  - button "Naikkan urutan layanan" [ref=f3e300] [cursor=pointer]: ↑
+                  - button "Turunkan urutan layanan" [ref=f3e301] [cursor=pointer]: ↓
+                  - button "Ubah layanan" [ref=f3e302] [cursor=pointer]
+            - row [ref=f3e306]:
+              - cell "Buku Tamu Digital guestbook" [ref=f3e307]:
+                - strong [ref=f3e308]: Buku Tamu Digital
+                - generic [ref=f3e309]: guestbook
+              - cell "—" [ref=f3e310]
+              - cell [ref=f3e311]:
+                - button "Tersedia" [ref=f3e312] [cursor=pointer]
+              - cell "—" [ref=f3e313]
+              - cell [ref=f3e314]:
+                - generic [ref=f3e315]:
+                  - button "Naikkan urutan layanan" [ref=f3e316] [cursor=pointer]: ↑
+                  - button "Turunkan urutan layanan" [ref=f3e317] [cursor=pointer]: ↓
+                  - button "Ubah layanan" [ref=f3e318] [cursor=pointer]
+            - row [ref=f3e322]:
+              - cell "Penerimaan Peserta Didik Baru (SPMB) ppdb" [ref=f3e323]:
+                - strong [ref=f3e324]: Penerimaan Peserta Didik Baru (SPMB)
+                - generic [ref=f3e325]: ppdb
+              - cell "—" [ref=f3e326]
+              - cell [ref=f3e327]:
+                - button "Tersedia" [ref=f3e328] [cursor=pointer]
+              - cell "—" [ref=f3e329]
+              - cell [ref=f3e330]:
+                - generic [ref=f3e331]:
+                  - button "Naikkan urutan layanan" [ref=f3e332] [cursor=pointer]: ↑
+                  - button "Turunkan urutan layanan" [ref=f3e333] [cursor=pointer]: ↓
+                  - button "Ubah layanan" [ref=f3e334] [cursor=pointer]
+            - row [ref=f3e338]:
+              - cell "Perpustakaan Digital library" [ref=f3e339]:
+                - strong [ref=f3e340]: Perpustakaan Digital
+                - generic [ref=f3e341]: library
+              - cell "—" [ref=f3e342]
+              - cell [ref=f3e343]:
+                - button "Tersedia" [ref=f3e344] [cursor=pointer]
+              - cell "—" [ref=f3e345]
+              - cell [ref=f3e346]:
+                - generic [ref=f3e347]:
+                  - button "Naikkan urutan layanan" [ref=f3e348] [cursor=pointer]: ↑
+                  - button "Turunkan urutan layanan" [ref=f3e349] [cursor=pointer]: ↓
+                  - button "Ubah layanan" [ref=f3e350] [cursor=pointer]
+            - row [ref=f3e354]:
+              - cell "Pelacakan Berkas Terpadu tracking" [ref=f3e355]:
+                - strong [ref=f3e356]: Pelacakan Berkas Terpadu
+                - generic [ref=f3e357]: tracking
+              - cell "—" [ref=f3e358]
+              - cell [ref=f3e359]:
+                - button "Tersedia" [ref=f3e360] [cursor=pointer]
+              - cell "—" [ref=f3e361]
+              - cell [ref=f3e362]:
+                - generic [ref=f3e363]:
+                  - button "Naikkan urutan layanan" [ref=f3e364] [cursor=pointer]: ↑
+                  - button "Turunkan urutan layanan" [ref=f3e365] [cursor=pointer]: ↓
+                  - button "Ubah layanan" [ref=f3e366] [cursor=pointer]
+            - row [ref=f3e370]:
+              - cell "Verifikasi Dokumen Resmi verification" [ref=f3e371]:
+                - strong [ref=f3e372]: Verifikasi Dokumen Resmi
+                - generic [ref=f3e373]: verification
+              - cell "—" [ref=f3e374]
+              - cell [ref=f3e375]:
+                - button "Tersedia" [ref=f3e376] [cursor=pointer]
+              - cell "—" [ref=f3e377]
+              - cell [ref=f3e378]:
+                - generic [ref=f3e379]:
+                  - button "Naikkan urutan layanan" [ref=f3e380] [cursor=pointer]: ↑
+                  - button "Turunkan urutan layanan" [disabled] [ref=f3e381]: ↓
+                  - button "Ubah layanan" [ref=f3e382] [cursor=pointer]
+    - contentinfo [ref=f3e386]:
+      - text: © 2026 Laravel
+      - generic [ref=f3e387]: SMP Negeri 1 Percontohan Nusantara

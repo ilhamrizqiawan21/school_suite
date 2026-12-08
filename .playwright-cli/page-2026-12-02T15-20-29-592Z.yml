@@ -1,0 +1,249 @@
+- generic [active] [ref=f10e1]:
+  - link "Lewati ke konten utama" [ref=f10e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - text:                      
+  - banner [ref=f10e3]:
+    - generic [ref=f10e4]:
+      - link "Logo SMP Negeri 1 Percontohan Nusantara SMP Negeri 1 Percontohan Nusantara Portal Informasi & Akademik Terpadu" [ref=f10e5] [cursor=pointer]:
+        - /url: /
+        - img "Logo SMP Negeri 1 Percontohan Nusantara" [ref=f10e6]
+        - generic [ref=f10e7]:
+          - paragraph [ref=f10e8]: SMP Negeri 1 Percontohan Nusantara
+          - generic [ref=f10e9]: Portal Informasi & Akademik Terpadu
+      - generic [ref=f10e10]:
+        - text: 
+        - link "Login Sistem" [ref=f10e11] [cursor=pointer]:
+          - /url: /login
+          - generic [aria-hidden] [ref=f10e12]: 
+          - text: Login Sistem
+        - text:   
+    - text:                                
+  - text:                           
+  - generic [ref=f10e13]:
+    - generic [ref=f10e17]:
+      - generic [ref=f10e18]:
+        - generic [ref=f10e19]: 
+        - text: Pusat Informasi & Publikasi
+      - heading "Warta & Kabar Madrasah" [level=1] [ref=f10e20]
+      - paragraph [ref=f10e21]: Temukan liputan agenda sekolah, prestasi ilmiah, program adiwiyata, serta informasi terkini seputar civitas akademika SMP Negeri 1 Percontohan Nusantara.
+      - generic [ref=f10e22]:
+        - generic [ref=f10e23]:
+          - generic [ref=f10e24]: 
+          - searchbox "Cari berita" [ref=f10e25]
+        - button "Cari" [ref=f10e26] [cursor=pointer]:
+          - text: Cari
+          - generic [aria-hidden] [ref=f10e27]: 
+    - main [ref=f10e28]:
+      - generic [ref=f10e29]:
+        - generic [ref=f10e30]:
+          - link "Semua Kategori (3)" [ref=f10e31] [cursor=pointer]:
+            - /url: /berita?q=
+          - link "Prestasi Sains" [ref=f10e32] [cursor=pointer]:
+            - /url: /berita?kategori=Prestasi+Sains&q=
+          - link "Keagamaan & Tahfidz" [ref=f10e33] [cursor=pointer]:
+            - /url: /berita?kategori=Keagamaan+%26+Tahfidz&q=
+          - link "Riset & Akademik" [ref=f10e34] [cursor=pointer]:
+            - /url: /berita?kategori=Riset+%26+Akademik&q=
+          - link "Adiwiyata & Lingkungan" [ref=f10e35] [cursor=pointer]:
+            - /url: /berita?kategori=Adiwiyata+%26+Lingkungan&q=
+          - link "Kesiswaan & Ekskul" [ref=f10e36] [cursor=pointer]:
+            - /url: /berita?kategori=Kesiswaan+%26+Ekskul&q=
+          - link "Upacara Hari Besar" [ref=f10e37] [cursor=pointer]:
+            - /url: /berita?kategori=Upacara+Hari+Besar&q=
+          - link "Olahraga & Prestasi" [ref=f10e38] [cursor=pointer]:
+            - /url: /berita?kategori=Olahraga+%26+Prestasi&q=
+          - link "Warta Madrasah" [ref=f10e39] [cursor=pointer]:
+            - /url: /berita?kategori=berita&q=
+        - generic [ref=f10e40]: Menampilkan 3 warta berita
+      - generic [ref=f10e41]:
+        - article [ref=f10e42]:
+          - generic [ref=f10e43]:
+            - generic [ref=f10e44]:
+              - img "Siswa Raih Juara Festival Sains Kota" [ref=f10e45]
+              - generic [ref=f10e46]: Warta Madrasah
+            - generic [ref=f10e47]:
+              - generic [ref=f10e48]:
+                - generic [ref=f10e49]: 
+                - text: 30 Nov 2026
+                - generic [ref=f10e50]: •
+                - generic [ref=f10e51]:
+                  - generic [ref=f10e52]: 
+                  - text: Administrator Pilot
+              - heading "Siswa Raih Juara Festival Sains Kota" [level=2] [ref=f10e53]
+              - paragraph [ref=f10e54]: Tim riset muda membawa pulang penghargaan melalui proyek penyaring air sederhana berbasis material lokal.
+          - link "Baca Selengkapnya " [ref=f10e56] [cursor=pointer]:
+            - /url: http://127.0.0.1:8017/berita/siswa-raih-juara-festival-sains-kota
+            - text: Baca Selengkapnya
+            - generic [ref=f10e57]: 
+        - article [ref=f10e58]:
+          - generic [ref=f10e59]:
+            - generic [ref=f10e60]:
+              - img "Perpustakaan Hijau Jadi Ruang Tumbuh Baru" [ref=f10e61]
+              - generic [ref=f10e62]: Warta Madrasah
+            - generic [ref=f10e63]:
+              - generic [ref=f10e64]:
+                - generic [ref=f10e65]: 
+                - text: 25 Nov 2026
+                - generic [ref=f10e66]: •
+                - generic [ref=f10e67]:
+                  - generic [ref=f10e68]: 
+                  - text: Administrator Pilot
+              - heading "Perpustakaan Hijau Jadi Ruang Tumbuh Baru" [level=2] [ref=f10e69]
+              - paragraph [ref=f10e70]: Sudut baca baru menghadirkan ruang yang lebih hangat untuk membaca, berdiskusi, dan berbagi karya.
+          - link "Baca Selengkapnya " [ref=f10e72] [cursor=pointer]:
+            - /url: http://127.0.0.1:8017/berita/perpustakaan-hijau-jadi-ruang-tumbuh-baru
+            - text: Baca Selengkapnya
+            - generic [ref=f10e73]: 
+        - article [ref=f10e74]:
+          - generic [ref=f10e75]:
+            - generic [ref=f10e76]:
+              - img "Gerakan Satu Kelas Satu Pohon" [ref=f10e77]
+              - generic [ref=f10e78]: Warta Madrasah
+            - generic [ref=f10e79]:
+              - generic [ref=f10e80]:
+                - generic [ref=f10e81]: 
+                - text: 18 Nov 2026
+                - generic [ref=f10e82]: •
+                - generic [ref=f10e83]:
+                  - generic [ref=f10e84]: 
+                  - text: Administrator Pilot
+              - heading "Gerakan Satu Kelas Satu Pohon" [level=2] [ref=f10e85]
+              - paragraph [ref=f10e86]: Kelas-kelas merawat pohon adopsi sebagai bagian dari pembelajaran lingkungan dan kebiasaan hidup berkelanjutan.
+          - link "Baca Selengkapnya " [ref=f10e88] [cursor=pointer]:
+            - /url: http://127.0.0.1:8017/berita/gerakan-satu-kelas-satu-pohon
+            - text: Baca Selengkapnya
+            - generic [ref=f10e89]: 
+  - contentinfo [ref=f10e90]:
+    - generic [ref=f10e91]:
+      - generic [ref=f10e92]:
+        - generic [ref=f10e93]:
+          - generic [ref=f10e94]:
+            - generic [ref=f10e95]: 
+            - generic [ref=f10e97]: SMP Negeri 1 Percontohan Nusantara
+          - paragraph [ref=f10e98]: Madrasah Aliyah Negeri unggulan yang mengedepankan pendidikan berbasis adiwiyata, karakter islami, dan riset sains teknologi modern.
+          - generic [ref=f10e99]:
+            - link "" [ref=f10e100] [cursor=pointer]:
+              - /url: /kontak
+            - link "" [ref=f10e102] [cursor=pointer]:
+              - /url: /kontak
+            - link "Galeri video" [ref=f10e104] [cursor=pointer]:
+              - /url: /galeri/video
+              - generic [ref=f10e105]: 
+            - link "" [ref=f10e106] [cursor=pointer]:
+              - /url: /kontak
+        - generic [ref=f10e108]:
+          - heading "Modul & Akademik" [level=4] [ref=f10e109]
+          - list [ref=f10e110]:
+            - listitem [ref=f10e111]:
+              - link " Visi & Misi Madrasah" [ref=f10e112] [cursor=pointer]:
+                - /url: /profil-sekolah#arah
+                - generic [ref=f10e113]: 
+                - text: Visi & Misi Madrasah
+            - listitem [ref=f10e114]:
+              - link " Direktori Dewan Guru & GTK" [ref=f10e115] [cursor=pointer]:
+                - /url: /direktori-gtk
+                - generic [ref=f10e116]: 
+                - text: Direktori Dewan Guru & GTK
+            - listitem [ref=f10e117]:
+              - link " Login Guru / Siswa / Admin" [ref=f10e118] [cursor=pointer]:
+                - /url: /login
+                - generic [ref=f10e119]: 
+                - text: Login Guru / Siswa / Admin
+            - listitem [ref=f10e120]:
+              - link " Perpustakaan Digital SLiMS" [ref=f10e121] [cursor=pointer]:
+                - /url: /perpustakaan
+                - generic [ref=f10e122]: 
+                - text: Perpustakaan Digital SLiMS
+            - listitem [ref=f10e123]:
+              - link " Portal Tracer Study Alumni" [ref=f10e124] [cursor=pointer]:
+                - /url: /layanan/tracer-alumni
+                - generic [ref=f10e125]: 
+                - text: Portal Tracer Study Alumni
+            - listitem [ref=f10e126]:
+              - link " Pengumuman Kelulusan SKL" [ref=f10e127] [cursor=pointer]:
+                - /url: /layanan/kelulusan
+                - generic [ref=f10e128]: 
+                - text: Pengumuman Kelulusan SKL
+            - listitem [ref=f10e129]:
+              - link " Pusat Pengaduan (Lapor)" [ref=f10e130] [cursor=pointer]:
+                - /url: /layanan/lapor
+                - generic [ref=f10e131]: 
+                - text: Pusat Pengaduan (Lapor)
+        - generic [ref=f10e132]:
+          - heading "Layanan Terpadu (PTSP)" [level=4] [ref=f10e133]
+          - list [ref=f10e134]:
+            - listitem [ref=f10e135]:
+              - link " PTSP Terpadu Online" [ref=f10e136] [cursor=pointer]:
+                - /url: /layanan/ptsp
+                - generic [ref=f10e137]: 
+                - text: PTSP Terpadu Online
+            - listitem [ref=f10e138]:
+              - link " Legalisir Ijazah Online" [ref=f10e139] [cursor=pointer]:
+                - /url: /layanan/legalisir
+                - generic [ref=f10e140]: 
+                - text: Legalisir Ijazah Online
+            - listitem [ref=f10e141]:
+              - link " Permohonan Mutasi Siswa" [ref=f10e142] [cursor=pointer]:
+                - /url: /layanan/mutasi
+                - generic [ref=f10e143]: 
+                - text: Permohonan Mutasi Siswa
+            - listitem [ref=f10e144]:
+              - link " Surat Izin Siswa Online" [ref=f10e145] [cursor=pointer]:
+                - /url: /layanan/izin-siswa
+                - generic [ref=f10e146]: 
+                - text: Surat Izin Siswa Online
+            - listitem [ref=f10e147]:
+              - link " Izin Keluar-Masuk (Piket)" [ref=f10e148] [cursor=pointer]:
+                - /url: /piket/izin-keluar
+                - generic [ref=f10e149]: 
+                - text: Izin Keluar-Masuk (Piket)
+            - listitem [ref=f10e150]:
+              - link " Scan Pos Satpam (Gerbang)" [ref=f10e151] [cursor=pointer]:
+                - /url: /pos-jaga
+                - generic [ref=f10e152]: 
+                - text: Scan Pos Satpam (Gerbang)
+            - listitem [ref=f10e153]:
+              - link " Lacak Status Berkas" [ref=f10e154] [cursor=pointer]:
+                - /url: /lacak
+                - generic [ref=f10e155]: 
+                - text: Lacak Status Berkas
+        - generic [ref=f10e156]:
+          - heading "Alamat" [level=4] [ref=f10e157]
+          - paragraph [ref=f10e158]: Jl. Pendidikan Merdeka No. 45, Jakarta Pusat
+          - paragraph [ref=f10e159]: "Telepon: 021-5550199"
+          - paragraph [ref=f10e160]:
+            - text: "Email:"
+            - link "info@smpn1percontohan.sch.id" [ref=f10e161] [cursor=pointer]:
+              - /url: /kontak
+      - generic [ref=f10e163]:
+        - generic [ref=f10e164]:
+          - generic [ref=f10e165]: 
+          - generic [ref=f10e167]:
+            - generic [ref=f10e168]:
+              - heading "Statistik Kunjungan Web" [level=4] [ref=f10e169]
+              - generic [ref=f10e170]: Real-Time
+            - paragraph [ref=f10e172]: Total tayangan portal SMP Negeri 1 Percontohan Nusantara.
+        - generic [ref=f10e173]:
+          - generic [ref=f10e174]:
+            - generic [ref=f10e175]: Tanggal
+            - generic [ref=f10e176]:
+              - generic [aria-hidden] [ref=f10e177]: 
+              - generic [ref=f10e178]: 2026-12-02
+          - generic [ref=f10e179]:
+            - generic [ref=f10e180]: Hari Ini
+            - generic [ref=f10e181]: "4"
+          - generic [ref=f10e182]:
+            - generic [ref=f10e183]: Bulan Ini
+            - generic [ref=f10e184]: "4"
+          - generic [ref=f10e185]:
+            - generic [ref=f10e186]: Total Kunjungan
+            - generic [ref=f10e187]: "4"
+      - generic [ref=f10e188]:
+        - paragraph [ref=f10e189]: © 2026 SMP Negeri 1 Percontohan Nusantara. Hak Cipta Dilindungi Undang-Undang.
+        - paragraph [ref=f10e190]: Kementerian Agama Republik Indonesia.
+  - generic [ref=f10e191]:
+    - button "Kembali ke atas" [disabled]:
+      - generic: 
+  - text:                       
+  - link "Hubungi layanan madrasah" [ref=f10e192] [cursor=pointer]:
+    - /url: /kontak

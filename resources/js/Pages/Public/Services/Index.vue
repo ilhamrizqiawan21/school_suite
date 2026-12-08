@@ -106,23 +106,23 @@ const publicText = usePublicContentText();
 </template>
 
 <style scoped>
-.public-portal-page { min-height: 100vh; background: var(--public-surface, #f5f8fb); color: var(--public-ink, #173044); }
+.public-portal-page { min-height: 100vh; background: var(--public-paper); color: var(--public-ink); }
 .portal-container { width: min(1180px, calc(100% - 2rem)); margin-inline: auto; padding: 2.5rem 0 4rem; display: grid; gap: 1.75rem; }
 .portal-hero h1 { margin: .4rem 0 .65rem; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; }
-.portal-hero p { margin: 0; color: var(--public-muted, #526673); max-width: 65ch; }
+.portal-hero p { margin: 0; color: var(--public-muted); max-width: 65ch; }
 .portal-toolbar { display: grid; gap: .85rem; }
-.portal-search-input { width: 100%; min-height: 44px; padding: .65rem .95rem; border: 1px solid var(--public-panel-border, #d8e2ee); border-radius: 10px; background: #fff; font: inherit; }
+.portal-search-input { width: 100%; min-height: 44px; padding: .65rem .95rem; border: 1px solid var(--public-panel-border); border-radius: var(--public-radius-sm); background: var(--public-surface); font: inherit; }
 .portal-chips { display: flex; flex-wrap: wrap; gap: .5rem; }
-.portal-chip { min-height: 40px; padding: .4rem .85rem; border-radius: 999px; border: 1px solid var(--public-panel-border, #d8e2ee); background: #fff; color: var(--public-ink, #173044); font-weight: 600; cursor: pointer; }
-.portal-chip.is-active { background: var(--public-primary, #3157a4); border-color: var(--public-primary, #3157a4); color: #fff; }
+.portal-chip { min-height: 40px; padding: .4rem .85rem; border-radius: 999px; border: 1px solid var(--public-panel-border); background: var(--public-surface); color: var(--public-ink); font-weight: var(--weight-semibold); cursor: pointer; }
+.portal-chip.is-active { background: var(--public-primary); border-color: var(--public-primary); color: var(--public-on-deep); }
 .catalog-sections { display: grid; gap: 2rem; }
-.catalog-section__head h2 { margin: 0 0 .25rem; font-size: 1.25rem; }
-.catalog-section__head p { margin: 0 0 1rem; color: var(--public-muted, #526673); font-size: .9rem; }
+.catalog-section__head h2 { margin: 0 0 .25rem; font-size: var(--type-xl); }
+.catalog-section__head p { margin: 0 0 1rem; color: var(--public-muted); font-size: var(--type-sm); }
 .catalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
-.catalog-card { display: grid; gap: .45rem; padding: 1.1rem; background: #fff; border: 1px solid var(--public-panel-border, #d8e2ee); border-radius: 14px; text-decoration: none; color: inherit; transition: border-color .16s ease, box-shadow .16s ease; }
-.catalog-card:hover, .catalog-card:focus-visible { border-color: var(--public-primary, #3157a4); box-shadow: 0 8px 20px rgb(18 50 71 / 8%); outline: none; }
+.catalog-card { display: grid; gap: .45rem; padding: 1.1rem; background: var(--public-surface); border: 1px solid var(--public-panel-border); border-radius: var(--public-radius-md); text-decoration: none; color: inherit; transition: border-color .16s ease, box-shadow .16s ease; }
+.catalog-card:hover, .catalog-card:focus-visible { border-color: var(--public-primary); box-shadow: var(--public-shadow); outline: none; }
 .catalog-card__top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
-.catalog-card p { margin: 0; color: var(--public-muted, #526673); font-size: .875rem; line-height: 1.45; }
-.catalog-badge { padding: .15rem .5rem; border-radius: 999px; font-size: .72rem; font-weight: 700; background: color-mix(in srgb, var(--public-primary, #3157a4) 12%, transparent); color: var(--public-primary, #3157a4); }
-.catalog-badge.is-soon { background: #edf1f7; color: #526673; }
+.catalog-card p { margin: 0; color: var(--public-muted); font-size: var(--type-sm); line-height: 1.45; }
+.catalog-badge { padding: .15rem .5rem; border-radius: 999px; font-size: var(--type-xs); font-weight: var(--weight-bold); background: var(--primary-soft); color: var(--public-primary); }
+.catalog-badge.is-soon { background: var(--public-surface-alt); color: var(--public-muted); }
 </style>

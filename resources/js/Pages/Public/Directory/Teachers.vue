@@ -55,15 +55,15 @@ const publicText = usePublicContentText();
 </template>
 
 <style scoped>
-.public-portal-page { min-height: 100vh; background: var(--public-surface, #f5f8fb); color: var(--public-ink, #173044); }
+.public-portal-page { min-height: 100vh; background: var(--public-paper); color: var(--public-ink); }
 .portal-container { width: min(1180px, calc(100% - 2rem)); margin-inline: auto; padding: 2.5rem 0 4rem; display: grid; gap: 1.5rem; }
 .portal-hero h1 { margin: .4rem 0 .65rem; font-size: clamp(2rem, 4vw, 3rem); }
-.portal-hero p { margin: 0; color: var(--public-muted, #526673); }
+.portal-hero p { margin: 0; color: var(--public-muted); }
 .portal-search-form { display: flex; gap: .65rem; flex-wrap: wrap; }
-.portal-search-input { flex: 1 1 260px; min-height: 44px; padding: .6rem .9rem; border: 1px solid var(--public-panel-border, #d8e2ee); border-radius: 10px; background: #fff; font: inherit; }
+.portal-search-input { flex: 1 1 260px; min-height: 44px; padding: .6rem .9rem; border: 1px solid var(--public-panel-border); border-radius: var(--public-radius-sm); background: var(--public-surface); font: inherit; }
 .gtk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; }
-.gtk-card { display: flex; align-items: center; gap: .85rem; padding: 1rem; background: #fff; border: 1px solid var(--public-panel-border, #d8e2ee); border-radius: 14px; }
-.gtk-avatar { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; background: color-mix(in srgb, var(--public-primary, #3157a4) 14%, transparent); color: var(--public-primary, #3157a4); font-weight: 700; flex: 0 0 auto; }
-.gtk-card strong { display: block; font-size: .95rem; }
-.gtk-card small { color: var(--public-muted, #526673); }
+.gtk-card { display: flex; align-items: center; gap: .85rem; padding: 1rem; background: var(--public-surface); border: 1px solid var(--public-panel-border); border-radius: var(--public-radius-md); }
+.gtk-avatar { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; background: var(--primary-soft); color: var(--public-primary); font-weight: var(--weight-bold); flex: 0 0 auto; }
+.gtk-card strong { display: block; font-size: var(--type-sm); }
+.gtk-card small { color: var(--public-muted); }
 </style>

@@ -21,7 +21,7 @@ Urutan: instruksi pengguna saat ini → keputusan aktif/ADR → PRD dan requirem
 
 - **Pemilik produk (User):** Menentukan prioritas, trade-off produk, dan keputusan akhir.
 - **Claude:** Senior Architect, Shadow Decision Maker (selain User), Desainer UI & Structure, Lead Project di belakang Gemini dan Codex, serta Evaluator & Reviewer wajib untuk setiap pekerjaan Gemini dan Codex.
-- **Codex:** Senior Software Engineer di bawah Claude (menangani engineering kompleks, keamanan, reliabilitas, dan optimasi sesuai arsitektur Claude).
+- **Codex:** Tangan Kanan Claude (Right Hand / Deputy Lead) dan Senior Software Engineer: eksekutor utama engineering kompleks yang didelegasikan Claude (keamanan, reliabilitas, migrasi, refactor kritis, optimasi), reviewer lapis pertama atas pekerjaan Gemini, dan second opinion teknis bagi Claude. Perubahan arsitektur/UI inti tetap memerlukan persetujuan Claude/User. Instruksi repo: `AGENTS.md`.
 - **Gemini:** Implementator Code (mengimplementasikan task yang siap, membuat bukti verifikasi, dan tidak mengubah arsitektur sepihak).
 
 ## Standar UI, Skill & Efisiensi Eksekusi

@@ -1,0 +1,967 @@
+- generic [active] [ref=f5e1]:
+  - link "Lewati ke konten utama" [ref=f5e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - text:         
+  - generic [ref=f5e4]:
+    - generic [ref=f5e5]: PENGUMUMAN
+    - generic [ref=f5e11]:
+      - generic [ref=f5e12]:
+        - generic [ref=f5e13]:
+          - generic [ref=f5e14]: 
+          - text: TOLAK GRATIFIKASI
+        - generic [ref=f5e15]: "Maklumat ZI: Kami Menolak Segala Bentuk Gratifikasi & Pungli | Seluruh Layanan PTSP Bebas Biaya (Rp 0,-)"
+        - generic [ref=f5e16]: ◆
+      - generic [ref=f5e17]:
+        - generic [ref=f5e18]:
+          - generic [ref=f5e19]: 
+          - text: INFO UTAMA
+        - generic [ref=f5e20]: Selamat Datang di Portal Resmi Madrasah
+        - generic [ref=f5e21]: ◆
+      - generic [ref=f5e22]:
+        - generic [ref=f5e23]:
+          - generic [ref=f5e24]: 
+          - text: PPDB ONLINE
+        - generic [ref=f5e25]: Layanan PTSP Aktif
+        - generic [ref=f5e26]: ◆
+      - generic [ref=f5e27]:
+        - generic [ref=f5e28]:
+          - generic [ref=f5e29]: 
+          - text: PTSP DIGITAL
+        - generic [ref=f5e30]: Informasi jalur dan jadwal Penerimaan Peserta Didik Baru (PPDB) tersedia di portal PPDB
+        - generic [ref=f5e31]: ◆
+      - generic [ref=f5e32]:
+        - generic [ref=f5e33]:
+          - generic [ref=f5e34]: 
+          - text: PRESTASI
+        - generic [ref=f5e35]: Layanan Administrasi PTSP Mandiri Buka Senin - Jumat Bebas Biaya (Rp 0,-)
+        - generic [ref=f5e36]: ◆
+      - generic [ref=f5e37]:
+        - generic [ref=f5e38]:
+          - generic [ref=f5e39]: 
+          - text: AGENDA
+        - generic [ref=f5e40]: "Madrasah Aliyah Negeri Riset & Adiwiyata Mandiri: Meneguhkan Tradisi Prestasi & Akhlakul Karimah"
+        - generic [ref=f5e41]: ◆
+      - generic [ref=f5e42]:
+        - generic [ref=f5e43]:
+          - generic [ref=f5e44]: 
+          - text: TOLAK GRATIFIKASI
+        - generic [ref=f5e45]: Konsultasi & Layanan Cepat Tersedia Melalui Fitur Bantuan di Pojok Kanan Bawah
+        - generic [ref=f5e46]: ◆
+      - generic [ref=f5e47]:
+        - generic [ref=f5e48]:
+          - generic [ref=f5e49]: 
+          - text: TOLAK GRATIFIKASI
+        - generic [ref=f5e50]: "Maklumat ZI: Kami Menolak Segala Bentuk Gratifikasi & Pungli | Seluruh Layanan PTSP Bebas Biaya (Rp 0,-)"
+        - generic [ref=f5e51]: ◆
+      - generic [ref=f5e52]:
+        - generic [ref=f5e53]:
+          - generic [ref=f5e54]: 
+          - text: INFO UTAMA
+        - generic [ref=f5e55]: Selamat Datang di Portal Resmi Madrasah
+        - generic [ref=f5e56]: ◆
+      - generic [ref=f5e57]:
+        - generic [ref=f5e58]:
+          - generic [ref=f5e59]: 
+          - text: PPDB ONLINE
+        - generic [ref=f5e60]: Layanan PTSP Aktif
+        - generic [ref=f5e61]: ◆
+      - generic [ref=f5e62]:
+        - generic [ref=f5e63]:
+          - generic [ref=f5e64]: 
+          - text: PTSP DIGITAL
+        - generic [ref=f5e65]: Informasi jalur dan jadwal Penerimaan Peserta Didik Baru (PPDB) tersedia di portal PPDB
+        - generic [ref=f5e66]: ◆
+      - generic [ref=f5e67]:
+        - generic [ref=f5e68]:
+          - generic [ref=f5e69]: 
+          - text: PRESTASI
+        - generic [ref=f5e70]: Layanan Administrasi PTSP Mandiri Buka Senin - Jumat Bebas Biaya (Rp 0,-)
+        - generic [ref=f5e71]: ◆
+      - generic [ref=f5e72]:
+        - generic [ref=f5e73]:
+          - generic [ref=f5e74]: 
+          - text: AGENDA
+        - generic [ref=f5e75]: "Madrasah Aliyah Negeri Riset & Adiwiyata Mandiri: Meneguhkan Tradisi Prestasi & Akhlakul Karimah"
+        - generic [ref=f5e76]: ◆
+      - generic [ref=f5e77]:
+        - generic [ref=f5e78]:
+          - generic [ref=f5e79]: 
+          - text: TOLAK GRATIFIKASI
+        - generic [ref=f5e80]: Konsultasi & Layanan Cepat Tersedia Melalui Fitur Bantuan di Pojok Kanan Bawah
+        - generic [ref=f5e81]: ◆
+    - text: 
+  - banner [ref=f5e82]:
+    - generic [ref=f5e83]:
+      - link "Logo MA Harapan Nusantara MA Harapan Nusantara Portal Informasi & Akademik Terpadu" [ref=f5e84] [cursor=pointer]:
+        - /url: /
+        - img "Logo MA Harapan Nusantara" [ref=f5e85]
+        - generic [ref=f5e86]:
+          - paragraph [ref=f5e87]: MA Harapan Nusantara
+          - generic [ref=f5e88]: Portal Informasi & Akademik Terpadu
+      - generic [ref=f5e89]:
+        - button "" [ref=f5e90] [cursor=pointer]
+        - text: 
+        - link " Login Siswa" [ref=f5e92] [cursor=pointer]:
+          - /url: /login?portal=siswa
+          - generic [ref=f5e93]: 
+          - generic [ref=f5e94]: Login Siswa
+        - link " Login" [ref=f5e95] [cursor=pointer]:
+          - /url: /login
+          - generic [ref=f5e96]: 
+          - generic [ref=f5e97]: Login
+        - button "Menu navigasi" [ref=f5e98] [cursor=pointer]:
+          - generic [ref=f5e99]: 
+    - text:                                
+  - text:                           
+  - main [ref=f5e101]:
+    - generic [ref=f5e105]:
+      - generic [ref=f5e106]:
+        - generic [ref=f5e107]:
+          - generic [ref=f5e108]: Madrasah Aliyah Negeri Riset & Adiwiyata Mandiri
+          - link " Zona Integritas (WBK)" [ref=f5e113] [cursor=pointer]:
+            - /url: "#zona-integritas"
+            - generic [ref=f5e114]: 
+            - generic [ref=f5e115]: Zona Integritas (WBK)
+        - heading "Mencetak Generasi Qur’ani, Unggul Riset, dan Berintegritas" [level=1] [ref=f5e116]
+        - paragraph [ref=f5e117]: Selamat datang di Portal Resmi MA Harapan Nusantara. Lembaga pendidikan Islam modern terakreditasi "belum diisi" yang menghadirkan integrasi kedalaman ilmu syar'i, sains teknologi abad 21, serta layanan digital terpadu.
+        - generic [ref=f5e118]:
+          - link "Daftar PPDB" [ref=f5e119] [cursor=pointer]:
+            - /url: /ppdb
+            - generic [aria-hidden] [ref=f5e120]: 
+          - link "PTSP Online" [ref=f5e122] [cursor=pointer]:
+            - /url: /layanan/ptsp
+            - generic [aria-hidden] [ref=f5e123]: 
+          - link "Siap Lapor" [ref=f5e125] [cursor=pointer]:
+            - /url: /layanan/lapor
+            - generic [aria-hidden] [ref=f5e126]: 
+          - link "Lacak Berkas" [ref=f5e128] [cursor=pointer]:
+            - /url: /lacak
+            - generic [aria-hidden] [ref=f5e129]: 
+        - generic [ref=f5e131]:
+          - generic [ref=f5e132]:
+            - generic [ref=f5e133]: —
+            - text: Akreditasi BAN-S/M
+          - link "0 Guru & GTK" [ref=f5e134] [cursor=pointer]:
+            - /url: /direktori-gtk
+            - generic [ref=f5e135]: "0"
+            - text: Guru & GTK
+          - link "24 Jam Layanan Digital" [ref=f5e136] [cursor=pointer]:
+            - /url: /layanan/ptsp
+            - generic [ref=f5e137]: 24 Jam
+            - text: Layanan Digital
+          - link "100% Bebas Pungli" [ref=f5e138] [cursor=pointer]:
+            - /url: "#zona-integritas"
+            - generic [ref=f5e139]: 100%
+            - text: Bebas Pungli
+      - generic [ref=f5e142]:
+        - img "Laboratorium Sains & Riset Modern MA Harapan Nusantara" [ref=f5e143]
+        - generic [ref=f5e145]:
+          - generic [ref=f5e146]: 
+          - generic [ref=f5e148]:
+            - generic [ref=f5e149]: Prestasi Unggulan
+            - text: Medali Emas KSM 2026
+        - text: 
+        - generic [ref=f5e150]:
+          - text: Inovasi & Riset Madrasah
+          - heading "Laboratorium Sains & Komputer Modern" [level=3] [ref=f5e151]
+          - paragraph [ref=f5e152]: Mempersiapkan cendekiawan muslim yang kompetitif di kancah nasional.
+    - generic [ref=f5e156]:
+      - generic [ref=f5e157]:
+        - link " Buku Tamu Digital Resepsionis & Kunjungan Tamu" [ref=f5e158] [cursor=pointer]:
+          - /url: /layanan/buku-tamu
+          - generic [ref=f5e159]: 
+          - generic [ref=f5e160]:
+            - generic [ref=f5e161]: Buku Tamu Digital
+            - text: Resepsionis & Kunjungan Tamu
+        - link " Legalisir Online Pengesahan Ijazah Siswa" [ref=f5e162] [cursor=pointer]:
+          - /url: /layanan/legalisir
+          - generic [ref=f5e163]: 
+          - generic [ref=f5e164]:
+            - generic [ref=f5e165]: Legalisir Online
+            - text: Pengesahan Ijazah Siswa
+        - link " Mutasi Siswa Pindah Masuk / Keluar" [ref=f5e166] [cursor=pointer]:
+          - /url: /layanan/mutasi
+          - generic [ref=f5e167]: 
+          - generic [ref=f5e168]:
+            - generic [ref=f5e169]: Mutasi Siswa
+            - text: Pindah Masuk / Keluar
+        - link " Surat Izin Siswa Izin Tidak Masuk Sekolah" [ref=f5e170] [cursor=pointer]:
+          - /url: /layanan/izin-siswa
+          - generic [ref=f5e171]: 
+          - generic [ref=f5e172]:
+            - generic [ref=f5e173]: Surat Izin Siswa
+            - text: Izin Tidak Masuk Sekolah
+        - link " Izin Keluar-Masuk Piket Siswa & Santri" [ref=f5e174] [cursor=pointer]:
+          - /url: /piket/izin-keluar
+          - generic [ref=f5e175]: 
+          - generic [ref=f5e176]:
+            - generic [ref=f5e177]: Izin Keluar-Masuk
+            - text: Piket Siswa & Santri
+        - link " Scan Pos Satpam Pintu Gerbang Madrasah" [ref=f5e178] [cursor=pointer]:
+          - /url: /pos-jaga
+          - generic [ref=f5e179]: 
+          - generic [ref=f5e180]:
+            - generic [ref=f5e181]: Scan Pos Satpam
+            - text: Pintu Gerbang Madrasah
+        - link " Scan Disiplin BK Pencatatan Pelanggaran Siswa" [ref=f5e182] [cursor=pointer]:
+          - /url: /bk/kasus
+          - generic [ref=f5e183]: 
+          - generic [ref=f5e184]:
+            - generic [ref=f5e185]: Scan Disiplin BK
+            - text: Pencatatan Pelanggaran Siswa
+        - link " Perpustakaan Digital Katalog Buku & E-Book" [ref=f5e186] [cursor=pointer]:
+          - /url: /perpustakaan
+          - generic [ref=f5e187]: 
+          - generic [ref=f5e188]:
+            - generic [ref=f5e189]: Perpustakaan Digital
+            - text: Katalog Buku & E-Book
+        - link " Ikatan Alumni Tracer Study & Karir" [ref=f5e190] [cursor=pointer]:
+          - /url: /alumni
+          - generic [ref=f5e191]: 
+          - generic [ref=f5e192]:
+            - generic [ref=f5e193]: Ikatan Alumni
+            - text: Tracer Study & Karir
+        - link " Kelulusan Siswa Cek SKL & Nilai Ujian" [ref=f5e194] [cursor=pointer]:
+          - /url: /layanan/kelulusan
+          - generic [ref=f5e195]: 
+          - generic [ref=f5e196]:
+            - generic [ref=f5e197]: Kelulusan Siswa
+            - text: Cek SKL & Nilai Ujian
+      - generic [ref=f5e198]:
+        - link " Buku Tamu Digital Resepsionis & Kunjungan Tamu" [ref=f5e199] [cursor=pointer]:
+          - /url: /layanan/buku-tamu
+          - generic [ref=f5e200]: 
+          - generic [ref=f5e201]:
+            - generic [ref=f5e202]: Buku Tamu Digital
+            - text: Resepsionis & Kunjungan Tamu
+        - link " Legalisir Online Pengesahan Ijazah Siswa" [ref=f5e203] [cursor=pointer]:
+          - /url: /layanan/legalisir
+          - generic [ref=f5e204]: 
+          - generic [ref=f5e205]:
+            - generic [ref=f5e206]: Legalisir Online
+            - text: Pengesahan Ijazah Siswa
+        - link " Mutasi Siswa Pindah Masuk / Keluar" [ref=f5e207] [cursor=pointer]:
+          - /url: /layanan/mutasi
+          - generic [ref=f5e208]: 
+          - generic [ref=f5e209]:
+            - generic [ref=f5e210]: Mutasi Siswa
+            - text: Pindah Masuk / Keluar
+        - link " Surat Izin Siswa Izin Tidak Masuk Sekolah" [ref=f5e211] [cursor=pointer]:
+          - /url: /layanan/izin-siswa
+          - generic [ref=f5e212]: 
+          - generic [ref=f5e213]:
+            - generic [ref=f5e214]: Surat Izin Siswa
+            - text: Izin Tidak Masuk Sekolah
+        - link " Izin Keluar-Masuk Piket Siswa & Santri" [ref=f5e215] [cursor=pointer]:
+          - /url: /piket/izin-keluar
+          - generic [ref=f5e216]: 
+          - generic [ref=f5e217]:
+            - generic [ref=f5e218]: Izin Keluar-Masuk
+            - text: Piket Siswa & Santri
+        - link " Scan Pos Satpam Pintu Gerbang Madrasah" [ref=f5e219] [cursor=pointer]:
+          - /url: /pos-jaga
+          - generic [ref=f5e220]: 
+          - generic [ref=f5e221]:
+            - generic [ref=f5e222]: Scan Pos Satpam
+            - text: Pintu Gerbang Madrasah
+        - link " Scan Disiplin BK Pencatatan Pelanggaran Siswa" [ref=f5e223] [cursor=pointer]:
+          - /url: /bk/kasus
+          - generic [ref=f5e224]: 
+          - generic [ref=f5e225]:
+            - generic [ref=f5e226]: Scan Disiplin BK
+            - text: Pencatatan Pelanggaran Siswa
+        - link " Perpustakaan Digital Katalog Buku & E-Book" [ref=f5e227] [cursor=pointer]:
+          - /url: /perpustakaan
+          - generic [ref=f5e228]: 
+          - generic [ref=f5e229]:
+            - generic [ref=f5e230]: Perpustakaan Digital
+            - text: Katalog Buku & E-Book
+        - link " Ikatan Alumni Tracer Study & Karir" [ref=f5e231] [cursor=pointer]:
+          - /url: /alumni
+          - generic [ref=f5e232]: 
+          - generic [ref=f5e233]:
+            - generic [ref=f5e234]: Ikatan Alumni
+            - text: Tracer Study & Karir
+        - link " Kelulusan Siswa Cek SKL & Nilai Ujian" [ref=f5e235] [cursor=pointer]:
+          - /url: /layanan/kelulusan
+          - generic [ref=f5e236]: 
+          - generic [ref=f5e237]:
+            - generic [ref=f5e238]: Kelulusan Siswa
+            - text: Cek SKL & Nilai Ujian
+    - generic [ref=f5e241]:
+      - generic [ref=f5e242]:
+        - img "Kepala MA Harapan Nusantara" [ref=f5e244]
+        - heading "Drs. Budi Santoso, M.Pd." [level=3] [ref=f5e245]
+        - paragraph [ref=f5e246]: Kepala MA Harapan Nusantara
+      - generic [ref=f5e247]:
+        - generic [ref=f5e248]:
+          - generic [ref=f5e249]: 
+          - text: Sambutan Kepala Madrasah
+        - 'heading "Meneguhkan Eksistensi Madrasah Unggul: Berakar pada Nilai Keislaman, Bertumbuh dalam Sains & Teknologi, dan Mendunia dengan Karakter Mulia" [level=2] [ref=f5e250]'
+        - generic [ref=f5e251]:
+          - paragraph [ref=f5e252]: Assalamu'alaikum Warahmatullahi Wabarakatuh.
+          - paragraph [ref=f5e253]: Selamat datang di portal resmi madrasah.
+        - generic [ref=f5e255]:
+          - link " Visi & Misi Madrasah " [ref=f5e256] [cursor=pointer]:
+            - /url: /profil-sekolah#arah
+            - generic [ref=f5e257]: 
+            - generic [ref=f5e258]: Visi & Misi Madrasah
+            - generic [ref=f5e259]: 
+          - link " Direktori Guru & Tendik " [ref=f5e260] [cursor=pointer]:
+            - /url: /direktori-gtk
+            - generic [ref=f5e261]: 
+            - generic [ref=f5e262]: Direktori Guru & Tendik
+            - generic [ref=f5e263]: 
+    - generic [ref=f5e265]:
+      - generic [ref=f5e266]:
+        - generic [ref=f5e267]:
+          - generic [ref=f5e268]: 
+          - generic [ref=f5e269]: MENUJU WILAYAH BEBAS DARI KORUPSI (WBK & WBBM)
+        - heading "Komitmen Pelayanan Bersih, Transparan & Berintegritas" [level=2] [ref=f5e270]
+        - paragraph [ref=f5e271]: MA Harapan Nusantara berkomitmen menyelenggarakan tata kelola madrasah yang bebas dari korupsi, kolusi, nepotisme, dan gratifikasi serta memberikan pelayanan publik yang prima dan ramah bagi seluruh santri, wali murid, dan masyarakat.
+      - generic [ref=f5e272]:
+        - generic [ref=f5e273]:
+          - generic [ref=f5e274]:
+            - generic [ref=f5e275]:
+              - generic [ref=f5e276]:
+                - generic [ref=f5e277]: 
+                - text: Maklumat Pelayanan
+              - generic [ref=f5e278]: Standar KemenPAN-RB
+            - button "Pencanangan ZI  Penandatanganan Pakta Integritas  Perbesar" [ref=f5e279] [cursor=pointer]:
+              - img "Pencanangan ZI" [ref=f5e280]
+              - generic [ref=f5e282]:
+                - generic [ref=f5e283]:
+                  - generic [ref=f5e284]: 
+                  - text: Penandatanganan Pakta Integritas
+                - generic [ref=f5e285]:
+                  - generic [ref=f5e286]: 
+                  - text: Perbesar
+            - paragraph [ref=f5e287]: "\"Dengan ini kami segenap pimpinan, tenaga pendidik, dan kependidikan madrasah menyatakan sanggup menyelenggarakan pelayanan pendidikan dan administrasi sesuai standar pelayanan yang telah ditetapkan, memberikan kemudahan tanpa diskriminasi, serta siap menerima sanksi apabila terjadi penyimpangan.\""
+            - generic [ref=f5e288]:
+              - generic [ref=f5e289]:
+                - generic [ref=f5e290]: 
+                - generic [ref=f5e291]:
+                  - strong [ref=f5e292]: "100% Bebas Pungutan Liar & Calo:"
+                  - text: Semua administrasi madrasah bebas biaya (Rp 0,-).
+              - generic [ref=f5e293]:
+                - generic [ref=f5e294]: 
+                - generic [ref=f5e295]:
+                  - strong [ref=f5e296]: "Kepastian Waktu & Tracking:"
+                  - text: Alur disposisi berkas terpantau secara transparan.
+              - generic [ref=f5e297]:
+                - generic [ref=f5e298]: 
+                - generic [ref=f5e299]:
+                  - strong [ref=f5e300]: "Tolak Segala Bentuk Gratifikasi:"
+                  - text: Menolak suap, bingkisan, maupun imbalan apa pun.
+          - generic [ref=f5e301]:
+            - generic [ref=f5e302]:
+              - generic [ref=f5e303]: Pimpinan Madrasah
+              - text: Kepala MA Harapan Nusantara
+            - button " 6 Area ZI " [ref=f5e304] [cursor=pointer]:
+              - generic [ref=f5e305]: 
+              - generic [ref=f5e306]: 6 Area ZI
+              - generic [ref=f5e307]: 
+        - generic [ref=f5e308]:
+          - generic [ref=f5e309]:
+            - generic [ref=f5e310]:
+              - generic [ref=f5e311]: 
+              - generic [ref=f5e313]:
+                - generic [ref=f5e314]:
+                  - heading "PTSP Digital Rp 0,-" [level=4] [ref=f5e315]
+                  - generic [ref=f5e316]: GRATIS
+                - paragraph [ref=f5e317]: Izin, mutasi, permohonan surat & legalisir tanpa biaya.
+                - link "Akses PTSP Daring " [ref=f5e318] [cursor=pointer]:
+                  - /url: /layanan/ptsp
+                  - generic [ref=f5e319]: Akses PTSP Daring
+                  - generic [ref=f5e320]: 
+            - generic [ref=f5e321]:
+              - generic [ref=f5e322]: 
+              - generic [ref=f5e324]:
+                - generic [ref=f5e325]:
+                  - heading "Legalisir Bebas Calo" [level=4] [ref=f5e326]
+                  - generic [ref=f5e327]: ALUMNI
+                - paragraph [ref=f5e328]: Pengesahan ijazah alumni terverifikasi dengan barcode tiket.
+                - link "Layanan Alumni " [ref=f5e329] [cursor=pointer]:
+                  - /url: /layanan/legalisir
+                  - generic [ref=f5e330]: Layanan Alumni
+                  - generic [ref=f5e331]: 
+            - generic [ref=f5e332]:
+              - generic [ref=f5e333]: 
+              - generic [ref=f5e335]:
+                - generic [ref=f5e336]:
+                  - heading "PPDB Objektif & Terbuka" [level=4] [ref=f5e337]
+                  - generic [ref=f5e338]: AKUNTABEL
+                - paragraph [ref=f5e339]: Seleksi murni berbasis prestasi dan tes terstandar, anti-titipan.
+                - link "Alur PPDB " [ref=f5e340] [cursor=pointer]:
+                  - /url: /ppdb
+                  - generic [ref=f5e341]: Alur PPDB
+                  - generic [ref=f5e342]: 
+            - generic [ref=f5e343]:
+              - generic [ref=f5e344]: 
+              - generic [ref=f5e346]:
+                - generic [ref=f5e347]:
+                  - heading "Saluran WBS (Siap Lapor)" [level=4] [ref=f5e348]
+                  - generic [ref=f5e349]: ANONIM
+                - paragraph [ref=f5e350]: Laporkan pelanggaran disiplin atau pungli dengan jaminan kerahasiaan identitas.
+                - link "Lapor Kendala " [ref=f5e351] [cursor=pointer]:
+                  - /url: /layanan/lapor
+                  - generic [ref=f5e352]: Lapor Kendala
+                  - generic [ref=f5e353]: 
+          - generic [ref=f5e355]:
+            - generic [ref=f5e356]:
+              - generic [ref=f5e357]: Capaian Standar Integritas & Mutu Layanan
+              - generic [ref=f5e360]: Publikasi Madrasah 2026
+            - generic [ref=f5e361]:
+              - generic [ref=f5e362]:
+                - generic [ref=f5e363]: 
+                - generic [ref=f5e365]: Indeks Kepuasan (IKM)
+                - generic [ref=f5e366]: Belum ada nilai
+                - generic [ref=f5e367]: 0 tanggapan
+              - generic [ref=f5e368]:
+                - generic [ref=f5e369]: 
+                - generic [ref=f5e371]: Pengaduan Publik
+                - link "Siap Lapor" [ref=f5e373] [cursor=pointer]:
+                  - /url: /layanan/lapor
+                - generic [ref=f5e374]: Kanal pengaduan
+              - generic [ref=f5e375]:
+                - generic [ref=f5e376]: 
+                - generic [ref=f5e378]: Transparansi Aduan
+                - link "Lihat Rekap" [ref=f5e380] [cursor=pointer]:
+                  - /url: /lapor/transparansi
+                - generic [ref=f5e381]: Ringkasan publik
+              - generic [ref=f5e382]:
+                - generic [ref=f5e383]: 
+                - generic [ref=f5e385]: Tarif Layanan PTSP
+                - generic [ref=f5e386]: Rp 0,-
+                - generic [ref=f5e387]: Nol Pungli
+          - generic [ref=f5e388]:
+            - generic [ref=f5e389]:
+              - generic [ref=f5e390]: 
+              - generic [ref=f5e392]:
+                - generic [ref=f5e393]:
+                  - generic [ref=f5e394]: Indeks Kepuasan Masyarakat (IKM)
+                  - generic [ref=f5e395]: Belum ada nilai
+                - paragraph [ref=f5e396]: Beri penilaian Anda terhadap mutu pelayanan PTSP & administrasi madrasah untuk perbaikan mutu berkelanjutan.
+            - button " Beri Rating IKM" [ref=f5e398] [cursor=pointer]:
+              - generic [ref=f5e399]: 
+              - generic [ref=f5e400]: Beri Rating IKM
+      - generic [ref=f5e401]:
+        - generic [ref=f5e402]:
+          - generic [ref=f5e403]:
+            - generic [ref=f5e404]:
+              - generic [ref=f5e405]: 
+              - text: Eviden Otentik
+            - heading "Dokumentasi Pelaksanaan Zona Integritas" [level=3] [ref=f5e406]
+          - generic [ref=f5e407]: Foto ilustrasi AI · klik untuk memperbesar
+        - generic [ref=f5e408]:
+          - 'button "Deklarasi & Pakta Integritas Bersama Area 1: Manajemen Perubahan  Lihat Deklarasi & Pakta Integritas Bersama Komitmen seluruh pendidik dan tenaga kependidikan dalam menegakkan tata kelola madrasah yang akuntabel. Eviden SK & Piagam Resmi " [ref=f5e409] [cursor=pointer]':
+            - generic [ref=f5e410]:
+              - generic [ref=f5e411]:
+                - img "Deklarasi & Pakta Integritas Bersama" [ref=f5e412]
+                - generic [ref=f5e413]: "Area 1: Manajemen Perubahan"
+                - generic [ref=f5e414]:
+                  - generic [ref=f5e415]: 
+                  - text: Lihat
+              - generic [ref=f5e416]:
+                - heading "Deklarasi & Pakta Integritas Bersama" [level=4] [ref=f5e417]
+                - paragraph [ref=f5e418]: Komitmen seluruh pendidik dan tenaga kependidikan dalam menegakkan tata kelola madrasah yang akuntabel.
+            - generic [ref=f5e419]:
+              - generic [ref=f5e420]: Eviden SK & Piagam Resmi
+              - generic [ref=f5e421]: 
+          - 'button "Pelayanan PTSP Ramah & Bebas Calo Area 6: Kualitas Pelayanan  Lihat Pelayanan PTSP Ramah & Bebas Calo Penyelenggaraan meja resepsionis, buku tamu digital, dan asistensi cepat bagi orang tua serta alumni. Standar Maklumat PTSP " [ref=f5e422] [cursor=pointer]':
+            - generic [ref=f5e423]:
+              - generic [ref=f5e424]:
+                - img "Pelayanan PTSP Ramah & Bebas Calo" [ref=f5e425]
+                - generic [ref=f5e426]: "Area 6: Kualitas Pelayanan"
+                - generic [ref=f5e427]:
+                  - generic [ref=f5e428]: 
+                  - text: Lihat
+              - generic [ref=f5e429]:
+                - heading "Pelayanan PTSP Ramah & Bebas Calo" [level=4] [ref=f5e430]
+                - paragraph [ref=f5e431]: Penyelenggaraan meja resepsionis, buku tamu digital, dan asistensi cepat bagi orang tua serta alumni.
+            - generic [ref=f5e432]:
+              - generic [ref=f5e433]: Standar Maklumat PTSP
+              - generic [ref=f5e434]: 
+          - 'button "Kampanye Budaya Tolak Gratifikasi Area 5: Penguatan Pengawasan  Lihat Kampanye Budaya Tolak Gratifikasi Pembinaan berkala aparatur, sosialisasi penanganan benturan kepentingan, dan penguatan kanal pengaduan. Unit Pengendali Gratifikasi (UPG) " [ref=f5e435] [cursor=pointer]':
+            - generic [ref=f5e436]:
+              - generic [ref=f5e437]:
+                - img "Kampanye Budaya Tolak Gratifikasi" [ref=f5e438]
+                - generic [ref=f5e439]: "Area 5: Penguatan Pengawasan"
+                - generic [ref=f5e440]:
+                  - generic [ref=f5e441]: 
+                  - text: Lihat
+              - generic [ref=f5e442]:
+                - heading "Kampanye Budaya Tolak Gratifikasi" [level=4] [ref=f5e443]
+                - paragraph [ref=f5e444]: Pembinaan berkala aparatur, sosialisasi penanganan benturan kepentingan, dan penguatan kanal pengaduan.
+            - generic [ref=f5e445]:
+              - generic [ref=f5e446]: Unit Pengendali Gratifikasi (UPG)
+              - generic [ref=f5e447]: 
+    - generic [ref=f5e449]:
+      - generic [ref=f5e450]:
+        - generic [ref=f5e451]: TRANSFORMASI DIGITAL KEMENAG
+        - heading "Layanan Terpadu Satu Pintu (PTSP)" [level=2] [ref=f5e452]
+        - paragraph [ref=f5e453]: Permudah pengurusan administrasi siswa, alumni, dan orang tua secara daring tanpa antre.
+      - generic [ref=f5e455]:
+        - generic [ref=f5e456]:
+          - generic [ref=f5e457]: 
+          - generic [ref=f5e459]:
+            - generic [ref=f5e460]:
+              - generic [ref=f5e461]:
+                - generic [ref=f5e462]: 
+                - text: STOP PUNGLI & GRATIFIKASI
+              - generic [ref=f5e463]:
+                - generic [ref=f5e464]: 
+                - text: Unit Pengendalian Gratifikasi (UPG)
+            - heading "Layanan Bebas Biaya • Tolak Segala Bentuk Suap, Hadiah, atau Imbalan" [level=3] [ref=f5e465]
+            - paragraph [ref=f5e466]: Aparatur madrasah dilarang keras menerima, dan masyarakat pemohon dilarang memberikan uang, parsel, cinderamata, atau imbalan apa pun dalam pelayanan administrasi. Seluruh layanan PTSP adalah hak masyarakat tanpa pungutan.
+        - generic [ref=f5e467]:
+          - link " Lapor Pungli / Gratifikasi" [ref=f5e468] [cursor=pointer]:
+            - /url: /layanan/lapor
+            - generic [ref=f5e469]: 
+            - generic [ref=f5e470]: Lapor Pungli / Gratifikasi
+          - link " Bantuan" [ref=f5e471] [cursor=pointer]:
+            - /url: /kontak
+            - generic [ref=f5e475]: 
+            - generic [ref=f5e476]: Bantuan
+      - generic [ref=f5e477]:
+        - generic [ref=f5e478]:
+          - generic [ref=f5e479]:
+            - generic [ref=f5e480]: 
+            - heading "Legalisir Ijazah Online" [level=3] [ref=f5e482]
+            - paragraph [ref=f5e483]: Khusus alumni MA Harapan Nusantara yang membutuhkan pengesahan fotokopi ijazah dan transkrip nilai untuk keperluan kuliah atau dinas.
+          - generic [ref=f5e484]:
+            - generic [ref=f5e485]:
+              - generic [ref=f5e486]: 
+              - text: Estimasi 1-2 Hari Kerja
+            - link "Buka Layanan " [ref=f5e487] [cursor=pointer]:
+              - /url: /layanan/legalisir
+              - generic [ref=f5e488]: Buka Layanan
+              - generic [ref=f5e489]: 
+        - generic [ref=f5e490]:
+          - generic [ref=f5e491]:
+            - generic [ref=f5e492]: 
+            - heading "Surat Izin Siswa Online" [level=3] [ref=f5e494]
+            - paragraph [ref=f5e495]: Permohonan izin tidak masuk sekolah karena sakit atau keperluan keluarga secara resmi dengan unggah surat dokter / pernyataan ortu.
+          - generic [ref=f5e496]:
+            - generic [ref=f5e497]:
+              - generic [ref=f5e498]: 
+              - text: Notifikasi BK & Wali
+            - link "Buat Izin " [ref=f5e499] [cursor=pointer]:
+              - /url: /layanan/izin-siswa
+              - generic [ref=f5e500]: Buat Izin
+              - generic [ref=f5e501]: 
+        - generic [ref=f5e502]:
+          - generic [ref=f5e503]:
+            - generic [ref=f5e504]: 
+            - heading "Permohonan Mutasi Siswa" [level=3] [ref=f5e506]
+            - paragraph [ref=f5e507]: Pelayanan penerbitan surat rekomendasi pindah madrasah masuk maupun keluar daerah sesuai prosedur EMIS 4.0 Kementerian Agama.
+          - generic [ref=f5e508]:
+            - generic [ref=f5e509]:
+              - generic [ref=f5e510]: 
+              - text: Integrasi EMIS 4.0
+            - link "Ajukan Mutasi " [ref=f5e511] [cursor=pointer]:
+              - /url: /layanan/mutasi
+              - generic [ref=f5e512]: Ajukan Mutasi
+              - generic [ref=f5e513]: 
+        - generic [ref=f5e514]:
+          - generic [ref=f5e515]:
+            - generic [ref=f5e516]: 
+            - heading "Lacak Status Berkas (Tracking)" [level=3] [ref=f5e518]
+            - paragraph [ref=f5e519]: Pantau progres disposisi surat permohonan, legalisir, atau mutasi Anda secara transparan cukup menggunakan nomor tiket atau NISN.
+          - generic [ref=f5e520]:
+            - generic [ref=f5e521]:
+              - generic [ref=f5e522]: 
+              - text: Realtime Status
+            - link "Lacak Berkas " [ref=f5e523] [cursor=pointer]:
+              - /url: /lacak
+              - generic [ref=f5e524]: Lacak Berkas
+              - generic [ref=f5e525]: 
+        - generic [ref=f5e526]:
+          - generic [ref=f5e527]:
+            - generic [ref=f5e528]: 
+            - heading "Perpustakaan & Katalog Digital" [level=3] [ref=f5e530]
+            - paragraph [ref=f5e531]: Jelajahi ribuan koleksi buku referensi, kitab kuning, jurnal sains, serta materi e-book digital madrasah langsung dari perangkat Anda.
+          - generic [ref=f5e532]:
+            - generic [ref=f5e533]:
+              - generic [ref=f5e534]: 
+              - text: E-Koleksi Aktif
+            - link "Katalog Buku " [ref=f5e535] [cursor=pointer]:
+              - /url: /perpustakaan
+              - generic [ref=f5e536]: Katalog Buku
+              - generic [ref=f5e537]: 
+        - generic [ref=f5e538]:
+          - generic [ref=f5e539]:
+            - generic [ref=f5e540]: 
+            - heading "Layanan Pengaduan (Lapor)" [level=3] [ref=f5e542]
+            - paragraph [ref=f5e543]: Sampaikan aspirasi, saran, pengaduan sarana, atau laporan layanan madrasah dengan jaminan kerahasiaan identitas dan tindak lanjut cepat.
+          - generic [ref=f5e544]:
+            - generic [ref=f5e545]:
+              - generic [ref=f5e546]: 
+              - text: Aman & Terpercaya
+            - link "Sampaikan Laporan " [ref=f5e547] [cursor=pointer]:
+              - /url: /layanan/lapor
+              - generic [ref=f5e548]: Sampaikan Laporan
+              - generic [ref=f5e549]: 
+        - generic [ref=f5e550]:
+          - generic [ref=f5e551]:
+            - generic [ref=f5e552]:
+              - generic [ref=f5e553]: 
+              - generic [ref=f5e555]: BARU • KIOS RFID
+            - heading "Presensi Siswa Mandiri" [level=3] [ref=f5e556]
+            - paragraph [ref=f5e557]: Absensi kehadiran mandiri santri di gerbang madrasah cukup tempelkan Kartu Pelajar (RFID / Barcode / QR) pada mesin kios layar sentuh.
+          - generic [ref=f5e558]:
+            - generic [ref=f5e559]:
+              - generic [ref=f5e560]: 
+              - text: Kios Tap 0.2 Detik
+            - link "Buka Kios " [ref=f5e561] [cursor=pointer]:
+              - /url: /kios-presensi
+              - generic [ref=f5e562]: Buka Kios
+              - generic [ref=f5e563]: 
+    - generic [ref=f5e566]:
+      - generic [ref=f5e567]:
+        - generic [ref=f5e568]: 
+        - generic [ref=f5e570]:
+          - generic [ref=f5e571]: SDM Unggul & Bersertifikasi
+          - heading "Direktori Guru & Tenaga Kependidikan" [level=3] [ref=f5e572]
+          - paragraph [ref=f5e573]: Pendidik berkompeten, ramah, dan berintegritas tinggi membina capaian akademik, riset sains, dan akhlakul karimah santri.
+      - link "Direktori Lengkap Dewan Guru " [ref=f5e575] [cursor=pointer]:
+        - /url: /direktori-gtk
+        - generic [ref=f5e576]: Direktori Lengkap Dewan Guru
+        - generic [ref=f5e577]: 
+    - generic [ref=f5e579]:
+      - generic [ref=f5e580]:
+        - text: Pilihan Konsentrasi Belajar
+        - heading "Peminatan & Kurikulum Merdeka" [level=2] [ref=f5e581]
+        - paragraph [ref=f5e582]: Memberikan ruang eksplorasi bakat, minat, dan proyek penguatan profil pelajar rahmatan lil 'alamin.
+      - generic [ref=f5e583]:
+        - generic [ref=f5e584]:
+          - generic [ref=f5e585]:
+            - generic [ref=f5e586]: 
+            - text: Sains & Matematika
+            - heading "MIPA Unggulan" [level=3] [ref=f5e588]
+            - paragraph [ref=f5e589]: Fokus pada pendalaman biologi, kimia, fisika, dan kalkulus terapan serta persiapan intensif ajang Olimpiade Sains (OSN/KSM).
+          - generic [ref=f5e590]:
+            - generic [ref=f5e591]:
+              - generic [ref=f5e592]: 
+              - text: Lab IPA Komprehensif
+            - generic [ref=f5e593]:
+              - generic [ref=f5e594]: 
+              - text: Bimbingan Tembus Kedokteran/PTN
+        - generic [ref=f5e595]:
+          - generic [ref=f5e596]:
+            - generic [ref=f5e597]: 
+            - text: Sosial & Humaniora
+            - heading "IPS Terapan" [level=3] [ref=f5e599]
+            - paragraph [ref=f5e600]: Penguasaan ekonomi syariah, sosiologi, geografi spasial, literasi finansial, serta simulasi debat dan kepemimpinan publik.
+          - generic [ref=f5e601]:
+            - generic [ref=f5e602]:
+              - generic [ref=f5e603]: 
+              - text: Inkubator Wirausaha Muda
+            - generic [ref=f5e604]:
+              - generic [ref=f5e605]: 
+              - text: Diplomasi & Public Speaking
+        - generic [ref=f5e606]:
+          - generic [ref=f5e607]:
+            - generic [ref=f5e608]: 
+            - text: Studi Keagamaan & Literasi
+            - heading "Keagamaan (MAK)" [level=3] [ref=f5e610]
+            - paragraph [ref=f5e611]: Kajian mendalam kitab kuning, tafsir, hadits, ushul fiqih, bahasa Arab aktif, serta program talaqqi sanad Tahfidzul Qur'an.
+          - generic [ref=f5e612]:
+            - generic [ref=f5e613]:
+              - generic [ref=f5e614]: 
+              - text: Jalur Beasiswa Timur Tengah
+            - generic [ref=f5e615]:
+              - generic [ref=f5e616]: 
+              - text: Bimbingan Masuk PTKIN/UIN
+        - generic [ref=f5e617]:
+          - generic [ref=f5e618]:
+            - generic [ref=f5e619]: 
+            - text: Inovasi Terdepan
+            - heading "Madrasah Sains & Teknologi" [level=3] [ref=f5e621]
+            - paragraph [ref=f5e622]: Pusat pengembangan robotika cerdas, Internet of Things (IoT), kecerdasan buatan terapan, dan riset ilmiah remaja.
+          - generic [ref=f5e623]:
+            - generic [ref=f5e624]:
+              - generic [ref=f5e625]: 
+              - text: Laboratorium Robotik & IoT
+            - generic [ref=f5e626]:
+              - generic [ref=f5e627]: 
+              - text: Mentoring Riset Lahan Basah
+    - generic [ref=f5e629]:
+      - generic [ref=f5e630]:
+        - text: Lingkungan Belajar Asri
+        - heading "Sarana & Prasarana Madrasah" [level=2] [ref=f5e631]
+      - generic [ref=f5e632]:
+        - generic [ref=f5e633]:
+          - generic [ref=f5e634]: 
+          - heading "Laboratorium Sains Terpadu" [level=3] [ref=f5e636]
+          - paragraph [ref=f5e637]: Laboratorium fisika, kimia, dan biologi berstandar riset dengan mikroskop digital dan reagen lengkap.
+        - link " Perpustakaan Digital  Akses ke ribuan e-book, jurnal sains, literatur keagamaan, serta ruang baca yang nyaman." [ref=f5e638] [cursor=pointer]:
+          - /url: /perpustakaan
+          - generic [ref=f5e639]: 
+          - heading "Perpustakaan Digital " [level=3] [ref=f5e641]:
+            - generic [ref=f5e642]: Perpustakaan Digital
+            - generic [ref=f5e643]: 
+          - paragraph [ref=f5e644]: Akses ke ribuan e-book, jurnal sains, literatur keagamaan, serta ruang baca yang nyaman.
+        - generic [ref=f5e645]:
+          - generic [ref=f5e646]: 
+          - heading "Masjid Madrasah" [level=3] [ref=f5e648]
+          - paragraph [ref=f5e649]: Pusat pembiasaan sholat berjamaah Dzuhur/Ashar, halaqah Tahfidz, dan kajian kitab kuning santri.
+        - generic [ref=f5e650]:
+          - generic [ref=f5e651]: 
+          - heading "Lab Komputer & Multimedia" [level=3] [ref=f5e653]
+          - paragraph [ref=f5e654]: Dilengkapi puluhan PC modern terkoneksi fiber-optic berkecepatan tinggi untuk CBT, coding, dan riset.
+    - generic [ref=f5e656]:
+      - generic [ref=f5e657]:
+        - generic [ref=f5e658]:
+          - text: Kabar Madrasah
+          - heading "Warta & Agenda Terkini" [level=2] [ref=f5e659]
+        - link "Semua Berita " [ref=f5e660] [cursor=pointer]:
+          - /url: /berita
+          - text: Semua Berita
+          - generic [ref=f5e661]: 
+      - paragraph [ref=f5e663]: Belum ada konten yang diterbitkan.
+    - generic [ref=f5e665]:
+      - generic [ref=f5e666]:
+        - text: Tradisi Juara Siswa Banua
+        - heading "Prestasi Gemilang Siswa Madrasah" [level=2] [ref=f5e667]
+        - paragraph [ref=f5e668]: Capaian membanggakan siswa dalam bidang sains riset, seni, literasi, olahraga, dan keagamaan.
+      - paragraph [ref=f5e670]: Belum ada prestasi yang diterbitkan.
+    - generic [ref=f5e672]:
+      - generic [ref=f5e673]:
+        - text: Ilustrasi Aktivitas
+        - heading "Galeri & Kegiatan Madrasah" [level=2] [ref=f5e674]
+        - paragraph [ref=f5e675]: Kilas balik suasana belajar, pembiasaan religius, dan kegiatan kesiswaan santri & siswa.
+      - paragraph [ref=f5e677]: Belum ada konten yang diterbitkan.
+    - generic [ref=f5e680]:
+      - generic [ref=f5e681]:
+        - generic [ref=f5e682]:
+          - generic [ref=f5e683]: 
+          - text: Penerimaan Peserta Didik Baru
+        - heading "Terima Kasih atas Antusiasme & Kepercayaan Menuju MA Harapan Nusantara" [level=2] [ref=f5e684]
+        - paragraph [ref=f5e685]: Lihat jadwal dan jalur pendaftaran, pantau hasil seleksi, atau periksa informasi daftar ulang di portal PPDB.
+        - generic [ref=f5e686]:
+          - generic [ref=f5e687]:
+            - generic [ref=f5e688]: 
+            - generic [ref=f5e690]:
+              - generic [ref=f5e691]: Jejaring Alumni Madrasah
+              - text: Direktori dan tracer study alumni
+          - link "Lihat Alumni" [ref=f5e692] [cursor=pointer]:
+            - /url: /alumni
+        - generic [ref=f5e693]:
+          - generic [ref=f5e694]:
+            - generic [ref=f5e695]: 
+            - text: Bebas Biaya Pendaftaran (Gratis)
+          - generic [ref=f5e696]:
+            - generic [ref=f5e697]: 
+            - text: Jalur Prestasi Akademik, Non-Akademik & Tahfidz
+          - generic [ref=f5e698]:
+            - generic [ref=f5e699]: 
+            - text: Terintegrasi Sistem Database Siswa Akademik
+      - generic [ref=f5e701]:
+        - generic [ref=f5e702]:
+          - generic [ref=f5e703]: 
+          - generic [ref=f5e705]:
+            - heading "Pendaftaran PPDB" [level=3] [ref=f5e706]
+            - paragraph [ref=f5e707]: Informasi & Layanan Calon Siswa Baru
+        - generic [ref=f5e709]:
+          - generic [ref=f5e710]: 
+          - paragraph [ref=f5e711]:
+            - text: Lihat periode, jalur, kuota, dan status pendaftaran pada
+            - link "portal PPDB" [ref=f5e712] [cursor=pointer]:
+              - /url: /ppdb
+            - text: .
+        - generic [ref=f5e713]:
+          - link " Pengumuman Kelulusan Seleksi Cek status penerimaan berkas & hasil seleksi " [ref=f5e714] [cursor=pointer]:
+            - /url: /layanan/kelulusan
+            - generic [ref=f5e715]:
+              - generic [ref=f5e716]: 
+              - generic [ref=f5e718]:
+                - generic [ref=f5e719]: Pengumuman Kelulusan Seleksi
+                - text: Cek status penerimaan berkas & hasil seleksi
+            - generic [ref=f5e720]: 
+          - link " Portal Login Siswa Terdaftar Cetak bukti pendaftaran, konfirmasi & daftar ulang " [ref=f5e721] [cursor=pointer]:
+            - /url: /login
+            - generic [ref=f5e722]:
+              - generic [ref=f5e723]: 
+              - generic [ref=f5e725]:
+                - generic [ref=f5e726]: Portal Login Siswa Terdaftar
+                - text: Cetak bukti pendaftaran, konfirmasi & daftar ulang
+            - generic [ref=f5e727]: 
+          - link " Layanan Konsultasi & Helpdesk PPDB Lihat kanal bantuan pendaftaran " [ref=f5e728] [cursor=pointer]:
+            - /url: /kontak
+            - generic [ref=f5e729]:
+              - generic [ref=f5e730]: 
+              - generic [ref=f5e732]:
+                - generic [ref=f5e733]: Layanan Konsultasi & Helpdesk PPDB
+                - text: Lihat kanal bantuan pendaftaran
+            - generic [ref=f5e734]: 
+        - generic [ref=f5e735]:
+          - generic [ref=f5e736]: "Informasi Pendaftaran Mendatang:"
+          - button " Unduh Brosur" [ref=f5e737] [cursor=pointer]:
+            - generic [ref=f5e738]: 
+            - text: Unduh Brosur
+    - generic [ref=f5e741]:
+      - generic [ref=f5e742]:
+        - text: Hubungi Kami
+        - heading "MA Harapan Nusantara" [level=2] [ref=f5e743]
+        - paragraph [ref=f5e744]: Kami siap melayani kebutuhan informasi pendidikan putra-putri Anda. Silakan berkunjung pada hari dan jam kerja madrasah.
+        - generic [ref=f5e745]:
+          - generic [ref=f5e746]:
+            - generic [ref=f5e747]: 
+            - generic [ref=f5e749]:
+              - strong [ref=f5e750]: "Alamat Lengkap:"
+              - text: Jl. Merdeka Raya No. 12, Kota Nusantara
+          - generic [ref=f5e751]:
+            - generic [ref=f5e752]: 
+            - generic [ref=f5e754]:
+              - strong [ref=f5e755]: "Telepon & PTSP:"
+              - text: 0811-2233-4455
+          - generic [ref=f5e756]:
+            - generic [ref=f5e757]: 
+            - generic [ref=f5e759]:
+              - strong [ref=f5e760]: "Jam Layanan Kantor:"
+              - text: Senin – Jumat, 07.30 – 15.00
+      - generic [ref=f5e761]:
+        - generic:
+          - generic [ref=f5e762]:
+            - generic [ref=f5e763]: 
+            - text: Lokasi MA Harapan Nusantara
+          - link "Informasi Kontak " [ref=f5e764] [cursor=pointer]:
+            - /url: /kontak
+            - generic [ref=f5e765]: Informasi Kontak
+            - generic [ref=f5e766]: 
+        - img "Ilustrasi lingkungan madrasah, dibuat dengan AI" [ref=f5e767]
+  - contentinfo [ref=f5e768]:
+    - generic [ref=f5e769]:
+      - generic [ref=f5e770]:
+        - generic [ref=f5e771]:
+          - generic [ref=f5e772]:
+            - generic [ref=f5e773]: 
+            - generic [ref=f5e775]: MA Harapan Nusantara
+          - paragraph [ref=f5e776]: Madrasah Aliyah Negeri unggulan yang mengedepankan pendidikan berbasis adiwiyata, karakter islami, dan riset sains teknologi modern.
+          - generic [ref=f5e777]:
+            - link "" [ref=f5e778] [cursor=pointer]:
+              - /url: /kontak
+            - link "" [ref=f5e780] [cursor=pointer]:
+              - /url: /kontak
+            - link "Galeri video" [ref=f5e782] [cursor=pointer]:
+              - /url: /galeri/video
+              - generic [ref=f5e783]: 
+            - link "" [ref=f5e784] [cursor=pointer]:
+              - /url: /kontak
+        - generic [ref=f5e786]:
+          - heading "Modul & Akademik" [level=4] [ref=f5e787]
+          - list [ref=f5e788]:
+            - listitem [ref=f5e789]:
+              - link " Visi & Misi Madrasah" [ref=f5e790] [cursor=pointer]:
+                - /url: /profil-sekolah#arah
+                - generic [ref=f5e791]: 
+                - text: Visi & Misi Madrasah
+            - listitem [ref=f5e792]:
+              - link " Direktori Dewan Guru & GTK" [ref=f5e793] [cursor=pointer]:
+                - /url: /direktori-gtk
+                - generic [ref=f5e794]: 
+                - text: Direktori Dewan Guru & GTK
+            - listitem [ref=f5e795]:
+              - link " Login Guru / Siswa / Admin" [ref=f5e796] [cursor=pointer]:
+                - /url: /login
+                - generic [ref=f5e797]: 
+                - text: Login Guru / Siswa / Admin
+            - listitem [ref=f5e798]:
+              - link " Perpustakaan Digital SLiMS" [ref=f5e799] [cursor=pointer]:
+                - /url: /perpustakaan
+                - generic [ref=f5e800]: 
+                - text: Perpustakaan Digital SLiMS
+            - listitem [ref=f5e801]:
+              - link " Portal Tracer Study Alumni" [ref=f5e802] [cursor=pointer]:
+                - /url: /layanan/tracer-alumni
+                - generic [ref=f5e803]: 
+                - text: Portal Tracer Study Alumni
+            - listitem [ref=f5e804]:
+              - link " Pengumuman Kelulusan SKL" [ref=f5e805] [cursor=pointer]:
+                - /url: /layanan/kelulusan
+                - generic [ref=f5e806]: 
+                - text: Pengumuman Kelulusan SKL
+            - listitem [ref=f5e807]:
+              - link " Pusat Pengaduan (Lapor)" [ref=f5e808] [cursor=pointer]:
+                - /url: /layanan/lapor
+                - generic [ref=f5e809]: 
+                - text: Pusat Pengaduan (Lapor)
+        - generic [ref=f5e810]:
+          - heading "Layanan Terpadu (PTSP)" [level=4] [ref=f5e811]
+          - list [ref=f5e812]:
+            - listitem [ref=f5e813]:
+              - link " PTSP Terpadu Online" [ref=f5e814] [cursor=pointer]:
+                - /url: /layanan/ptsp
+                - generic [ref=f5e815]: 
+                - text: PTSP Terpadu Online
+            - listitem [ref=f5e816]:
+              - link " Legalisir Ijazah Online" [ref=f5e817] [cursor=pointer]:
+                - /url: /layanan/legalisir
+                - generic [ref=f5e818]: 
+                - text: Legalisir Ijazah Online
+            - listitem [ref=f5e819]:
+              - link " Permohonan Mutasi Siswa" [ref=f5e820] [cursor=pointer]:
+                - /url: /layanan/mutasi
+                - generic [ref=f5e821]: 
+                - text: Permohonan Mutasi Siswa
+            - listitem [ref=f5e822]:
+              - link " Surat Izin Siswa Online" [ref=f5e823] [cursor=pointer]:
+                - /url: /layanan/izin-siswa
+                - generic [ref=f5e824]: 
+                - text: Surat Izin Siswa Online
+            - listitem [ref=f5e825]:
+              - link " Izin Keluar-Masuk (Piket)" [ref=f5e826] [cursor=pointer]:
+                - /url: /piket/izin-keluar
+                - generic [ref=f5e827]: 
+                - text: Izin Keluar-Masuk (Piket)
+            - listitem [ref=f5e828]:
+              - link " Scan Pos Satpam (Gerbang)" [ref=f5e829] [cursor=pointer]:
+                - /url: /pos-jaga
+                - generic [ref=f5e830]: 
+                - text: Scan Pos Satpam (Gerbang)
+            - listitem [ref=f5e831]:
+              - link " Lacak Status Berkas" [ref=f5e832] [cursor=pointer]:
+                - /url: /lacak
+                - generic [ref=f5e833]: 
+                - text: Lacak Status Berkas
+        - generic [ref=f5e834]:
+          - heading "Alamat" [level=4] [ref=f5e835]
+          - paragraph [ref=f5e836]: Jl. Merdeka Raya No. 12, Kota Nusantara
+          - paragraph [ref=f5e837]: "Telepon: 0811-2233-4455"
+          - paragraph [ref=f5e838]:
+            - text: "Email:"
+            - link "info@maharapannusantara.sch.id" [ref=f5e839] [cursor=pointer]:
+              - /url: /kontak
+      - generic [ref=f5e841]:
+        - generic [ref=f5e842]:
+          - generic [ref=f5e843]: 
+          - generic [ref=f5e845]:
+            - generic [ref=f5e846]:
+              - heading "Statistik Kunjungan Web" [level=4] [ref=f5e847]
+              - generic [ref=f5e848]: Real-Time
+            - paragraph [ref=f5e850]: Total tayangan portal MA Harapan Nusantara.
+        - generic [ref=f5e851]:
+          - generic [ref=f5e852]:
+            - generic [ref=f5e853]: Tanggal
+            - generic [ref=f5e854]:
+              - generic [aria-hidden] [ref=f5e855]: 
+              - generic [ref=f5e856]: 2026-12-01
+          - generic [ref=f5e857]:
+            - generic [ref=f5e858]: Hari Ini
+            - generic [ref=f5e859]: "4"
+          - generic [ref=f5e860]:
+            - generic [ref=f5e861]: Bulan Ini
+            - generic [ref=f5e862]: "4"
+          - generic [ref=f5e863]:
+            - generic [ref=f5e864]: Total Kunjungan
+            - generic [ref=f5e865]: "4"
+      - generic [ref=f5e866]:
+        - paragraph [ref=f5e867]: © 2026 MA Harapan Nusantara. Hak Cipta Dilindungi Undang-Undang.
+        - paragraph [ref=f5e868]: Kementerian Agama Republik Indonesia.
+  - generic [ref=f5e869]:
+    - button "Kembali ke atas" [disabled]:
+      - generic: 
+  - text:                       
+  - link "Hubungi layanan madrasah" [ref=f5e870] [cursor=pointer]:
+    - /url: /kontak

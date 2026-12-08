@@ -311,9 +311,9 @@ const submit = () => {
 
 .is-madrasah-login .welcome-panel {
     background:
-        radial-gradient(circle at 75% 25%, #047857 0, transparent 48%),
-        linear-gradient(135deg, #022c22, #064e3b 55%, #020617);
-    border-color: #065f46;
+        radial-gradient(circle at 75% 25%, var(--login-primary) 0, transparent 48%),
+        linear-gradient(135deg, color-mix(in srgb, var(--login-primary) 42%, #020617), color-mix(in srgb, var(--login-primary) 58%, #020617) 55%, #020617);
+    border-color: color-mix(in srgb, var(--login-primary) 70%, #020617);
     color: white;
 }
 .is-madrasah-login {
@@ -343,11 +343,11 @@ const submit = () => {
 .is-madrasah-login .welcome-copy h1 { color: white; }
 .is-madrasah-login .brand-copy small,
 .is-madrasah-login .welcome-kicker,
-.is-madrasah-login .back-home { color: #d1fae5; }
+.is-madrasah-login .back-home { color: color-mix(in srgb, var(--login-primary) 20%, #f8fafc); }
 .is-madrasah-login .welcome-points li {
-    color: #ecfdf5;
+    color: color-mix(in srgb, var(--login-primary) 12%, #ffffff);
     background: rgb(255 255 255 / 10%);
-    border-color: #34d399;
+    border-color: color-mix(in srgb, var(--login-primary) 55%, #ffffff);
 }
 .madrasah-feature-grid {
     display: grid;
@@ -358,7 +358,7 @@ const submit = () => {
     padding: .85rem .95rem;
     border-radius: .9rem;
     background: rgb(255 255 255 / 7%);
-    border: 1px solid rgb(167 243 208 / 22%);
+    border: 1px solid color-mix(in srgb, var(--login-primary) 30%, rgb(255 255 255 / 22%));
     display: grid;
     gap: .25rem;
 }
@@ -369,7 +369,7 @@ const submit = () => {
 .madrasah-feature-card span {
     font-size: .76rem;
     line-height: 1.45;
-    color: #d1fae5;
+    color: color-mix(in srgb, var(--login-primary) 18%, #f8fafc);
 }
 .welcome-footer-links {
     display: flex;
@@ -385,7 +385,7 @@ const submit = () => {
     font-size: .78rem;
 }
 .portal-switch-links a {
-    color: #a7f3d0;
+    color: color-mix(in srgb, var(--login-primary) 28%, #f8fafc);
     text-decoration: none;
     font-weight: 600;
 }
@@ -446,21 +446,21 @@ const submit = () => {
 }
  .login-mobile-brand { display: none; }
 .welcome-top-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
-.brand-pill { display: inline-block; width: fit-content; padding: .2rem .6rem; border-radius: 999px; background: rgb(16 185 129 / 18%); border: 1px solid rgb(52 211 153 / 35%); color: #6ee7b7; font-size: .7rem; font-weight: 700; margin-bottom: .25rem; }
+.brand-pill { display: inline-block; width: fit-content; padding: .2rem .6rem; border-radius: 999px; background: color-mix(in srgb, var(--login-primary) 22%, transparent); border: 1px solid color-mix(in srgb, var(--login-primary) 45%, #ffffff); color: color-mix(in srgb, var(--login-primary) 30%, #ffffff); font-size: .7rem; font-weight: 700; margin-bottom: .25rem; }
 .back-home-pill { padding: .5rem .9rem; border-radius: .65rem; background: rgb(255 255 255 / 8%); border: 1px solid rgb(255 255 255 / 16%); color: #e2e8f0; font-size: .75rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
 .back-home-pill:hover { background: rgb(255 255 255 / 15%); }
 .welcome-sublead { margin: -.5rem 0 1.5rem; color: #cbd5e1; font-size: .875rem; line-height: 1.6; }
 .login-panel-back { display: inline-block; margin-bottom: 1.5rem; padding: .4rem .85rem; border-radius: .6rem; background: rgb(255 255 255 / 6%); border: 1px solid #334155; color: #cbd5e1; font-size: .75rem; font-weight: 600; text-decoration: none; }
-.login-info-box { margin-bottom: 1.25rem; padding: .75rem 1rem; border-radius: .75rem; background: rgb(6 78 59 / 35%); border: 1px solid rgb(16 185 129 / 30%); font-size: .75rem; color: #d1fae5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
-.login-info-box strong { color: #6ee7b7; }
+.login-info-box { margin-bottom: 1.25rem; padding: .75rem 1rem; border-radius: .75rem; background: color-mix(in srgb, var(--login-primary) 28%, transparent); border: 1px solid color-mix(in srgb, var(--login-primary) 45%, transparent); font-size: .75rem; color: color-mix(in srgb, var(--login-primary) 20%, #f8fafc); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
+.login-info-box strong { color: color-mix(in srgb, var(--login-primary) 32%, #ffffff); }
 .info-tags { display: flex; gap: .35rem; }
 .info-tags b { padding: .15rem .5rem; border-radius: .4rem; background: rgb(255 255 255 / 10%); font-weight: 700; color: #f8fafc; }
-.login-heading-mark { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 1.25rem; border-radius: 12px; background: linear-gradient(135deg,#34d399,#0d9488); color: #fff; }
+.login-heading-mark { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 1.25rem; border-radius: 12px; background: var(--login-primary); color: #fff; }
 .login-heading-mark svg { width: 24px; height: 24px; }
-.login-portal-switch { margin: 1.5rem 0; font-size: .8rem; color: #5eead4; }
+.login-portal-switch { margin: 1.5rem 0; font-size: .8rem; color: color-mix(in srgb, var(--login-primary) 32%, #ffffff); }
 .is-madrasah-login .form-field input { background: #1e293b; color: #f8fafc; border-color: #334155; }
 .is-madrasah-login .form-field input::placeholder { color: #94a3b8; }
-.is-madrasah-login .submit-button { background: linear-gradient(110deg,#059669,#0d9488); border-color: #10b981; color: #fff; }
+.is-madrasah-login .submit-button { background: var(--login-primary); border-color: color-mix(in srgb, var(--login-primary) 80%, #ffffff); color: #fff; }
 @media (min-width: 861px) {
     .is-madrasah-login .login-layout { width: min(1280px,100%); margin: auto; grid-template-columns: 1fr 1fr; }
     .is-madrasah-login .login-panel { max-width: 480px; background: transparent; border: 0; padding: 3rem; }
@@ -480,7 +480,7 @@ const submit = () => {
 
 @media (min-width: 1024px) {
     .is-madrasah-login .login-layout { grid-template-columns: 7fr 5fr; }
-    .is-madrasah-login .welcome-panel { padding: 48px; justify-content: flex-start; gap: 0; background: linear-gradient(125deg,#020617,#022c22,#0f172a); }
+    .is-madrasah-login .welcome-panel { padding: 48px; justify-content: flex-start; gap: 0; background: linear-gradient(125deg,#020617,color-mix(in srgb, var(--login-primary) 42%, #020617),#0f172a); }
     .is-madrasah-login .school-brand { margin-bottom: 72px; }
     .is-madrasah-login .welcome-copy h1 { font-size: 36px; line-height: 1.25; }
     .is-madrasah-login .welcome-footer-links { margin-top: 48px; }

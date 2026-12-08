@@ -144,7 +144,7 @@ const publicText = usePublicContentText();
                     </label>
                 </div>
                 <div class="overflow-x-auto">
-                    <table class="demo-student-table">
+                    <table class="app-table demo-student-table">
                         <thead><tr><th v-for="heading in demoHeaders" :key="heading" scope="col">{{ heading }}</th></tr></thead>
                         <tbody>
                             <tr v-for="(student, index) in pageStudents" :key="student.name">
@@ -153,11 +153,11 @@ const publicText = usePublicContentText();
                                 <th scope="row">{{ student.name }}</th>
                                 <td><span class="demo-student-gender">{{ student.gender }}</span></td>
                                 <td>{{ publicText("copy.vue_students_index", "text_016", "Domisili · 16 thn") }}</td>
-                                <td>{{ publicText("copy.vue_students_index", "text_017", "DEMO***") }}</td>
-                                <td>{{ publicText("copy.vue_students_index", "text_018", "DEMO****") }}</td>
+                                <td>{{ publicText("copy.vue_students_index", "text_017", "—") }}</td>
+                                <td>{{ publicText("copy.vue_students_index", "text_018", "—") }}</td>
                                 <td><span class="demo-student-class">{{ student.className }}</span></td>
                             </tr>
-                            <tr v-if="!visibleDemoStudents.length"><td colspan="8">{{ publicText("copy.vue_students_index", "text_019", "Tidak ada siswa demo yang cocok.") }}</td></tr>
+                            <tr v-if="!visibleDemoStudents.length"><td colspan="8">{{ publicText("copy.vue_students_index", "text_019", "Tidak ada data siswa yang cocok.") }}</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -175,7 +175,7 @@ const publicText = usePublicContentText();
                 <h2 id="rekap-rombel-heading" class="students-table-title">{{ publicText("copy.vue_students_index", "text_020", "Daftar Rombongan Belajar Aktif") }}</h2>
                 <p class="mb-5 text-xs text-slate-600">{{ publicText("copy.vue_students_index", "text_021", "Rekap jumlah siswa aktif per rombongan belajar.") }}</p>
                 <div class="overflow-x-auto">
-                    <table v-if="visibleClasses.length" class="w-full border-collapse text-sm">
+                    <table v-if="visibleClasses.length" class="app-table w-full border-collapse text-sm">
                         <thead class="bg-slate-100 text-slate-700">
                             <tr>
                                 <th scope="col" class="px-3 py-3 text-left">{{ publicText("copy.vue_students_index", "text_022", "No.") }}</th>
@@ -205,8 +205,8 @@ const publicText = usePublicContentText();
 
 <style scoped>
 .students-page {
-    background-color: #f8fafc;
-    color: #1e293b;
+    background-color: var(--public-paper);
+    color: var(--public-ink);
 }
 
 .students-container {
@@ -217,11 +217,11 @@ const publicText = usePublicContentText();
 }
 
 .students-hero-banner {
-    background: radial-gradient(ellipse at right, #233d7a, transparent 46%), linear-gradient(120deg, #121720, #151e34);
-    color: #ffffff;
+    background: linear-gradient(135deg, var(--public-deep), var(--public-primary));
+    color: var(--public-on-deep);
     padding: 45px 0 41px;
-    border-radius: 0 0 32px 32px;
-    box-shadow: 0 16px 32px #121a3040;
+    border-radius: 0 0 var(--public-radius-md) var(--public-radius-md);
+    box-shadow: var(--public-shadow);
     text-align: center;
 }
 
@@ -231,42 +231,40 @@ const publicText = usePublicContentText();
     gap: 8px;
     margin-bottom: 8px;
     padding: 7px 18px;
-    border-radius: 9999px;
-    background: #a26b262e;
-    border: 1px solid #a26b2699;
-    font-size: 12px;
-    font-weight: 700;
-    color: #fef08a;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--public-on-deep) 14%, transparent);
+    border: 1px solid color-mix(in srgb, var(--public-on-deep) 25%, transparent);
+    font-size: var(--type-xs);
+    font-weight: var(--weight-bold);
+    color: var(--public-accent);
+    letter-spacing: 0.01em;
 }
 
 .students-hero-banner h1 {
     margin: 0 0 6px;
-    font-weight: 800;
-    font-size: 26px;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-    color: #ffffff;
+    font-weight: var(--weight-bold);
+    font-size: var(--type-2xl);
+    letter-spacing: -0.01em;
+    color: var(--public-on-deep);
     line-height: 1.25;
 }
 
 .students-hero-banner h4 {
     margin: 0 0 10px;
-    font-weight: 600;
-    font-size: 16px;
+    font-weight: var(--weight-semibold);
+    font-size: var(--type-md);
     opacity: 0.95;
-    color: #93c5fd;
+    color: var(--public-on-deep-muted);
     line-height: 1.3;
 }
 
 .students-hero-banner p {
-    font-size: 14.5px;
+    font-size: var(--type-sm);
     opacity: 0.9;
     max-width: 920px;
     margin: 0 auto;
     line-height: 1.6;
-    color: #93c5fd;
+    color: var(--public-on-deep-muted);
 }
 
 .students-main {
@@ -281,42 +279,40 @@ const publicText = usePublicContentText();
     grid-template-columns: repeat(4, minmax(0, 1fr));
     margin-bottom: 20px;
     padding: 20px 10px;
-    background: white;
-    border: 1px solid #dce5f0;
-    border-radius: 22px;
-    box-shadow: 0 10px 28px #1729440f;
+    background: var(--public-surface);
+    border: 1px solid var(--public-line);
+    border-radius: var(--public-radius-md);
+    box-shadow: var(--public-shadow);
     text-align: center;
 }
 
 .card-custom {
-    background: #ffffff;
-    border: 1px solid #dce5f0;
-    border-radius: 22px;
-    box-shadow: 0 10px 28px #1729440f;
+    background: var(--public-surface);
+    border: 1px solid var(--public-line);
+    border-radius: var(--public-radius-md);
+    box-shadow: var(--public-shadow);
 }
 
 .students-stats-grid > div { padding: 6px 8px 10px; }
-.students-stats-grid > div + div { border-left: 1px solid #edf2f7; }
-.students-stats-grid strong { display: block; color: #007bff; font-size: 25px; font-weight: 900; }
-.students-stats-grid > div:nth-child(2) strong { color: #159eb3; }
-.students-stats-grid > div:nth-child(3) strong { color: #dc3545; }
-.students-stats-grid > div:nth-child(4) strong { color: #28a745; }
-.students-stats-grid span { color: #64748b; font-size: 12px; font-weight: 700; text-transform: uppercase; }
+.students-stats-grid > div + div { border-left: 1px solid var(--public-line); }
+.students-stats-grid strong { display: block; color: var(--public-primary); font-size: var(--type-2xl); font-weight: var(--weight-bold); }
+.students-stats-grid > div:nth-child(2) strong { color: var(--blue); }
+.students-stats-grid > div:nth-child(3) strong { color: var(--delete); }
+.students-stats-grid > div:nth-child(4) strong { color: var(--green); }
+.students-stats-grid span { color: var(--public-muted); font-size: var(--type-xs); font-weight: var(--weight-bold); }
 .students-filters { display: grid; grid-template-columns: 1.25fr 1fr auto; gap: 24px; align-items: end; }
 .students-filter-actions { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
-.students-filter-actions :is(button, a) { border: 1px solid #007bff; border-radius: 4px; padding: 8px 12px; color: #007bff; font-size: 13px; font-weight: 700; }
-.students-filter-actions a { background: #007bff; color: white; }
-.students-table-title { font-size: 20px; font-weight: 700; }
-.demo-student-table { width: 100%; min-width: 770px; border-collapse: separate; border-spacing: 0 6px; font-size: 13px; }
-.demo-student-table :is(th, td) { padding: 16px 12px; text-align: left; }
-.demo-student-table thead th { background: #eef3f8; color: #475569; text-transform: uppercase; }
-.demo-student-table tbody :is(th, td) { border-block: 1px solid #edf2f7; }
-.demo-student-table tr > :first-child { border-radius: 12px 0 0 12px; }
-.demo-student-table tr > :last-child { border-radius: 0 12px 12px 0; }
-.demo-student-avatar { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #e0ebff; color: #164dab; font-weight: 800; }
-.demo-student-gender, .demo-student-class { display: inline-block; border-radius: 999px; padding: 6px 10px; font-weight: 700; }
-.demo-student-gender { background: #e0f2fe; color: #0369a1; }
-.demo-student-class { background: #2656cb; color: white; white-space: nowrap; }
+.students-filter-actions :is(button, a) { border: 1px solid var(--public-primary); border-radius: var(--public-radius-sm); padding: 8px 12px; color: var(--public-primary); font-size: var(--type-sm); font-weight: var(--weight-bold); }
+.students-filter-actions a { background: var(--public-primary); color: var(--public-on-deep); }
+.students-table-title { font-size: var(--type-xl); font-weight: var(--weight-bold); }
+.demo-student-table { width: 100%; min-width: 770px; border-collapse: collapse; font-size: var(--type-sm); }
+.demo-student-table :is(th, td) { padding: 12px; text-align: left; }
+.demo-student-table thead th { background: var(--primary-soft); color: var(--public-ink); }
+.demo-student-table tbody :is(th, td) { border-block: 1px solid var(--public-line); }
+.demo-student-avatar { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--primary-soft); color: var(--public-primary); font-weight: var(--weight-bold); }
+.demo-student-gender, .demo-student-class { display: inline-block; border-radius: 999px; padding: 6px 10px; font-weight: var(--weight-bold); }
+.demo-student-gender { background: var(--blue-soft); color: var(--blue); }
+.demo-student-class { background: var(--public-primary); color: var(--public-on-deep); white-space: nowrap; }
 
 .students-content-grid {
     display: grid;
@@ -336,14 +332,14 @@ const publicText = usePublicContentText();
 }
 
 .form-section-header {
-    background: #eef5ff;
+    background: var(--primary-soft);
     padding: 10px 15px;
-    border-left: 4px solid #007bff;
-    border-radius: 4px;
-    font-weight: 700;
-    color: #0056b3;
+    border-left: 4px solid var(--public-primary);
+    border-radius: var(--public-radius-sm);
+    font-weight: var(--weight-bold);
+    color: var(--public-primary);
     margin-bottom: 16px;
-    font-size: 15px;
+    font-size: var(--type-md);
 }
 
 .students-sidebar {
@@ -357,10 +353,10 @@ const publicText = usePublicContentText();
     align-items: center;
     gap: 8px;
     padding: 14px 18px;
-    border-bottom: 1px solid #f1f5f9;
-    font-size: 14px;
-    font-weight: 700;
-    color: #0f172a;
+    border-bottom: 1px solid var(--public-line);
+    font-size: var(--type-sm);
+    font-weight: var(--weight-bold);
+    color: var(--public-ink);
 }
 
 .sidebar-card-body {
@@ -372,32 +368,32 @@ const publicText = usePublicContentText();
     align-items: center;
     gap: 10px;
     padding: 10px 12px;
-    border-radius: 8px;
-    border: 1px solid #e2e8f0;
-    background: #f8fafc;
-    color: #334155;
-    font-size: 13px;
-    font-weight: 600;
+    border-radius: var(--public-radius-sm);
+    border: 1px solid var(--public-line);
+    background: var(--public-surface-alt);
+    color: var(--public-ink);
+    font-size: var(--type-sm);
+    font-weight: var(--weight-semibold);
     text-decoration: none;
     transition: all 0.2s ease;
 }
 
 .sidebar-action-link:hover {
-    background: #eff6ff;
-    border-color: #93c5fd;
-    color: #1d4ed8;
+    background: var(--primary-soft);
+    border-color: var(--public-primary);
+    color: var(--public-primary);
 }
 
 .sidebar-action-link.is-highlight {
-    background: #0f4c81;
-    border-color: #0f4c81;
-    color: #ffffff;
+    background: var(--public-primary);
+    border-color: var(--public-primary);
+    color: var(--public-on-deep);
 }
 
 .sidebar-action-link.is-highlight:hover {
-    background: #1b85df;
-    border-color: #1b85df;
-    color: #ffffff;
+    background: var(--public-deep);
+    border-color: var(--public-deep);
+    color: var(--public-on-deep);
 }
 
 @media (max-width: 991.98px) {

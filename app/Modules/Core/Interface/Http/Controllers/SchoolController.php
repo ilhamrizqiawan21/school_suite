@@ -201,9 +201,10 @@ class SchoolController extends Controller
             if ($resetTheme) {
                 unset($settings['admin_theme']);
             } elseif (isset($validated['admin_theme'])) {
-                foreach (['primary', 'accent', 'success', 'warning', 'danger'] as $color) {
+                foreach (['primary', 'success', 'warning', 'danger'] as $color) {
                     $this->assertAccessibleColor($validated['admin_theme'][$color], 'admin_theme.'.$color);
                 }
+                $this->assertAccessibleColor($validated['admin_theme']['accent'], 'admin_theme.accent', true);
                 $settings['admin_theme'] = $validated['admin_theme'];
             }
 
@@ -549,16 +550,19 @@ class SchoolController extends Controller
         ];
     }
 
-    private function assertAccessibleColor(string $hex, string $field): void
+    private function assertAccessibleColor(string $hex, string $field, bool $allowDarkInk = false): void
     {
         $channels = array_map(static function (int $offset) use ($hex): float {
             $value = hexdec(substr($hex, $offset, 2)) / 255;
 
             return $value <= 0.04045 ? $value / 12.92 : (($value + 0.055) / 1.055) ** 2.4;
         }, [1, 3, 5]);
-        $ratio = 1.05 / ($channels[0] * 0.2126 + $channels[1] * 0.7152 + $channels[2] * 0.0722 + 0.05);
-        if ($ratio < 4.5) {
-            throw ValidationException::withMessages([$field => 'Pilih warna dengan kontras teks putih minimal 4,5:1.']);
+        $luminance = $channels[0] * 0.2126 + $channels[1] * 0.7152 + $channels[2] * 0.0722;
+        $whiteRatio = 1.05 / ($luminance + 0.05);
+        $darkRatio = ($luminance + 0.05) / 0.0604; // #141923 relative luminance ~0.0104
+
+        if ($whiteRatio < 4.5 && (! $allowDarkInk || $darkRatio < 4.5)) {
+            throw ValidationException::withMessages([$field => 'Pilih warna dengan kontras teks minimal 4,5:1.']);
         }
     }
 

@@ -1,0 +1,169 @@
+- generic [ref=f2e3]:
+  - link "Lewati ke konten utama" [ref=f2e4] [cursor=pointer]:
+    - /url: "#main-content"
+  - complementary "Navigasi utama" [ref=f2e5]:
+    - navigation "Navigasi Utama" [ref=f2e7]:
+      - link "Beranda" [ref=f2e8] [cursor=pointer]:
+        - /url: /dashboard
+      - button "SPMB" [ref=f2e13] [cursor=pointer]
+      - generic [ref=f2e19]:
+        - button "Akademik" [expanded] [ref=f2e20] [cursor=pointer]
+        - generic [ref=f2e26]:
+          - text: Data Induk
+          - link "Data Siswa" [ref=f2e27] [cursor=pointer]:
+            - /url: /akademik/siswa
+          - link "Buku Induk" [ref=f2e31] [cursor=pointer]:
+            - /url: /akademik/buku-induk
+          - link "Data Guru" [ref=f2e35] [cursor=pointer]:
+            - /url: /akademik/guru
+          - link "Rombel / Kelas" [ref=f2e39] [cursor=pointer]:
+            - /url: /akademik/kelas
+          - text: Kegiatan Belajar
+          - link "Jadwal Pelajaran" [ref=f2e43] [cursor=pointer]:
+            - /url: /akademik/jadwal
+          - text: Kehadiran
+          - link "Absensi Guru" [ref=f2e47] [cursor=pointer]:
+            - /url: /akademik/absensi-guru
+          - link "Izin & Cuti Guru" [ref=f2e51] [cursor=pointer]:
+            - /url: /akademik/izin-guru
+          - link "Kartu RFID / QR Siswa" [ref=f2e55] [cursor=pointer]:
+            - /url: /akademik/kartu-siswa
+          - link "Kios Presensi" [ref=f2e59] [cursor=pointer]:
+            - /url: /kios-presensi
+          - text: Siklus Siswa
+          - link "Siklus Siswa" [ref=f2e63] [cursor=pointer]:
+            - /url: /akademik/siklus-siswa
+          - link "Mutasi Siswa" [ref=f2e67] [cursor=pointer]:
+            - /url: /akademik/mutasi
+          - link "Kelulusan & SKL" [ref=f2e71] [cursor=pointer]:
+            - /url: /akademik/kelulusan
+          - link "Alumni & Tracer" [ref=f2e75] [cursor=pointer]:
+            - /url: /akademik/alumni
+          - link "Pengaturan Akademik" [ref=f2e79] [cursor=pointer]:
+            - /url: /akademik/pengaturan
+      - button "Pembelajaran" [ref=f2e84] [cursor=pointer]
+      - button "Penilaian & Rapor" [ref=f2e91] [cursor=pointer]
+      - generic [ref=f2e97]:
+        - button "Kesiswaan" [expanded] [ref=f2e98] [cursor=pointer]
+        - generic [ref=f2e104]:
+          - text: Wali Kelas
+          - link "Verifikasi Izin Siswa" [ref=f2e105] [cursor=pointer]:
+            - /url: /wali-kelas/izin
+          - text: Piket & Keamanan
+          - link "Izin Keluar Piket" [ref=f2e109] [cursor=pointer]:
+            - /url: /piket/izin-keluar
+          - link "Pos Jaga Satpam" [ref=f2e113] [cursor=pointer]:
+            - /url: /pos-jaga
+          - text: BK & Satgas
+          - link "Kasus Disiplin BK" [ref=f2e117] [cursor=pointer]:
+            - /url: /bk/kasus
+          - link "Antrean Satgas Aduan" [ref=f2e121] [cursor=pointer]:
+            - /url: /satgas/aduan
+      - button "Komunikasi" [ref=f2e126] [cursor=pointer]
+      - generic [ref=f2e132]:
+        - button "Tata Usaha" [expanded] [ref=f2e133] [cursor=pointer]
+        - generic [ref=f2e139]:
+          - text: Surat & Layanan
+          - button "Persuratan" [ref=f2e141] [cursor=pointer]
+          - link "Pelayanan PTSP" [ref=f2e147] [cursor=pointer]:
+            - /url: /administrasi/ptsp
+          - link "Legalisir Ijazah" [ref=f2e151] [cursor=pointer]:
+            - /url: /administrasi/legalisir
+          - link "Buku Tamu Digital" [ref=f2e155] [cursor=pointer]:
+            - /url: /administrasi/buku-tamu
+          - text: Kegiatan
+          - link "Tugas Staf" [ref=f2e159] [cursor=pointer]:
+            - /url: /administrasi/tugas
+          - link "Proposal Kegiatan Guru" [ref=f2e163] [cursor=pointer]:
+            - /url: /guru/proposal
+          - link "Proposal & LPJ Mandiri" [ref=f2e167] [cursor=pointer]:
+            - /url: /layanan/proposal
+          - link "Telaah Proposal & LPJ" [ref=f2e171] [cursor=pointer]:
+            - /url: /administrasi/proposal
+          - text: Aset
+          - link "Sarana & Prasarana" [ref=f2e175] [cursor=pointer]:
+            - /url: /administrasi/sarpras
+          - link "Kelola Perpustakaan" [ref=f2e179] [cursor=pointer]:
+            - /url: /perpustakaan/kelola
+      - generic [ref=f2e183]:
+        - button "Situs Publik" [expanded] [ref=f2e184] [cursor=pointer]
+        - generic [ref=f2e190]:
+          - link "Halaman & Section" [ref=f2e191] [cursor=pointer]:
+            - /url: /situs-publik/halaman
+          - link "Berita & Prestasi" [ref=f2e195] [cursor=pointer]:
+            - /url: /situs-publik/berita
+          - link "Galeri Foto" [ref=f2e199] [cursor=pointer]:
+            - /url: /situs-publik/galeri
+          - link "Video" [ref=f2e203] [cursor=pointer]:
+            - /url: /situs-publik/video
+          - link "Pusat Unduh" [ref=f2e207] [cursor=pointer]:
+            - /url: /situs-publik/pusat-unduh
+          - link "Katalog E-Layanan" [ref=f2e211] [cursor=pointer]:
+            - /url: /situs-publik/katalog-layanan
+          - link "Zona Integritas & IKM" [ref=f2e215] [cursor=pointer]:
+            - /url: /situs-publik/zona-integritas
+          - link "Struktur Organisasi" [ref=f2e219] [cursor=pointer]:
+            - /url: /situs-publik/struktur-organisasi
+          - link "Riwayat & Jadwal Terbit" [ref=f2e223] [cursor=pointer]:
+            - /url: /situs-publik/riwayat
+      - button "Pengaturan" [ref=f2e228] [cursor=pointer]
+    - button "Ciutkan sidebar" [expanded] [ref=f2e234] [cursor=pointer]:
+      - generic [ref=f2e235]: «Ciutkan sidebar
+  - generic [ref=f2e236]:
+    - banner [ref=f2e237]:
+      - generic [ref=f2e238]:
+        - button "Buka atau tutup menu navigasi" [expanded] [ref=f2e239] [cursor=pointer]
+        - link "Buka dashboard Laravel" [ref=f2e243] [cursor=pointer]:
+          - /url: /dashboard
+          - generic [ref=f2e246]:
+            - strong [ref=f2e247]: Laravel
+            - generic [ref=f2e248]: SMP Negeri 1 Percontohan Nusantara
+        - generic [ref=f2e249]:
+          - generic [ref=f2e253]: Cari di Laravel
+          - combobox "Cari menu sekolah" [ref=f2e254]
+        - generic "Periode aktif" [ref=f2e255]:
+          - generic [ref=f2e257]:
+            - generic [ref=f2e258]: Tahun ajaran aktif
+            - strong [ref=f2e259]: 2026/2027 — Semester Ganjil
+        - button "Gunakan tema gelap" [ref=f2e260] [cursor=pointer]
+        - generic [ref=f2e265]:
+          - link "AP Administrator Pilot Administrator" [ref=f2e266] [cursor=pointer]:
+            - /url: /profil
+            - generic [ref=f2e267]: AP
+            - generic [ref=f2e268]:
+              - strong [ref=f2e269]: Administrator Pilot
+              - generic [ref=f2e270]: Administrator
+          - button "Keluar / Logout" [ref=f2e271] [cursor=pointer]
+    - main [ref=f2e274]:
+      - navigation "Breadcrumb" [ref=f2e275]:
+        - list [ref=f2e276]:
+          - listitem [ref=f2e277]:
+            - link "Beranda" [ref=f2e278] [cursor=pointer]:
+              - /url: /dashboard
+            - text: /
+          - listitem [ref=f2e279]:
+            - link "Situs Publik" [ref=f2e280] [cursor=pointer]:
+              - /url: /situs-publik/halaman
+            - text: /
+          - listitem [ref=f2e281]:
+            - generic [ref=f2e282]: Riwayat & Jadwal Terbit
+      - main [ref=f2e283]:
+        - generic [ref=f2e285]:
+          - heading "Riwayat & jadwal terbit" [level=1] [ref=f2e286]
+          - paragraph [ref=f2e287]: Pantau 15 revisi terakhir, jadwalkan terbit, atau pulihkan revisi sebelumnya ke draft.
+        - region "Status draft situs publik" [ref=f2e288]:
+          - generic [ref=f2e289]:
+            - strong [ref=f2e293]: Draft · 67 perubahan belum terbit
+            - generic [ref=f2e294]: Belum ada revisi terbit
+          - generic [ref=f2e295]:
+            - link "Riwayat revisi" [ref=f2e296] [cursor=pointer]:
+              - /url: /situs-publik/riwayat
+            - link "Pratinjau draft" [ref=f2e297] [cursor=pointer]:
+              - /url: /?preview_draft=1
+            - button "Terbitkan perubahan" [ref=f2e299] [cursor=pointer]
+        - generic [ref=f2e302]:
+          - heading "Belum ada riwayat revisi" [level=2] [ref=f2e303]
+          - paragraph [ref=f2e304]: Revisi akan tercatat setelah Anda menerbitkan atau menjadwalkan perubahan pertama.
+    - contentinfo [ref=f2e305]:
+      - text: © 2026 Laravel
+      - generic [ref=f2e306]: SMP Negeri 1 Percontohan Nusantara

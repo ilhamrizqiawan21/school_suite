@@ -42,15 +42,15 @@ const publicText = usePublicContentText();
 <style scoped>
 :global(body) {
     margin: 0;
-    background: #f2f6f9;
+    background: var(--public-paper);
 }
 
 .public-section-page {
-    --ink: var(--public-ink, #173044);
-    --muted: var(--public-muted, #526673);
-    --paper: var(--public-paper, #f5f8fb);
-    --deep: var(--public-primary, #3157a4);
-    --gold: var(--public-accent, #8a661f);
+    --ink: var(--public-ink);
+    --muted: var(--public-muted);
+    --paper: var(--public-paper);
+    --deep: var(--public-primary);
+    --gold: var(--public-accent);
     min-height: 100vh;
     color: var(--ink);
     background: var(--paper);
@@ -72,9 +72,8 @@ const publicText = usePublicContentText();
     margin: 0;
     color: var(--gold);
     font-size: var(--type-meta);
-    font-weight: var(--weight-bold);
-    letter-spacing: .09em;
-    text-transform: uppercase;
+    font-weight: var(--weight-semibold);
+    letter-spacing: .01em;
 }
 
 .section-hero h1 {

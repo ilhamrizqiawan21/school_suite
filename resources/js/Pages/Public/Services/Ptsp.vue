@@ -225,7 +225,7 @@ const publicText = usePublicContentText();
                 </div>
                 <div class="hero-actions">
                     <a :href="selectedService ? '#form-ptsp' : '#katalog-ptsp'" class="btn-ajukan-hero parity-ptsp-btn-apply" @click="showCatalog = true">
-                        {{ publicText("copy.vue_services_ptsp", "text_003", "AJUKAN PERMOHONAN") }} <i class="fa-regular fa-file-lines" aria-hidden="true"></i>
+                        {{ publicText("copy.vue_services_ptsp", "text_003", "Ajukan permohonan") }} <i class="fa-regular fa-file-lines" aria-hidden="true"></i>
                     </a>
 
                     <Link href="/lacak?category=ptsp" class="btn-cek-hero parity-ptsp-btn-check">
@@ -447,12 +447,12 @@ const publicText = usePublicContentText();
                     </FormField>
 
                     <FormField id="ptsp-secret" :label="publicText('copy.vue_services_ptsp', 'label_10007', 'PIN Verifikasi Resi (Opsional)')" :hint="publicText('copy.vue_services_ptsp', 'hint_10008', 'Kosongkan agar sistem membuat PIN otomatis 6 digit.')" :error="form.errors.verification_secret" v-slot="{ inputId, describedBy, invalid }">
-                        <input :id="inputId" v-model="form.verification_secret" type="text" minlength="4" maxlength="24" :placeholder="publicText('copy.vue_services_ptsp', 'placeholder_075', 'Contoh: 123456')" :aria-describedby="describedBy" :aria-invalid="invalid" />
+                        <input :id="inputId" v-model="form.verification_secret" type="text" minlength="4" maxlength="24" :placeholder="publicText('copy.vue_services_ptsp', 'placeholder_075', '123456')" :aria-describedby="describedBy" :aria-invalid="invalid" />
                     </FormField>
 
                     <div class="full-span">
                         <FormField id="ptsp-purpose" :label="publicText('copy.vue_services_ptsp', 'label_10009', 'Keperluan / Judul Permohonan')" required :error="form.errors.purpose" v-slot="{ inputId, describedBy, invalid }">
-                            <input :id="inputId" v-model="form.purpose" type="text" required :placeholder="publicText('copy.vue_services_ptsp', 'placeholder_076', 'Contoh: Pengajuan Surat Keterangan Aktif untuk Beasiswa')" :aria-describedby="describedBy" :aria-invalid="invalid" />
+                            <input :id="inputId" v-model="form.purpose" type="text" required :placeholder="publicText('copy.vue_services_ptsp', 'placeholder_076', 'Pengajuan Surat Keterangan Aktif untuk Beasiswa')" :aria-describedby="describedBy" :aria-invalid="invalid" />
                         </FormField>
                     </div>
 
@@ -518,7 +518,7 @@ const publicText = usePublicContentText();
                     <article v-for="req in myRequests" :key="req.id" class="history-item">
                         <div>
                             <div class="history-head">
-                                <strong>{{ req.ticket_code || 'DRAF BELUM DIAJUKAN' }}</strong>
+                                <strong>{{ req.ticket_code || 'Draf belum diajukan' }}</strong>
                                 <StatusBadge :status="req.status" size="sm" />
                             </div>
                             <p class="history-title">{{ req.service_snapshot.name }} — {{ req.purpose }}</p>
@@ -539,52 +539,52 @@ const publicText = usePublicContentText();
 </template>
 
 <style scoped>
-.public-portal-page { min-height: 100vh; background: var(--public-surface, #f5f8fb); color: var(--public-ink, #173044); }
+.public-portal-page { min-height: 100vh; background: var(--public-paper); color: var(--public-ink); }
 .portal-container { width: min(1140px, calc(100% - 2rem)); margin-inline: auto; padding: 2.25rem 0 4rem; display: grid; gap: 1.5rem; }
 .portal-hero { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem; }
 .portal-hero h1 { margin: .35rem 0 .45rem; font-size: clamp(1.75rem, 3.6vw, 2.5rem); line-height: 1.15; }
-.portal-hero p { margin: 0; color: var(--public-muted, #526673); max-width: 65ch; }
+.portal-hero p { margin: 0; color: var(--public-muted); max-width: 65ch; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
-.portal-card { background: #fff; border: 1px solid var(--public-panel-border, #d8e2ee); border-radius: 16px; padding: 1.5rem; display: grid; gap: 1.25rem; }
+.portal-card { background: var(--public-surface); border: 1px solid var(--public-panel-border); border-radius: var(--public-radius-md); padding: 1.5rem; display: grid; gap: 1.25rem; }
 .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .85rem; }
-.section-head h2 { margin: 0; font-size: 1.2rem; }
-.muted { margin: .25rem 0 0; color: var(--public-muted, #526673); font-size: .88rem; }
+.section-head h2 { margin: 0; font-size: var(--type-xl); }
+.muted { margin: .25rem 0 0; color: var(--public-muted); font-size: var(--type-sm); }
 .chip-row { display: flex; flex-wrap: wrap; gap: .45rem; }
-.chip-btn { min-height: 40px; padding: .35rem .85rem; border-radius: 999px; border: 1px solid var(--public-panel-border, #d8e2ee); background: #fff; font: inherit; font-weight: 600; cursor: pointer; }
-.chip-btn.is-active { background: var(--public-primary, #3157a4); border-color: var(--public-primary, #3157a4); color: #fff; }
+.chip-btn { min-height: 40px; padding: .35rem .85rem; border-radius: var(--radius-pill); border: 1px solid var(--public-panel-border); background: var(--public-surface); font: inherit; font-weight: var(--weight-semibold); cursor: pointer; }
+.chip-btn.is-active { background: var(--public-primary); border-color: var(--public-primary); color: var(--public-on-deep); }
 .catalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: .9rem; }
-.service-card { text-align: left; display: grid; gap: .45rem; padding: 1rem; border-radius: 12px; border: 1px solid var(--public-panel-border, #d8e2ee); background: #fff; font: inherit; color: inherit; cursor: pointer; }
-.service-card.is-selected { border-color: var(--public-primary, #3157a4); box-shadow: 0 0 0 3px color-mix(in srgb, var(--public-primary, #3157a4) 14%, transparent); }
-.service-card.is-closed { opacity: .65; cursor: not-allowed; background: #f8fafc; }
+.service-card { text-align: left; display: grid; gap: .45rem; padding: 1rem; border-radius: var(--public-radius-md); border: 1px solid var(--public-panel-border); background: var(--public-surface); font: inherit; color: inherit; cursor: pointer; }
+.service-card.is-selected { border-color: var(--public-primary); box-shadow: var(--shadow-focus); }
+.service-card.is-closed { opacity: .65; cursor: not-allowed; background: var(--public-surface-alt); }
 .service-card__top { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
-.service-code { font-size: .75rem; font-weight: 700; color: var(--public-primary, #3157a4); }
-.service-card p { margin: 0; font-size: .85rem; color: var(--public-muted, #526673); }
-.service-meta { display: flex; flex-wrap: wrap; gap: .75rem; font-size: .78rem; color: var(--public-muted, #526673); }
-.requirements-box { background: #f8fafc; border: 1px solid var(--public-panel-border, #d8e2ee); border-radius: 12px; padding: 1rem; }
+.service-code { font-size: var(--type-xs); font-weight: var(--weight-bold); color: var(--public-primary); }
+.service-card p { margin: 0; font-size: var(--type-sm); color: var(--public-muted); }
+.service-meta { display: flex; flex-wrap: wrap; gap: .75rem; font-size: var(--type-xs); color: var(--public-muted); }
+.requirements-box { background: var(--public-surface-alt); border: 1px solid var(--public-panel-border); border-radius: var(--public-radius-md); padding: 1rem; }
 .requirements-box ul { margin: .5rem 0 0 1.25rem; padding: 0; display: grid; gap: .25rem; }
 .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
 .full-span { grid-column: 1 / -1; }
 .docs-section { display: grid; gap: .85rem; }
-.docs-section h3 { margin: 0; font-size: 1rem; }
+.docs-section h3 { margin: 0; font-size: var(--type-md); }
 .docs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; }
-.draft-file-chip { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-top: .35rem; padding: .35rem .6rem; background: #eef4ff; border-radius: 8px; font-size: .8rem; }
-.link-danger { border: 0; background: none; color: #b13f38; font-weight: 600; cursor: pointer; }
-.summary-box { padding: 1rem; border-radius: 12px; background: #f8fafc; border: 1px solid var(--public-panel-border, #d8e2ee); display: grid; gap: .3rem; }
+.draft-file-chip { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-top: .35rem; padding: .35rem .6rem; background: var(--primary-soft); border-radius: var(--public-radius-sm); font-size: var(--type-xs); }
+.link-danger { border: 0; background: none; color: var(--delete); font-weight: var(--weight-semibold); cursor: pointer; }
+.summary-box { padding: 1rem; border-radius: var(--public-radius-md); background: var(--public-surface-alt); border: 1px solid var(--public-panel-border); display: grid; gap: .3rem; }
 .summary-box h3, .summary-box p { margin: 0; }
-.checkbox-label { display: flex; align-items: flex-start; gap: .6rem; font-size: .9rem; cursor: pointer; }
+.checkbox-label { display: flex; align-items: flex-start; gap: .6rem; font-size: var(--type-sm); cursor: pointer; }
 .checkbox-label input { width: 20px; height: 20px; margin-top: .1rem; }
-.field-error { margin: .35rem 0 0; color: #b13f38; font-size: .8rem; font-weight: 600; }
+.field-error { margin: .35rem 0 0; color: var(--delete); font-size: var(--type-xs); font-weight: var(--weight-semibold); }
 .action-row { display: flex; flex-wrap: wrap; gap: .75rem; }
 .history-list { display: grid; gap: .85rem; }
-.history-item { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem; border: 1px solid var(--public-panel-border, #d8e2ee); border-radius: 12px; }
+.history-item { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem; border: 1px solid var(--public-panel-border); border-radius: var(--public-radius-md); }
 .history-head { display: flex; align-items: center; gap: .6rem; }
-.history-title { margin: .3rem 0 0; font-size: .9rem; color: var(--public-muted, #526673); }
-.revision-callout { margin: .35rem 0 0; font-size: .85rem; color: #80500d; font-weight: 600; }
+.history-title { margin: .3rem 0 0; font-size: var(--type-sm); color: var(--public-muted); }
+.revision-callout { margin: .35rem 0 0; font-size: var(--type-sm); color: var(--gold); font-weight: var(--weight-semibold); }
 .history-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
-.alert-banner { padding: .85rem 1rem; border-radius: 12px; background: #e1f2e8; color: #1b5c3e; border: 1px solid #b6dec9; font-weight: 600; }
+.alert-banner { padding: .85rem 1rem; border-radius: var(--public-radius-md); background: var(--green-soft); color: var(--green); border: 1px solid var(--green); font-weight: var(--weight-semibold); }
 .benefit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: .85rem; }
-.benefit-card { padding: 1rem; border: 1px solid #dce7e3; border-radius: 14px; background: #f8fafc; display: grid; gap: .35rem; align-content: start; }
-.benefit-card h3 { margin: 0; font-size: .95rem; font-weight: 800; color: #0f172a; }
-.benefit-card p { margin: 0; font-size: .82rem; color: #475569; line-height: 1.5; }
-.benefit-icon { width: 2.1rem; height: 2.1rem; border-radius: 10px; background: #d1fae5; color: #047857; display: grid; place-items: center; font-size: .9rem; }
+.benefit-card { padding: 1rem; border: 1px solid var(--public-line); border-radius: var(--public-radius-md); background: var(--public-surface-alt); display: grid; gap: .35rem; align-content: start; }
+.benefit-card h3 { margin: 0; font-size: var(--type-md); font-weight: var(--weight-bold); color: var(--public-ink); }
+.benefit-card p { margin: 0; font-size: var(--type-sm); color: var(--public-muted); line-height: 1.5; }
+.benefit-icon { width: 2.1rem; height: 2.1rem; border-radius: var(--public-radius-sm); background: var(--primary-soft); color: var(--public-primary); display: grid; place-items: center; font-size: var(--type-sm); }
 </style>

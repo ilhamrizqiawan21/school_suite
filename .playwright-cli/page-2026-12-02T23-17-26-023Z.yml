@@ -1,0 +1,445 @@
+- generic [ref=f5e3]:
+  - link "Lewati ke konten utama" [ref=f5e4] [cursor=pointer]:
+    - /url: "#main-content"
+  - generic [ref=f5e5]:
+    - banner [ref=f5e6]:
+      - generic [ref=f5e7]:
+        - link "Buka dashboard Laravel" [ref=f5e8] [cursor=pointer]:
+          - /url: /dashboard
+          - generic [ref=f5e11]:
+            - strong [ref=f5e12]: Laravel
+            - generic [ref=f5e13]: SMP Negeri 1 Percontohan Nusantara
+        - generic [ref=f5e14]:
+          - generic [ref=f5e18]: Cari di Laravel
+          - combobox "Cari menu sekolah" [ref=f5e19]
+        - generic "Periode aktif" [ref=f5e20]:
+          - generic [ref=f5e21]:
+            - generic [ref=f5e22]: Tahun ajaran aktif
+            - strong [ref=f5e23]: 2026/2027 — Semester Ganjil
+        - button "Gunakan tema gelap" [ref=f5e24] [cursor=pointer]
+        - generic [ref=f5e28]:
+          - link "AP Administrator Pilot Administrator" [ref=f5e29] [cursor=pointer]:
+            - /url: /profil
+            - generic [ref=f5e30]: AP
+            - generic [ref=f5e31]:
+              - strong [ref=f5e32]: Administrator Pilot
+              - generic [ref=f5e33]: Administrator
+          - button "Keluar / Logout" [ref=f5e34] [cursor=pointer]
+      - navigation "Navigasi Utama" [ref=f5e38]:
+        - link "Beranda" [ref=f5e39] [cursor=pointer]:
+          - /url: /dashboard
+        - button "SPMB" [ref=f5e44] [cursor=pointer]
+        - button "Akademik" [ref=f5e51] [cursor=pointer]
+        - button "Pembelajaran" [ref=f5e58] [cursor=pointer]
+        - button "Penilaian & Rapor" [ref=f5e65] [cursor=pointer]
+        - button "Kesiswaan" [ref=f5e72] [cursor=pointer]
+        - button "Komunikasi" [ref=f5e79] [cursor=pointer]
+        - button "Tata Usaha" [ref=f5e86] [cursor=pointer]
+        - button "Situs Publik" [ref=f5e93] [cursor=pointer]
+        - button "Pengaturan" [ref=f5e100] [cursor=pointer]
+    - main [ref=f5e106]:
+      - navigation "Breadcrumb" [ref=f5e107]:
+        - list [ref=f5e108]:
+          - listitem [ref=f5e109]:
+            - link "Beranda" [ref=f5e110] [cursor=pointer]:
+              - /url: /dashboard
+            - text: /
+          - listitem [ref=f5e111]:
+            - link "Akademik" [ref=f5e112] [cursor=pointer]:
+              - /url: /akademik/siswa
+            - text: /
+          - listitem [ref=f5e113]:
+            - generic [ref=f5e114]: Data Siswa
+      - generic [ref=f5e115]:
+        - generic [ref=f5e116]:
+          - generic [ref=f5e117]:
+            - paragraph [ref=f5e118]: Akademik · Data kesiswaan
+            - heading "Data siswa" [level=1] [ref=f5e119]
+            - paragraph [ref=f5e120]: Kelola data induk siswa, penempatan rombel semester aktif, dan impor massal.
+          - generic [ref=f5e121]:
+            - button "Tambah siswa" [ref=f5e122] [cursor=pointer]
+            - button "Impor siswa" [ref=f5e126] [cursor=pointer]
+            - link "Ekspor Excel" [ref=f5e130] [cursor=pointer]:
+              - /url: /akademik/siswa/export/excel?search=&status=&class_group_id=
+            - link "Ekspor PDF" [ref=f5e135] [cursor=pointer]:
+              - /url: /akademik/siswa/export/pdf?search=&status=&class_group_id=
+              - img [aria-hidden] [ref=f5e136]:
+                - generic [ref=f5e139]: PDF
+        - generic "Ringkasan siswa seluruh sekolah" [ref=f5e141]:
+          - article [ref=f5e142]:
+            - generic [ref=f5e143]: Siswa aktif
+            - strong [ref=f5e148]: "184"
+            - generic [ref=f5e149]: terdaftar pada data sekolah
+          - article [ref=f5e150]:
+            - generic [ref=f5e151]: Lulus
+            - strong [ref=f5e156]: "0"
+            - generic [ref=f5e157]: riwayat siswa selesai
+          - article [ref=f5e158]:
+            - generic [ref=f5e159]: Keluar / pindah
+            - strong [ref=f5e164]: "0"
+            - generic [ref=f5e165]: perlu ditinjau bila diperlukan
+        - generic [ref=f5e166]:
+          - searchbox "Cari nama, NIS, atau NISN" [ref=f5e168]
+          - generic [ref=f5e171]:
+            - combobox "Filter rombel" [ref=f5e172] [cursor=pointer]:
+              - option "Semua Rombel" [selected]
+              - option "Kelas VII-A"
+              - option "Kelas VII-B"
+              - option "Kelas VIII-A"
+              - option "Kelas VIII-B"
+              - option "Kelas IX-A"
+              - option "Kelas IX-B"
+            - combobox "Filter status siswa" [ref=f5e173] [cursor=pointer]:
+              - option "Semua Status" [selected]
+              - option "Aktif"
+              - option "Lulus"
+              - option "Pindah"
+              - option "Keluar"
+            - button "Filter" [ref=f5e174] [cursor=pointer]
+            - button "Reset filter" [ref=f5e176] [cursor=pointer]
+        - generic [ref=f5e178]:
+          - generic [ref=f5e179]:
+            - heading "Daftar peserta didik" [level=2] [ref=f5e180]
+            - generic [ref=f5e181]: 184 siswa
+          - region "Tabel data" [ref=f5e182]:
+            - table [ref=f5e183]:
+              - rowgroup [ref=f5e184]:
+                - row [ref=f5e185]:
+                  - columnheader "NIS / NISN" [ref=f5e186]
+                  - columnheader "Nama Lengkap" [ref=f5e187]
+                  - columnheader "L/P" [ref=f5e188]
+                  - columnheader "Rombel Aktif" [ref=f5e189]
+                  - columnheader "Kontak Ortu" [ref=f5e190]
+                  - columnheader "Status" [ref=f5e191]
+                  - columnheader "Status sandi" [ref=f5e192]
+                  - columnheader "Aksi" [ref=f5e193]
+              - rowgroup [ref=f5e194]:
+                - row [ref=f5e195]:
+                  - cell "DEMO-2026-006 -" [ref=f5e196]:
+                    - generic [ref=f5e197]: DEMO-2026-006
+                    - generic [ref=f5e198]: "-"
+                  - cell "[DEMO] Fajar Hidayat" [ref=f5e199]
+                  - cell "L" [ref=f5e200]
+                  - cell "Belum Ada Rombel" [ref=f5e201]
+                  - cell "[DEMO] Orang Tua Fajar Hidayat 0000000000" [ref=f5e202]:
+                    - generic [ref=f5e203]: "[DEMO] Orang Tua Fajar Hidayat"
+                    - generic [ref=f5e204]: "0000000000"
+                  - cell "Aktif" [ref=f5e205]
+                  - cell "Belum ada akun" [ref=f5e206]
+                  - cell [ref=f5e208]:
+                    - generic [ref=f5e209]:
+                      - button "Edit data [DEMO] Fajar Hidayat" [ref=f5e210] [cursor=pointer]:
+                        - generic [ref=f5e213]: Edit
+                      - button "[DEMO] Fajar Hidayat belum memiliki akun" [disabled] [ref=f5e215]:
+                        - generic [ref=f5e219]: Reset password
+                      - button "Hapus data [DEMO] Fajar Hidayat" [ref=f5e221] [cursor=pointer]:
+                        - generic [ref=f5e225]: Hapus
+                - row [ref=f5e227]:
+                  - cell "DEMO-RAPOR-3 -" [ref=f5e228]:
+                    - generic [ref=f5e229]: DEMO-RAPOR-3
+                    - generic [ref=f5e230]: "-"
+                  - cell "[DEMO] Siswa Rapor 3" [ref=f5e231]
+                  - cell "L" [ref=f5e232]
+                  - cell "IX-A" [ref=f5e233]
+                  - cell "-" [ref=f5e235]
+                  - cell "Aktif" [ref=f5e237]
+                  - cell "Belum ada akun" [ref=f5e238]
+                  - cell [ref=f5e240]:
+                    - generic [ref=f5e241]:
+                      - button "Edit data [DEMO] Siswa Rapor 3" [ref=f5e242] [cursor=pointer]:
+                        - generic [ref=f5e245]: Edit
+                      - button "[DEMO] Siswa Rapor 3 belum memiliki akun" [disabled] [ref=f5e247]:
+                        - generic [ref=f5e251]: Reset password
+                      - button "Hapus data [DEMO] Siswa Rapor 3" [ref=f5e253] [cursor=pointer]:
+                        - generic [ref=f5e257]: Hapus
+                - row [ref=f5e259]:
+                  - cell "DEMO-RAPOR-2 -" [ref=f5e260]:
+                    - generic [ref=f5e261]: DEMO-RAPOR-2
+                    - generic [ref=f5e262]: "-"
+                  - cell "[DEMO] Siswa Rapor 2" [ref=f5e263]
+                  - cell "P" [ref=f5e264]
+                  - cell "IX-A" [ref=f5e265]
+                  - cell "-" [ref=f5e267]
+                  - cell "Aktif" [ref=f5e269]
+                  - cell "Belum ada akun" [ref=f5e270]
+                  - cell [ref=f5e272]:
+                    - generic [ref=f5e273]:
+                      - button "Edit data [DEMO] Siswa Rapor 2" [ref=f5e274] [cursor=pointer]:
+                        - generic [ref=f5e277]: Edit
+                      - button "[DEMO] Siswa Rapor 2 belum memiliki akun" [disabled] [ref=f5e279]:
+                        - generic [ref=f5e283]: Reset password
+                      - button "Hapus data [DEMO] Siswa Rapor 2" [ref=f5e285] [cursor=pointer]:
+                        - generic [ref=f5e289]: Hapus
+                - row [ref=f5e291]:
+                  - cell "DEMO-RAPOR-1 -" [ref=f5e292]:
+                    - generic [ref=f5e293]: DEMO-RAPOR-1
+                    - generic [ref=f5e294]: "-"
+                  - cell "[DEMO] Siswa Rapor 1" [ref=f5e295]
+                  - cell "L" [ref=f5e296]
+                  - cell "IX-A" [ref=f5e297]
+                  - cell "-" [ref=f5e299]
+                  - cell "Aktif" [ref=f5e301]
+                  - cell "Belum ada akun" [ref=f5e302]
+                  - cell [ref=f5e304]:
+                    - generic [ref=f5e305]:
+                      - button "Edit data [DEMO] Siswa Rapor 1" [ref=f5e306] [cursor=pointer]:
+                        - generic [ref=f5e309]: Edit
+                      - button "[DEMO] Siswa Rapor 1 belum memiliki akun" [disabled] [ref=f5e311]:
+                        - generic [ref=f5e315]: Reset password
+                      - button "Hapus data [DEMO] Siswa Rapor 1" [ref=f5e317] [cursor=pointer]:
+                        - generic [ref=f5e321]: Hapus
+                - row [ref=f5e323]:
+                  - cell "27530 0027000530" [ref=f5e324]:
+                    - generic [ref=f5e325]: "27530"
+                    - generic [ref=f5e326]: "0027000530"
+                  - cell "Umar Faruq" [ref=f5e327]
+                  - cell "P" [ref=f5e328]
+                  - cell "IX-B" [ref=f5e329]
+                  - cell "Orang Tua 27530 081210000530" [ref=f5e331]:
+                    - generic [ref=f5e332]: Orang Tua 27530
+                    - generic [ref=f5e333]: "081210000530"
+                  - cell "Aktif" [ref=f5e334]
+                  - cell "Belum ada akun" [ref=f5e335]
+                  - cell [ref=f5e337]:
+                    - generic [ref=f5e338]:
+                      - button "Edit data Umar Faruq" [ref=f5e339] [cursor=pointer]:
+                        - generic [ref=f5e342]: Edit
+                      - button "Umar Faruq belum memiliki akun" [disabled] [ref=f5e344]:
+                        - generic [ref=f5e348]: Reset password
+                      - button "Hapus data Umar Faruq" [ref=f5e350] [cursor=pointer]:
+                        - generic [ref=f5e354]: Hapus
+                - row [ref=f5e356]:
+                  - cell "27529 0027000529" [ref=f5e357]:
+                    - generic [ref=f5e358]: "27529"
+                    - generic [ref=f5e359]: "0027000529"
+                  - cell "Tri Wahyuni" [ref=f5e360]
+                  - cell "L" [ref=f5e361]
+                  - cell "IX-B" [ref=f5e362]
+                  - cell "Orang Tua 27529 081210000529" [ref=f5e364]:
+                    - generic [ref=f5e365]: Orang Tua 27529
+                    - generic [ref=f5e366]: "081210000529"
+                  - cell "Aktif" [ref=f5e367]
+                  - cell "Belum ada akun" [ref=f5e368]
+                  - cell [ref=f5e370]:
+                    - generic [ref=f5e371]:
+                      - button "Edit data Tri Wahyuni" [ref=f5e372] [cursor=pointer]:
+                        - generic [ref=f5e375]: Edit
+                      - button "Tri Wahyuni belum memiliki akun" [disabled] [ref=f5e377]:
+                        - generic [ref=f5e381]: Reset password
+                      - button "Hapus data Tri Wahyuni" [ref=f5e383] [cursor=pointer]:
+                        - generic [ref=f5e387]: Hapus
+                - row [ref=f5e389]:
+                  - cell "27528 0027000528" [ref=f5e390]:
+                    - generic [ref=f5e391]: "27528"
+                    - generic [ref=f5e392]: "0027000528"
+                  - cell "Taufik Ismail" [ref=f5e393]
+                  - cell "P" [ref=f5e394]
+                  - cell "IX-B" [ref=f5e395]
+                  - cell "Orang Tua 27528 081210000528" [ref=f5e397]:
+                    - generic [ref=f5e398]: Orang Tua 27528
+                    - generic [ref=f5e399]: "081210000528"
+                  - cell "Aktif" [ref=f5e400]
+                  - cell "Belum ada akun" [ref=f5e401]
+                  - cell [ref=f5e403]:
+                    - generic [ref=f5e404]:
+                      - button "Edit data Taufik Ismail" [ref=f5e405] [cursor=pointer]:
+                        - generic [ref=f5e408]: Edit
+                      - button "Taufik Ismail belum memiliki akun" [disabled] [ref=f5e410]:
+                        - generic [ref=f5e414]: Reset password
+                      - button "Hapus data Taufik Ismail" [ref=f5e416] [cursor=pointer]:
+                        - generic [ref=f5e420]: Hapus
+                - row [ref=f5e422]:
+                  - cell "27527 0027000527" [ref=f5e423]:
+                    - generic [ref=f5e424]: "27527"
+                    - generic [ref=f5e425]: "0027000527"
+                  - cell "Salma Zahra" [ref=f5e426]
+                  - cell "L" [ref=f5e427]
+                  - cell "IX-B" [ref=f5e428]
+                  - cell "Orang Tua 27527 081210000527" [ref=f5e430]:
+                    - generic [ref=f5e431]: Orang Tua 27527
+                    - generic [ref=f5e432]: "081210000527"
+                  - cell "Aktif" [ref=f5e433]
+                  - cell "Belum ada akun" [ref=f5e434]
+                  - cell [ref=f5e436]:
+                    - generic [ref=f5e437]:
+                      - button "Edit data Salma Zahra" [ref=f5e438] [cursor=pointer]:
+                        - generic [ref=f5e441]: Edit
+                      - button "Salma Zahra belum memiliki akun" [disabled] [ref=f5e443]:
+                        - generic [ref=f5e447]: Reset password
+                      - button "Hapus data Salma Zahra" [ref=f5e449] [cursor=pointer]:
+                        - generic [ref=f5e453]: Hapus
+                - row [ref=f5e455]:
+                  - cell "27526 0027000526" [ref=f5e456]:
+                    - generic [ref=f5e457]: "27526"
+                    - generic [ref=f5e458]: "0027000526"
+                  - cell "Rizky Kurniawan" [ref=f5e459]
+                  - cell "P" [ref=f5e460]
+                  - cell "IX-B" [ref=f5e461]
+                  - cell "Orang Tua 27526 081210000526" [ref=f5e463]:
+                    - generic [ref=f5e464]: Orang Tua 27526
+                    - generic [ref=f5e465]: "081210000526"
+                  - cell "Aktif" [ref=f5e466]
+                  - cell "Belum ada akun" [ref=f5e467]
+                  - cell [ref=f5e469]:
+                    - generic [ref=f5e470]:
+                      - button "Edit data Rizky Kurniawan" [ref=f5e471] [cursor=pointer]:
+                        - generic [ref=f5e474]: Edit
+                      - button "Rizky Kurniawan belum memiliki akun" [disabled] [ref=f5e476]:
+                        - generic [ref=f5e480]: Reset password
+                      - button "Hapus data Rizky Kurniawan" [ref=f5e482] [cursor=pointer]:
+                        - generic [ref=f5e486]: Hapus
+                - row [ref=f5e488]:
+                  - cell "27525 0027000525" [ref=f5e489]:
+                    - generic [ref=f5e490]: "27525"
+                    - generic [ref=f5e491]: "0027000525"
+                  - cell "Rina Anggraini" [ref=f5e492]
+                  - cell "L" [ref=f5e493]
+                  - cell "IX-B" [ref=f5e494]
+                  - cell "Orang Tua 27525 081210000525" [ref=f5e496]:
+                    - generic [ref=f5e497]: Orang Tua 27525
+                    - generic [ref=f5e498]: "081210000525"
+                  - cell "Aktif" [ref=f5e499]
+                  - cell "Belum ada akun" [ref=f5e500]
+                  - cell [ref=f5e502]:
+                    - generic [ref=f5e503]:
+                      - button "Edit data Rina Anggraini" [ref=f5e504] [cursor=pointer]:
+                        - generic [ref=f5e507]: Edit
+                      - button "Rina Anggraini belum memiliki akun" [disabled] [ref=f5e509]:
+                        - generic [ref=f5e513]: Reset password
+                      - button "Hapus data Rina Anggraini" [ref=f5e515] [cursor=pointer]:
+                        - generic [ref=f5e519]: Hapus
+                - row [ref=f5e521]:
+                  - cell "27524 0027000524" [ref=f5e522]:
+                    - generic [ref=f5e523]: "27524"
+                    - generic [ref=f5e524]: "0027000524"
+                  - cell "Rahmat Hidayat" [ref=f5e525]
+                  - cell "P" [ref=f5e526]
+                  - cell "IX-B" [ref=f5e527]
+                  - cell "Orang Tua 27524 081210000524" [ref=f5e529]:
+                    - generic [ref=f5e530]: Orang Tua 27524
+                    - generic [ref=f5e531]: "081210000524"
+                  - cell "Aktif" [ref=f5e532]
+                  - cell "Belum ada akun" [ref=f5e533]
+                  - cell [ref=f5e535]:
+                    - generic [ref=f5e536]:
+                      - button "Edit data Rahmat Hidayat" [ref=f5e537] [cursor=pointer]:
+                        - generic [ref=f5e540]: Edit
+                      - button "Rahmat Hidayat belum memiliki akun" [disabled] [ref=f5e542]:
+                        - generic [ref=f5e546]: Reset password
+                      - button "Hapus data Rahmat Hidayat" [ref=f5e548] [cursor=pointer]:
+                        - generic [ref=f5e552]: Hapus
+                - row [ref=f5e554]:
+                  - cell "27523 0027000523" [ref=f5e555]:
+                    - generic [ref=f5e556]: "27523"
+                    - generic [ref=f5e557]: "0027000523"
+                  - cell "Putri Ayu" [ref=f5e558]
+                  - cell "L" [ref=f5e559]
+                  - cell "IX-B" [ref=f5e560]
+                  - cell "Orang Tua 27523 081210000523" [ref=f5e562]:
+                    - generic [ref=f5e563]: Orang Tua 27523
+                    - generic [ref=f5e564]: "081210000523"
+                  - cell "Aktif" [ref=f5e565]
+                  - cell "Belum ada akun" [ref=f5e566]
+                  - cell [ref=f5e568]:
+                    - generic [ref=f5e569]:
+                      - button "Edit data Putri Ayu" [ref=f5e570] [cursor=pointer]:
+                        - generic [ref=f5e573]: Edit
+                      - button "Putri Ayu belum memiliki akun" [disabled] [ref=f5e575]:
+                        - generic [ref=f5e579]: Reset password
+                      - button "Hapus data Putri Ayu" [ref=f5e581] [cursor=pointer]:
+                        - generic [ref=f5e585]: Hapus
+                - row [ref=f5e587]:
+                  - cell "27522 0027000522" [ref=f5e588]:
+                    - generic [ref=f5e589]: "27522"
+                    - generic [ref=f5e590]: "0027000522"
+                  - cell "Oki Setiawan" [ref=f5e591]
+                  - cell "P" [ref=f5e592]
+                  - cell "IX-B" [ref=f5e593]
+                  - cell "Orang Tua 27522 081210000522" [ref=f5e595]:
+                    - generic [ref=f5e596]: Orang Tua 27522
+                    - generic [ref=f5e597]: "081210000522"
+                  - cell "Aktif" [ref=f5e598]
+                  - cell "Belum ada akun" [ref=f5e599]
+                  - cell [ref=f5e601]:
+                    - generic [ref=f5e602]:
+                      - button "Edit data Oki Setiawan" [ref=f5e603] [cursor=pointer]:
+                        - generic [ref=f5e606]: Edit
+                      - button "Oki Setiawan belum memiliki akun" [disabled] [ref=f5e608]:
+                        - generic [ref=f5e612]: Reset password
+                      - button "Hapus data Oki Setiawan" [ref=f5e614] [cursor=pointer]:
+                        - generic [ref=f5e618]: Hapus
+                - row [ref=f5e620]:
+                  - cell "27521 0027000521" [ref=f5e621]:
+                    - generic [ref=f5e622]: "27521"
+                    - generic [ref=f5e623]: "0027000521"
+                  - cell "Nurul Hidayah" [ref=f5e624]
+                  - cell "L" [ref=f5e625]
+                  - cell "IX-B" [ref=f5e626]
+                  - cell "Orang Tua 27521 081210000521" [ref=f5e628]:
+                    - generic [ref=f5e629]: Orang Tua 27521
+                    - generic [ref=f5e630]: "081210000521"
+                  - cell "Aktif" [ref=f5e631]
+                  - cell "Belum ada akun" [ref=f5e632]
+                  - cell [ref=f5e634]:
+                    - generic [ref=f5e635]:
+                      - button "Edit data Nurul Hidayah" [ref=f5e636] [cursor=pointer]:
+                        - generic [ref=f5e639]: Edit
+                      - button "Nurul Hidayah belum memiliki akun" [disabled] [ref=f5e641]:
+                        - generic [ref=f5e645]: Reset password
+                      - button "Hapus data Nurul Hidayah" [ref=f5e647] [cursor=pointer]:
+                        - generic [ref=f5e651]: Hapus
+                - row [ref=f5e653]:
+                  - cell "27520 0027000520" [ref=f5e654]:
+                    - generic [ref=f5e655]: "27520"
+                    - generic [ref=f5e656]: "0027000520"
+                  - cell "Naufal Pratama" [ref=f5e657]
+                  - cell "P" [ref=f5e658]
+                  - cell "IX-B" [ref=f5e659]
+                  - cell "Orang Tua 27520 081210000520" [ref=f5e661]:
+                    - generic [ref=f5e662]: Orang Tua 27520
+                    - generic [ref=f5e663]: "081210000520"
+                  - cell "Aktif" [ref=f5e664]
+                  - cell "Belum ada akun" [ref=f5e665]
+                  - cell [ref=f5e667]:
+                    - generic [ref=f5e668]:
+                      - button "Edit data Naufal Pratama" [ref=f5e669] [cursor=pointer]:
+                        - generic [ref=f5e672]: Edit
+                      - button "Naufal Pratama belum memiliki akun" [disabled] [ref=f5e674]:
+                        - generic [ref=f5e678]: Reset password
+                      - button "Hapus data Naufal Pratama" [ref=f5e680] [cursor=pointer]:
+                        - generic [ref=f5e684]: Hapus
+          - generic [ref=f5e686]:
+            - generic [ref=f5e687]: Total 184 siswa
+            - generic [ref=f5e688]:
+              - generic [ref=f5e689]: « Previous
+              - link "1" [ref=f5e690] [cursor=pointer]:
+                - /url: http://localhost:8000/akademik/siswa?page=1
+              - link "2" [ref=f5e691] [cursor=pointer]:
+                - /url: http://localhost:8000/akademik/siswa?page=2
+              - link "3" [ref=f5e692] [cursor=pointer]:
+                - /url: http://localhost:8000/akademik/siswa?page=3
+              - link "4" [ref=f5e693] [cursor=pointer]:
+                - /url: http://localhost:8000/akademik/siswa?page=4
+              - link "5" [ref=f5e694] [cursor=pointer]:
+                - /url: http://localhost:8000/akademik/siswa?page=5
+              - link "6" [ref=f5e695] [cursor=pointer]:
+                - /url: http://localhost:8000/akademik/siswa?page=6
+              - link "7" [ref=f5e696] [cursor=pointer]:
+                - /url: http://localhost:8000/akademik/siswa?page=7
+              - link "8" [ref=f5e697] [cursor=pointer]:
+                - /url: http://localhost:8000/akademik/siswa?page=8
+              - link "9" [ref=f5e698] [cursor=pointer]:
+                - /url: http://localhost:8000/akademik/siswa?page=9
+              - link "10" [ref=f5e699] [cursor=pointer]:
+                - /url: http://localhost:8000/akademik/siswa?page=10
+              - link "11" [ref=f5e700] [cursor=pointer]:
+                - /url: http://localhost:8000/akademik/siswa?page=11
+              - link "12" [ref=f5e701] [cursor=pointer]:
+                - /url: http://localhost:8000/akademik/siswa?page=12
+              - link "13" [ref=f5e702] [cursor=pointer]:
+                - /url: http://localhost:8000/akademik/siswa?page=13
+              - link "Next »" [ref=f5e703] [cursor=pointer]:
+                - /url: http://localhost:8000/akademik/siswa?page=2
+    - contentinfo [ref=f5e704]:
+      - text: © 2026 Laravel
+      - generic [ref=f5e705]: SMP Negeri 1 Percontohan Nusantara

@@ -1,0 +1,204 @@
+- generic [active] [ref=f8e1]:
+  - link "Lewati ke konten utama" [ref=f8e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - generic [ref=f8e4]:
+    - generic [ref=f8e5]:
+      - link " Web Madrasah" [ref=f8e6] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f8e7]: 
+        - text: Web Madrasah
+      - link " Kontak" [ref=f8e8] [cursor=pointer]:
+        - /url: /#kontak
+        - generic [ref=f8e9]: 
+        - text: Kontak
+      - link " Live Chat" [ref=f8e10] [cursor=pointer]:
+        - /url: /#kontak
+        - generic [ref=f8e11]: 
+        - text: Live Chat
+      - text: 
+    - text: 
+  - banner [ref=f8e12]:
+    - generic [ref=f8e13]:
+      - link "Logo MA Harapan Nusantara MA Harapan Nusantara PTSP DIGITAL" [ref=f8e14] [cursor=pointer]:
+        - /url: /layanan/ptsp
+        - img "Logo MA Harapan Nusantara" [ref=f8e15]
+        - generic [ref=f8e16]: MA Harapan Nusantara
+        - generic [ref=f8e17]: PTSP DIGITAL
+      - text:   
+      - button "Menu navigasi" [ref=f8e18] [cursor=pointer]:
+        - generic [ref=f8e19]: 
+      - generic [ref=f8e20]:
+        - link "Buku Tamu" [ref=f8e21] [cursor=pointer]:
+          - /url: /layanan/buku-tamu
+        - link "Video" [ref=f8e22] [cursor=pointer]:
+          - /url: /galeri/video
+  - text:                           
+  - main [ref=f8e25]:
+    - generic [ref=f8e26]:
+      - generic [ref=f8e27]:
+        - generic [ref=f8e28]:
+          - text: 
+          - heading "Layanan Online Terintegrasi MA Harapan Nusantara (PTSP Online)" [level=1] [ref=f8e29]: Layanan Online TerintegrasiMA Harapan Nusantara(PTSP Online)
+          - paragraph [ref=f8e30]: Pengajuan surat keterangan, rekomendasi, serta layanan administrasi masyarakat & wali siswa secara terpadu.
+        - generic [ref=f8e31]:
+          - link "AJUKAN PERMOHONAN" [ref=f8e32] [cursor=pointer]:
+            - /url: "#katalog-ptsp"
+            - text: AJUKAN PERMOHONAN
+            - generic [aria-hidden] [ref=f8e33]: 
+          - link "Cek Permohonan" [ref=f8e34] [cursor=pointer]:
+            - /url: /lacak?category=ptsp
+            - text: Cek Permohonan
+            - generic [aria-hidden] [ref=f8e35]: 
+      - region "PTSP Online" [ref=f8e36]:
+        - generic [ref=f8e37]:
+          - img "PTSP Online" [ref=f8e39]
+          - generic [ref=f8e40]:
+            - generic [ref=f8e41]:
+              - generic [aria-hidden] [ref=f8e42]: 
+              - text: Pelayanan Publik Digital Resmi
+            - heading "PTSP Online" [level=2] [ref=f8e43]
+            - paragraph [ref=f8e44]:
+              - emphasis [ref=f8e45]: Pelayanan Terpadu dalam Satu Pintu Online (PTSP Online)
+              - text: adalah aplikasi website resmi yang dibangun untuk memberikan pelayanan administrasi permohonan surat dan perizinan kepada masyarakat, siswa, alumni, dan orang tua wali secara terpadu dan efisien.
+              - link "Buka Layanan" [ref=f8e46] [cursor=pointer]:
+                - /url: "#katalog-ptsp"
+                - text: Buka Layanan
+                - generic [aria-hidden] [ref=f8e47]: 
+            - list [ref=f8e48]:
+              - listitem [ref=f8e49]:
+                - generic [aria-hidden] [ref=f8e50]: 
+                - text: Proses Aman & Tervalidasi
+              - listitem [ref=f8e51]:
+                - generic [aria-hidden] [ref=f8e52]: 
+                - text: Respon Cepat Terjadwal
+              - listitem [ref=f8e53]:
+                - generic [aria-hidden] [ref=f8e54]: 
+                - text: Alur Mudah & Transparan
+              - listitem [ref=f8e55]:
+                - generic [aria-hidden] [ref=f8e56]: 
+                - text: Hemat Waktu Tanpa Antre Fisik
+      - region "Keunggulan Layanan PTSP Online" [ref=f8e57]:
+        - generic [ref=f8e58]:
+          - generic [ref=f8e59]:
+            - generic [ref=f8e60]: KEUNGGULAN SISTEM
+            - heading "Keunggulan Layanan PTSP Online" [level=2] [ref=f8e61]
+            - paragraph [ref=f8e62]: Pelayanan Terpadu dalam Satu Pintu Online memberikan kemudahan administrasi bagi guru, siswa, alumni, dan masyarakat umum dalam pengajuan permohonan berbagai macam kebutuhan sekolah dalam satu portal resmi.
+          - generic [ref=f8e63]:
+            - article [ref=f8e64]:
+              - generic [aria-hidden] [ref=f8e66]: 
+              - generic [ref=f8e67]:
+                - heading "Hemat Waktu" [level=3] [ref=f8e68]
+                - paragraph [ref=f8e69]: Sistem online memudahkan pengurusan perizinan lebih cepat dan menghemat waktu tanpa perlu datang antre langsung.
+            - article [ref=f8e70]:
+              - generic [aria-hidden] [ref=f8e72]: 
+              - generic [ref=f8e73]:
+                - heading "Proses Aman" [level=3] [ref=f8e74]
+                - paragraph [ref=f8e75]: Sistem PTSP ONLINE menerapkan nomor resi dan verifikasi berkas berstandar digital guna menjamin keaslian dokumen.
+            - article [ref=f8e76]:
+              - generic [aria-hidden] [ref=f8e78]: 
+              - generic [ref=f8e79]:
+                - heading "Respon Cepat" [level=3] [ref=f8e80]
+                - paragraph [ref=f8e81]: Petugas langsung memproses dan memvalidasi berkas yang masuk dengan notifikasi status berkala.
+            - article [ref=f8e82]:
+              - generic [aria-hidden] [ref=f8e84]: 
+              - generic [ref=f8e85]:
+                - heading "Mudah & Transparan" [level=3] [ref=f8e86]
+                - paragraph [ref=f8e87]: Kemudahan menyeluruh dari pendaftaran, pengunggahan berkas syarat, pemantauan resi, hingga unduh dokumen jadi.
+      - region "Prosedur Pengajuan PTSP Online" [ref=f8e88]:
+        - generic [ref=f8e89]:
+          - generic [ref=f8e90]:
+            - generic [ref=f8e91]: PANDUAN ALUR
+            - heading "Prosedur Pengajuan PTSP Online" [level=2] [ref=f8e92]
+            - paragraph [ref=f8e93]: Ikuti tata cara pengajuan berikut untuk memastikan berkas Anda diproses dengan lancar.
+          - generic [ref=f8e94]:
+            - list [ref=f8e95]:
+              - listitem [ref=f8e96]:
+                - generic [ref=f8e97]: "1"
+                - generic [ref=f8e98]:
+                  - strong [ref=f8e99]: Pendaftaran Akun
+                  - paragraph [ref=f8e100]: Lakukan pendaftaran untuk mendapatkan akun pemohon dengan mengisi formulir identitas NIK & No. WhatsApp aktif.
+              - listitem [ref=f8e101]:
+                - generic [ref=f8e102]: "2"
+                - generic [ref=f8e103]:
+                  - strong [ref=f8e104]: Login Pemohon
+                  - paragraph [ref=f8e105]: Setelah terdaftar, masuk ke aplikasi menggunakan NIK dan No. WhatsApp/Password yang telah Anda daftarkan.
+              - listitem [ref=f8e106]:
+                - generic [ref=f8e107]: "3"
+                - generic [ref=f8e108]:
+                  - strong [ref=f8e109]: Pilih Layanan & Unggah Berkas
+                  - paragraph [ref=f8e110]: Pilih jenis surat/layanan yang Anda butuhkan dan unggah dokumen persyaratan yang diminta (PDF/JPG/ZIP).
+              - listitem [ref=f8e111]:
+                - generic [ref=f8e112]: "4"
+                - generic [ref=f8e113]:
+                  - strong [ref=f8e114]: Verifikasi Petugas
+                  - paragraph [ref=f8e115]: Petugas PTSP madrasah akan mengecek keabsahan syarat administrasi dan kelengkapan dokumen permohonan Anda.
+              - listitem [ref=f8e116]:
+                - generic [ref=f8e117]: "5"
+                - generic [ref=f8e118]:
+                  - strong [ref=f8e119]: Cek Status Resi
+                  - paragraph [ref=f8e120]: Simpan nomor resi yang terbit. Buka menu Cek Permohonan untuk memantau apakah permohonan sedang diproses atau butuh revisi.
+              - listitem [ref=f8e121]:
+                - generic [ref=f8e122]: "6"
+                - generic [ref=f8e123]:
+                  - strong [ref=f8e124]: Penyelesaian Dokumen
+                  - paragraph [ref=f8e125]: Setelah ditandatangani pejabat berwenang, status tiket berubah menjadi Selesai.
+              - listitem [ref=f8e126]:
+                - generic [ref=f8e127]: "7"
+                - generic [ref=f8e128]:
+                  - strong [ref=f8e129]: Unduh / Pengambilan Surat
+                  - paragraph [ref=f8e130]: Unduh file hasil surat jadi langsung dari aplikasi atau ambil berkas fisik di loket PTSP madrasah.
+            - complementary [ref=f8e131]:
+              - generic [ref=f8e132]:
+                - generic [aria-hidden] [ref=f8e134]: 
+                - heading "LOGIN PTSP ONLINE" [level=3] [ref=f8e135]
+                - paragraph [ref=f8e136]: Masuk untuk mengajukan atau memantau permohonan Anda
+              - generic [ref=f8e137]:
+                - generic [ref=f8e138]:
+                  - generic [ref=f8e139]: Email / NIK
+                  - textbox "Email / NIK" [ref=f8e140]:
+                    - /placeholder: Masukkan Email atau NIK
+                - generic [ref=f8e141]:
+                  - generic [ref=f8e142]: Password / No. HP
+                  - textbox "Password / No. HP" [ref=f8e143]:
+                    - /placeholder: Masukkan Password atau No. HP
+                - generic [ref=f8e144]:
+                  - button "Masuk Aplikasi" [ref=f8e145] [cursor=pointer]:
+                    - generic [aria-hidden] [ref=f8e146]: 
+                    - text: Masuk Aplikasi
+                  - link "Buat Akun Baru" [ref=f8e147] [cursor=pointer]:
+                    - /url: /layanan/ptsp/akun
+                    - generic [aria-hidden] [ref=f8e148]: 
+                    - text: Buat Akun Baru
+                - link "Bantuan / Lupa Password? Hubungi Live Chat" [ref=f8e150] [cursor=pointer]:
+                  - /url: /kontak
+                  - generic [aria-hidden] [ref=f8e151]: 
+                  - text: Bantuan / Lupa Password? Hubungi Live Chat
+              - separator [ref=f8e152]
+              - paragraph [ref=f8e153]: Dengan mengklik Buat Akun Baru, Anda menyetujui Ketentuan Layanan dan Kebijakan Privasi dari MA Harapan Nusantara.
+  - contentinfo [ref=f8e154]:
+    - generic [ref=f8e155]:
+      - generic [ref=f8e156]:
+        - link " Website Utama Madrasah" [ref=f8e157] [cursor=pointer]:
+          - /url: /
+          - generic [ref=f8e158]: 
+          - text: Website Utama Madrasah
+        - generic [ref=f8e159]: •
+        - link " Tracking Tiket" [ref=f8e160] [cursor=pointer]:
+          - /url: /lacak
+          - generic [ref=f8e161]: 
+          - text: Tracking Tiket
+        - generic [ref=f8e162]: •
+        - link " Siap Lapor" [ref=f8e163] [cursor=pointer]:
+          - /url: /layanan/lapor
+          - generic [ref=f8e164]: 
+          - text: Siap Lapor
+      - paragraph [ref=f8e165]:
+        - text: © 2026
+        - strong [ref=f8e166]: MA Harapan Nusantara
+        - text: • Pelayanan Terpadu Satu Pintu (PTSP) Digital Terpadu.
+  - generic [ref=f8e167]:
+    - button "Kembali ke atas" [disabled]:
+      - generic: 
+  - text:                       
+  - link "Hubungi layanan madrasah" [ref=f8e168] [cursor=pointer]:
+    - /url: /kontak

@@ -1,0 +1,147 @@
+- generic [ref=f2e3]:
+  - link "Lewati ke konten utama" [ref=f2e4] [cursor=pointer]:
+    - /url: "#main-content"
+  - complementary "Navigasi utama" [ref=f2e5]:
+    - navigation "Navigasi Utama" [ref=f2e7]:
+      - link "Beranda" [ref=f2e8] [cursor=pointer]:
+        - /url: /dashboard
+      - button "SPMB" [ref=f2e13] [cursor=pointer]
+      - button "Akademik" [ref=f2e20] [cursor=pointer]
+      - button "Pembelajaran" [ref=f2e27] [cursor=pointer]
+      - button "Penilaian & Rapor" [ref=f2e34] [cursor=pointer]
+      - button "Kesiswaan" [ref=f2e41] [cursor=pointer]
+      - button "Komunikasi" [ref=f2e48] [cursor=pointer]
+      - button "Tata Usaha" [ref=f2e55] [cursor=pointer]
+      - generic [ref=f2e61]:
+        - button "Situs Publik" [expanded] [ref=f2e62] [cursor=pointer]
+        - generic [ref=f2e68]:
+          - link "Halaman & Section" [ref=f2e69] [cursor=pointer]:
+            - /url: /situs-publik/halaman
+          - link "Berita & Prestasi" [ref=f2e73] [cursor=pointer]:
+            - /url: /situs-publik/berita
+          - link "Galeri Foto" [ref=f2e77] [cursor=pointer]:
+            - /url: /situs-publik/galeri
+          - link "Video" [ref=f2e81] [cursor=pointer]:
+            - /url: /situs-publik/video
+          - link "Pusat Unduh" [ref=f2e85] [cursor=pointer]:
+            - /url: /situs-publik/pusat-unduh
+          - link "Katalog E-Layanan" [ref=f2e89] [cursor=pointer]:
+            - /url: /situs-publik/katalog-layanan
+          - link "Zona Integritas & IKM" [ref=f2e93] [cursor=pointer]:
+            - /url: /situs-publik/zona-integritas
+          - link "Struktur Organisasi" [ref=f2e97] [cursor=pointer]:
+            - /url: /situs-publik/struktur-organisasi
+          - link "Riwayat & Jadwal Terbit" [ref=f2e101] [cursor=pointer]:
+            - /url: /situs-publik/riwayat
+      - button "Pengaturan" [ref=f2e106] [cursor=pointer]
+    - button "Ciutkan sidebar" [expanded] [ref=f2e112] [cursor=pointer]:
+      - generic [ref=f2e113]: «Ciutkan sidebar
+  - generic [ref=f2e114]:
+    - banner [ref=f2e115]:
+      - generic [ref=f2e116]:
+        - button "Buka atau tutup menu navigasi" [expanded] [ref=f2e117] [cursor=pointer]
+        - link "Buka dashboard Laravel" [ref=f2e121] [cursor=pointer]:
+          - /url: /dashboard
+          - generic [ref=f2e124]:
+            - strong [ref=f2e125]: Laravel
+            - generic [ref=f2e126]: SMP Negeri 1 Percontohan Nusantara
+        - generic [ref=f2e127]:
+          - generic [ref=f2e131]: Cari di Laravel
+          - combobox "Cari menu sekolah" [ref=f2e132]
+        - generic "Periode aktif" [ref=f2e133]:
+          - generic [ref=f2e135]:
+            - generic [ref=f2e136]: Tahun ajaran aktif
+            - strong [ref=f2e137]: 2026/2027 — Semester Ganjil
+        - button "Gunakan tema gelap" [ref=f2e138] [cursor=pointer]
+        - generic [ref=f2e143]:
+          - link "AP Administrator Pilot Administrator" [ref=f2e144] [cursor=pointer]:
+            - /url: /profil
+            - generic [ref=f2e145]: AP
+            - generic [ref=f2e146]:
+              - strong [ref=f2e147]: Administrator Pilot
+              - generic [ref=f2e148]: Administrator
+          - button "Keluar / Logout" [ref=f2e149] [cursor=pointer]
+    - main [ref=f2e152]:
+      - navigation "Breadcrumb" [ref=f2e153]:
+        - list [ref=f2e154]:
+          - listitem [ref=f2e155]:
+            - link "Beranda" [ref=f2e156] [cursor=pointer]:
+              - /url: /dashboard
+            - text: /
+          - listitem [ref=f2e157]:
+            - link "Situs Publik" [ref=f2e158] [cursor=pointer]:
+              - /url: /situs-publik/halaman
+            - text: /
+          - listitem [ref=f2e159]:
+            - generic [ref=f2e160]: Berita Sekolah
+      - main [ref=f2e161]:
+        - generic [ref=f2e162]:
+          - generic [ref=f2e163]:
+            - paragraph [ref=f2e164]: Website sekolah
+            - heading "Berita sekolah" [level=1] [ref=f2e165]
+            - paragraph [ref=f2e166]: Tulis informasi kegiatan dan pencapaian sekolah untuk ditampilkan pada halaman publik.
+          - button "+ Buat berita" [ref=f2e167] [cursor=pointer]
+        - generic [ref=f2e169]:
+          - generic [ref=f2e170]:
+            - generic [ref=f2e171]:
+              - heading "Daftar berita" [level=2] [ref=f2e172]
+              - paragraph [ref=f2e173]: 3 dari 3 berita ditampilkan.
+            - link "Lihat halaman publik" [ref=f2e174] [cursor=pointer]:
+              - /url: /berita
+          - generic [ref=f2e176]:
+            - generic [ref=f2e177]:
+              - generic [ref=f2e178]: Terbit
+              - strong [ref=f2e179]: "3"
+            - generic [ref=f2e180]:
+              - generic [ref=f2e181]: Draf
+              - strong [ref=f2e182]: "0"
+            - generic [ref=f2e183]:
+              - generic [ref=f2e184]: Total foto
+              - strong [ref=f2e185]: "3"
+          - generic [ref=f2e186]:
+            - generic [ref=f2e187]:
+              - generic [aria-hidden] [ref=f2e188]: ⌕
+              - searchbox [ref=f2e189]
+            - combobox "Filter status berita" [ref=f2e190] [cursor=pointer]:
+              - option "Semua status" [selected]
+              - option "Terbit"
+              - option "Draf"
+          - article [ref=f2e191]:
+            - img "Gerakan Satu Kelas Satu Pohon" [ref=f2e193]
+            - generic [ref=f2e194]:
+              - generic [ref=f2e195]:
+                - generic [ref=f2e196]: Terbit
+                - generic [ref=f2e197]: 18 Nov 2026, 08.00
+              - heading "Gerakan Satu Kelas Satu Pohon" [level=3] [ref=f2e198]
+              - paragraph [ref=f2e199]: Kelas-kelas merawat pohon adopsi sebagai bagian dari pembelajaran lingkungan dan kebiasaan hidup berkelanjutan.
+              - generic [ref=f2e200]: Administrator Pilot · 1 foto
+            - generic [ref=f2e201]:
+              - button "Edit berita" [ref=f2e202] [cursor=pointer]
+              - button "Hapus berita" [ref=f2e206] [cursor=pointer]
+          - article [ref=f2e211]:
+            - img "Perpustakaan Hijau Jadi Ruang Tumbuh Baru" [ref=f2e213]
+            - generic [ref=f2e214]:
+              - generic [ref=f2e215]:
+                - generic [ref=f2e216]: Terbit
+                - generic [ref=f2e217]: 25 Nov 2026, 08.00
+              - heading "Perpustakaan Hijau Jadi Ruang Tumbuh Baru" [level=3] [ref=f2e218]
+              - paragraph [ref=f2e219]: Sudut baca baru menghadirkan ruang yang lebih hangat untuk membaca, berdiskusi, dan berbagi karya.
+              - generic [ref=f2e220]: Administrator Pilot · 1 foto
+            - generic [ref=f2e221]:
+              - button "Edit berita" [ref=f2e222] [cursor=pointer]
+              - button "Hapus berita" [ref=f2e226] [cursor=pointer]
+          - article [ref=f2e231]:
+            - img "Siswa Raih Juara Festival Sains Kota" [ref=f2e233]
+            - generic [ref=f2e234]:
+              - generic [ref=f2e235]:
+                - generic [ref=f2e236]: Terbit
+                - generic [ref=f2e237]: 30 Nov 2026, 08.00
+              - heading "Siswa Raih Juara Festival Sains Kota" [level=3] [ref=f2e238]
+              - paragraph [ref=f2e239]: Tim riset muda membawa pulang penghargaan melalui proyek penyaring air sederhana berbasis material lokal.
+              - generic [ref=f2e240]: Administrator Pilot · 1 foto
+            - generic [ref=f2e241]:
+              - button "Edit berita" [ref=f2e242] [cursor=pointer]
+              - button "Hapus berita" [ref=f2e246] [cursor=pointer]
+    - contentinfo [ref=f2e251]:
+      - text: © 2026 Laravel
+      - generic [ref=f2e252]: SMP Negeri 1 Percontohan Nusantara

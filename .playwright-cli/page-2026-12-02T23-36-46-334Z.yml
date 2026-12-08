@@ -1,0 +1,354 @@
+- generic [ref=f3e3]:
+  - link "Lewati ke konten utama" [ref=f3e4] [cursor=pointer]:
+    - /url: "#main-content"
+  - generic [ref=f3e5]:
+    - banner [ref=f3e6]:
+      - generic [ref=f3e7]:
+        - link "Buka dashboard Laravel" [ref=f3e8] [cursor=pointer]:
+          - /url: /dashboard
+          - generic [ref=f3e11]:
+            - strong [ref=f3e12]: Laravel
+            - generic [ref=f3e13]: SMP Negeri 1 Percontohan Nusantara
+        - generic [ref=f3e14]:
+          - generic [ref=f3e18]: Cari di Laravel
+          - combobox "Cari menu sekolah" [ref=f3e19]
+        - generic "Periode aktif" [ref=f3e20]:
+          - generic [ref=f3e21]:
+            - generic [ref=f3e22]: Tahun ajaran aktif
+            - strong [ref=f3e23]: 2026/2027 — Semester Ganjil
+        - button "Gunakan tema gelap" [ref=f3e24] [cursor=pointer]
+        - generic [ref=f3e28]:
+          - link "AP Administrator Pilot Administrator" [ref=f3e29] [cursor=pointer]:
+            - /url: /profil
+            - generic [ref=f3e30]: AP
+            - generic [ref=f3e31]:
+              - strong [ref=f3e32]: Administrator Pilot
+              - generic [ref=f3e33]: Administrator
+          - button "Keluar / Logout" [ref=f3e34] [cursor=pointer]
+      - navigation "Navigasi Utama" [ref=f3e38]:
+        - link "Beranda" [ref=f3e39] [cursor=pointer]:
+          - /url: /dashboard
+        - button "SPMB" [ref=f3e44] [cursor=pointer]
+        - button "Akademik" [ref=f3e51] [cursor=pointer]
+        - button "Pembelajaran" [ref=f3e58] [cursor=pointer]
+        - button "Penilaian & Rapor" [ref=f3e65] [cursor=pointer]
+        - button "Kesiswaan" [ref=f3e72] [cursor=pointer]
+        - button "Komunikasi" [ref=f3e79] [cursor=pointer]
+        - button "Tata Usaha" [ref=f3e86] [cursor=pointer]
+        - button "Situs Publik" [ref=f3e93] [cursor=pointer]
+        - button "Pengaturan" [ref=f3e100] [cursor=pointer]
+    - main [ref=f3e106]:
+      - navigation "Breadcrumb" [ref=f3e107]:
+        - list [ref=f3e108]:
+          - listitem [ref=f3e109]:
+            - link "Beranda" [ref=f3e110] [cursor=pointer]:
+              - /url: /dashboard
+            - text: /
+          - listitem [ref=f3e111]:
+            - link "SPMB" [ref=f3e112] [cursor=pointer]:
+              - /url: /spmb
+            - text: /
+          - listitem [ref=f3e113]:
+            - generic [ref=f3e114]: Pendaftar & Verifikasi
+      - generic [ref=f3e115]:
+        - generic [ref=f3e116]:
+          - generic [ref=f3e117]:
+            - heading "Pendaftar & Verifikasi" [level=1] [ref=f3e119]
+            - generic [ref=f3e121]:
+              - text: Periode aktif
+              - combobox "Periode aktif" [ref=f3e122] [cursor=pointer]:
+                - option "Belum ada periode"
+                - option "[DEMO] SPMB 2026/2027 · Verifikasi berkas" [selected]
+          - generic [ref=f3e123]:
+            - article [ref=f3e124]:
+              - generic [ref=f3e125]: Periode
+              - strong [ref=f3e130]: "1"
+            - article [ref=f3e131]:
+              - generic [ref=f3e132]: Pendaftar
+              - strong [ref=f3e137]: "13"
+            - article [ref=f3e138]:
+              - generic [ref=f3e139]: Diterima
+              - strong [ref=f3e144]: "2"
+            - article [ref=f3e145]:
+              - generic [ref=f3e146]: Daftar ulang
+              - strong [ref=f3e151]: "1"
+        - generic [ref=f3e152]:
+          - navigation "Mode tampilan pendaftar dan verifikasi" [ref=f3e153]:
+            - button "Pendaftar (13)" [ref=f3e154] [cursor=pointer]
+            - button "Verifikasi Berkas (11 perlu cek)" [ref=f3e156] [cursor=pointer]
+          - button "+ Tambah pendaftar" [ref=f3e158] [cursor=pointer]
+        - generic [ref=f3e160]:
+          - generic "Ringkasan pendaftar" [ref=f3e161]:
+            - article [ref=f3e162]:
+              - generic [ref=f3e163]: Berkas perlu cek
+              - strong [ref=f3e168]: "11"
+              - generic [ref=f3e169]: 2 perlu perbaikan
+            - article [ref=f3e170]:
+              - generic [ref=f3e171]: Dalam seleksi
+              - strong [ref=f3e176]: "1"
+              - generic [ref=f3e177]: Menunggu penilaian
+            - article [ref=f3e178]:
+              - generic [ref=f3e179]: Diterima
+              - strong [ref=f3e184]: "2"
+              - generic [ref=f3e185]: Hasil seleksi
+          - generic [ref=f3e186]:
+            - generic [ref=f3e188]:
+              - heading "Daftar pendaftar" [level=3] [ref=f3e189]
+              - paragraph [ref=f3e190]: 13 dari 13 data ditampilkan · Klik "Detail" untuk memeriksa berkas & status
+            - generic [ref=f3e191]:
+              - generic [ref=f3e192]:
+                - generic [ref=f3e193]: Cari pendaftar
+                - searchbox "Cari pendaftar" [ref=f3e194]
+              - generic [ref=f3e195]:
+                - generic [ref=f3e196]: Status alur
+                - combobox "Status alur" [ref=f3e197] [cursor=pointer]:
+                  - option "Semua status" [selected]
+                  - option "Terdaftar"
+                  - option "Berkas terverifikasi"
+                  - option "Perlu perbaikan"
+                  - option "Dalam seleksi"
+                  - option "Diterima"
+                  - option "Cadangan"
+                  - option "Tidak diterima"
+                  - option "Daftar ulang"
+              - generic [ref=f3e198]:
+                - generic [ref=f3e199]: Jalur
+                - combobox "Jalur" [ref=f3e200] [cursor=pointer]:
+                  - option "Semua jalur" [selected]
+                  - option "Jalur Afirmasi"
+                  - option "Jalur Domisili"
+                  - option "Jalur Prestasi"
+            - region "Tabel daftar pendaftar" [ref=f3e201]:
+              - table [ref=f3e202]:
+                - rowgroup [ref=f3e203]:
+                  - row [ref=f3e204]:
+                    - columnheader "No" [ref=f3e205]
+                    - columnheader "Nama Pendaftar" [ref=f3e206]
+                    - columnheader "Tanggal Daftar" [ref=f3e207]
+                    - columnheader "Jalur & Status" [ref=f3e208]
+                    - columnheader "Aksi" [ref=f3e209]
+                - rowgroup [ref=f3e210]:
+                  - row [ref=f3e211]:
+                    - cell "1" [ref=f3e212]
+                    - cell "[DEMO] Aisyah Rahma DEMO-SPMB-2026-001 · [DEMO] SMP Contoh Nusantara" [ref=f3e213]:
+                      - generic [ref=f3e214]:
+                        - strong [ref=f3e215]: "[DEMO] Aisyah Rahma"
+                        - generic [ref=f3e216]: DEMO-SPMB-2026-001 · [DEMO] SMP Contoh Nusantara
+                    - cell "2 Des 2026" [ref=f3e217]
+                    - cell "Jalur Domisili Menunggu verifikasi (3) Terdaftar" [ref=f3e218]:
+                      - generic [ref=f3e219]:
+                        - generic [ref=f3e220]: Jalur Domisili
+                        - generic [ref=f3e221]: Menunggu verifikasi (3)
+                        - generic [ref=f3e222]: Terdaftar
+                    - cell [ref=f3e223]:
+                      - generic [ref=f3e224]:
+                        - button "Detail" [ref=f3e225] [cursor=pointer]
+                        - button "Edit pendaftar [DEMO] Aisyah Rahma" [ref=f3e227] [cursor=pointer]
+                        - button "Hapus pendaftar [DEMO] Aisyah Rahma" [ref=f3e231] [cursor=pointer]
+                  - row [ref=f3e236]:
+                    - cell "2" [ref=f3e237]
+                    - cell "[DEMO] Bagas Pratama DEMO-SPMB-2026-002 · [DEMO] SMP Contoh Nusantara" [ref=f3e238]:
+                      - generic [ref=f3e239]:
+                        - strong [ref=f3e240]: "[DEMO] Bagas Pratama"
+                        - generic [ref=f3e241]: DEMO-SPMB-2026-002 · [DEMO] SMP Contoh Nusantara
+                    - cell "2 Des 2026" [ref=f3e242]
+                    - cell "Jalur Domisili Perlu perbaikan (3) Perlu perbaikan" [ref=f3e243]:
+                      - generic [ref=f3e244]:
+                        - generic [ref=f3e245]: Jalur Domisili
+                        - generic [ref=f3e246]: Perlu perbaikan (3)
+                        - generic [ref=f3e247]: Perlu perbaikan
+                    - cell [ref=f3e248]:
+                      - generic [ref=f3e249]:
+                        - button "Detail" [ref=f3e250] [cursor=pointer]
+                        - button "Edit pendaftar [DEMO] Bagas Pratama" [ref=f3e252] [cursor=pointer]
+                        - button "Hapus pendaftar [DEMO] Bagas Pratama" [ref=f3e256] [cursor=pointer]
+                  - row [ref=f3e261]:
+                    - cell "3" [ref=f3e262]
+                    - cell "[DEMO] Citra Maharani DEMO-SPMB-2026-003 · [DEMO] SMP Contoh Nusantara" [ref=f3e263]:
+                      - generic [ref=f3e264]:
+                        - strong [ref=f3e265]: "[DEMO] Citra Maharani"
+                        - generic [ref=f3e266]: DEMO-SPMB-2026-003 · [DEMO] SMP Contoh Nusantara
+                    - cell "2 Des 2026" [ref=f3e267]
+                    - cell "Jalur Domisili Menunggu verifikasi (3) Terdaftar" [ref=f3e268]:
+                      - generic [ref=f3e269]:
+                        - generic [ref=f3e270]: Jalur Domisili
+                        - generic [ref=f3e271]: Menunggu verifikasi (3)
+                        - generic [ref=f3e272]: Terdaftar
+                    - cell [ref=f3e273]:
+                      - generic [ref=f3e274]:
+                        - button "Detail" [ref=f3e275] [cursor=pointer]
+                        - button "Edit pendaftar [DEMO] Citra Maharani" [ref=f3e277] [cursor=pointer]
+                        - button "Hapus pendaftar [DEMO] Citra Maharani" [ref=f3e281] [cursor=pointer]
+                  - row [ref=f3e286]:
+                    - cell "4" [ref=f3e287]
+                    - cell "[DEMO] Daffa Ramadhan DEMO-SPMB-2026-004 · [DEMO] SMP Contoh Nusantara" [ref=f3e288]:
+                      - generic [ref=f3e289]:
+                        - strong [ref=f3e290]: "[DEMO] Daffa Ramadhan"
+                        - generic [ref=f3e291]: DEMO-SPMB-2026-004 · [DEMO] SMP Contoh Nusantara
+                    - cell "2 Des 2026" [ref=f3e292]
+                    - cell "Jalur Domisili Lengkap & valid (3) Berkas terverifikasi" [ref=f3e293]:
+                      - generic [ref=f3e294]:
+                        - generic [ref=f3e295]: Jalur Domisili
+                        - generic [ref=f3e296]: Lengkap & valid (3)
+                        - generic [ref=f3e297]: Berkas terverifikasi
+                    - cell [ref=f3e298]:
+                      - generic [ref=f3e299]:
+                        - button "Detail" [ref=f3e300] [cursor=pointer]
+                        - button "Edit pendaftar [DEMO] Daffa Ramadhan" [ref=f3e302] [cursor=pointer]
+                        - button "Hapus pendaftar [DEMO] Daffa Ramadhan" [ref=f3e306] [cursor=pointer]
+                  - row [ref=f3e311]:
+                    - cell "5" [ref=f3e312]
+                    - cell "[DEMO] Eka Putri DEMO-SPMB-2026-005 · [DEMO] SMP Contoh Nusantara" [ref=f3e313]:
+                      - generic [ref=f3e314]:
+                        - strong [ref=f3e315]: "[DEMO] Eka Putri"
+                        - generic [ref=f3e316]: DEMO-SPMB-2026-005 · [DEMO] SMP Contoh Nusantara
+                    - cell "2 Des 2026" [ref=f3e317]
+                    - cell "Jalur Domisili Lengkap & valid (3) Diterima" [ref=f3e318]:
+                      - generic [ref=f3e319]:
+                        - generic [ref=f3e320]: Jalur Domisili
+                        - generic [ref=f3e321]: Lengkap & valid (3)
+                        - generic [ref=f3e322]: Diterima
+                    - cell [ref=f3e323]:
+                      - generic [ref=f3e324]:
+                        - button "Detail" [ref=f3e325] [cursor=pointer]
+                        - button "Edit pendaftar [DEMO] Eka Putri" [ref=f3e327] [cursor=pointer]
+                        - button "Hapus pendaftar [DEMO] Eka Putri" [ref=f3e331] [cursor=pointer]
+                  - row [ref=f3e336]:
+                    - cell "6" [ref=f3e337]
+                    - cell "[DEMO] Fajar Hidayat DEMO-SPMB-2026-006 · [DEMO] SMP Contoh Nusantara" [ref=f3e338]:
+                      - generic [ref=f3e339]:
+                        - strong [ref=f3e340]: "[DEMO] Fajar Hidayat"
+                        - generic [ref=f3e341]: DEMO-SPMB-2026-006 · [DEMO] SMP Contoh Nusantara
+                    - cell "2 Des 2026" [ref=f3e342]
+                    - cell "Jalur Domisili Lengkap & valid (3) Daftar ulang" [ref=f3e343]:
+                      - generic [ref=f3e344]:
+                        - generic [ref=f3e345]: Jalur Domisili
+                        - generic [ref=f3e346]: Lengkap & valid (3)
+                        - generic [ref=f3e347]: Daftar ulang
+                    - cell [ref=f3e348]:
+                      - generic [ref=f3e349]:
+                        - button "Detail" [ref=f3e350] [cursor=pointer]
+                        - button "Edit pendaftar [DEMO] Fajar Hidayat" [ref=f3e352] [cursor=pointer]
+                        - button "Hapus pendaftar [DEMO] Fajar Hidayat" [disabled] [ref=f3e356]
+                  - row [ref=f3e361]:
+                    - cell "7" [ref=f3e362]
+                    - cell "[DEMO] Gita Lestari DEMO-SPMB-2026-007 · [DEMO] SMP Contoh Nusantara" [ref=f3e363]:
+                      - generic [ref=f3e364]:
+                        - strong [ref=f3e365]: "[DEMO] Gita Lestari"
+                        - generic [ref=f3e366]: DEMO-SPMB-2026-007 · [DEMO] SMP Contoh Nusantara
+                    - cell "2 Des 2026" [ref=f3e367]
+                    - cell "Jalur Afirmasi Menunggu verifikasi (3) Terdaftar" [ref=f3e368]:
+                      - generic [ref=f3e369]:
+                        - generic [ref=f3e370]: Jalur Afirmasi
+                        - generic [ref=f3e371]: Menunggu verifikasi (3)
+                        - generic [ref=f3e372]: Terdaftar
+                    - cell [ref=f3e373]:
+                      - generic [ref=f3e374]:
+                        - button "Detail" [ref=f3e375] [cursor=pointer]
+                        - button "Edit pendaftar [DEMO] Gita Lestari" [ref=f3e377] [cursor=pointer]
+                        - button "Hapus pendaftar [DEMO] Gita Lestari" [ref=f3e381] [cursor=pointer]
+                  - row [ref=f3e386]:
+                    - cell "8" [ref=f3e387]
+                    - cell "[DEMO] Hafiz Maulana DEMO-SPMB-2026-008 · [DEMO] SMP Contoh Nusantara" [ref=f3e388]:
+                      - generic [ref=f3e389]:
+                        - strong [ref=f3e390]: "[DEMO] Hafiz Maulana"
+                        - generic [ref=f3e391]: DEMO-SPMB-2026-008 · [DEMO] SMP Contoh Nusantara
+                    - cell "2 Des 2026" [ref=f3e392]
+                    - cell "Jalur Afirmasi Perlu perbaikan (3) Perlu perbaikan" [ref=f3e393]:
+                      - generic [ref=f3e394]:
+                        - generic [ref=f3e395]: Jalur Afirmasi
+                        - generic [ref=f3e396]: Perlu perbaikan (3)
+                        - generic [ref=f3e397]: Perlu perbaikan
+                    - cell [ref=f3e398]:
+                      - generic [ref=f3e399]:
+                        - button "Detail" [ref=f3e400] [cursor=pointer]
+                        - button "Edit pendaftar [DEMO] Hafiz Maulana" [ref=f3e402] [cursor=pointer]
+                        - button "Hapus pendaftar [DEMO] Hafiz Maulana" [ref=f3e406] [cursor=pointer]
+                  - row [ref=f3e411]:
+                    - cell "9" [ref=f3e412]
+                    - cell "[DEMO] Intan Permata DEMO-SPMB-2026-009 · [DEMO] SMP Contoh Nusantara" [ref=f3e413]:
+                      - generic [ref=f3e414]:
+                        - strong [ref=f3e415]: "[DEMO] Intan Permata"
+                        - generic [ref=f3e416]: DEMO-SPMB-2026-009 · [DEMO] SMP Contoh Nusantara
+                    - cell "2 Des 2026" [ref=f3e417]
+                    - cell "Jalur Afirmasi Lengkap & valid (3) Dalam seleksi" [ref=f3e418]:
+                      - generic [ref=f3e419]:
+                        - generic [ref=f3e420]: Jalur Afirmasi
+                        - generic [ref=f3e421]: Lengkap & valid (3)
+                        - generic [ref=f3e422]: Dalam seleksi
+                    - cell [ref=f3e423]:
+                      - generic [ref=f3e424]:
+                        - button "Detail" [ref=f3e425] [cursor=pointer]
+                        - button "Edit pendaftar [DEMO] Intan Permata" [ref=f3e427] [cursor=pointer]
+                        - button "Hapus pendaftar [DEMO] Intan Permata" [ref=f3e431] [cursor=pointer]
+                  - row [ref=f3e436]:
+                    - cell "10" [ref=f3e437]
+                    - cell "[DEMO] Jihan Safitri DEMO-SPMB-2026-010 · [DEMO] SMP Contoh Nusantara" [ref=f3e438]:
+                      - generic [ref=f3e439]:
+                        - strong [ref=f3e440]: "[DEMO] Jihan Safitri"
+                        - generic [ref=f3e441]: DEMO-SPMB-2026-010 · [DEMO] SMP Contoh Nusantara
+                    - cell "2 Des 2026" [ref=f3e442]
+                    - cell "Jalur Prestasi Lengkap & valid (3) Diterima" [ref=f3e443]:
+                      - generic [ref=f3e444]:
+                        - generic [ref=f3e445]: Jalur Prestasi
+                        - generic [ref=f3e446]: Lengkap & valid (3)
+                        - generic [ref=f3e447]: Diterima
+                    - cell [ref=f3e448]:
+                      - generic [ref=f3e449]:
+                        - button "Detail" [ref=f3e450] [cursor=pointer]
+                        - button "Edit pendaftar [DEMO] Jihan Safitri" [ref=f3e452] [cursor=pointer]
+                        - button "Hapus pendaftar [DEMO] Jihan Safitri" [ref=f3e456] [cursor=pointer]
+                  - row [ref=f3e461]:
+                    - cell "11" [ref=f3e462]
+                    - cell "[DEMO] Kevin Saputra DEMO-SPMB-2026-011 · [DEMO] SMP Contoh Nusantara" [ref=f3e463]:
+                      - generic [ref=f3e464]:
+                        - strong [ref=f3e465]: "[DEMO] Kevin Saputra"
+                        - generic [ref=f3e466]: DEMO-SPMB-2026-011 · [DEMO] SMP Contoh Nusantara
+                    - cell "2 Des 2026" [ref=f3e467]
+                    - cell "Jalur Prestasi Lengkap & valid (3) Cadangan" [ref=f3e468]:
+                      - generic [ref=f3e469]:
+                        - generic [ref=f3e470]: Jalur Prestasi
+                        - generic [ref=f3e471]: Lengkap & valid (3)
+                        - generic [ref=f3e472]: Cadangan
+                    - cell [ref=f3e473]:
+                      - generic [ref=f3e474]:
+                        - button "Detail" [ref=f3e475] [cursor=pointer]
+                        - button "Edit pendaftar [DEMO] Kevin Saputra" [ref=f3e477] [cursor=pointer]
+                        - button "Hapus pendaftar [DEMO] Kevin Saputra" [ref=f3e481] [cursor=pointer]
+                  - row [ref=f3e486]:
+                    - cell "12" [ref=f3e487]
+                    - cell "[DEMO] Laras Wulandari DEMO-SPMB-2026-012 · [DEMO] SMP Contoh Nusantara" [ref=f3e488]:
+                      - generic [ref=f3e489]:
+                        - strong [ref=f3e490]: "[DEMO] Laras Wulandari"
+                        - generic [ref=f3e491]: DEMO-SPMB-2026-012 · [DEMO] SMP Contoh Nusantara
+                    - cell "2 Des 2026" [ref=f3e492]
+                    - cell "Jalur Prestasi Lengkap & valid (3) Berkas terverifikasi" [ref=f3e493]:
+                      - generic [ref=f3e494]:
+                        - generic [ref=f3e495]: Jalur Prestasi
+                        - generic [ref=f3e496]: Lengkap & valid (3)
+                        - generic [ref=f3e497]: Berkas terverifikasi
+                    - cell [ref=f3e498]:
+                      - generic [ref=f3e499]:
+                        - button "Detail" [ref=f3e500] [cursor=pointer]
+                        - button "Edit pendaftar [DEMO] Laras Wulandari" [ref=f3e502] [cursor=pointer]
+                        - button "Hapus pendaftar [DEMO] Laras Wulandari" [ref=f3e506] [cursor=pointer]
+                  - row [ref=f3e511]:
+                    - cell "13" [ref=f3e512]
+                    - cell "[DEMO] Miko Firmansyah DEMO-SPMB-2026-013 · [DEMO] SMP Contoh Nusantara" [ref=f3e513]:
+                      - generic [ref=f3e514]:
+                        - strong [ref=f3e515]: "[DEMO] Miko Firmansyah"
+                        - generic [ref=f3e516]: DEMO-SPMB-2026-013 · [DEMO] SMP Contoh Nusantara
+                    - cell "2 Des 2026" [ref=f3e517]
+                    - cell "Jalur Domisili Lengkap & valid (3) Tidak diterima" [ref=f3e518]:
+                      - generic [ref=f3e519]:
+                        - generic [ref=f3e520]: Jalur Domisili
+                        - generic [ref=f3e521]: Lengkap & valid (3)
+                        - generic [ref=f3e522]: Tidak diterima
+                    - cell [ref=f3e523]:
+                      - generic [ref=f3e524]:
+                        - button "Detail" [ref=f3e525] [cursor=pointer]
+                        - button "Edit pendaftar [DEMO] Miko Firmansyah" [ref=f3e527] [cursor=pointer]
+                        - button "Hapus pendaftar [DEMO] Miko Firmansyah" [ref=f3e531] [cursor=pointer]
+    - contentinfo [ref=f3e536]:
+      - text: © 2026 Laravel
+      - generic [ref=f3e537]: SMP Negeri 1 Percontohan Nusantara

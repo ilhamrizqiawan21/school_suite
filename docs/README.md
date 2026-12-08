@@ -199,10 +199,11 @@ Deployment production menggunakan `deploy/deploy.sh`, Nginx, PHP-FPM, queue work
 ## Pembagian peran
 
 - **Pemilik produk:** pengguna; menetapkan prioritas dan menerima hasil.
-- **Codex:** arsitek dan reviewer; menjaga batas domain, keputusan, risiko, dan bukti penerimaan. Codex tidak menjadi pelaksana utama fitur.
+- **Claude:** Senior Architect & Lead Project; menetapkan arsitektur, struktur, dan arah UI, serta reviewer akhir.
+- **Codex:** tangan kanan Claude; mengerjakan engineering berbobot tinggi dan menjadi reviewer lapis pertama atas pekerjaan Gemini ([AGENTS.md](AGENTS.md)).
 - **Gemini:** eksekutor implementasi; membuat kode, migrasi, tes, dan dokumentasi sesuai task yang sudah siap.
 
-Alur kerja: keputusan/brief disiapkan → Gemini mengimplementasikan satu task → Gemini mengisi `HANDOFF.md` → Codex meninjau diff dan bukti → Gemini memperbaiki temuan → pemilik produk menerima.
+Alur kerja: Claude menyiapkan brief → Codex (task berat) atau Gemini (task siap) mengimplementasikan → pekerjaan Gemini direview Codex terlebih dahulu → Claude mereview diff dan bukti → perbaikan → pemilik produk menerima.
 
 ## Batasan penting
 

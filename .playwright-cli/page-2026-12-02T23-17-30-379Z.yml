@@ -1,0 +1,196 @@
+- generic [ref=f6e3]:
+  - link "Lewati ke konten utama" [ref=f6e4] [cursor=pointer]:
+    - /url: "#main-content"
+  - generic [ref=f6e5]:
+    - banner [ref=f6e6]:
+      - generic [ref=f6e7]:
+        - link "Buka dashboard Laravel" [ref=f6e8] [cursor=pointer]:
+          - /url: /dashboard
+          - generic [ref=f6e11]:
+            - strong [ref=f6e12]: Laravel
+            - generic [ref=f6e13]: SMP Negeri 1 Percontohan Nusantara
+        - generic [ref=f6e14]:
+          - generic [ref=f6e18]: Cari di Laravel
+          - combobox "Cari menu sekolah" [ref=f6e19]
+        - generic "Periode aktif" [ref=f6e20]:
+          - generic [ref=f6e21]:
+            - generic [ref=f6e22]: Tahun ajaran aktif
+            - strong [ref=f6e23]: 2026/2027 — Semester Ganjil
+        - button "Gunakan tema gelap" [ref=f6e24] [cursor=pointer]
+        - generic [ref=f6e28]:
+          - link "AP Administrator Pilot Administrator" [ref=f6e29] [cursor=pointer]:
+            - /url: /profil
+            - generic [ref=f6e30]: AP
+            - generic [ref=f6e31]:
+              - strong [ref=f6e32]: Administrator Pilot
+              - generic [ref=f6e33]: Administrator
+          - button "Keluar / Logout" [ref=f6e34] [cursor=pointer]
+      - navigation "Navigasi Utama" [ref=f6e38]:
+        - link "Beranda" [ref=f6e39] [cursor=pointer]:
+          - /url: /dashboard
+        - button "SPMB" [ref=f6e44] [cursor=pointer]
+        - button "Akademik" [ref=f6e51] [cursor=pointer]
+        - button "Pembelajaran" [ref=f6e58] [cursor=pointer]
+        - button "Penilaian & Rapor" [ref=f6e65] [cursor=pointer]
+        - button "Kesiswaan" [ref=f6e72] [cursor=pointer]
+        - button "Komunikasi" [ref=f6e79] [cursor=pointer]
+        - button "Tata Usaha" [ref=f6e86] [cursor=pointer]
+        - button "Situs Publik" [ref=f6e93] [cursor=pointer]
+        - button "Pengaturan" [ref=f6e100] [cursor=pointer]
+    - main [ref=f6e106]:
+      - navigation "Breadcrumb" [ref=f6e107]:
+        - list [ref=f6e108]:
+          - listitem [ref=f6e109]:
+            - link "Beranda" [ref=f6e110] [cursor=pointer]:
+              - /url: /dashboard
+            - text: /
+          - listitem [ref=f6e111]:
+            - link "Akademik" [ref=f6e112] [cursor=pointer]:
+              - /url: /akademik/siswa
+            - text: /
+          - listitem [ref=f6e113]:
+            - generic [ref=f6e114]: Rombongan Belajar & Penugasan Wali Kelas
+      - generic [ref=f6e115]:
+        - generic [ref=f6e116]:
+          - generic [ref=f6e117]:
+            - paragraph [ref=f6e118]: Akademik · Struktur kelas
+            - heading "Rombongan belajar" [level=1] [ref=f6e119]
+            - paragraph [ref=f6e120]: Atur rombel, kapasitas siswa, dan penetapan wali kelas untuk setiap tahun ajaran.
+          - generic [ref=f6e121]:
+            - generic [ref=f6e122]:
+              - generic [ref=f6e123]: "Tahun Ajaran:"
+              - combobox "Tahun ajaran" [ref=f6e124] [cursor=pointer]:
+                - option "2026/2027 (Aktif)" [selected]
+                - option "2025/2026"
+            - combobox "Semester" [ref=f6e125] [cursor=pointer]:
+              - option "Semester Genap"
+              - option "Semester Ganjil (Aktif)" [selected]
+            - button "Tambah rombel" [ref=f6e126] [cursor=pointer]
+        - generic "Ringkasan rombongan belajar" [ref=f6e130]:
+          - article [ref=f6e131]:
+            - generic [ref=f6e132]: Total rombel
+            - strong [ref=f6e137]: "6"
+            - generic [ref=f6e138]: pada tahun ajaran terpilih
+          - article [ref=f6e139]:
+            - generic [ref=f6e140]: Siswa aktif semester terpilih
+            - strong [ref=f6e145]: "183"
+            - generic [ref=f6e146]: penempatan aktif di rombel
+          - article [ref=f6e147]:
+            - generic [ref=f6e148]: Belum ada wali kelas
+            - strong [ref=f6e153]: "0"
+            - generic [ref=f6e154]: perlu ditetapkan operator
+        - generic [ref=f6e155]:
+          - generic [ref=f6e156]:
+            - generic [ref=f6e157]: Cari nama rombel
+            - searchbox "Cari nama rombel" [ref=f6e158]
+          - combobox "Filter tingkat" [ref=f6e159] [cursor=pointer]:
+            - option "Semua tingkat" [selected]
+            - option "Kelas 1"
+            - option "Kelas 2"
+            - option "Kelas 3"
+            - option "Kelas 4"
+            - option "Kelas 5"
+            - option "Kelas 6"
+            - option "Kelas 7"
+            - option "Kelas 8"
+            - option "Kelas 9"
+            - option "Kelas 10"
+            - option "Kelas 11"
+            - option "Kelas 12"
+          - button "Reset filter" [ref=f6e160] [cursor=pointer]
+          - status [ref=f6e162]: Menampilkan 6 dari 6 rombel
+        - generic [ref=f6e163]:
+          - article [ref=f6e164]:
+            - generic [ref=f6e165]:
+              - generic [ref=f6e166]:
+                - generic [ref=f6e167]:
+                  - generic [ref=f6e168]: Tingkat 7
+                  - heading "Kelas VII-A" [level=3] [ref=f6e169]
+                - generic [ref=f6e170]: 30 dari 32 siswa
+              - progressbar "Kapasitas kelas VII-A" [ref=f6e171]
+              - generic [ref=f6e173]:
+                - generic [ref=f6e174]: "Wali Kelas:"
+                - generic [ref=f6e175]: Budi Hartono, S.Pd.
+            - generic [ref=f6e177]:
+              - button "Ubah Wali Kelas" [ref=f6e178] [cursor=pointer]
+              - button "Ubah rombel VII-A" [ref=f6e180] [cursor=pointer]
+              - button "Hapus rombel VII-A" [ref=f6e184] [cursor=pointer]
+          - article [ref=f6e189]:
+            - generic [ref=f6e190]:
+              - generic [ref=f6e191]:
+                - generic [ref=f6e192]:
+                  - generic [ref=f6e193]: Tingkat 7
+                  - heading "Kelas VII-B" [level=3] [ref=f6e194]
+                - generic [ref=f6e195]: 30 dari 32 siswa
+              - progressbar "Kapasitas kelas VII-B" [ref=f6e196]
+              - generic [ref=f6e198]:
+                - generic [ref=f6e199]: "Wali Kelas:"
+                - generic [ref=f6e200]: Siti Aminah, S.Pd.
+            - generic [ref=f6e202]:
+              - button "Ubah Wali Kelas" [ref=f6e203] [cursor=pointer]
+              - button "Ubah rombel VII-B" [ref=f6e205] [cursor=pointer]
+              - button "Hapus rombel VII-B" [ref=f6e209] [cursor=pointer]
+          - article [ref=f6e214]:
+            - generic [ref=f6e215]:
+              - generic [ref=f6e216]:
+                - generic [ref=f6e217]:
+                  - generic [ref=f6e218]: Tingkat 8
+                  - heading "Kelas VIII-A" [level=3] [ref=f6e219]
+                - generic [ref=f6e220]: 30 dari 32 siswa
+              - progressbar "Kapasitas kelas VIII-A" [ref=f6e221]
+              - generic [ref=f6e223]:
+                - generic [ref=f6e224]: "Wali Kelas:"
+                - generic [ref=f6e225]: Agus Setiawan, M.Pd.
+            - generic [ref=f6e227]:
+              - button "Ubah Wali Kelas" [ref=f6e228] [cursor=pointer]
+              - button "Ubah rombel VIII-A" [ref=f6e230] [cursor=pointer]
+              - button "Hapus rombel VIII-A" [ref=f6e234] [cursor=pointer]
+          - article [ref=f6e239]:
+            - generic [ref=f6e240]:
+              - generic [ref=f6e241]:
+                - generic [ref=f6e242]:
+                  - generic [ref=f6e243]: Tingkat 8
+                  - heading "Kelas VIII-B" [level=3] [ref=f6e244]
+                - generic [ref=f6e245]: 30 dari 32 siswa
+              - progressbar "Kapasitas kelas VIII-B" [ref=f6e246]
+              - generic [ref=f6e248]:
+                - generic [ref=f6e249]: "Wali Kelas:"
+                - generic [ref=f6e250]: Eko Prasetyo, S.Pd.
+            - generic [ref=f6e252]:
+              - button "Ubah Wali Kelas" [ref=f6e253] [cursor=pointer]
+              - button "Ubah rombel VIII-B" [ref=f6e255] [cursor=pointer]
+              - button "Hapus rombel VIII-B" [ref=f6e259] [cursor=pointer]
+          - article [ref=f6e264]:
+            - generic [ref=f6e265]:
+              - generic [ref=f6e266]:
+                - generic [ref=f6e267]:
+                  - generic [ref=f6e268]: Tingkat 9
+                  - heading "Kelas IX-A" [level=3] [ref=f6e269]
+                - generic [ref=f6e270]: 33 dari 32 siswa
+              - progressbar "Kapasitas kelas IX-A" [ref=f6e271]
+              - status [ref=f6e273]: Melebihi kapasitas 1 siswa
+              - generic [ref=f6e274]:
+                - generic [ref=f6e275]: "Wali Kelas:"
+                - generic [ref=f6e276]: Dewi Lestari, S.Si.
+            - generic [ref=f6e278]:
+              - button "Ubah Wali Kelas" [ref=f6e279] [cursor=pointer]
+              - button "Ubah rombel IX-A" [ref=f6e281] [cursor=pointer]
+              - button "Hapus rombel IX-A" [ref=f6e285] [cursor=pointer]
+          - article [ref=f6e290]:
+            - generic [ref=f6e291]:
+              - generic [ref=f6e292]:
+                - generic [ref=f6e293]:
+                  - generic [ref=f6e294]: Tingkat 9
+                  - heading "Kelas IX-B" [level=3] [ref=f6e295]
+                - generic [ref=f6e296]: 30 dari 32 siswa
+              - progressbar "Kapasitas kelas IX-B" [ref=f6e297]
+              - generic [ref=f6e299]:
+                - generic [ref=f6e300]: "Wali Kelas:"
+                - generic [ref=f6e301]: Fajar Nugraha, S.Kom.
+            - generic [ref=f6e303]:
+              - button "Ubah Wali Kelas" [ref=f6e304] [cursor=pointer]
+              - button "Ubah rombel IX-B" [ref=f6e306] [cursor=pointer]
+              - button "Hapus rombel IX-B" [ref=f6e310] [cursor=pointer]
+    - contentinfo [ref=f6e315]:
+      - text: © 2026 Laravel
+      - generic [ref=f6e316]: SMP Negeri 1 Percontohan Nusantara

@@ -68,7 +68,7 @@ const countdownParts = computed(() => remaining.value ?? ['Hari', 'Jam', 'Menit'
 <template>
     <Head :title="`Kelulusan &amp; SKL — ${school.name}`" />
 
-    <div class="min-h-screen bg-[#f8f6f0]" data-madrasah-service="graduation" :style="themeStyle">
+    <div class="min-h-screen bg-[var(--public-paper)]" data-madrasah-service="graduation" :style="themeStyle">
         <PublicHeader :school="school" />
 
         <main class="mx-auto max-w-3xl px-4 py-10 space-y-6">

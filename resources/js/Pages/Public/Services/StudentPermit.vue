@@ -201,7 +201,7 @@ const startSignature = (event: PointerEvent) => {
     canvas.setPointerCapture(event.pointerId);
     context.lineWidth = 2;
     context.lineCap = 'round';
-    context.strokeStyle = '#172e48';
+    context.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || 'CanvasText';
     context.beginPath();
     context.moveTo(...signaturePoint(event));
     drawingSignature = true;
@@ -380,7 +380,7 @@ const submitRevision = () => {
                         <button type="button" class="permit-contact-teacher" @click="contactHomeroom">{{ publicText("copy.vue_services_studentpermit", "text_061", "Hubungi Wali Kelas via WhatsApp untuk Minta Token") }}</button>
                         <small>{{ publicText("copy.vue_services_studentpermit", "text_062", "Klik tombol \"Cek Siswa\" di atas agar terhubung langsung ke nomor WhatsApp Wali Kelas siswa.") }}</small>
                         <FormField id="izin-token" :label="publicText('copy.vue_services_studentpermit', 'label_10006', 'Masukkan Kode Token Dispensasi:')" required :error="form.errors.one_time_token">
-                            <div class="permit-lookup-controls"><input id="izin-token" v-model="form.one_time_token" type="text" :placeholder="publicText('copy.vue_services_studentpermit', 'placeholder_117', 'Contoh: 6 Digit Kode Token')" /><button type="button" :disabled="tokenBusy || !selectedStudent" @click="verifyToken">{{ publicText("copy.vue_services_studentpermit", "text_063", "Buka Kunci") }}</button></div>
+                            <div class="permit-lookup-controls"><input id="izin-token" v-model="form.one_time_token" type="text" :placeholder="publicText('copy.vue_services_studentpermit', 'placeholder_117', '6 Digit Kode Token')" /><button type="button" :disabled="tokenBusy || !selectedStudent" @click="verifyToken">{{ publicText("copy.vue_services_studentpermit", "text_063", "Buka Kunci") }}</button></div>
                         </FormField>
                         <small role="status">{{ tokenMessage || 'Token bersifat Sekali Pakai dan otomatis hangus setelah permohonan berhasil dikirimkan.' }}</small>
                     </div></div>
@@ -406,7 +406,7 @@ const submitRevision = () => {
                         </select>
                     </FormField>
                     <FormField class="full-span" id="izin-contact-phone" :label="publicText('copy.vue_services_studentpermit', 'label_10010', 'Nomor WhatsApp Aktif')" required :error="form.errors.contact_phone" :hint="publicText('copy.vue_services_studentpermit', 'hint_10011', 'Notifikasi verifikasi atau konfirmasi dari pihak sekolah akan dikirimkan ke nomor ini.')">
-                        <input id="izin-contact-phone" v-model="form.contact_phone" type="tel" required :placeholder="publicText('copy.vue_services_studentpermit', 'placeholder_119', 'Contoh: 081234567890')" />
+                        <input id="izin-contact-phone" v-model="form.contact_phone" type="tel" required :placeholder="publicText('copy.vue_services_studentpermit', 'placeholder_119', '081234567890')" />
                     </FormField>
 
                     <h2 class="permit-section-title full-span">{{ publicText("copy.vue_services_studentpermit", "text_070", "4. Unggah Bukti (Surat Dokter / Surat Keterangan)") }}</h2>
@@ -450,7 +450,7 @@ const submitRevision = () => {
             <section v-if="activeTab === 'status'" class="portal-card permit-secondary-card permit-status">
                 <div class="permit-status-heading"><span aria-hidden="true">⌕</span><div><h2>{{ publicText("copy.vue_services_studentpermit", "text_100", "Cek Status Permohonan Izin") }}</h2><p>{{ publicText("copy.vue_services_studentpermit", "text_101", "Lacak progres dan status verifikasi permohonan izin siswa oleh wali kelas/guru secara realtime.") }}</p></div></div>
                 <hr />
-                <form @submit.prevent="lookupStatus"><label for="permit-status-query">{{ publicText("copy.vue_services_studentpermit", "text_102", "Masukkan NISN Siswa, No. Pengajuan, atau Nama Siswa:") }}</label><div class="permit-status-controls"><input id="permit-status-query" v-model="statusQuery" required :placeholder="publicText('copy.vue_services_studentpermit', 'placeholder_122', 'Contoh: 0071234567 atau IZN-20260820-0001')" /><button type="submit" :disabled="statusBusy">{{ statusBusy ? 'Mencari...' : 'Cari Data' }}</button></div><small>{{ publicText("copy.vue_services_studentpermit", "text_103", "Masukkan") }} <b>{{ publicText("copy.vue_services_studentpermit", "text_032", "10 digit NISN") }}</b>, <b>{{ publicText("copy.vue_services_studentpermit", "text_104", "Nomor Registrasi") }}</b> {{ publicText("copy.vue_services_studentpermit", "text_105", "(misal:") }} <code>{{ publicText("copy.vue_services_studentpermit", "text_106", "IZN-20260820-0001") }}</code>{{ publicText("copy.vue_services_studentpermit", "text_107", "), atau") }} <b>{{ publicText("copy.vue_services_studentpermit", "text_034", "Nama Lengkap Siswa") }}</b>.</small></form>
+                <form @submit.prevent="lookupStatus"><label for="permit-status-query">{{ publicText("copy.vue_services_studentpermit", "text_102", "Masukkan NISN Siswa, No. Pengajuan, atau Nama Siswa:") }}</label><div class="permit-status-controls"><input id="permit-status-query" v-model="statusQuery" required :placeholder="publicText('copy.vue_services_studentpermit', 'placeholder_122', '0071234567 atau IZN-20260820-0001')" /><button type="submit" :disabled="statusBusy">{{ statusBusy ? 'Mencari...' : 'Cari Data' }}</button></div><small>{{ publicText("copy.vue_services_studentpermit", "text_103", "Masukkan") }} <b>{{ publicText("copy.vue_services_studentpermit", "text_032", "10 digit NISN") }}</b>, <b>{{ publicText("copy.vue_services_studentpermit", "text_104", "Nomor Registrasi") }}</b> {{ publicText("copy.vue_services_studentpermit", "text_105", "(misal:") }} <code>{{ publicText("copy.vue_services_studentpermit", "text_106", "IZN-20260820-0001") }}</code>{{ publicText("copy.vue_services_studentpermit", "text_107", "), atau") }} <b>{{ publicText("copy.vue_services_studentpermit", "text_034", "Nama Lengkap Siswa") }}</b>.</small></form>
                 <p v-if="statusMessage" role="status">{{ statusMessage }}</p>
                 <div v-if="statusResults.length" class="permit-table-scroll"><table><thead><tr><th>{{ publicText("copy.vue_services_studentpermit", "text_039", "No. Registrasi") }}</th><th>{{ publicText("copy.vue_services_studentpermit", "text_040", "Kategori") }}</th><th>{{ publicText("copy.vue_services_studentpermit", "text_041", "Periode") }}</th><th>{{ publicText("copy.vue_services_studentpermit", "text_042", "Status") }}</th></tr></thead><tbody><tr v-for="permit in statusResults" :key="permit.ticket_code || permit.start_date"><td>{{ permit.ticket_code }}</td><td>{{ permit.type_label }}</td><td>{{ permit.start_date }} {{ publicText("copy.vue_services_studentpermit", "text_9004", "s.d.") }} {{ permit.end_date }}</td><td>{{ permit.status_label }}</td></tr></tbody></table></div>
             </section>
@@ -511,122 +511,122 @@ const submitRevision = () => {
 </template>
 
 <style scoped>
-.public-portal-page { background: #f8fafc; color: #343a40; padding: 0; font-family: 'Poppins', 'Plus Jakarta Sans', sans-serif; }
+.public-portal-page { background: var(--public-paper); color: var(--public-ink); padding: 0; font-family: var(--font-ui); }
 .portal-container { width: min(1140px, 100%); margin-inline: auto; padding: 25px 15px 39px; display: grid; gap: 19.5px; }
-.portal-hero { padding: 38.75px 0 34px; border-radius: 0 0 24px 24px; color: #fff; background: linear-gradient(135deg, #0f2b48 0%, #1e3c72 50%, #2a5298 100%); box-shadow: 0 10px 25px #0f2b4826; }
+.portal-hero { padding: 38.75px 0 34px; border-radius: 0 0 var(--public-radius-md) var(--public-radius-md); color: var(--public-on-deep); background: linear-gradient(135deg, var(--public-deep) 0%, var(--public-primary) 100%); box-shadow: var(--public-shadow); }
 .permit-hero-inner { width: min(1140px, 100%); padding-inline: 15px; margin-inline: auto; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; gap: 30px; }
-.portal-hero h1 { margin: 8px 0 4px; color: white; font-size: 32px; font-weight: 800; line-height: 1.25; letter-spacing: -.3px; }
-.portal-hero p { margin: 8px 0 14px; color: #ffffffe6; font-size: 13px; line-height: 1.55; max-width: 600px; }
-.portal-hero .permit-badge { display: inline-flex; margin: 0; padding: 4px 12px; border: 1px solid #ffffff40; border-radius: 999px; background: #ffffff26; color: #fef08a; font-size: 11px; line-height: 16.5px; letter-spacing: .5px; font-weight: 700; text-transform: uppercase; }
-.permit-school { font-size: 13.5px; font-weight: 800; letter-spacing: .3px; text-transform: uppercase; }
-.permit-school-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; line-height: 20.25px; }
+.portal-hero h1 { margin: 8px 0 4px; color: var(--public-on-deep); font-size: var(--type-3xl); font-weight: var(--weight-bold); line-height: 1.25; letter-spacing: -.01em; }
+.portal-hero p { margin: 8px 0 14px; color: var(--public-on-deep-muted); font-size: var(--type-sm); line-height: 1.55; max-width: 600px; }
+.portal-hero .permit-badge { display: inline-flex; margin: 0; padding: 4px 12px; border: 1px solid color-mix(in srgb, var(--public-on-deep) 25%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--public-on-deep) 15%, transparent); color: var(--public-accent); font-size: var(--type-xs); line-height: 1.4; letter-spacing: .01em; font-weight: var(--weight-bold); }
+.permit-school { font-size: var(--type-sm); font-weight: var(--weight-bold); letter-spacing: .01em; }
+.permit-school-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; line-height: 1.4; }
 .permit-hero-inner > div > p:not(.permit-badge) { margin-top: 6.5px; }
-.permit-year { background: #ffc107; color: #212529; border-radius: 6px; padding: 3.25px 6.5px; font-size: 11px; line-height: 11px; font-weight: 700; }
+.permit-year { background: var(--public-accent); color: var(--mix-deep); border-radius: var(--public-radius-sm); padding: 3.25px 6.5px; font-size: var(--type-xs); line-height: 1; font-weight: var(--weight-bold); }
 .permit-hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-.permit-hero-tags span { padding: 4px 12px; border: 1px solid #ffffff29; border-radius: 999px; background: #0003; font-size: 11.5px; font-weight: 600; }
-.permit-steps { padding: 16px 18px; border: 1px solid #ffffff30; border-radius: 16px; background: #111d343d; font-size: 13px; }
-.permit-steps > strong { display: block; padding: 0 0 8px; border-bottom: 1px solid #ffffff28; }
-.permit-steps-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 18px 6.5px; border-bottom: 1px solid #ffffff26; }
-.permit-steps-heading > span { border-radius: 20px; padding: 1px 18px; color: #343a40; background: #f8f9fa; font-size: 10px; font-weight: 700; white-space: nowrap; }
-.portal-hero .permit-steps-footer { margin: 6.5px 0 0; padding: 6.5px 14px 0; border-top: 1px solid #ffffff1f; color: #ffffff80; font-size: 11px; line-height: 16.5px; max-width: none; }
-.permit-steps li { font-size: 12px; }
+.permit-hero-tags span { padding: 4px 12px; border: 1px solid color-mix(in srgb, var(--public-on-deep) 18%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--mix-deep) 25%, transparent); font-size: var(--type-xs); font-weight: var(--weight-semibold); }
+.permit-steps { padding: 16px 18px; border: 1px solid color-mix(in srgb, var(--public-on-deep) 20%, transparent); border-radius: var(--public-radius-md); background: color-mix(in srgb, var(--mix-deep) 25%, transparent); font-size: var(--type-sm); }
+.permit-steps > strong { display: block; padding: 0 0 8px; border-bottom: 1px solid color-mix(in srgb, var(--public-on-deep) 16%, transparent); }
+.permit-steps-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 18px 6.5px; border-bottom: 1px solid color-mix(in srgb, var(--public-on-deep) 16%, transparent); }
+.permit-steps-heading > span { border-radius: 999px; padding: 1px 12px; color: var(--public-ink); background: var(--public-surface); font-size: var(--type-xs); font-weight: var(--weight-bold); white-space: nowrap; }
+.portal-hero .permit-steps-footer { margin: 6.5px 0 0; padding: 6.5px 14px 0; border-top: 1px solid color-mix(in srgb, var(--public-on-deep) 14%, transparent); color: var(--public-on-deep-muted); font-size: var(--type-xs); line-height: 1.4; max-width: none; }
+.permit-steps li { font-size: var(--type-xs); }
 .permit-steps ol { display: grid; gap: 6.5px; margin: 6.5px 0 0; padding: 0; list-style: none; }
 .permit-steps li { display: flex; gap: 9px; align-items: center; }
-.permit-steps b { display: grid; flex: 0 0 22px; height: 22px; place-items: center; border-radius: 50%; background: #f59e0b; color: white; font-size: 11px; }
-.permit-tabs { justify-self: center; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; padding: 5px; border: 1px solid #dce5f0; border-radius: 24px; background: white; box-shadow: 0 5px 14px #1729440f; }
-.permit-tabs button { padding: 9px clamp(10px, 2.6vw, 26px); border-radius: 20px; color: #64748b; font-size: 13px; font-weight: 700; }
-.permit-tabs button[aria-pressed="true"] { background: #223d6c; color: white; box-shadow: 0 3px 8px #223d6c44; }
+.permit-steps b { display: grid; flex: 0 0 22px; height: 22px; place-items: center; border-radius: 50%; background: var(--public-accent); color: var(--mix-deep); font-size: var(--type-xs); }
+.permit-tabs { justify-self: center; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; padding: 5px; border: 1px solid var(--public-line); border-radius: var(--public-radius-md); background: var(--public-surface); box-shadow: var(--public-shadow); }
+.permit-tabs button { padding: 9px clamp(10px, 2.6vw, 26px); border-radius: var(--public-radius-sm); color: var(--public-muted); font-size: var(--type-sm); font-weight: var(--weight-bold); }
+.permit-tabs button[aria-pressed="true"] { background: var(--public-primary); color: var(--public-on-deep); box-shadow: var(--public-shadow); }
 .action-row { display: flex; flex-wrap: wrap; gap: .6rem; }
-.portal-card { background: #fff; border: 1px solid var(--public-panel-border, #d8e2ee); border-radius: 16px; padding: 1.5rem; display: grid; gap: 1rem; }
-.portal-card h2 { margin: 0; font-size: 1.2rem; }
-.permit-application { width: calc(83.333333% - 5px); justify-self: center; padding: 19.5px; border: 0; border-radius: 12px; box-shadow: 0 5px 20px #00000014; gap: 19.5px; }
-.permit-notice { padding: 12px 18px 14px 39px; border: 1px solid #d6dfe8; border-left: 4px solid #317efb; border-radius: 8px; background: #f8fbff; font-size: 13.5px; line-height: 1.5; }
-.permit-notice ul { margin: 3.25px 0 0; padding-left: 1rem; color: #6c757d; list-style: disc; }
-.permit-application .permit-section-title { background: #eaf1fa; padding: 11px 18px 11px 24px; border-left: 4px solid #223d6c; border-radius: 4px; color: #223d6c; font-size: 13px; font-weight: 800; }
-.permit-lookup { display: grid; grid-template-columns: 1fr 3fr; gap: 12px; align-items: start; font-size: 13px; font-weight: 700; }
+.portal-card { background: var(--public-surface); border: 1px solid var(--public-panel-border); border-radius: var(--public-radius-md); padding: 1.5rem; display: grid; gap: 1rem; }
+.portal-card h2 { margin: 0; font-size: var(--type-xl); }
+.permit-application { width: calc(83.333333% - 5px); justify-self: center; padding: 19.5px; border: 1px solid var(--public-line); border-radius: var(--public-radius-md); box-shadow: var(--public-shadow); gap: 19.5px; }
+.permit-notice { padding: 12px 18px 14px 39px; border: 1px solid var(--public-line); border-left: 4px solid var(--public-primary); border-radius: var(--public-radius-md); background: var(--primary-soft); font-size: var(--type-sm); line-height: 1.5; }
+.permit-notice ul { margin: 3.25px 0 0; padding-left: 1rem; color: var(--public-muted); list-style: disc; }
+.permit-application .permit-section-title { background: var(--primary-soft); padding: 11px 18px 11px 24px; border-left: 4px solid var(--public-primary); border-radius: var(--public-radius-sm); color: var(--public-primary); font-size: var(--type-sm); font-weight: var(--weight-bold); }
+.permit-lookup { display: grid; grid-template-columns: 1fr 3fr; gap: 12px; align-items: start; font-size: var(--type-sm); font-weight: var(--weight-bold); }
 .permit-lookup label { padding-top: 8px; }
 .permit-lookup-controls { display: flex; }
-.permit-lookup-controls input { flex: 1; min-width: 0; padding: 6px 9px; border: 1px solid #c4d0de; border-radius: 4px 0 0 4px; background: white; }
-.permit-lookup-controls button { padding: 6px 18px; background: #007bff; color: white; border-radius: 0 4px 4px 0; }
-.permit-lookup small { display: block; margin-top: 4px; color: #6c757d; font-size: 11px; font-weight: 400; }
+.permit-lookup-controls input { flex: 1; min-width: 0; padding: 6px 9px; border: 1px solid var(--public-line-strong); border-radius: var(--public-radius-sm) 0 0 var(--public-radius-sm); background: var(--public-surface); }
+.permit-lookup-controls button { padding: 6px 18px; background: var(--public-primary); color: var(--public-on-deep); border-radius: 0 var(--public-radius-sm) var(--public-radius-sm) 0; }
+.permit-lookup small { display: block; margin-top: 4px; color: var(--public-muted); font-size: var(--type-xs); font-weight: var(--weight-regular); }
 .permit-application .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .permit-application :deep(.ss-form-field.full-span) { display: grid; grid-template-columns: 172px minmax(0, 1fr); gap: 0 18px; align-items: start; }
-.permit-application :deep(.ss-form-field.full-span > label) { padding-top: 7px; font-size: 13px; font-weight: 700; }
+.permit-application :deep(.ss-form-field.full-span > label) { padding-top: 7px; font-size: var(--type-sm); font-weight: var(--weight-bold); }
 .permit-application :deep(.ss-form-field.full-span > :is(.ss-form-field__hint, .ss-form-field__error)) { grid-column: 2; }
-.permit-application :deep(input:not([type="file"]), select, textarea) { width: 100%; min-width: 0; border: 1px solid #cbd5e1; border-radius: 3px; background: white; padding: 6px 10px; font-size: 13px; }
-.signature-instruction { margin-bottom: 8px; font-size: 11px; color: #6b7280; line-height: 1.5; }
-.signature-pad { position: relative; height: 164px; border: 2px dashed #397dff; border-radius: 10px; background: #f8f9fa; }
+.permit-application :deep(input:not([type="file"]), select, textarea) { width: 100%; min-width: 0; border: 1px solid var(--public-line-strong); border-radius: var(--public-radius-sm); background: var(--public-surface); padding: 6px 10px; font-size: var(--type-sm); }
+.signature-instruction { margin-bottom: 8px; font-size: var(--type-xs); color: var(--public-muted); line-height: 1.5; }
+.signature-pad { position: relative; height: 164px; border: 2px dashed var(--public-primary); border-radius: var(--public-radius-md); background: var(--public-surface-alt); }
 .signature-pad canvas { display: block; width: 100%; height: 160px; touch-action: none; }
-.signature-pad span { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; color: #8da2c2; font-size: 14px; }
-.signature-clear { margin-top: 10px; padding: 3px 20px; border: 1px solid #718096; border-radius: 2px; color: #64748b; font-size: 11px; }
-.permit-submit { display: flex; justify-content: center; border-top: 1px solid #e2e8f0; padding-top: 20px; }
-.permit-submit button { border-radius: 999px; padding: 11px 50px; background: #007bff; color: white; font-size: 14px; font-weight: 700; box-shadow: 0 4px 10px #007bff40; }
+.signature-pad span { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; color: var(--public-muted); font-size: var(--type-sm); }
+.signature-clear { margin-top: 10px; padding: 3px 20px; border: 1px solid var(--public-line-strong); border-radius: var(--public-radius-sm); color: var(--public-muted); font-size: var(--type-xs); }
+.permit-submit { display: flex; justify-content: center; border-top: 1px solid var(--public-line); padding-top: 20px; }
+.permit-submit button { border-radius: var(--public-radius-sm); padding: 11px 50px; background: var(--public-primary); color: var(--public-on-deep); font-size: var(--type-sm); font-weight: var(--weight-bold); box-shadow: var(--public-shadow); }
 .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; }
 .full-span { grid-column: 1 / -1; }
-.alert-banner { padding: .9rem 1rem; border-radius: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; justify-content: space-between; }
-.alert-banner--success { background: #e1f2e8; color: #1b5c3e; border: 1px solid #b6dec9; font-weight: 600; }
-.alert-banner--pin { background: #eef4ff; color: #1e3a8a; border: 1px solid #bfdbfe; }
-.warning-callout { margin: 0; padding: .85rem 1rem; border-radius: 10px; background: #fff1d5; color: #80500d; font-weight: 600; }
+.alert-banner { padding: .9rem 1rem; border-radius: var(--public-radius-md); display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; justify-content: space-between; }
+.alert-banner--success { background: var(--green-soft); color: var(--green); border: 1px solid var(--green); font-weight: var(--weight-semibold); }
+.alert-banner--pin { background: var(--primary-soft); color: var(--public-primary); border: 1px solid var(--public-line-strong); }
+.warning-callout { margin: 0; padding: .85rem 1rem; border-radius: var(--public-radius-md); background: var(--gold-soft); color: var(--gold); font-weight: var(--weight-semibold); }
 .permit-list { display: grid; gap: .8rem; }
-.permit-item { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding: .95rem; border: 1px solid var(--public-panel-border, #d8e2ee); border-radius: 12px; }
+.permit-item { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding: .95rem; border: 1px solid var(--public-panel-border); border-radius: var(--public-radius-md); }
 .permit-head { display: flex; align-items: center; gap: .5rem; }
-.muted { margin: .25rem 0 0; color: var(--public-muted, #526673); font-size: .88rem; }
+.muted { margin: .25rem 0 0; color: var(--public-muted); font-size: var(--type-sm); }
 .tab-mobile { display: none; }
-.permit-date-row { display: grid; grid-template-columns: 25% minmax(0, 1fr); font-size: 13px; font-weight: 700; }
+.permit-date-row { display: grid; grid-template-columns: 25% minmax(0, 1fr); font-size: var(--type-sm); font-weight: var(--weight-bold); }
 .permit-date-row > label { padding-top: 7px; padding-right: 20px; }
 .permit-dates { display: grid; grid-template-columns: 1fr 1fr auto; align-items: end; gap: 20px; }
-.permit-dates :deep(label) { color: #6c757d; font-size: 11px; }
-.permit-date-input { position: relative; min-height: 34px; border: 1px solid #ced4da; border-radius: 4px; padding: 6px 12px; background: white; font-size: 13px; font-weight: 400; }
-.permit-date-input::after { content: '▦'; position: absolute; right: 12px; color: #007bff; }
-.permit-date-input:focus-within { outline: 2px solid #80bdff; outline-offset: 1px; }
+.permit-dates :deep(label) { color: var(--public-muted); font-size: var(--type-xs); }
+.permit-date-input { position: relative; min-height: 34px; border: 1px solid var(--public-line-strong); border-radius: var(--public-radius-sm); padding: 6px 12px; background: var(--public-surface); font-size: var(--type-sm); font-weight: var(--weight-regular); }
+.permit-date-input::after { content: '▦'; position: absolute; right: 12px; color: var(--public-primary); }
+.permit-date-input:focus-within { outline: 2px solid var(--public-primary); outline-offset: 1px; }
 .permit-date-input :deep(input) { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
-.permit-duration { background: #17a2b8; color: white; padding: 8px; border-radius: 4px; white-space: nowrap; font-size: 13px; }
+.permit-duration { background: var(--public-primary); color: var(--public-on-deep); padding: 8px; border-radius: var(--public-radius-sm); white-space: nowrap; font-size: var(--type-sm); }
 .permit-application :deep(.ss-form-field.full-span) { grid-template-columns: calc(25% - 14px) minmax(0, 1fr); }
-.permit-application :deep(input:not([type="file"]), select, textarea) { min-height: 34px; padding: 6px 12px; border-radius: 4px; font-family: inherit; font-size: 13px; }
-.permit-application :deep(.ss-form-field__hint) { font-size: 11px; color: #6c757d; }
-.permit-application :deep(.ss-form-field__label) { color: #343a40; line-height: 1.5; }
-.permit-token-box { background: #fffbeb; padding: 16px; border: 1px solid #f59e0b; border-radius: 12px; font-weight: 400; }
-.permit-token-box h3 { font-size: 14.5px; font-weight: 700; }
-.permit-token-box p { font-size: 11px; line-height: 1.5; color: #6c757d; margin: 8px 0; }
-.permit-token-box small { display: block; margin: 6px 0 12px; font-size: 11px; color: #6c757d; }
-.permit-token-badge { display: inline-block; background: #ffc107; padding: 4px 8px; border-radius: 4px; font-size: 11px; }
-.permit-contact-teacher { background: #28a745; color: white; padding: 4px 12px; font-size: 11px; border-radius: 6px; }
-.permit-token-box .permit-lookup-controls button { background: #ffc107; color: #212529; }
-.permit-student-info { background: #d1ecf1; border: 1px solid #bee5eb; border-radius: 8px; padding: 12px 20px; font-size: 13px; }
+.permit-application :deep(input:not([type="file"]), select, textarea) { min-height: 34px; padding: 6px 12px; border-radius: var(--public-radius-sm); font-family: inherit; font-size: var(--type-sm); }
+.permit-application :deep(.ss-form-field__hint) { font-size: var(--type-xs); color: var(--public-muted); }
+.permit-application :deep(.ss-form-field__label) { color: var(--public-ink); line-height: 1.5; }
+.permit-token-box { background: var(--gold-soft); padding: 16px; border: 1px solid var(--gold); border-radius: var(--public-radius-md); font-weight: var(--weight-regular); }
+.permit-token-box h3 { font-size: var(--type-md); font-weight: var(--weight-bold); }
+.permit-token-box p { font-size: var(--type-xs); line-height: 1.5; color: var(--public-muted); margin: 8px 0; }
+.permit-token-box small { display: block; margin: 6px 0 12px; font-size: var(--type-xs); color: var(--public-muted); }
+.permit-token-badge { display: inline-block; background: var(--public-accent); color: var(--mix-deep); padding: 4px 8px; border-radius: var(--public-radius-sm); font-size: var(--type-xs); }
+.permit-contact-teacher { background: var(--green); color: var(--public-on-deep); padding: 4px 12px; font-size: var(--type-xs); border-radius: var(--public-radius-sm); }
+.permit-token-box .permit-lookup-controls button { background: var(--public-accent); color: var(--mix-deep); }
+.permit-student-info { background: var(--primary-soft); border: 1px solid var(--public-line-strong); border-radius: var(--public-radius-md); padding: 12px 20px; font-size: var(--type-sm); }
 .permit-student-info span { margin-left: 12px; }
-.permit-active-warning { background: #fff9db; border: 1px solid #ffe066; padding: 16px; border-radius: 4px; margin-top: 16px; }
+.permit-active-warning { background: var(--gold-soft); border: 1px solid var(--gold); padding: 16px; border-radius: var(--public-radius-sm); margin-top: 16px; }
 .permit-active-warning p { margin: 4px 0 10px; }
-.permit-active-warning button { padding: 4px 10px; border: 1px solid #007bff; border-radius: 4px; color: #007bff; margin-top: 8px; }
-.permit-conflict, .permit-evidence-warning { padding: 12px; background: #fff8f8; color: #721c24; border-left: 4px solid #dc3545; font-size: 12px; }
-.permit-preview { padding: 15px; border: 2px dashed #b8c7db; border-radius: 8px; text-align: center; margin-top: 10px; }
-.permit-preview img { max-height: 250px; max-width: 100%; margin: auto; border-radius: 6px; }
-.permit-preview button { border: 1px solid #dc3545; color: #dc3545; padding: 4px 8px; border-radius: 4px; margin-top: 8px; }
+.permit-active-warning button { padding: 4px 10px; border: 1px solid var(--public-primary); border-radius: var(--public-radius-sm); color: var(--public-primary); margin-top: 8px; }
+.permit-conflict, .permit-evidence-warning { padding: 12px; background: var(--red-soft); color: var(--red); border-left: 4px solid var(--delete); font-size: var(--type-xs); }
+.permit-preview { padding: 15px; border: 2px dashed var(--public-line-strong); border-radius: var(--public-radius-md); text-align: center; margin-top: 10px; }
+.permit-preview img { max-height: 250px; max-width: 100%; margin: auto; border-radius: var(--public-radius-sm); }
+.permit-preview button { border: 1px solid var(--delete); color: var(--delete); padding: 4px 8px; border-radius: var(--public-radius-sm); margin-top: 8px; }
 .signature-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
-.signature-toolbar small { font-size: 10px; color: #6c757d; }
+.signature-toolbar small { font-size: var(--type-xs); color: var(--public-muted); }
 .signature-toolbar button { margin-top: 0; }
 .permit-submit button:disabled { opacity: .65; cursor: not-allowed; }
-.permit-secondary-card { justify-self: center; width: calc(75% - 7.5px); padding: 20px; box-shadow: 0 5px 20px #00000014; border: 0; border-radius: 12px; }
-.permit-secondary-card h2 { font-size: 22px; color: #007bff; font-weight: 700; line-height: 1.2; }
+.permit-secondary-card { justify-self: center; width: calc(75% - 7.5px); padding: 20px; box-shadow: var(--public-shadow); border: 1px solid var(--public-line); border-radius: var(--public-radius-md); }
+.permit-secondary-card h2 { font-size: var(--type-xl); color: var(--public-primary); font-weight: var(--weight-bold); line-height: 1.2; }
 .permit-rules > h2 { text-align: center; margin-bottom: 8px; }
-.permit-rule-step { display: flex; align-items: start; gap: 15px; padding: 15px; border-left: 4px solid #1e3c72; border-radius: 10px; box-shadow: 0 2px 8px #0000000a; }
-.permit-rule-step > span { display: grid; place-items: center; flex: 0 0 44px; height: 44px; border-radius: 50%; background: #eef4fc; color: #1e3c72; font-size: 18px; }
-.permit-rule-step h3 { font-size: 15px; font-weight: 700; margin: 0 0 4px; }
-.permit-rule-step p { font-size: 13px; color: #6c757d; margin: 0; }
-.permit-cutoff-rules { background: #fff3cd; border: 1px solid #f59e0b; border-radius: 10px; padding: 16px; margin-top: 8px; }
-.permit-cutoff-rules h3 { font-size: 14px; font-weight: 700; }
-.permit-cutoff-rules ul { list-style: disc; padding-left: 16px; color: #6c757d; font-size: 11px; line-height: 1.6; }
+.permit-rule-step { display: flex; align-items: start; gap: 15px; padding: 15px; border-left: 4px solid var(--public-primary); border-radius: var(--public-radius-md); box-shadow: var(--public-shadow); }
+.permit-rule-step > span { display: grid; place-items: center; flex: 0 0 44px; height: 44px; border-radius: 50%; background: var(--primary-soft); color: var(--public-primary); font-size: var(--type-lg); }
+.permit-rule-step h3 { font-size: var(--type-md); font-weight: var(--weight-bold); margin: 0 0 4px; }
+.permit-rule-step p { font-size: var(--type-sm); color: var(--public-muted); margin: 0; }
+.permit-cutoff-rules { background: var(--gold-soft); border: 1px solid var(--gold); border-radius: var(--public-radius-md); padding: 16px; margin-top: 8px; }
+.permit-cutoff-rules h3 { font-size: var(--type-sm); font-weight: var(--weight-bold); }
+.permit-cutoff-rules ul { list-style: disc; padding-left: 16px; color: var(--public-muted); font-size: var(--type-xs); line-height: 1.6; }
 .permit-status-heading { display: flex; align-items: center; gap: 16px; }
-.permit-status-heading > span { display: grid; place-items: center; flex: 0 0 48px; height: 48px; border-radius: 50%; background: #007bff; color: white; font-size: 26px; box-shadow: 0 4px 14px #007bff4d; }
-.permit-status-heading p { font-size: 11px; color: #6c757d; margin: 4px 0 0; }
-.permit-status hr { border: 0; border-top: 1px solid #0000001a; }
-.permit-status label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 8px; }
-.permit-status-controls { display: flex; overflow: hidden; border: 1.5px solid #cbd5e1; border-radius: 10px; box-shadow: 0 2px 4px #00000013; }
-.permit-status-controls input { width: 0; flex: 1; min-width: 0; padding: 12px 16px; font-size: 15px; border: 0; }
-.permit-status-controls button { padding: 12px 24px; background: #007bff; color: white; font-weight: 700; font-size: 15px; white-space: nowrap; }
-.permit-status small { display: block; color: #6c757d; margin-top: 8px; font-size: 11px; }
+.permit-status-heading > span { display: grid; place-items: center; flex: 0 0 48px; height: 48px; border-radius: 50%; background: var(--public-primary); color: var(--public-on-deep); font-size: var(--type-2xl); box-shadow: var(--public-shadow); }
+.permit-status-heading p { font-size: var(--type-xs); color: var(--public-muted); margin: 4px 0 0; }
+.permit-status hr { border: 0; border-top: 1px solid var(--public-line); }
+.permit-status label { display: block; font-size: var(--type-sm); font-weight: var(--weight-bold); margin-bottom: 8px; }
+.permit-status-controls { display: flex; overflow: hidden; border: 1.5px solid var(--public-line-strong); border-radius: var(--public-radius-md); box-shadow: var(--public-shadow); }
+.permit-status-controls input { width: 0; flex: 1; min-width: 0; padding: 12px 16px; font-size: var(--type-md); border: 0; }
+.permit-status-controls button { padding: 12px 24px; background: var(--public-primary); color: var(--public-on-deep); font-weight: var(--weight-bold); font-size: var(--type-md); white-space: nowrap; }
+.permit-status small { display: block; color: var(--public-muted); margin-top: 8px; font-size: var(--type-xs); }
 .permit-table-scroll { overflow-x: auto; }
-.permit-table-scroll table { width: 100%; border-collapse: collapse; font-size: 12px; }
-.permit-table-scroll th, .permit-table-scroll td { padding: 8px; border: 1px solid #dee2e6; text-align: left; }
+.permit-table-scroll table { width: 100%; border-collapse: collapse; font-size: var(--type-xs); }
+.permit-table-scroll th, .permit-table-scroll td { padding: 8px; border: 1px solid var(--public-line); text-align: left; }
 @media (max-width: 1199.98px) {
     .permit-hero-inner, .portal-container { max-width: 960px; }
 }
@@ -639,8 +639,8 @@ const submitRevision = () => {
 @media (max-width: 767.98px) {
     .permit-hero-inner, .portal-container { max-width: 540px; }
     .portal-hero h1 { font-size: 28px; }
-    .permit-tabs { width: 100%; border-radius: 14px; flex-wrap: nowrap; }
-    .permit-tabs button { flex: 1; min-width: 0; padding: 9px 4px; font-size: 11.5px; border-radius: 10px; }
+    .permit-tabs { width: 100%; border-radius: var(--public-radius-md); flex-wrap: nowrap; }
+    .permit-tabs button { flex: 1; min-width: 0; padding: 9px 4px; font-size: var(--type-xs); border-radius: var(--public-radius-sm); }
     .tab-desktop { display: none; }
     .tab-mobile { display: inline; }
     .permit-lookup { grid-template-columns: minmax(0, 1fr); gap: 4px; }

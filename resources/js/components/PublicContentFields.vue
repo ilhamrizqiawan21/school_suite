@@ -147,7 +147,7 @@ const activeSection = computed(() => contentSections.value.find((section) => sec
 
 <style scoped>
 .public-content-fields { display: grid; gap: 1rem; min-width: 0; }
-.content-editor-intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; padding: 1rem; border: 1px solid color-mix(in srgb, var(--primary) 22%, var(--line)); border-radius: 10px; background: color-mix(in srgb, var(--primary-soft) 42%, var(--surface)); }
+.content-editor-intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; padding: 1rem; border: 1px solid color-mix(in srgb, var(--primary) 22%, var(--line)); border-radius: 12px; background: color-mix(in srgb, var(--primary-soft) 42%, var(--surface)); }
 .content-editor-intro > div { display: grid; gap: .25rem; }
 .content-editor-intro strong { color: var(--ink); font-size: .95rem; }
 .content-editor-intro span { color: var(--ink-soft); font-size: .8rem; line-height: 1.5; }
@@ -158,7 +158,7 @@ const activeSection = computed(() => contentSections.value.find((section) => sec
 .content-section-tabs button:hover, .content-section-tabs button:focus-visible { border-color: color-mix(in srgb, var(--primary) 45%, var(--line)); }
 .content-section-tabs button.is-active { color: var(--primary-strong); background: var(--primary-soft); border-color: var(--primary); box-shadow: inset 3px 0 0 var(--primary); }
 .content-section-tabs small { color: inherit; font-size: .72rem; }
-.content-section-panel { display: grid; gap: 1rem; padding: 1rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-subtle); }
+.content-section-panel { display: grid; gap: 1rem; padding: 1rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-subtle); }
 .content-section-panel > header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; padding-bottom: .75rem; border-bottom: 1px solid var(--line); }
 .content-section-panel h3 { margin: 0; color: var(--ink); font-size: 1rem; }
 .content-section-panel header p { margin: .25rem 0 0; color: var(--ink-soft); font-size: .8rem; line-height: 1.5; }

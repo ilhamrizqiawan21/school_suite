@@ -69,7 +69,7 @@ const setupSignaturePad = () => {
         ctx.lineWidth = 2.2;
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
-        ctx.strokeStyle = '#0f172a';
+        ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || 'CanvasText';
     }
 };
 
@@ -327,7 +327,7 @@ const publicText = usePublicContentText();
                             <input id="leg-email" v-model="form.email" type="email" :placeholder="publicText('copy.vue_services_legalization', 'placeholder_10006', 'nama@email.com')" class="legalisir-input" />
                         </FormField>
                         <FormField id="leg-cert-no" :label="publicText('copy.vue_services_legalization', 'label_10007', 'Nomor Seri Ijazah')" :error="form.errors.certificate_number" required>
-                            <input id="leg-cert-no" v-model="form.certificate_number" type="text" :placeholder="publicText('copy.vue_services_legalization', 'placeholder_057', 'Contoh: DN-01/MA/13/...')" class="legalisir-input" />
+                            <input id="leg-cert-no" v-model="form.certificate_number" type="text" :placeholder="publicText('copy.vue_services_legalization', 'placeholder_057', 'DN-01/MA/13/...')" class="legalisir-input" />
                         </FormField>
                     </div>
 
@@ -376,7 +376,7 @@ const publicText = usePublicContentText();
 
                     <div class="grid gap-4 md:grid-cols-2">
                         <FormField id="leg-purpose" :label="publicText('copy.vue_services_legalization', 'label_10015', 'Keperluan Pengesahan / Legalisir')" :error="form.errors.purpose" required>
-                            <input id="leg-purpose" v-model="form.purpose" type="text" :placeholder="publicText('copy.vue_services_legalization', 'placeholder_061', 'Contoh: Melanjutkan Kuliah / Daftar Kerja / CPNS')" class="legalisir-input" />
+                            <input id="leg-purpose" v-model="form.purpose" type="text" :placeholder="publicText('copy.vue_services_legalization', 'placeholder_061', 'Melanjutkan Kuliah / Daftar Kerja / CPNS')" class="legalisir-input" />
                         </FormField>
                         <FormField id="leg-attachments" :label="publicText('copy.vue_services_legalization', 'label_10016', 'Unggah Pindaian Dokumen (Ijazah / KTP / Syarat)')">
                             <input id="leg-attachments" type="file" multiple accept=".pdf,.jpg,.jpeg,.png" class="legalisir-input" @change="pickFiles" />
@@ -449,8 +449,8 @@ const publicText = usePublicContentText();
 <style scoped>
 .legalisir-page {
     min-height: 100vh;
-    background-color: #f8fafc;
-    color: #1e293b;
+    background-color: var(--public-paper);
+    color: var(--public-ink);
 }
 
 .legalisir-container {
@@ -461,12 +461,12 @@ const publicText = usePublicContentText();
 }
 
 .legalisir-hero-banner {
-    background: linear-gradient(135deg, #0f4c81 0%, #1b85df 100%);
-    color: #ffffff;
+    background: linear-gradient(135deg, var(--public-deep) 0%, var(--public-primary) 100%);
+    color: var(--public-on-deep);
     padding: 40px 0 30px;
     margin-bottom: 25px;
-    border-radius: 0 0 24px 24px;
-    box-shadow: 0 10px 25px rgba(15, 76, 129, 0.15);
+    border-radius: 0 0 var(--public-radius-md) var(--public-radius-md);
+    box-shadow: var(--public-shadow);
     text-align: center;
 }
 
@@ -476,42 +476,40 @@ const publicText = usePublicContentText();
     gap: 8px;
     margin-bottom: 8px;
     padding: 4px 12px;
-    border-radius: 9999px;
-    background: rgba(255, 255, 255, 0.15);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    font-size: 12px;
-    font-weight: 700;
-    color: #fef08a;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--public-on-deep) 15%, transparent);
+    border: 1px solid color-mix(in srgb, var(--public-on-deep) 25%, transparent);
+    font-size: var(--type-xs);
+    font-weight: var(--weight-bold);
+    color: var(--public-accent);
+    letter-spacing: 0.01em;
 }
 
 .legalisir-hero-banner h1 {
     margin: 0 0 6px;
-    font-weight: 800;
-    font-size: 26px;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-    color: #ffffff;
+    font-weight: var(--weight-bold);
+    font-size: var(--type-2xl);
+    letter-spacing: -0.01em;
+    color: var(--public-on-deep);
     line-height: 1.25;
 }
 
 .legalisir-hero-banner h4 {
     margin: 0 0 10px;
-    font-weight: 600;
-    font-size: 16px;
+    font-weight: var(--weight-semibold);
+    font-size: var(--type-md);
     opacity: 0.95;
-    color: #93c5fd;
+    color: var(--public-on-deep-muted);
     line-height: 1.3;
 }
 
 .legalisir-hero-banner p {
-    font-size: 14.5px;
+    font-size: var(--type-sm);
     opacity: 0.9;
     max-width: 680px;
     margin: 0 auto;
     line-height: 1.6;
-    color: #ffffff;
+    color: var(--public-on-deep);
 }
 
 .legalisir-tabs-wrap {
@@ -526,17 +524,17 @@ const publicText = usePublicContentText();
 }
 
 .btn-tab-menu {
-    color: #475569;
-    background-color: #f1f5f9;
-    border-radius: 10px;
-    font-weight: 600;
+    color: var(--public-muted);
+    background-color: var(--public-surface-alt);
+    border-radius: var(--public-radius-sm);
+    font-weight: var(--weight-semibold);
     padding: 11px 20px;
     margin: 0 5px 10px 5px;
-    border: 1px solid #cbd5e1;
+    border: 1px solid var(--public-line-strong);
     cursor: pointer;
     outline: none;
     transition: all 0.2s ease-in-out;
-    font-size: 14.5px;
+    font-size: var(--type-sm);
     line-height: 1.4;
     display: inline-flex;
     align-items: center;
@@ -545,16 +543,16 @@ const publicText = usePublicContentText();
 }
 
 .btn-tab-menu:hover {
-    background-color: #e2e8f0;
-    color: #0284c7;
+    background-color: var(--primary-soft);
+    color: var(--public-primary);
     text-decoration: none;
 }
 
 .btn-tab-menu.active {
-    color: #ffffff;
-    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
-    border-color: #0284c7;
-    box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
+    color: var(--public-on-deep);
+    background: var(--public-primary);
+    border-color: var(--public-primary);
+    box-shadow: var(--public-shadow);
 }
 
 .legalisir-main {
@@ -575,20 +573,20 @@ const publicText = usePublicContentText();
 }
 
 .card-custom {
-    border: none;
-    border-radius: 16px;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
-    background: #ffffff;
+    border: 1px solid var(--public-line);
+    border-radius: var(--public-radius-md);
+    box-shadow: var(--public-shadow);
+    background: var(--public-surface);
     overflow: hidden;
 }
 
 .sidebar-card-header {
     padding: 15px 20px;
-    background: #f8fafc;
-    border-bottom: 1px solid #e2e8f0;
-    font-weight: 700;
-    font-size: 15.5px;
-    color: #1e293b;
+    background: var(--public-surface-alt);
+    border-bottom: 1px solid var(--public-line);
+    font-weight: var(--weight-bold);
+    font-size: var(--type-md);
+    color: var(--public-ink);
     display: flex;
     align-items: center;
     gap: 8px;
@@ -598,18 +596,18 @@ const publicText = usePublicContentText();
     padding: 16px 20px;
 }
 
-.text-primary { color: #0284c7; }
-.text-warning { color: #f59e0b; }
-.text-info { color: #06b6d4; }
-.text-danger { color: #dc2626; }
+.text-primary { color: var(--public-primary); }
+.text-warning { color: var(--gold); }
+.text-info { color: var(--blue); }
+.text-danger { color: var(--delete); }
 
 .check-item {
     display: flex;
     align-items: flex-start;
     margin-bottom: 10px;
-    font-size: 13.5px;
+    font-size: var(--type-sm);
     line-height: 1.5;
-    color: #334155;
+    color: var(--public-ink);
 }
 
 .check-item:last-child {
@@ -617,10 +615,10 @@ const publicText = usePublicContentText();
 }
 
 .check-item i {
-    color: #22c55e;
+    color: var(--green);
     margin-right: 8px;
     margin-top: 3px;
-    font-size: 14px;
+    font-size: var(--type-sm);
     flex-shrink: 0;
 }
 
@@ -632,9 +630,9 @@ const publicText = usePublicContentText();
 
 .table-jam td {
     padding: 8px 6px;
-    font-size: 13.5px;
-    border-top: 1px solid #f1f5f9;
-    color: #334155;
+    font-size: var(--type-sm);
+    border-top: 1px solid var(--public-line);
+    color: var(--public-ink);
 }
 
 .table-jam tr:first-child td {
@@ -647,15 +645,15 @@ const publicText = usePublicContentText();
 
 .sidebar-school-name {
     margin: 0 0 4px;
-    font-weight: 700;
-    font-size: 14.5px;
-    color: #1e293b;
+    font-weight: var(--weight-bold);
+    font-size: var(--type-sm);
+    color: var(--public-ink);
 }
 
 .sidebar-school-address {
     margin: 0 0 16px;
-    font-size: 12.5px;
-    color: #64748b;
+    font-size: var(--type-xs);
+    color: var(--public-muted);
     display: flex;
     align-items: flex-start;
     gap: 6px;
@@ -674,43 +672,43 @@ const publicText = usePublicContentText();
     gap: 6px;
     width: 100%;
     padding: 7px 12px;
-    font-size: 12.5px;
-    font-weight: 600;
-    border-radius: 8px;
+    font-size: var(--type-xs);
+    font-weight: var(--weight-semibold);
+    border-radius: var(--public-radius-sm);
     text-decoration: none;
     transition: all 0.2s ease;
 }
 
 .sidebar-btn-outline {
-    border: 1px solid #0284c7;
-    color: #0284c7;
-    background: #ffffff;
+    border: 1px solid var(--public-primary);
+    color: var(--public-primary);
+    background: var(--public-surface);
     margin-bottom: 8px;
 }
 
 .sidebar-btn-outline:hover {
-    background: #0284c7;
-    color: #ffffff;
+    background: var(--public-primary);
+    color: var(--public-on-deep);
 }
 
 .sidebar-btn-light {
-    border: 1px solid #e2e8f0;
-    background: #f8fafc;
-    color: #475569;
+    border: 1px solid var(--public-line);
+    background: var(--public-surface-alt);
+    color: var(--public-muted);
 }
 
 .sidebar-btn-light:hover {
-    background: #e2e8f0;
+    background: var(--primary-soft);
 }
 
 .legalisir-receipt-alert {
     margin-bottom: 20px;
     padding: 16px;
-    border-radius: 12px;
-    border: 1px solid #a7f3d0;
-    background: #ecfdf5;
-    color: #064e3b;
-    font-size: 14px;
+    border-radius: var(--public-radius-md);
+    border: 1px solid var(--green);
+    background: var(--green-soft);
+    color: var(--green);
+    font-size: var(--type-sm);
 }
 
 .legalisir-form-card {
@@ -723,33 +721,33 @@ const publicText = usePublicContentText();
     justify-content: space-between;
     margin-bottom: 20px;
     padding-bottom: 14px;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid var(--public-line);
 }
 
 .legalisir-form-head h2 {
     margin: 0 0 2px;
-    font-size: 20px;
-    font-weight: 700;
-    color: #0284c7;
+    font-size: var(--type-xl);
+    font-weight: var(--weight-bold);
+    color: var(--public-primary);
     display: flex;
     align-items: center;
     gap: 8px;
 }
 
 .legalisir-form-head small {
-    font-size: 13px;
-    color: #64748b;
+    font-size: var(--type-xs);
+    color: var(--public-muted);
 }
 
 .form-section-header {
-    background: #e0f2fe;
+    background: var(--primary-soft);
     padding: 10px 16px;
-    border-left: 4px solid #0284c7;
-    border-radius: 6px;
-    font-weight: 700;
-    color: #0369a1;
+    border-left: 4px solid var(--public-primary);
+    border-radius: var(--public-radius-sm);
+    font-weight: var(--weight-bold);
+    color: var(--public-primary);
     margin: 8px 0 14px;
-    font-size: 15px;
+    font-size: var(--type-md);
     display: flex;
     align-items: center;
     gap: 8px;
@@ -757,26 +755,26 @@ const publicText = usePublicContentText();
 
 .legalisir-input {
     width: 100%;
-    border-radius: 8px;
-    border: 1px solid #cbd5e1;
+    border-radius: var(--public-radius-sm);
+    border: 1px solid var(--public-line-strong);
     padding: 9px 12px;
-    font-size: 14px;
-    color: #1e293b;
-    background: #ffffff;
+    font-size: var(--type-sm);
+    color: var(--public-ink);
+    background: var(--public-surface);
 }
 
 .legalisir-proxy-box {
     padding: 16px;
-    border-radius: 10px;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
+    border-radius: var(--public-radius-md);
+    background: var(--public-surface-alt);
+    border: 1px solid var(--public-line);
 }
 
 .legalisir-proxy-box h6 {
     margin: 0 0 12px;
-    font-size: 14px;
-    font-weight: 700;
-    color: #d97706;
+    font-size: var(--type-sm);
+    font-weight: var(--weight-bold);
+    color: var(--gold);
     display: flex;
     align-items: center;
     gap: 6px;
@@ -784,16 +782,16 @@ const publicText = usePublicContentText();
 
 .sig-label {
     display: block;
-    font-size: 13.5px;
-    font-weight: 700;
-    color: #1e293b;
+    font-size: var(--type-sm);
+    font-weight: var(--weight-bold);
+    color: var(--public-ink);
     margin-bottom: 8px;
 }
 
 .sig-container {
-    border: 2px dashed #94a3b8;
-    border-radius: 10px;
-    background: #ffffff;
+    border: 2px dashed var(--public-line-strong);
+    border-radius: var(--public-radius-md);
+    background: var(--public-surface);
     position: relative;
     margin-bottom: 8px;
     touch-action: none;
@@ -804,7 +802,7 @@ const publicText = usePublicContentText();
     width: 100%;
     height: 160px;
     display: block;
-    border-radius: 10px;
+    border-radius: var(--public-radius-md);
 }
 
 .sig-toolbar {
@@ -816,24 +814,24 @@ const publicText = usePublicContentText();
 }
 
 .sig-toolbar small {
-    font-size: 12.5px;
-    color: #64748b;
+    font-size: var(--type-xs);
+    color: var(--public-muted);
 }
 
 .btn-clear-sig {
     padding: 5px 12px;
-    border-radius: 6px;
-    border: 1px solid #94a3b8;
-    background: #ffffff;
-    color: #475569;
-    font-size: 12.5px;
-    font-weight: 600;
+    border-radius: var(--public-radius-sm);
+    border: 1px solid var(--public-line-strong);
+    background: var(--public-surface);
+    color: var(--public-muted);
+    font-size: var(--type-xs);
+    font-weight: var(--weight-semibold);
     cursor: pointer;
 }
 
 .legalisir-divider {
     border: 0;
-    border-top: 1px solid #e2e8f0;
+    border-top: 1px solid var(--public-line);
     margin: 20px 0;
 }
 
@@ -842,14 +840,14 @@ const publicText = usePublicContentText();
     align-items: center;
     gap: 8px;
     padding: 12px 36px;
-    border-radius: 10px;
+    border-radius: var(--public-radius-sm);
     border: 0;
-    background: #0284c7;
-    color: #ffffff;
-    font-size: 15px;
-    font-weight: 700;
+    background: var(--public-primary);
+    color: var(--public-on-deep);
+    font-size: var(--type-md);
+    font-weight: var(--weight-bold);
     cursor: pointer;
-    box-shadow: 0 4px 14px rgba(2, 132, 199, 0.3);
+    box-shadow: var(--public-shadow);
 }
 
 .btn-submit-legalisir:disabled {
@@ -864,9 +862,9 @@ const publicText = usePublicContentText();
 
 .legalisir-history-card h2 {
     margin: 0 0 12px;
-    font-size: 16px;
-    font-weight: 700;
-    color: #0f172a;
+    font-size: var(--type-md);
+    font-weight: var(--weight-bold);
+    color: var(--public-ink);
 }
 
 .legalisir-history-item {
@@ -875,10 +873,10 @@ const publicText = usePublicContentText();
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
+    border: 1px solid var(--public-line);
+    border-radius: var(--public-radius-md);
     padding: 14px;
-    font-size: 14px;
+    font-size: var(--type-sm);
 }
 
 @media (max-width: 991.98px) {

@@ -82,7 +82,7 @@ const categoryIcon = (value: string): string => {
                 <h1>{{ heroBlock.title || 'Pusat Lacak Status Layanan Terpadu' }}</h1>
                 <p class="font-bold tracking-wider uppercase text-emerald-100">{{ school.name }}</p>
                 <p class="mx-auto">{{ heroBlock.subtitle || 'Lacak progres seluruh permohonan online Anda secara transparan dan realtime dengan memasukkan Nomor Tiket atau Kode Registrasi Pengajuan beserta PIN Verifikasi.' }}</p>
-                <div class="tracking-wave" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0,45 C320,110 440,15 720,65 C1000,115 1140,25 1440,55 L1440,120 L0,120 Z" fill="#f8fafc" /></svg></div>
+                <div class="tracking-wave" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0,45 C320,110 440,15 720,65 C1000,115 1140,25 1440,55 L1440,120 L0,120 Z" fill="var(--public-paper)" /></svg></div>
             </header>
 
             <section class="portal-card parity-tracking-card">
@@ -92,7 +92,7 @@ const categoryIcon = (value: string): string => {
                 </div>
                 <form class="parity-tracking-pill" @submit.prevent="submitLookup">
                     <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-                    <input id="track-code" v-model="form.code" type="text" required :placeholder="heroBlock.placeholder || 'Contoh: PTSP-2026..., IZN-2026..., MUT-2026..., LEG-2026..., ADU-2026...'" :aria-label="publicText('copy.vue_tracking_index', 'aria_label_037', 'Nomor Tiket atau Kode Resi')" />
+                    <input id="track-code" v-model="form.code" type="text" required :placeholder="heroBlock.placeholder || 'PTSP-2026..., IZN-2026..., MUT-2026..., LEG-2026..., ADU-2026...'" :aria-label="publicText('copy.vue_tracking_index', 'aria_label_037', 'Nomor Tiket atau Kode Resi')" />
                     <button type="submit" class="parity-tracking-btn" :disabled="form.processing">
                         <span>{{ publicText("copy.vue_tracking_index", "text_002", "Lacak Status") }}</span>
                         <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
@@ -121,7 +121,7 @@ const categoryIcon = (value: string): string => {
                     <article class="guide-card guide-card--blue">
                         <div class="guide-card__head"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i><strong>{{ publicText("copy.vue_tracking_index", "text_004", "Surat Izin") }}</strong><span>{{ publicText("copy.vue_tracking_index", "text_005", "BK & Piket") }}</span></div>
                         <p>{{ publicText("copy.vue_tracking_index", "text_006", "Gunakan") }} <strong>{{ publicText("copy.vue_tracking_index", "text_007", "NISN Siswa") }}</strong> {{ publicText("copy.vue_tracking_index", "text_008", "atau") }} <strong>{{ publicText("copy.vue_tracking_index", "text_009", "No. Pengajuan Izin") }}</strong> {{ publicText("copy.vue_tracking_index", "text_010", "untuk melihat persetujuan wali kelas & piket.") }}</p>
-                        <button class="guide-example" @click="form.code = 'IZN-2026'; selectCategory('izin')">{{ publicText("copy.vue_tracking_index", "text_011", "Contoh Format:") }} <code>{{ publicText("copy.vue_tracking_index", "text_012", "IZN-2026...") }}</code></button>
+                        <button class="guide-example" @click="form.code = 'IZN-2026'; selectCategory('izin')">{{ publicText("copy.vue_tracking_index", "text_011", "Format:") }} <code>{{ publicText("copy.vue_tracking_index", "text_012", "IZN-2026...") }}</code></button>
                     </article>
                     <article class="guide-card guide-card--amber">
                         <div class="guide-card__head"><i class="fa-solid fa-certificate" aria-hidden="true"></i><strong>{{ publicText("copy.vue_tracking_index", "text_013", "Legalisir Ijazah") }}</strong><span>{{ publicText("copy.vue_tracking_index", "text_014", "Alumni") }}</span></div>
@@ -131,12 +131,12 @@ const categoryIcon = (value: string): string => {
                     <article class="guide-card guide-card--emerald">
                         <div class="guide-card__head"><i class="fa-solid fa-right-left" aria-hidden="true"></i><strong>{{ publicText("copy.vue_tracking_index", "text_021", "Mutasi Siswa") }}</strong><span>{{ publicText("copy.vue_tracking_index", "text_022", "Kesiswaan") }}</span></div>
                         <p>{{ publicText("copy.vue_tracking_index", "text_006", "Gunakan") }} <strong>{{ publicText("copy.vue_tracking_index", "text_015", "NISN") }}</strong> {{ publicText("copy.vue_tracking_index", "text_008", "atau") }} <strong>{{ publicText("copy.vue_tracking_index", "text_023", "Kode Mutasi") }}</strong> {{ publicText("copy.vue_tracking_index", "text_024", "untuk memantau status persetujuan mutasi madrasah.") }}</p>
-                        <button class="guide-example" @click="form.code = 'MUT-2026'; selectCategory('mutasi')">{{ publicText("copy.vue_tracking_index", "text_011", "Contoh Format:") }} <code>{{ publicText("copy.vue_tracking_index", "text_025", "MUT-2026...") }}</code></button>
+                        <button class="guide-example" @click="form.code = 'MUT-2026'; selectCategory('mutasi')">{{ publicText("copy.vue_tracking_index", "text_011", "Format:") }} <code>{{ publicText("copy.vue_tracking_index", "text_025", "MUT-2026...") }}</code></button>
                     </article>
                     <article class="guide-card guide-card--indigo">
                         <div class="guide-card__head"><i class="fa-regular fa-building" aria-hidden="true"></i><strong>{{ publicText("copy.vue_tracking_index", "text_026", "Layanan PTSP") }}</strong><span>{{ publicText("copy.vue_tracking_index", "text_027", "Pelayanan") }}</span></div>
                         <p>{{ publicText("copy.vue_tracking_index", "text_006", "Gunakan") }} <strong>{{ publicText("copy.vue_tracking_index", "text_028", "Kode Tiket PTSP") }}</strong> {{ publicText("copy.vue_tracking_index", "text_008", "atau") }} <strong>{{ publicText("copy.vue_tracking_index", "text_029", "NIK KTP") }}</strong> {{ publicText("copy.vue_tracking_index", "text_030", "pemohon untuk memantau progress dokumen Anda.") }}</p>
-                        <button class="guide-example" @click="form.code = 'PTSP-2026'; selectCategory('ptsp')">{{ publicText("copy.vue_tracking_index", "text_011", "Contoh Format:") }} <code>{{ publicText("copy.vue_tracking_index", "text_031", "PTSP-2026... / NIK") }}</code></button>
+                        <button class="guide-example" @click="form.code = 'PTSP-2026'; selectCategory('ptsp')">{{ publicText("copy.vue_tracking_index", "text_011", "Format:") }} <code>{{ publicText("copy.vue_tracking_index", "text_031", "PTSP-2026... / NIK") }}</code></button>
                     </article>
                 </div>
             </section>
@@ -208,24 +208,24 @@ const categoryIcon = (value: string): string => {
 </template>
 
 <style scoped>
-.public-portal-page { min-height: 100vh; background: var(--public-surface, #f5f8fb); color: var(--public-ink, #173044); }
+.public-portal-page { min-height: 100vh; background: var(--public-paper); color: var(--public-ink); }
 .portal-container { width: min(980px, calc(100% - 2rem)); margin-inline: auto; padding: 2.25rem 0 4rem; display: grid; gap: 1.5rem; }
 .portal-hero h1 { margin: .35rem 0 .45rem; font-size: clamp(1.75rem, 3.6vw, 2.5rem); line-height: 1.15; }
-.portal-hero p { margin: 0; color: var(--public-muted, #526673); max-width: 65ch; }
-.portal-card { background: #fff; border: 1px solid var(--public-panel-border, #d8e2ee); border-radius: 16px; padding: 1.5rem; display: grid; gap: 1.25rem; }
+.portal-hero p { margin: 0; color: var(--public-muted); max-width: 65ch; }
+.portal-card { background: var(--public-surface); border: 1px solid var(--public-panel-border); border-radius: var(--public-radius-md); padding: 1.5rem; display: grid; gap: 1.25rem; }
 .chip-row { display: flex; flex-wrap: wrap; gap: .45rem; }
-.chip-btn { min-height: 40px; padding: .35rem .85rem; border-radius: 999px; border: 1px solid var(--public-panel-border, #d8e2ee); background: #fff; font: inherit; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: .4rem; }
-.chip-btn.is-active { background: var(--public-primary, #3157a4); border-color: var(--public-primary, #3157a4); color: #fff; }
-.tracking-hints { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; font-size: .78rem; color: var(--public-muted, #526673); padding-top: .25rem; border-top: 1px dashed #dce7e3; }
-.tracking-hints code { padding: .15rem .45rem; border-radius: 6px; background: #f1f5f9; color: #0f172a; font-size: .75rem; }
+.chip-btn { min-height: 40px; padding: .35rem .85rem; border-radius: 999px; border: 1px solid var(--public-panel-border); background: var(--public-surface); font: inherit; font-weight: var(--weight-semibold); cursor: pointer; display: inline-flex; align-items: center; gap: .4rem; }
+.chip-btn.is-active { background: var(--public-primary); border-color: var(--public-primary); color: var(--public-on-deep); }
+.tracking-hints { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; font-size: var(--type-xs); color: var(--public-muted); padding-top: .25rem; border-top: 1px dashed var(--public-line); }
+.tracking-hints code { padding: .15rem .45rem; border-radius: var(--public-radius-sm); background: var(--public-surface-alt); color: var(--public-ink); font-size: var(--type-xs); }
 .lookup-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; align-items: start; }
 .form-action { grid-column: 1 / -1; }
 .result-panel { display: grid; gap: 1rem; }
 .result-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 1rem; }
-.result-head h2 { margin: .25rem 0; font-size: 1.5rem; }
-.category-tag { font-size: .78rem; font-weight: 700; color: var(--public-primary, #3157a4); text-transform: uppercase; }
-.muted { margin: .15rem 0 0; color: var(--public-muted, #526673); font-size: .9rem; }
-.summary-box { margin: 0; padding: .9rem 1rem; border-radius: 10px; background: #f1f5f9; }
+.result-head h2 { margin: .25rem 0; font-size: var(--type-xl); }
+.category-tag { font-size: var(--type-xs); font-weight: var(--weight-bold); color: var(--public-primary); }
+.muted { margin: .15rem 0 0; color: var(--public-muted); font-size: var(--type-sm); }
+.summary-box { margin: 0; padding: .9rem 1rem; border-radius: var(--public-radius-sm); background: var(--public-surface-alt); }
 .action-row { display: flex; flex-wrap: wrap; gap: .75rem; }
 .docs-box ul, .timeline-box ol { margin: .5rem 0 0; padding-left: 1.2rem; display: grid; gap: .5rem; }
 .docs-box li, .timeline-box li { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }

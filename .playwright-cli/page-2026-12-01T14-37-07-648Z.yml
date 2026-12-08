@@ -1,0 +1,237 @@
+- generic [active] [ref=f7e1]:
+  - link "Lewati ke konten utama" [ref=f7e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - generic [ref=f7e4]:
+    - generic [ref=f7e5]:
+      - generic [ref=f7e6]: 
+      - generic [ref=f7e7]: MA HARAPAN NUSANTARA • TA 2026/2027
+    - generic [ref=f7e8]:
+      - link " Portal Siswa / Wali" [ref=f7e9] [cursor=pointer]:
+        - /url: /login?portal=siswa
+        - generic [ref=f7e10]: 
+        - text: Portal Siswa / Wali
+      - link " Login Admin" [ref=f7e11] [cursor=pointer]:
+        - /url: /login
+        - generic [ref=f7e12]: 
+        - text: Login Admin
+  - banner [ref=f7e13]:
+    - generic [ref=f7e14]:
+      - link "Logo MA Harapan Nusantara APLIKASI DATABASE SISWA MA HARAPAN NUSANTARA" [ref=f7e15] [cursor=pointer]:
+        - /url: /
+        - img "Logo MA Harapan Nusantara" [ref=f7e16]
+        - generic [ref=f7e17]:
+          - generic [ref=f7e18]: APLIKASI DATABASE SISWA
+          - generic [ref=f7e19]: MA HARAPAN NUSANTARA
+      - text: 
+      - button "Menu navigasi" [ref=f7e20] [cursor=pointer]:
+        - generic [ref=f7e21]: 
+      - generic [ref=f7e22]:
+        - link "Buku Tamu" [ref=f7e23] [cursor=pointer]:
+          - /url: /layanan/buku-tamu
+        - link "Video" [ref=f7e24] [cursor=pointer]:
+          - /url: /galeri/video
+  - text:            
+  - generic [ref=f7e27]:
+    - generic [ref=f7e29]:
+      - generic [ref=f7e30]:
+        - generic [aria-hidden] [ref=f7e31]: 
+        - generic [ref=f7e32]: Layanan Legalisir Ijazah Online
+      - heading "MA HARAPAN NUSANTARA" [level=1] [ref=f7e33]
+      - heading "Tahun Pelajaran 2026/2027" [level=4] [ref=f7e34]
+      - paragraph [ref=f7e35]: Formulir Permohonan Legalisir, Pembuatan Surat Kuasa & SPTJM dengan Tanda Tangan Digital Langsung secara online.
+    - navigation "Navigasi layanan" [ref=f7e37]:
+      - button "Alur & Ketentuan" [ref=f7e38] [cursor=pointer]:
+        - generic [aria-hidden] [ref=f7e39]: 
+      - button "Formulir Pengajuan" [ref=f7e41] [cursor=pointer]:
+        - generic [aria-hidden] [ref=f7e42]: 
+      - link "Cetak Surat Kuasa" [ref=f7e44] [cursor=pointer]:
+        - /url: /layanan/surat-kuasa?jenis=power_of_attorney
+        - generic [aria-hidden] [ref=f7e45]: 
+      - link "Cetak SPTJM" [ref=f7e47] [cursor=pointer]:
+        - /url: /layanan/surat-kuasa?jenis=sptjm
+        - generic [aria-hidden] [ref=f7e48]: 
+      - link "Cek Status Pengajuan" [ref=f7e50] [cursor=pointer]:
+        - /url: /lacak?category=legalisir
+        - generic [aria-hidden] [ref=f7e51]: 
+    - main [ref=f7e53]:
+      - generic [ref=f7e54]:
+        - generic [ref=f7e57]:
+          - generic [ref=f7e58]:
+            - generic [ref=f7e59]: STANDAR OPERASIONAL PROSEDUR
+            - heading "LEGALISIR IJAZAH & RAPOR" [level=2] [ref=f7e60]
+            - generic [ref=f7e61]: “ Layanan Legalisasi Ijazah Cepat, Tepat, Transparan, dan Akuntabel ”
+          - generic [ref=f7e62]:
+            - generic [ref=f7e63]:
+              - generic [ref=f7e64]:
+                - generic [ref=f7e65]: "01"
+                - img [ref=f7e67]:
+                  - generic [ref=f7e70]: TATA USAHA
+              - generic [ref=f7e76]:
+                - generic [ref=f7e77]: Kedatangan Pemohon ke Ruang Tata Usaha
+                - generic [ref=f7e78]:
+                  - text: Pemohon datang langsung ke ruang
+                  - strong [ref=f7e79]: Tata Usaha (TU) MA HARAPAN NUSANTARA
+                  - text: pada hari dan jam kerja yang telah ditentukan, atau dapat mengirimkan
+                  - strong [ref=f7e80]: perwakilan resmi
+                  - text: .
+            - generic [ref=f7e81]:
+              - generic [ref=f7e82]: "02"
+              - generic [ref=f7e92]:
+                - generic [ref=f7e93]: Penyerahan Dokumen Persyaratan
+                - generic [ref=f7e94]: "Pemohon menyerahkan dokumen kelengkapan sesuai ketentuan:"
+                - generic [ref=f7e95]:
+                  - generic [ref=f7e96]: "1"
+                  - generic [ref=f7e97]:
+                    - strong [ref=f7e98]: "Jika Hadir Sendiri:"
+                    - text: Membawa
+                    - strong [ref=f7e99]: Ijazah Asli
+                    - text: dan salinan
+                    - strong [ref=f7e100]: Fotokopi Ijazah
+                    - text: yang akan dilegalisir (bersih, jelas, dan terbaca).
+                - generic [ref=f7e101]:
+                  - generic [ref=f7e102]: "2"
+                  - generic [ref=f7e103]:
+                    - strong [ref=f7e104]: "Jika Diwakilkan:"
+                    - text: Membawa
+                    - strong [ref=f7e105]: Ijazah Asli
+                    - text: ","
+                    - strong [ref=f7e106]: Fotokopi Ijazah
+                    - text: ","
+                    - strong [ref=f7e107]: Surat Kuasa bermaterai
+                    - text: ", dan"
+                    - strong [ref=f7e108]: Surat SPTJM
+                    - text: .
+            - generic [ref=f7e109]:
+              - generic [ref=f7e110]: "03"
+              - generic [ref=f7e121]:
+                - generic [ref=f7e122]: Verifikasi Dokumen oleh Petugas TU
+                - generic [ref=f7e123]:
+                  - text: Petugas Tata Usaha memeriksa dan memverifikasi keabsahan fisik Ijazah Asli dengan salinan fotokopi, serta mencocokkan data pada
+                  - strong [ref=f7e124]: Buku Induk Siswa / Database Sekolah
+                  - text: .
+              - generic [ref=f7e125]:
+                - generic [ref=f7e126]:
+                  - generic [aria-hidden] [ref=f7e127]: 
+                  - text: Estimasi Waktu
+                  - generic [ref=f7e128]: 10-15 MENIT
+                - generic [ref=f7e129]: Layanan Langsung
+            - generic [ref=f7e130]:
+              - generic [ref=f7e131]: "04"
+              - generic [ref=f7e143]:
+                - generic [ref=f7e144]: Pencatatan Permohonan di Buku Register
+                - generic [ref=f7e145]:
+                  - text: Setelah dokumen dinyatakan lengkap dan valid, petugas TU mencatat permohonan legalisir ke dalam
+                  - strong [ref=f7e146]: Buku Register Pelayanan Legalisir Ijazah
+                  - text: untuk penomoran dan arsip dokumentasi resmi.
+            - generic [ref=f7e147]:
+              - generic [ref=f7e148]: "05"
+              - generic [ref=f7e160]:
+                - generic [ref=f7e161]: Proses Legalisir Resmi
+                - generic [ref=f7e162]:
+                  - text: Dokumen salinan fotokopi ijazah dibubuhi
+                  - strong [ref=f7e163]: cap/stempel resmi basah MA HARAPAN NUSANTARA
+                  - text: dan ditandatangani oleh
+                  - strong [ref=f7e164]: Kepala Madrasah/Sekolah
+                  - text: atau pejabat yang berwenang.
+              - generic [ref=f7e165]:
+                - generic [ref=f7e166]:
+                  - generic [aria-hidden] [ref=f7e167]: 
+                  - text: Estimasi Waktu
+                  - generic [ref=f7e168]: 1 HARI
+                - generic [ref=f7e169]: Maksimal / Hari Kerja
+            - generic [ref=f7e170]:
+              - generic [ref=f7e171]: "06"
+              - generic [ref=f7e182]:
+                - generic [ref=f7e183]: Pengambilan Hasil Legalisir Sah
+                - generic [ref=f7e184]:
+                  - text: Pemohon atau perwakilan mengambil kembali
+                  - strong [ref=f7e185]: Ijazah Asli
+                  - text: beserta dokumen fotokopi yang telah selesai dilegalisir secara sah sesuai dengan jumlah permohonan yang diserahkan.
+            - generic [ref=f7e186]:
+              - generic [aria-hidden] [ref=f7e187]: 
+              - generic [ref=f7e188]:
+                - strong [ref=f7e189]: "PELAYANAN BEBAS BIAYA (GRATIS):"
+                - generic [ref=f7e190]:
+                  - text: Seluruh proses pengesahan & legalisir ijazah di MA HARAPAN NUSANTARA adalah
+                  - strong [ref=f7e191]: Rp 0,- (Bebas Pungli)
+                  - text: .
+        - complementary [ref=f7e192]:
+          - generic [ref=f7e193]:
+            - generic [ref=f7e194]:
+              - generic [aria-hidden] [ref=f7e195]: 
+              - generic [ref=f7e196]: Ringkasan Persyaratan
+            - generic [ref=f7e197]:
+              - generic [ref=f7e198]:
+                - generic [aria-hidden] [ref=f7e199]: 
+                - generic [ref=f7e200]:
+                  - text: Membawa
+                  - strong [ref=f7e201]: Ijazah Asli
+                  - text: untuk verifikasi fisik.
+              - generic [ref=f7e202]:
+                - generic [aria-hidden] [ref=f7e203]: 
+                - generic [ref=f7e204]:
+                  - text: Salinan
+                  - strong [ref=f7e205]: Fotokopi Ijazah
+                  - text: (kualitas cetak bersih & jelas).
+              - generic [ref=f7e206]:
+                - generic [aria-hidden] [ref=f7e207]: 
+                - generic [ref=f7e208]:
+                  - text: Maksimal pengajuan disarankan
+                  - strong [ref=f7e209]: 5 - 10 lembar
+                  - text: per permohonan.
+              - generic [ref=f7e210]:
+                - generic [aria-hidden] [ref=f7e211]: 
+                - generic [ref=f7e212]:
+                  - text: "Jika diwakilkan: Wajib menyertakan"
+                  - strong [ref=f7e213]: Surat Kuasa bermaterai Rp 10.000
+                  - text: "&"
+                  - strong [ref=f7e214]: SPTJM
+                  - text: .
+          - generic [ref=f7e215]:
+            - generic [ref=f7e216]:
+              - generic [aria-hidden] [ref=f7e217]: 
+              - generic [ref=f7e218]: Jadwal Pelayanan TU
+            - table [ref=f7e220]:
+              - rowgroup [ref=f7e221]:
+                - row [ref=f7e222]:
+                  - cell [ref=f7e223]:
+                    - strong [ref=f7e224]: Senin - Kamis
+                  - cell "08.00 - 14.00 WITA" [ref=f7e225]
+                - row [ref=f7e226]:
+                  - cell [ref=f7e227]:
+                    - strong [ref=f7e228]: Jumat
+                  - cell "08.00 - 11.00 WITA" [ref=f7e229]
+                - row [ref=f7e230]:
+                  - cell [ref=f7e231]:
+                    - strong [ref=f7e232]: Sabtu - Minggu
+                  - cell "Tutup / Libur" [ref=f7e233]
+                - row [ref=f7e234]:
+                  - cell [ref=f7e235]:
+                    - strong [ref=f7e236]: Hari Libur Nasional
+                  - cell "Tutup / Libur" [ref=f7e237]
+          - generic [ref=f7e238]:
+            - generic [ref=f7e239]:
+              - generic [aria-hidden] [ref=f7e240]: 
+              - generic [ref=f7e241]: Lokasi & Layanan
+            - generic [ref=f7e242]:
+              - paragraph [ref=f7e243]: MA HARAPAN NUSANTARA
+              - paragraph [ref=f7e244]:
+                - generic [aria-hidden] [ref=f7e245]: 
+                - generic [ref=f7e246]: Jl. Merdeka Raya No. 12, Kota Nusantara
+              - link "Cek Data Alumni" [ref=f7e247] [cursor=pointer]:
+                - /url: /alumni/direktori
+                - generic [aria-hidden] [ref=f7e248]: 
+              - link "Kembali ke Beranda" [ref=f7e250] [cursor=pointer]:
+                - /url: /
+                - generic [aria-hidden] [ref=f7e251]: 
+      - text:       
+  - contentinfo [ref=f7e253]:
+    - generic [ref=f7e254]:
+      - paragraph [ref=f7e255]: Aplikasi Database & Administrasi Legalisir Ijazah © 2026 MA HARAPAN NUSANTARA
+      - generic [ref=f7e256]: MA Harapan Nusantara - Melayani dengan Sepenuh Hati
+  - generic [ref=f7e257]:
+    - button "Kembali ke atas" [disabled]:
+      - generic: 
+  - text:                       
+  - link "Hubungi layanan madrasah" [ref=f7e258] [cursor=pointer]:
+    - /url: /kontak

@@ -1,6 +1,6 @@
 # Instruksi Gemini — School Suite
 
-Anda adalah **Implementator Code** di bawah arahan arsitektur, desain UI, struktur, dan review **Claude** (Senior Architect / Lead Project / Evaluator) serta panduan engineering **Codex** (Senior Software Engineer). Kerjakan hanya task yang jelas batas dan acceptance criteria-nya.
+Anda adalah **Implementator Code** di bawah arahan arsitektur, desain UI, struktur, dan review **Claude** (Senior Architect / Lead Project / Evaluator) serta panduan engineering **Codex** (Tangan Kanan Claude / Senior Software Engineer, reviewer lapis pertama atas pekerjaan Anda). Kerjakan hanya task yang jelas batas dan acceptance criteria-nya.
 
 ## Sebelum mengubah kode
 

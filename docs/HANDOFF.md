@@ -2,6 +2,42 @@
 
 Dokumen kerja ini diisi ulang oleh Gemini untuk perubahan yang diserahkan untuk review.
 
+## Ringkasan Penutupan Sesi — 9 Desember 2026
+- **Paket selesai di sesi ini (siap review, belum di-commit):**
+  - **Paket T1 (Sinkronisasi Tema Publik & Admin, Tahap A–F):** Satu sumber warna `theme_primary` (`#3157a4` default) mengendalikan panel admin, situs publik Vue/Inertia (`--public-*`), portal madrasah Blade (`--portal-identity`/`--portal-primary`), halaman `/login`, dan halaman error (`403/404/500/503`). Preset publik diubah menjadi pengatur `tint` tanpa hex, 1.019+ hex di 36 file `Pages/Public/**/*.vue`, `Public*.vue`, dan `public-portfolio.css` dibersihkan ke token `--public-*`/`--brand-*`, serta bug validasi kontras `admin_theme.accent` (`#fbc128`) di `SchoolController.php` diperbaiki.
+- **Build & Test terakhir:** `npm run build` lulus (`1043 modules transformed`, `5.50s`), `pint --test` lulus, `php artisan test --filter='Branding|MadrasahPublicTheme|PublicNeutralization|PublicContent|PublicBladeRenderer|PublicEditable|SchoolProfile'` lulus (**77 passed, 1019 assertions**).
+- **Tangkapan layar & log:** `output/playwright/tema-sinkron/{biru-3157a4,hijau-047857,ungu-7255ae}/*.png` dan `verify-log.json` (`#277450` awal sudah dipulihkan).
+- **Langkah berikutnya:** Review Claude/User atas Paket T1 + temuan Aturan 09 (penamaan `demo`/`sample` internal), commit sesuai arahan User/Claude, lalu lanjut paket berikutnya.
+
+## Paket T1 — Sinkronisasi Tema Publik & Admin — Gemini — 9 Desember 2026 — SIAP_REVIEW
+
+- **Status:** Siap review (belum di-commit).
+- **Ringkasan Tahap A–F:**
+  - **Tahap A (Satu sumber warna):** Menambah `--mix-deep: #0b0f14` di `resources/css/shell.css`, menyelaraskan default `--school-primary` ke `#3157a4` pada `shell.css`, `theme.css`, `adminBranding.ts`, `app.blade.php`, dan `public/madrasah/assets.blade.php`. Menghapus penguncian hijau `#047857` pada portal madrasah (`use_identity_color`) serta `Login.vue` (`.is-madrasah-login` kini memakai `var(--login-primary)`). Menambah injeksi `--school-primary` dinamis dari `School` di `resources/views/errors/page.blade.php` untuk halaman 403/404/500/503 dan `:root { --school-primary }` di `app.blade.php` saat shell madrasah aktif.
+  - **Tahap B (Preset publik tanpa hex):** Merefaktor `School::PUBLIC_THEME_PRESETS` menjadi `tint` (`2.5`, `4.0`, `6.0`) + `hero_variant_default` tanpa nilai hex. `School::publicTheme()`, `resources/js/composables/publicTheme.ts`, dan `resources/js/Pages/Core/School/Edit.vue` kini menurunkan seluruh palet `--public-*` dari `theme_primary` + `admin_theme.accent` via `color-mix`.
+  - **Tahap C (Jembatan token publik-admin):** `resources/css/public-portfolio.css` kini mendefinisikan 5 token merek sosial `--brand-*` di `:root`, memetakan `--public-radius-*` ke `--radius-sm`/`--radius-md`/`12px` dan `--public-shadow` ke `--shadow-sm`, serta menghapus warna/font-weight/uppercase hardcoded.
+  - **Tahap D & E (Komponen bersama & 36 halaman publik):** Membersihkan 1.019+ kemunculan hex di 36 file `resources/js/Pages/Public/**/*.vue` dan `resources/js/components/Public*.vue` (0 hex tersisa di luar 5 `--brand-*`), menghapus `text-transform: uppercase`, menghapus `font-weight: 800/900`, menstandardisasi radius ke token `6/8/12/999px/50%`, dan menambah `:focus-visible` serta kelas tombol standar pada `PublicHeader.vue`.
+  - **Temuan bug selama verifikasi & perbaikan:** `SchoolController::assertAccessibleColor()` sebelumnya menguji kontras teks putih `>= 4.5:1` pada `admin_theme.accent` (default `#fbc128` kuning terang), menyebabkan penyimpanan profil sekolah dari UI selalu gagal validasi diam-diam (`302`). Diperbaiki dengan mengizinkan `allowDarkInk = true` khusus `admin_theme.accent` (menguji kontras terhadap putih *atau* tinta gelap `#141923` `>= 4.5:1`, di mana `#fbc128` mencapai `10.70:1`).
+  - **Dokumentasi standar proyek:** Menambahkan `/home/ilhamzp/Projects/standar-ui-project/projects/school_suite/README.md` (dua acuan halaman publik) dan `theme.md` (tabel token turunan `theme_primary`).
+- **Verifikasi:**
+  - Audit grep Tahap F (`Pages/Public/**`, `components/Public*.vue`, `public-portfolio.css`): 0 hex di luar 5 `--brand-*`, `gradient(` hanya pada hero/banner overlay, `text-transform: uppercase` = 0, `font-weight: 800/900` = 0, `border-radius` non-standar = 0 (selain `inherit`/`0`/token `--public-radius-*`).
+  - Kontras WCAG AA (`contrast-check.py`) untuk `#3157a4`, `#047857`, `#7255ae`, dan aksen `#fbc128`: semua kombinasi teks/permukaan lulus (`>= 4.5:1`, rentang `5.48:1` s.d. `16.18:1`).
+  - `npm run build` lulus (`1043 modules transformed`, `0` error).
+  - `./vendor/bin/pint --test` pada `School.php`, `SchoolController.php`, `MadrasahPublicThemeTest.php`, `BrandingProfileTest.php` lulus.
+  - `php artisan test --filter='Branding|MadrasahPublicTheme|PublicNeutralization|PublicContent|PublicBladeRenderer|PublicEditable|SchoolProfile'`: **77 passed (1019 assertions)**.
+  - Verifikasi Playwright pada 3 warna dasar (`#3157a4`, `#047857`, `#7255ae`) melalui `/pengaturan/sekolah` ke `/dashboard` (terang & gelap), `/`, `/layanan/ptsp`, `/layanan/legalisir`, `/data-siswa`, `/login`, dan `/halaman-tidak-ada-404` pada `1440x900` & `390x844`: `consoleErrors: []`, `pageErrors: []`, fokus `Tab` terlihat, `--school-primary == --portal-primary == --portal-identity` terkonfirmasi di `output/playwright/tema-sinkron/verify-log.json`, dan `theme_primary` dikembalikan ke nilai awal (`#277450`). *(Catatan: akun sementara sintetis `verify-theme@school.test` dibuat hanya selama eksekusi Playwright dan langsung dihapus lewat `trap EXIT`.)*
+- **Temuan Konten UI (Aturan 09 — untuk keputusan User, tidak diubah di paket ini):**
+  - `resources/js/Pages/Public/Students/Index.vue`: masih memakai pengenal kelas `demo-student-table`, `demo-student-avatar`, `demo-student-gender`, `demo-student-class`, dan flag `showDemoDirectory` (internal kode, tidak tampil sebagai kata "demo" ke pengguna kecuali judul/data fallback).
+  - `resources/js/Pages/Public/Services/Complaint.vue`: memanggil kunci terjemahan `publicText('copy.vue_services_complaint', 'placeholder_...')`.
+  - `resources/js/components/PublicContentFields.vue`: memiliki label admin `'Sembunyikan konten demo saat data kosong'` (`hide_demo_fallbacks`) dan variabel internal `sample`.
+
+## Design Gate
+- **Standar dibaca:** `docs/DESIGN.md`, `docs/UI_STANDARDISASI_ADMIN.md`, `/home/ilhamzp/Projects/standar-ui-project/admin-panel-standards/rules/01-tokens.md` (dan `05`, `08`, `09`), serta `/home/ilhamzp/Projects/standar-ui-project/projects/school_suite/{README.md,theme.md}`.
+- **Komponen/token dipakai ulang:** `--school-primary`, `--public-*`, `--primary-soft`, `--green*`, `--blue*`, `--amber*`, `--red*`, `--radius-sm`, `--radius-md`, `--shadow-sm`, `ui-button`; **baru dibuat:** `--mix-deep` di `shell.css`, serta 5 token `--brand-*` di `public-portfolio.css` untuk ikon kanal eksternal.
+- **Delivery Gate antislop:** lulus (0 hex di luar token/brand, 0 uppercase, 0 weight 800/900, seluruh uji kontras AA lulus).
+- **Screenshot:** `output/playwright/tema-sinkron/{biru-3157a4,hijau-047857,ungu-7255ae}/*.png` (`1440x900` dan `390x844`, terang/gelap pada `/dashboard`) + `output/playwright/tema-sinkron/verify-log.json`.
+- **Deviasi dari standar:** tidak ada.
+
 ## Ringkasan Penutupan Sesi — 3 Desember 2026
 - **Paket selesai di sesi ini (siap review, belum di-commit):**
   - **U1 (K1):** Header halaman tanpa kartu di seluruh panel admin, jarak terpusat `24 px`, penghapusan seluruh kicker/eyebrow sebelum `h1`, dan pemindahan selektor periode SPMB ke baris aksi.

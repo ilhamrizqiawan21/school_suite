@@ -299,8 +299,8 @@ const publicText = usePublicContentText();
 <style scoped>
 .mutasi-page {
     min-height: 100vh;
-    background-color: #f8fafc;
-    color: #1e293b;
+    background-color: var(--public-paper);
+    color: var(--public-ink);
 }
 
 .mutasi-container {
@@ -311,12 +311,12 @@ const publicText = usePublicContentText();
 }
 
 .mutasi-hero-banner {
-    background: linear-gradient(135deg, #0f4c81 0%, #1b85df 100%);
-    color: #ffffff;
+    background: linear-gradient(135deg, var(--public-deep) 0%, var(--public-primary) 100%);
+    color: var(--public-on-deep);
     padding: 40px 0;
     margin-bottom: 30px;
-    border-radius: 0 0 20px 20px;
-    box-shadow: 0 10px 25px rgba(15, 76, 129, 0.14);
+    border-radius: 0 0 var(--public-radius-md) var(--public-radius-md);
+    box-shadow: var(--public-shadow);
     text-align: center;
 }
 
@@ -326,42 +326,40 @@ const publicText = usePublicContentText();
     gap: 8px;
     margin-bottom: 8px;
     padding: 4px 12px;
-    border-radius: 9999px;
-    background: rgba(255, 255, 255, 0.15);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    font-size: 12px;
-    font-weight: 700;
-    color: #fef08a;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--public-on-deep) 15%, transparent);
+    border: 1px solid color-mix(in srgb, var(--public-on-deep) 25%, transparent);
+    font-size: var(--type-xs);
+    font-weight: var(--weight-bold);
+    color: var(--public-accent);
+    letter-spacing: 0.01em;
 }
 
 .mutasi-hero-banner h1 {
     margin: 0 0 6px;
-    font-weight: 800;
-    font-size: 26px;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-    color: #ffffff;
+    font-weight: var(--weight-bold);
+    font-size: var(--type-2xl);
+    letter-spacing: -0.01em;
+    color: var(--public-on-deep);
     line-height: 1.25;
 }
 
 .mutasi-hero-banner h4 {
     margin: 0 0 10px;
-    font-weight: 600;
-    font-size: 16px;
+    font-weight: var(--weight-semibold);
+    font-size: var(--type-md);
     opacity: 0.95;
-    color: #93c5fd;
+    color: var(--public-on-deep-muted);
     line-height: 1.3;
 }
 
 .mutasi-hero-banner p {
-    font-size: 14.5px;
+    font-size: var(--type-sm);
     opacity: 0.9;
     max-width: 680px;
     margin: 0 auto;
     line-height: 1.6;
-    color: #ffffff;
+    color: var(--public-on-deep);
 }
 
 .mutasi-hero-badge-wrap {
@@ -372,20 +370,20 @@ const publicText = usePublicContentText();
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    font-size: 13px;
-    font-weight: 700;
+    font-size: var(--type-sm);
+    font-weight: var(--weight-bold);
     padding: 7px 14px;
-    border-radius: 50px;
-    color: #ffffff;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    border-radius: 999px;
+    color: var(--public-on-deep);
+    box-shadow: var(--public-shadow);
 }
 
 .mutasi-badge-status.is-open {
-    background-color: #059669;
+    background-color: var(--green);
 }
 
 .mutasi-badge-status.is-closed {
-    background-color: #dc3545;
+    background-color: var(--delete);
 }
 
 .mutasi-tabs-wrap {
@@ -400,35 +398,35 @@ const publicText = usePublicContentText();
 }
 
 .btn-mutasi-tab {
-    color: #495057;
-    background-color: #f8f9fa;
-    border-radius: 8px;
-    font-weight: 600;
+    color: var(--public-muted);
+    background-color: var(--public-surface-alt);
+    border-radius: var(--public-radius-md);
+    font-weight: var(--weight-semibold);
     padding: 12px 24px;
     margin: 0 8px 10px 8px;
-    border: 1px solid #ced4da;
+    border: 1px solid var(--public-line-strong);
     cursor: pointer;
     outline: none;
     transition: all 0.2s ease-in-out;
-    font-size: 15px;
+    font-size: var(--type-md);
     display: inline-flex;
     align-items: center;
     gap: 8px;
     text-decoration: none;
-    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    box-shadow: var(--public-shadow);
 }
 
 .btn-mutasi-tab:hover {
-    background-color: #e9ecef;
-    color: #007bff;
+    background-color: var(--primary-soft);
+    color: var(--public-primary);
     text-decoration: none;
 }
 
 .btn-mutasi-tab.active {
-    color: #ffffff;
-    background-color: #007bff;
-    border-color: #007bff;
-    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.35);
+    color: var(--public-on-deep);
+    background-color: var(--public-primary);
+    border-color: var(--public-primary);
+    box-shadow: var(--public-shadow);
 }
 
 .mutasi-main {
@@ -436,10 +434,10 @@ const publicText = usePublicContentText();
 }
 
 .card-custom {
-    background: #ffffff;
-    border: none;
-    border-radius: 12px;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    background: var(--public-surface);
+    border: 1px solid var(--public-line);
+    border-radius: var(--public-radius-md);
+    box-shadow: var(--public-shadow);
     transition: all 0.3s ease;
 }
 
@@ -448,14 +446,14 @@ const publicText = usePublicContentText();
 }
 
 .form-section-header {
-    background: #eef5ff;
+    background: var(--primary-soft);
     padding: 10px 15px;
-    border-left: 4px solid #007bff;
-    border-radius: 4px;
-    font-weight: 700;
-    color: #0056b3;
+    border-left: 4px solid var(--public-primary);
+    border-radius: var(--public-radius-sm);
+    font-weight: var(--weight-bold);
+    color: var(--public-primary);
     margin-bottom: 18px;
-    font-size: 15px;
+    font-size: var(--type-md);
 }
 
 @media (max-width: 767.98px) {

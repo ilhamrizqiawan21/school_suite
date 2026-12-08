@@ -1,28 +1,40 @@
-import { usePage } from '@inertiajs/vue3';
-import type { SharedProps } from '@/types';
-
 export interface PublicThemeTokens {
+    preset?: string | null;
+    tint?: number | null;
     primary?: string | null;
     use_identity_color?: boolean;
     accent?: string | null;
-    surface?: string | null;
-    ink?: string | null;
-    muted?: string | null;
 }
 
+const PRESET_TINT_MAP: Record<string, number> = {
+    editorial: 2.5,
+    institutional: 4,
+    campus: 6,
+};
+
 export const publicThemeStyle = (theme?: PublicThemeTokens) => {
-    if (usePage<SharedProps>().props.publicPortalTheme === 'madrasah' && !theme?.use_identity_color) {
-        theme = { primary: '#047857', accent: '#b45309', surface: '#f8fafc', ink: '#0f172a', muted: '#475569' };
-    }
+    const primary = theme?.primary || '#3157a4';
+    const accent = theme?.accent || '#fbc128';
+    const tintValue = typeof theme?.tint === 'number'
+        ? theme.tint
+        : (PRESET_TINT_MAP[theme?.preset ?? 'editorial'] ?? 2.5);
+    const tint = `${tintValue}%`;
 
     return {
-        '--public-primary': theme?.primary || '#3157a4',
-        '--public-accent': theme?.accent || theme?.primary || '#3157a4',
-        '--public-surface': theme?.surface || '#f5f8fb',
-        '--public-panel-surface': '#ffffff',
-        '--public-panel-border': '#d8e2ee',
-        '--public-hero-contrast': theme?.ink || '#123247',
-        '--public-ink': theme?.ink || '#173044',
-        '--public-muted': theme?.muted || '#526673',
+        '--school-primary': primary,
+        '--public-primary': primary,
+        '--public-accent': accent,
+        '--public-tint': tint,
+        '--public-surface': 'var(--surface, #ffffff)',
+        '--public-paper': `color-mix(in srgb, ${primary} ${tint}, white)`,
+        '--public-panel-surface': 'var(--surface, #ffffff)',
+        '--public-ink': `color-mix(in srgb, ${primary} 28%, var(--mix-deep, #0b0f14))`,
+        '--public-muted': `color-mix(in srgb, ${primary} 14%, #475569)`,
+        '--public-muted-strong': `color-mix(in srgb, ${primary} 20%, #334155)`,
+        '--public-panel-border': `color-mix(in srgb, ${primary} 16%, #cbd5e1)`,
+        '--public-hero-contrast': `color-mix(in srgb, ${primary} 28%, var(--mix-deep, #0b0f14))`,
+        '--public-deep': `color-mix(in srgb, ${primary} 45%, var(--mix-deep, #0b0f14))`,
+        '--public-deep-hover': `color-mix(in srgb, ${primary} 32%, var(--mix-deep, #0b0f14))`,
+        '--public-link': `color-mix(in srgb, ${primary} 88%, var(--mix-deep, #0b0f14))`,
     };
 };

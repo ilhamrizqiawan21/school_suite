@@ -1,0 +1,261 @@
+- generic [ref=f8e3]:
+  - link "Lewati ke konten utama" [ref=f8e4] [cursor=pointer]:
+    - /url: "#main-content"
+  - generic [ref=f8e5]:
+    - banner [ref=f8e6]:
+      - generic [ref=f8e7]:
+        - link "Buka dashboard Laravel" [ref=f8e8] [cursor=pointer]:
+          - /url: /dashboard
+          - generic [ref=f8e11]:
+            - strong [ref=f8e12]: Laravel
+            - generic [ref=f8e13]: SMP Negeri 1 Percontohan Nusantara
+        - generic [ref=f8e14]:
+          - generic [ref=f8e18]: Cari di Laravel
+          - combobox "Cari menu sekolah" [ref=f8e19]
+        - generic "Periode aktif" [ref=f8e20]:
+          - generic [ref=f8e21]:
+            - generic [ref=f8e22]: Tahun ajaran aktif
+            - strong [ref=f8e23]: 2026/2027 — Semester Ganjil
+        - button "Gunakan tema gelap" [ref=f8e24] [cursor=pointer]
+        - generic [ref=f8e28]:
+          - link "AP Administrator Pilot Administrator" [ref=f8e29] [cursor=pointer]:
+            - /url: /profil
+            - generic [ref=f8e30]: AP
+            - generic [ref=f8e31]:
+              - strong [ref=f8e32]: Administrator Pilot
+              - generic [ref=f8e33]: Administrator
+          - button "Keluar / Logout" [ref=f8e34] [cursor=pointer]
+      - navigation "Navigasi Utama" [ref=f8e38]:
+        - link "Beranda" [ref=f8e39] [cursor=pointer]:
+          - /url: /dashboard
+        - button "SPMB" [ref=f8e44] [cursor=pointer]
+        - button "Akademik" [ref=f8e51] [cursor=pointer]
+        - button "Pembelajaran" [ref=f8e58] [cursor=pointer]
+        - button "Penilaian & Rapor" [ref=f8e65] [cursor=pointer]
+        - button "Kesiswaan" [ref=f8e72] [cursor=pointer]
+        - button "Komunikasi" [ref=f8e79] [cursor=pointer]
+        - button "Tata Usaha" [ref=f8e86] [cursor=pointer]
+        - button "Situs Publik" [ref=f8e93] [cursor=pointer]
+        - button "Pengaturan" [ref=f8e100] [cursor=pointer]
+    - main [ref=f8e106]:
+      - generic [ref=f8e107]:
+        - generic [ref=f8e108]:
+          - generic [ref=f8e109]:
+            - text: Administrator
+            - generic [ref=f8e110]: /
+            - text: 2026/2027 — Semester Ganjil
+          - generic [ref=f8e111]:
+            - generic [ref=f8e112]:
+              - heading "Selamat datang, Administrator." [level=1] [ref=f8e113]
+              - paragraph [ref=f8e114]: Akses pekerjaan dan informasi sekolah.
+            - generic [ref=f8e115]: Kamis, 03 Desember 2026
+        - region "Ringkasan metrik" [ref=f8e117]:
+          - article [ref=f8e118]:
+            - generic [ref=f8e119]: Siswa aktif
+            - strong [ref=f8e124]: "184"
+            - generic [ref=f8e125]: terdaftar di sekolah
+          - article [ref=f8e126]:
+            - generic [ref=f8e127]: Guru aktif
+            - strong [ref=f8e132]: "7"
+            - generic [ref=f8e133]: tenaga pengajar
+          - article [ref=f8e134]:
+            - generic [ref=f8e135]: Kelas aktif
+            - strong [ref=f8e140]: "6"
+            - generic [ref=f8e141]: periode akademik aktif
+          - article [ref=f8e142]:
+            - generic [ref=f8e143]: Mata pelajaran
+            - strong [ref=f8e148]: "10"
+            - generic [ref=f8e149]: aktif di sekolah
+        - generic [ref=f8e150]:
+          - region "Mulai dari sini" [ref=f8e151]:
+            - heading "Mulai dari sini" [level=2] [ref=f8e152]
+            - link "Kelola siswa Atur data siswa dan penempatan kelas periode aktif." [ref=f8e153] [cursor=pointer]:
+              - /url: /akademik/siswa
+              - generic [ref=f8e157]:
+                - strong [ref=f8e158]: Kelola siswa
+                - generic [ref=f8e159]: Atur data siswa dan penempatan kelas periode aktif.
+              - generic [aria-hidden] [ref=f8e160]: →
+            - link "Kelola kelas Atur rombel, kapasitas, dan wali kelas." [ref=f8e161] [cursor=pointer]:
+              - /url: /akademik/kelas
+              - generic [ref=f8e165]:
+                - strong [ref=f8e166]: Kelola kelas
+                - generic [ref=f8e167]: Atur rombel, kapasitas, dan wali kelas.
+              - generic [aria-hidden] [ref=f8e168]: →
+            - link "Pusat laporan Lihat rekapan akademik dan ekspor data sekolah." [ref=f8e169] [cursor=pointer]:
+              - /url: /laporan
+              - generic [ref=f8e173]:
+                - strong [ref=f8e174]: Pusat laporan
+                - generic [ref=f8e175]: Lihat rekapan akademik dan ekspor data sekolah.
+              - generic [aria-hidden] [ref=f8e176]: →
+          - region "Kabar sekolah" [ref=f8e177]:
+            - generic [ref=f8e178]:
+              - heading "Kabar sekolah" [level=2] [ref=f8e179]
+              - link "Lihat semua" [ref=f8e180] [cursor=pointer]:
+                - /url: /komunikasi
+            - list [ref=f8e181]:
+              - listitem [ref=f8e182]:
+                - strong [ref=f8e183]: Info belajar VII-A - demo siswa
+                - paragraph [ref=f8e184]: Dewi Lestari, S.Si. · 02 Des, 19.34
+              - listitem [ref=f8e185]:
+                - strong [ref=f8e186]: Info belajar VIII-B - demo siswa
+                - paragraph [ref=f8e187]: Dewi Lestari, S.Si. · 02 Des, 19.34
+              - listitem [ref=f8e188]:
+                - strong [ref=f8e189]: Info belajar IX-A - demo siswa
+                - paragraph [ref=f8e190]: Dewi Lestari, S.Si. · 02 Des, 19.34
+        - region "Akses cepat" [ref=f8e191]:
+          - generic [ref=f8e192]:
+            - heading "Akses cepat" [level=2] [ref=f8e194]
+            - generic [ref=f8e195]: 10 menu
+          - generic [ref=f8e196]:
+            - article [ref=f8e197]:
+              - generic [ref=f8e199]:
+                - heading "Data & akun" [level=3] [ref=f8e200]
+                - generic [ref=f8e201]: 4 menu
+              - list [ref=f8e202]:
+                - listitem [ref=f8e203]:
+                  - link "Kelola pengguna Akun dan akses warga sekolah." [ref=f8e204] [cursor=pointer]:
+                    - /url: /pengaturan/pengguna
+                    - generic [ref=f8e208]:
+                      - strong [ref=f8e209]: Kelola pengguna
+                      - generic [ref=f8e210]: Akun dan akses warga sekolah.
+                    - generic [aria-hidden] [ref=f8e211]: ↗
+                - listitem [ref=f8e212]:
+                  - link "Kelola siswa Atur data siswa dan penempatan kelas periode aktif." [ref=f8e213] [cursor=pointer]:
+                    - /url: /akademik/siswa
+                    - generic [ref=f8e217]:
+                      - strong [ref=f8e218]: Kelola siswa
+                      - generic [ref=f8e219]: Atur data siswa dan penempatan kelas periode aktif.
+                    - generic [aria-hidden] [ref=f8e220]: ↗
+                - listitem [ref=f8e221]:
+                  - link "Kelola guru Perbarui data guru dan penugasan pengajar." [ref=f8e222] [cursor=pointer]:
+                    - /url: /akademik/guru
+                    - generic [ref=f8e226]:
+                      - strong [ref=f8e227]: Kelola guru
+                      - generic [ref=f8e228]: Perbarui data guru dan penugasan pengajar.
+                    - generic [aria-hidden] [ref=f8e229]: ↗
+                - listitem [ref=f8e230]:
+                  - link "Kelola kelas Atur rombel, kapasitas, dan wali kelas." [ref=f8e231] [cursor=pointer]:
+                    - /url: /akademik/kelas
+                    - generic [ref=f8e235]:
+                      - strong [ref=f8e236]: Kelola kelas
+                      - generic [ref=f8e237]: Atur rombel, kapasitas, dan wali kelas.
+                    - generic [aria-hidden] [ref=f8e238]: ↗
+            - article [ref=f8e239]:
+              - generic [ref=f8e241]:
+                - heading "Operasional sekolah" [level=3] [ref=f8e242]
+                - generic [ref=f8e243]: 3 menu
+              - list [ref=f8e244]:
+                - listitem [ref=f8e245]:
+                  - link "Jadwal pelajaran Tinjau jadwal aktif dan kesiapan pembelajaran." [ref=f8e246] [cursor=pointer]:
+                    - /url: /akademik/jadwal
+                    - generic [ref=f8e250]:
+                      - strong [ref=f8e251]: Jadwal pelajaran
+                      - generic [ref=f8e252]: Tinjau jadwal aktif dan kesiapan pembelajaran.
+                    - generic [aria-hidden] [ref=f8e253]: ↗
+                - listitem [ref=f8e254]:
+                  - link "Absensi guru Catat kehadiran harian dan tinjau guru yang belum mengisi." [ref=f8e255] [cursor=pointer]:
+                    - /url: /akademik/absensi-guru
+                    - generic [ref=f8e259]:
+                      - strong [ref=f8e260]: Absensi guru
+                      - generic [ref=f8e261]: Catat kehadiran harian dan tinjau guru yang belum mengisi.
+                    - generic [aria-hidden] [ref=f8e262]: ↗
+                - listitem [ref=f8e263]:
+                  - link "Komunikasi sekolah Terbitkan pengumuman dan agenda untuk warga sekolah." [ref=f8e264] [cursor=pointer]:
+                    - /url: /komunikasi
+                    - generic [ref=f8e268]:
+                      - strong [ref=f8e269]: Komunikasi sekolah
+                      - generic [ref=f8e270]: Terbitkan pengumuman dan agenda untuk warga sekolah.
+                    - generic [aria-hidden] [ref=f8e271]: ↗
+            - article [ref=f8e272]:
+              - generic [ref=f8e274]:
+                - heading "Pemantauan & pengaturan" [level=3] [ref=f8e275]
+                - generic [ref=f8e276]: 3 menu
+              - list [ref=f8e277]:
+                - listitem [ref=f8e278]:
+                  - link "Pusat laporan Lihat rekapan akademik dan ekspor data sekolah." [ref=f8e279] [cursor=pointer]:
+                    - /url: /laporan
+                    - generic [ref=f8e283]:
+                      - strong [ref=f8e284]: Pusat laporan
+                      - generic [ref=f8e285]: Lihat rekapan akademik dan ekspor data sekolah.
+                    - generic [aria-hidden] [ref=f8e286]: ↗
+                - listitem [ref=f8e287]:
+                  - link "Log login Pantau percobaan login dan aktivitas keamanan akun." [ref=f8e288] [cursor=pointer]:
+                    - /url: /pengaturan/keamanan
+                    - generic [ref=f8e292]:
+                      - strong [ref=f8e293]: Log login
+                      - generic [ref=f8e294]: Pantau percobaan login dan aktivitas keamanan akun.
+                    - generic [aria-hidden] [ref=f8e295]: ↗
+                - listitem [ref=f8e296]:
+                  - link "Pengaturan sekolah Periksa identitas dan konfigurasi sekolah." [ref=f8e297] [cursor=pointer]:
+                    - /url: /pengaturan/sekolah
+                    - generic [ref=f8e301]:
+                      - strong [ref=f8e302]: Pengaturan sekolah
+                      - generic [ref=f8e303]: Periksa identitas dan konfigurasi sekolah.
+                    - generic [aria-hidden] [ref=f8e304]: ↗
+        - generic [ref=f8e305]:
+          - heading "Keamanan akun" [level=2] [ref=f8e308]
+          - generic [ref=f8e310]:
+            - generic [ref=f8e311]:
+              - generic [ref=f8e316]:
+                - strong [ref=f8e317]: Log login
+                - generic [ref=f8e318]: 10 aktivitas login terakhir
+              - link "Lihat semua ↗" [ref=f8e319] [cursor=pointer]:
+                - /url: /pengaturan/keamanan
+            - list [ref=f8e320]:
+              - listitem [ref=f8e321]:
+                - generic [ref=f8e322]:
+                  - strong [ref=f8e323]: Administrator Pilot
+                  - generic [ref=f8e324]: 127.0.0.1
+                - time [ref=f8e325]: Gagal · 03 Des, 06.16
+              - listitem [ref=f8e326]:
+                - generic [ref=f8e327]:
+                  - strong [ref=f8e328]: Administrator Pilot
+                  - generic [ref=f8e329]: 127.0.0.1
+                - time [ref=f8e330]: Berhasil · 03 Des, 06.11
+              - listitem [ref=f8e331]:
+                - generic [ref=f8e332]:
+                  - strong [ref=f8e333]: Administrator Pilot
+                  - generic [ref=f8e334]: 127.0.0.1
+                - time [ref=f8e335]: Berhasil · 02 Des, 23.00
+              - listitem [ref=f8e336]:
+                - generic [ref=f8e337]:
+                  - strong [ref=f8e338]: Administrator Pilot
+                  - generic [ref=f8e339]: 127.0.0.1
+                - time [ref=f8e340]: Berhasil · 02 Des, 22.58
+              - listitem [ref=f8e341]:
+                - generic [ref=f8e342]:
+                  - strong [ref=f8e343]: Administrator Pilot
+                  - generic [ref=f8e344]: 127.0.0.1
+                - time [ref=f8e345]: Berhasil · 02 Des, 22.48
+              - listitem [ref=f8e346]:
+                - generic [ref=f8e347]:
+                  - strong [ref=f8e348]: Administrator Pilot
+                  - generic [ref=f8e349]: 127.0.0.1
+                - time [ref=f8e350]: Gagal · 02 Des, 22.46
+              - listitem [ref=f8e351]:
+                - generic [ref=f8e352]:
+                  - strong [ref=f8e353]: Administrator Pilot
+                  - generic [ref=f8e354]: 127.0.0.1
+                - time [ref=f8e355]: Gagal · 02 Des, 22.45
+              - listitem [ref=f8e356]:
+                - generic [ref=f8e357]:
+                  - strong [ref=f8e358]: Administrator Pilot
+                  - generic [ref=f8e359]: 127.0.0.1
+                - time [ref=f8e360]: Gagal · 02 Des, 22.44
+              - listitem [ref=f8e361]:
+                - generic [ref=f8e362]:
+                  - strong [ref=f8e363]: Administrator Pilot
+                  - generic [ref=f8e364]: 127.0.0.1
+                - time [ref=f8e365]: Gagal · 02 Des, 22.43
+              - listitem [ref=f8e366]:
+                - generic [ref=f8e367]:
+                  - strong [ref=f8e368]: Administrator Pilot
+                  - generic [ref=f8e369]: 127.0.0.1
+                - time [ref=f8e370]: Gagal · 02 Des, 22.39
+        - generic [ref=f8e371]:
+          - generic [ref=f8e372]: S
+          - generic [ref=f8e373]: School Suite
+          - generic [ref=f8e375]: Portal sekolah terpadu.
+    - contentinfo [ref=f8e376]:
+      - text: © 2026 Laravel
+      - generic [ref=f8e377]: SMP Negeri 1 Percontohan Nusantara

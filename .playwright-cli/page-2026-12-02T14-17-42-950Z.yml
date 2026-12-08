@@ -1,0 +1,367 @@
+- generic [ref=f1e3]:
+  - link "Lewati ke konten utama" [ref=f1e4] [cursor=pointer]:
+    - /url: "#main-content"
+  - complementary "Navigasi utama" [ref=f1e5]:
+    - navigation "Navigasi Utama" [ref=f1e7]:
+      - link "Beranda" [ref=f1e8] [cursor=pointer]:
+        - /url: /dashboard
+      - button "SPMB" [ref=f1e13] [cursor=pointer]
+      - button "Akademik" [ref=f1e20] [cursor=pointer]
+      - button "Pembelajaran" [ref=f1e27] [cursor=pointer]
+      - button "Penilaian & Rapor" [ref=f1e34] [cursor=pointer]
+      - button "Kesiswaan" [ref=f1e41] [cursor=pointer]
+      - button "Komunikasi" [ref=f1e48] [cursor=pointer]
+      - button "Tata Usaha" [ref=f1e55] [cursor=pointer]
+      - generic [ref=f1e61]:
+        - button "Situs Publik" [expanded] [ref=f1e62] [cursor=pointer]
+        - generic [ref=f1e68]:
+          - link "Halaman & Section" [ref=f1e69] [cursor=pointer]:
+            - /url: /situs-publik/halaman
+          - link "Berita & Prestasi" [ref=f1e73] [cursor=pointer]:
+            - /url: /situs-publik/berita
+          - link "Galeri Foto" [ref=f1e77] [cursor=pointer]:
+            - /url: /situs-publik/galeri
+          - link "Video" [ref=f1e81] [cursor=pointer]:
+            - /url: /situs-publik/video
+          - link "Pusat Unduh" [ref=f1e85] [cursor=pointer]:
+            - /url: /situs-publik/pusat-unduh
+          - link "Katalog E-Layanan" [ref=f1e89] [cursor=pointer]:
+            - /url: /situs-publik/katalog-layanan
+          - link "Zona Integritas & IKM" [ref=f1e93] [cursor=pointer]:
+            - /url: /situs-publik/zona-integritas
+          - link "Struktur Organisasi" [ref=f1e97] [cursor=pointer]:
+            - /url: /situs-publik/struktur-organisasi
+          - link "Riwayat & Jadwal Terbit" [ref=f1e101] [cursor=pointer]:
+            - /url: /situs-publik/riwayat
+      - button "Pengaturan" [ref=f1e106] [cursor=pointer]
+    - button "Ciutkan sidebar" [expanded] [ref=f1e112] [cursor=pointer]:
+      - generic [ref=f1e113]: «Ciutkan sidebar
+  - generic [ref=f1e114]:
+    - banner [ref=f1e115]:
+      - generic [ref=f1e116]:
+        - button "Buka atau tutup menu navigasi" [expanded] [ref=f1e117] [cursor=pointer]
+        - link "Buka dashboard Laravel" [ref=f1e121] [cursor=pointer]:
+          - /url: /dashboard
+          - generic [ref=f1e124]:
+            - strong [ref=f1e125]: Laravel
+            - generic [ref=f1e126]: SMP Negeri 1 Percontohan Nusantara
+        - generic [ref=f1e127]:
+          - generic [ref=f1e131]: Cari di Laravel
+          - combobox "Cari menu sekolah" [ref=f1e132]
+        - generic "Periode aktif" [ref=f1e133]:
+          - generic [ref=f1e135]:
+            - generic [ref=f1e136]: Tahun ajaran aktif
+            - strong [ref=f1e137]: 2026/2027 — Semester Ganjil
+        - button "Gunakan tema gelap" [ref=f1e138] [cursor=pointer]
+        - generic [ref=f1e143]:
+          - link "AP Administrator Pilot Administrator" [ref=f1e144] [cursor=pointer]:
+            - /url: /profil
+            - generic [ref=f1e145]: AP
+            - generic [ref=f1e146]:
+              - strong [ref=f1e147]: Administrator Pilot
+              - generic [ref=f1e148]: Administrator
+          - button "Keluar / Logout" [ref=f1e149] [cursor=pointer]
+    - main [ref=f1e152]:
+      - navigation "Breadcrumb" [ref=f1e153]:
+        - list [ref=f1e154]:
+          - listitem [ref=f1e155]:
+            - link "Beranda" [ref=f1e156] [cursor=pointer]:
+              - /url: /dashboard
+            - text: /
+          - listitem [ref=f1e157]:
+            - link "Situs Publik" [ref=f1e158] [cursor=pointer]:
+              - /url: /situs-publik/halaman
+            - text: /
+          - listitem [ref=f1e159]:
+            - generic [ref=f1e160]: Halaman & Section
+      - main [ref=f1e161]:
+        - generic [ref=f1e163]:
+          - heading "Halaman & section" [level=1] [ref=f1e164]
+          - paragraph [ref=f1e165]: Pilih halaman untuk mengatur section, urutan, dan isinya.
+        - region "Status draft situs publik" [ref=f1e166]:
+          - generic [ref=f1e167]:
+            - strong [ref=f1e171]: Draft · 67 perubahan belum terbit
+            - generic [ref=f1e172]: Belum ada revisi terbit
+          - generic [ref=f1e173]:
+            - link "Riwayat revisi" [ref=f1e174] [cursor=pointer]:
+              - /url: /situs-publik/riwayat
+            - link "Pratinjau draft" [ref=f1e175] [cursor=pointer]:
+              - /url: /?preview_draft=1
+            - button "Terbitkan perubahan" [ref=f1e177] [cursor=pointer]
+        - region "Ringkasan status halaman" [ref=f1e179]:
+          - article [ref=f1e180]:
+            - generic [ref=f1e181]: Halaman terbit
+            - strong [ref=f1e182]: "1"
+            - generic [ref=f1e183]: dari 15 halaman
+          - article [ref=f1e184]:
+            - generic [ref=f1e185]: Ada draft
+            - strong [ref=f1e186]: "14"
+            - generic [ref=f1e187]: 67 perubahan belum terbit
+          - article [ref=f1e188]:
+            - generic [ref=f1e189]: Section tersembunyi
+            - strong [ref=f1e190]: "1"
+            - generic [ref=f1e191]: tidak tampil di website
+          - article [ref=f1e192]:
+            - generic [ref=f1e193]: Revisi aktif
+            - strong [ref=f1e194]: —
+            - generic [ref=f1e195]: Belum terbit
+        - generic [ref=f1e196]:
+          - generic [ref=f1e197]:
+            - searchbox "Cari halaman" [ref=f1e198]
+            - group "Filter status halaman" [ref=f1e199]:
+              - button "Semua 15" [ref=f1e200] [cursor=pointer]
+              - button "Ada draft 14" [ref=f1e201] [cursor=pointer]
+              - button "Section tersembunyi 1" [ref=f1e202] [cursor=pointer]
+          - table [ref=f1e204]:
+            - rowgroup [ref=f1e205]:
+              - row [ref=f1e206]:
+                - columnheader "Halaman" [ref=f1e207]
+                - columnheader "Alamat" [ref=f1e208]
+                - columnheader "Section" [ref=f1e209]
+                - columnheader "Status" [ref=f1e210]
+                - columnheader "Diubah" [ref=f1e211]
+                - columnheader "Aksi" [ref=f1e212]
+            - rowgroup [ref=f1e213]:
+              - row [ref=f1e214]:
+                - cell "Beranda Konten + SEO" [ref=f1e215]:
+                  - strong [ref=f1e216]: Beranda
+                  - generic [ref=f1e217]: Konten + SEO
+                - cell "/" [ref=f1e218]
+                - cell "13 (1 tersembunyi)" [ref=f1e219]
+                - cell "Ada draft" [ref=f1e220]
+                - cell "2 Des 2026, 21.17" [ref=f1e222]
+                - cell [ref=f1e223]:
+                  - generic [ref=f1e224]:
+                    - link "Ubah Beranda" [ref=f1e225] [cursor=pointer]:
+                      - /url: /situs-publik/halaman/home
+                      - link "Ubah Beranda" [ref=f1e229]:
+                        - /url: /situs-publik/halaman/home
+                    - link "Pratinjau Beranda" [ref=f1e230] [cursor=pointer]:
+                      - /url: /?preview_draft=1
+              - row [ref=f1e235]:
+                - cell "Profil Sekolah Konten + SEO" [ref=f1e236]:
+                  - strong [ref=f1e237]: Profil Sekolah
+                  - generic [ref=f1e238]: Konten + SEO
+                - cell "/profil-sekolah" [ref=f1e239]
+                - cell "3" [ref=f1e240]
+                - cell "Ada draft" [ref=f1e241]
+                - cell "2 Des 2026, 21.17" [ref=f1e243]
+                - cell [ref=f1e244]:
+                  - generic [ref=f1e245]:
+                    - link "Ubah Profil Sekolah" [ref=f1e246] [cursor=pointer]:
+                      - /url: /situs-publik/halaman/profile
+                      - link "Ubah Profil Sekolah" [ref=f1e250]:
+                        - /url: /situs-publik/halaman/profile
+                    - link "Pratinjau Profil Sekolah" [ref=f1e251] [cursor=pointer]:
+                      - /url: /profil-sekolah?preview_draft=1
+              - row [ref=f1e256]:
+                - cell "Akademik & Fasilitas Konten + SEO" [ref=f1e257]:
+                  - strong [ref=f1e258]: Akademik & Fasilitas
+                  - generic [ref=f1e259]: Konten + SEO
+                - cell "/akademik-fasilitas" [ref=f1e260]
+                - cell "1" [ref=f1e261]
+                - cell "Ada draft" [ref=f1e262]
+                - cell "2 Des 2026, 21.17" [ref=f1e264]
+                - cell [ref=f1e265]:
+                  - generic [ref=f1e266]:
+                    - link "Ubah Akademik & Fasilitas" [ref=f1e267] [cursor=pointer]:
+                      - /url: /situs-publik/halaman/programs
+                      - link "Ubah Akademik & Fasilitas" [ref=f1e271]:
+                        - /url: /situs-publik/halaman/programs
+                    - link "Pratinjau Akademik & Fasilitas" [ref=f1e272] [cursor=pointer]:
+                      - /url: /akademik-fasilitas?preview_draft=1
+              - row [ref=f1e277]:
+                - cell "Kesiswaan & Prestasi Konten + SEO" [ref=f1e278]:
+                  - strong [ref=f1e279]: Kesiswaan & Prestasi
+                  - generic [ref=f1e280]: Konten + SEO
+                - cell "/kesiswaan-prestasi" [ref=f1e281]
+                - cell "1" [ref=f1e282]
+                - cell "Ada draft" [ref=f1e283]
+                - cell "2 Des 2026, 21.17" [ref=f1e285]
+                - cell [ref=f1e286]:
+                  - generic [ref=f1e287]:
+                    - link "Ubah Kesiswaan & Prestasi" [ref=f1e288] [cursor=pointer]:
+                      - /url: /situs-publik/halaman/student-life
+                      - link "Ubah Kesiswaan & Prestasi" [ref=f1e292]:
+                        - /url: /situs-publik/halaman/student-life
+                    - link "Pratinjau Kesiswaan & Prestasi" [ref=f1e293] [cursor=pointer]:
+                      - /url: /kesiswaan-prestasi?preview_draft=1
+              - row [ref=f1e298]:
+                - cell "Prestasi Konten + SEO" [ref=f1e299]:
+                  - strong [ref=f1e300]: Prestasi
+                  - generic [ref=f1e301]: Konten + SEO
+                - cell "/prestasi" [ref=f1e302]
+                - cell "1" [ref=f1e303]
+                - cell "Ada draft" [ref=f1e304]
+                - cell "2 Des 2026, 21.17" [ref=f1e306]
+                - cell [ref=f1e307]:
+                  - generic [ref=f1e308]:
+                    - link "Ubah Prestasi" [ref=f1e309] [cursor=pointer]:
+                      - /url: /situs-publik/halaman/achievements
+                      - link "Ubah Prestasi" [ref=f1e313]:
+                        - /url: /situs-publik/halaman/achievements
+                    - link "Pratinjau Prestasi" [ref=f1e314] [cursor=pointer]:
+                      - /url: /prestasi?preview_draft=1
+              - row [ref=f1e319]:
+                - cell "Direktori GTK Konten + SEO" [ref=f1e320]:
+                  - strong [ref=f1e321]: Direktori GTK
+                  - generic [ref=f1e322]: Konten + SEO
+                - cell "/direktori-gtk" [ref=f1e323]
+                - cell "1" [ref=f1e324]
+                - cell "Ada draft" [ref=f1e325]
+                - cell "2 Des 2026, 21.17" [ref=f1e327]
+                - cell [ref=f1e328]:
+                  - generic [ref=f1e329]:
+                    - link "Ubah Direktori GTK" [ref=f1e330] [cursor=pointer]:
+                      - /url: /situs-publik/halaman/teachers
+                      - link "Ubah Direktori GTK" [ref=f1e334]:
+                        - /url: /situs-publik/halaman/teachers
+                    - link "Pratinjau Direktori GTK" [ref=f1e335] [cursor=pointer]:
+                      - /url: /direktori-gtk?preview_draft=1
+              - row [ref=f1e340]:
+                - cell "Kontak Konten + SEO" [ref=f1e341]:
+                  - strong [ref=f1e342]: Kontak
+                  - generic [ref=f1e343]: Konten + SEO
+                - cell "/kontak" [ref=f1e344]
+                - cell "1" [ref=f1e345]
+                - cell "Ada draft" [ref=f1e346]
+                - cell "2 Des 2026, 21.17" [ref=f1e348]
+                - cell [ref=f1e349]:
+                  - generic [ref=f1e350]:
+                    - link "Ubah Kontak" [ref=f1e351] [cursor=pointer]:
+                      - /url: /situs-publik/halaman/contact
+                      - link "Ubah Kontak" [ref=f1e355]:
+                        - /url: /situs-publik/halaman/contact
+                    - link "Pratinjau Kontak" [ref=f1e356] [cursor=pointer]:
+                      - /url: /kontak?preview_draft=1
+              - row [ref=f1e361]:
+                - cell "Berita Konten + SEO" [ref=f1e362]:
+                  - strong [ref=f1e363]: Berita
+                  - generic [ref=f1e364]: Konten + SEO
+                - cell "/berita" [ref=f1e365]
+                - cell "1" [ref=f1e366]
+                - cell "Ada draft" [ref=f1e367]
+                - cell "2 Des 2026, 21.17" [ref=f1e369]
+                - cell [ref=f1e370]:
+                  - generic [ref=f1e371]:
+                    - link "Ubah Berita" [ref=f1e372] [cursor=pointer]:
+                      - /url: /situs-publik/halaman/news
+                      - link "Ubah Berita" [ref=f1e376]:
+                        - /url: /situs-publik/halaman/news
+                    - link "Pratinjau Berita" [ref=f1e377] [cursor=pointer]:
+                      - /url: /berita?preview_draft=1
+              - row [ref=f1e382]:
+                - cell "Galeri Foto Konten + SEO" [ref=f1e383]:
+                  - strong [ref=f1e384]: Galeri Foto
+                  - generic [ref=f1e385]: Konten + SEO
+                - cell "/galeri" [ref=f1e386]
+                - cell "1" [ref=f1e387]
+                - cell "Ada draft" [ref=f1e388]
+                - cell "2 Des 2026, 21.17" [ref=f1e390]
+                - cell [ref=f1e391]:
+                  - generic [ref=f1e392]:
+                    - link "Ubah Galeri Foto" [ref=f1e393] [cursor=pointer]:
+                      - /url: /situs-publik/halaman/gallery
+                      - link "Ubah Galeri Foto" [ref=f1e397]:
+                        - /url: /situs-publik/halaman/gallery
+                    - link "Pratinjau Galeri Foto" [ref=f1e398] [cursor=pointer]:
+                      - /url: /galeri?preview_draft=1
+              - row [ref=f1e403]:
+                - cell "Galeri Video Konten + SEO" [ref=f1e404]:
+                  - strong [ref=f1e405]: Galeri Video
+                  - generic [ref=f1e406]: Konten + SEO
+                - cell "/galeri/video" [ref=f1e407]
+                - cell "0" [ref=f1e408]
+                - cell "Terbit" [ref=f1e409]
+                - cell "—" [ref=f1e411]
+                - cell [ref=f1e412]:
+                  - generic [ref=f1e413]:
+                    - link "Ubah Galeri Video" [ref=f1e414] [cursor=pointer]:
+                      - /url: /situs-publik/halaman/videos
+                      - link "Ubah Galeri Video" [ref=f1e418]:
+                        - /url: /situs-publik/halaman/videos
+                    - link "Pratinjau Galeri Video" [ref=f1e419] [cursor=pointer]:
+                      - /url: /galeri/video?preview_draft=1
+              - row [ref=f1e424]:
+                - cell "Pusat Unduh Konten + SEO" [ref=f1e425]:
+                  - strong [ref=f1e426]: Pusat Unduh
+                  - generic [ref=f1e427]: Konten + SEO
+                - cell "/pusat-unduh" [ref=f1e428]
+                - cell "1" [ref=f1e429]
+                - cell "Ada draft" [ref=f1e430]
+                - cell "2 Des 2026, 21.17" [ref=f1e432]
+                - cell [ref=f1e433]:
+                  - generic [ref=f1e434]:
+                    - link "Ubah Pusat Unduh" [ref=f1e435] [cursor=pointer]:
+                      - /url: /situs-publik/halaman/downloads
+                      - link "Ubah Pusat Unduh" [ref=f1e439]:
+                        - /url: /situs-publik/halaman/downloads
+                    - link "Pratinjau Pusat Unduh" [ref=f1e440] [cursor=pointer]:
+                      - /url: /pusat-unduh?preview_draft=1
+              - row [ref=f1e445]:
+                - cell "Zona Integritas Konten + SEO" [ref=f1e446]:
+                  - strong [ref=f1e447]: Zona Integritas
+                  - generic [ref=f1e448]: Konten + SEO
+                - cell "/zona-integritas" [ref=f1e449]
+                - cell "1" [ref=f1e450]
+                - cell "Ada draft" [ref=f1e451]
+                - cell "2 Des 2026, 21.17" [ref=f1e453]
+                - cell [ref=f1e454]:
+                  - generic [ref=f1e455]:
+                    - link "Ubah Zona Integritas" [ref=f1e456] [cursor=pointer]:
+                      - /url: /situs-publik/halaman/integrity
+                      - link "Ubah Zona Integritas" [ref=f1e460]:
+                        - /url: /situs-publik/halaman/integrity
+                    - link "Pratinjau Zona Integritas" [ref=f1e461] [cursor=pointer]:
+                      - /url: /zona-integritas?preview_draft=1
+              - row [ref=f1e466]:
+                - cell "Perpustakaan Konten + SEO" [ref=f1e467]:
+                  - strong [ref=f1e468]: Perpustakaan
+                  - generic [ref=f1e469]: Konten + SEO
+                - cell "/perpustakaan" [ref=f1e470]
+                - cell "1" [ref=f1e471]
+                - cell "Ada draft" [ref=f1e472]
+                - cell "2 Des 2026, 21.17" [ref=f1e474]
+                - cell [ref=f1e475]:
+                  - generic [ref=f1e476]:
+                    - link "Ubah Perpustakaan" [ref=f1e477] [cursor=pointer]:
+                      - /url: /situs-publik/halaman/perpustakaan
+                      - link "Ubah Perpustakaan" [ref=f1e481]:
+                        - /url: /situs-publik/halaman/perpustakaan
+                    - link "Pratinjau Perpustakaan" [ref=f1e482] [cursor=pointer]:
+                      - /url: /perpustakaan?preview_draft=1
+              - row [ref=f1e487]:
+                - cell "E-Layanan Konten + SEO" [ref=f1e488]:
+                  - strong [ref=f1e489]: E-Layanan
+                  - generic [ref=f1e490]: Konten + SEO
+                - cell "/e-layanan" [ref=f1e491]
+                - cell "1" [ref=f1e492]
+                - cell "Ada draft" [ref=f1e493]
+                - cell "2 Des 2026, 21.17" [ref=f1e495]
+                - cell [ref=f1e496]:
+                  - generic [ref=f1e497]:
+                    - link "Ubah E-Layanan" [ref=f1e498] [cursor=pointer]:
+                      - /url: /situs-publik/halaman/services
+                      - link "Ubah E-Layanan" [ref=f1e502]:
+                        - /url: /situs-publik/halaman/services
+                    - link "Pratinjau E-Layanan" [ref=f1e503] [cursor=pointer]:
+                      - /url: /e-layanan?preview_draft=1
+              - row [ref=f1e508]:
+                - cell "Kerangka Situs Identitas sekolah" [ref=f1e509]:
+                  - strong [ref=f1e510]: Kerangka Situs
+                  - generic [ref=f1e511]: Identitas sekolah
+                - cell "/" [ref=f1e512]
+                - cell "1" [ref=f1e513]
+                - cell "Ada draft" [ref=f1e514]
+                - cell "2 Des 2026, 21.17" [ref=f1e516]
+                - cell [ref=f1e517]:
+                  - generic [ref=f1e518]:
+                    - link "Ubah Kerangka Situs" [ref=f1e519] [cursor=pointer]:
+                      - /url: /situs-publik/halaman/shell
+                      - link "Ubah Kerangka Situs" [ref=f1e523]:
+                        - /url: /situs-publik/halaman/shell
+                    - link "Pratinjau Kerangka Situs" [ref=f1e524] [cursor=pointer]:
+                      - /url: /?preview_draft=1
+    - contentinfo [ref=f1e529]:
+      - text: © 2026 Laravel
+      - generic [ref=f1e530]: SMP Negeri 1 Percontohan Nusantara

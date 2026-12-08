@@ -81,7 +81,7 @@ const facilityGallery = computed(() => props.gallery.length
                         <span class="section-label">{{ publicText("copy.vue_school_programs", "text_001", "Fasilitas unggulan") }}</span>
                         <h2 id="facility-gallery-title">{{ publicText("copy.vue_school_programs", "text_002", "Sarana & Prasarana") }}</h2>
                     </div>
-                    <p>{{ gallery.length ? 'Dokumentasi ruang dan kegiatan yang diterbitkan sekolah.' : 'Contoh visual fasilitas sekolah. Foto resmi dapat diterbitkan melalui galeri.' }}</p>
+                    <p>{{ gallery.length ? 'Dokumentasi ruang dan kegiatan yang diterbitkan sekolah.' : 'Pratinjau visual fasilitas sekolah. Foto resmi dapat diterbitkan melalui galeri.' }}</p>
                 </div>
                 <div class="facility-grid">
                     <figure v-for="facility in facilityGallery" :key="facility.url" class="facility-card">
@@ -140,26 +140,26 @@ const facilityGallery = computed(() => props.gallery.length
 <style scoped>
 .section-content { padding-bottom: 1rem; }
 .info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-.info-card { display: grid; align-content: start; gap: .7rem; min-height: 240px; padding: 1.35rem; background: #fffdf8; border: 1px solid #ded7c9; border-radius: .8rem; }
-.info-card h2 { margin: 0; font-family: var(--font-ui); font-size: 1.6rem; font-weight: var(--weight-regular); }
-.info-card p { margin: 0; color: #526673; font-size: var(--type-md); line-height: 1.65; }
+.info-card { display: grid; align-content: start; gap: .7rem; min-height: 240px; padding: 1.35rem; background: var(--public-surface); border: 1px solid var(--public-line); border-radius: var(--public-radius-md); }
+.info-card h2 { margin: 0; font-family: var(--font-ui); font-size: var(--type-xl); font-weight: var(--weight-regular); }
+.info-card p { margin: 0; color: var(--public-muted); font-size: var(--type-md); line-height: 1.65; }
 .info-card dl { display: grid; gap: .45rem; margin: auto 0 0; }
-.info-card dl div { display: flex; justify-content: space-between; gap: 1rem; padding-top: .45rem; border-top: 1px solid #ded7c9; }
-.info-card dt { color: #526673; font-size: var(--type-meta); }.info-card dd { margin: 0; font-size: var(--type-sm); font-weight: var(--weight-bold); }
-.card-link, .resource-strip a { color: #9a7329; font-size: var(--type-sm); font-weight: var(--weight-bold); text-decoration: none; }
+.info-card dl div { display: flex; justify-content: space-between; gap: 1rem; padding-top: .45rem; border-top: 1px solid var(--public-line); }
+.info-card dt { color: var(--public-muted); font-size: var(--type-meta); }.info-card dd { margin: 0; font-size: var(--type-sm); font-weight: var(--weight-bold); }
+.card-link, .resource-strip a { color: var(--public-link); font-size: var(--type-sm); font-weight: var(--weight-bold); text-decoration: none; }
 .card-link { align-self: end; margin-top: auto; }
 .facility-gallery { margin-bottom: 2rem; }
 .gallery-heading { display: flex; align-items: end; justify-content: space-between; gap: 2rem; margin-bottom: 1.5rem; }
-.section-label { color: #9a7329; font-size: var(--type-meta); font-weight: var(--weight-bold); letter-spacing: .09em; text-transform: uppercase; }
+.section-label { color: var(--public-link); font-size: var(--type-meta); font-weight: var(--weight-bold); letter-spacing: .01em; }
 .gallery-heading h2 { max-width: 620px; margin: .6rem 0 0; font-family: var(--font-ui); font-size: clamp(2rem, 4vw, 3.7rem); font-weight: var(--weight-regular); letter-spacing: -.05em; line-height: 1.03; }
-.gallery-heading p { max-width: 300px; margin: 0; color: #526673; font-size: var(--type-md); line-height: 1.6; }
+.gallery-heading p { max-width: 300px; margin: 0; color: var(--public-muted); font-size: var(--type-md); line-height: 1.6; }
 .facility-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 1rem; }
-.facility-card { display: grid; grid-template-rows: 250px auto; overflow: hidden; margin: 0; background: #fffdf8; border: 1px solid #ded7c9; border-radius: .8rem; }
+.facility-card { display: grid; grid-template-rows: 250px auto; overflow: hidden; margin: 0; background: var(--public-surface); border: 1px solid var(--public-line); border-radius: var(--public-radius-md); }
 .facility-card img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
-.facility-card figcaption { display: grid; gap: .35rem; padding: 1rem; }.facility-card strong { font-family: var(--font-ui); font-size: 1.35rem; font-weight: var(--weight-regular); }.facility-card span { color: #526673; font-size: var(--type-meta); line-height: 1.55; }
-.resource-strip { display: flex; align-items: center; gap: 1rem; margin-top: 1.5rem; padding: 1rem 1.2rem; border-top: 1px solid #cfc8ba; border-bottom: 1px solid #cfc8ba; }
-.resource-strip span { color: #526673; font-size: var(--type-meta); }.resource-strip strong { margin-right: auto; font-size: var(--type-md); }
-.program-list { margin-bottom: 2rem; }.program-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }.program-card { overflow: hidden; background: #fffdf8; border: 1px solid #ded7c9; border-radius: .8rem; }.program-card img { width: 100%; aspect-ratio: 1.7; object-fit: cover; }.program-card > div { display: grid; gap: .5rem; padding: 1rem; }.program-card h3 { margin: 0; font-family: var(--font-ui); font-size: 1.25rem; font-weight: var(--weight-regular); }.program-card p { margin: 0; color: #526673; font-size: var(--type-sm); line-height: 1.55; }.program-card .card-link { margin-top: .25rem; }
+.facility-card figcaption { display: grid; gap: .35rem; padding: 1rem; }.facility-card strong { font-family: var(--font-ui); font-size: var(--type-xl); font-weight: var(--weight-regular); }.facility-card span { color: var(--public-muted); font-size: var(--type-meta); line-height: 1.55; }
+.resource-strip { display: flex; align-items: center; gap: 1rem; margin-top: 1.5rem; padding: 1rem 1.2rem; border-top: 1px solid var(--public-line-strong); border-bottom: 1px solid var(--public-line-strong); }
+.resource-strip span { color: var(--public-muted); font-size: var(--type-meta); }.resource-strip strong { margin-right: auto; font-size: var(--type-md); }
+.program-list { margin-bottom: 2rem; }.program-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }.program-card { overflow: hidden; background: var(--public-surface); border: 1px solid var(--public-line); border-radius: var(--public-radius-md); }.program-card img { width: 100%; aspect-ratio: 1.7; object-fit: cover; }.program-card > div { display: grid; gap: .5rem; padding: 1rem; }.program-card h3 { margin: 0; font-family: var(--font-ui); font-size: var(--type-xl); font-weight: var(--weight-regular); }.program-card p { margin: 0; color: var(--public-muted); font-size: var(--type-sm); line-height: 1.55; }.program-card .card-link { margin-top: .25rem; }
 @media (max-width: 800px) { .info-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 800px) { .facility-grid { grid-template-columns: 1fr 1fr; }.facility-card:first-child { grid-row: auto; grid-column: 1 / -1; grid-template-rows: 300px auto; } }
 @media (max-width: 800px) { .program-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

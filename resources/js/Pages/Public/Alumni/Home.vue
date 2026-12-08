@@ -211,12 +211,12 @@ const filteredScholarships = computed(() => {
 });
 
 const statusSegments = computed(() => {
-    const colors: Record<string, string> = { studying: '#f59e0b', working: '#10b981', civil_servant: '#3b82f6', job_seeking: '#8b5cf6', entrepreneur: '#f97316', freelance: '#06b6d4', homemaker: '#ec4899', retired: '#64748b', training: '#84cc16', other: '#14b8a6' };
+    const colors: Record<string, string> = { studying: 'var(--gold)', working: 'var(--green)', civil_servant: 'var(--blue)', job_seeking: 'var(--violet)', entrepreneur: 'var(--public-accent)', freelance: 'var(--public-primary)', homemaker: 'var(--pink)', retired: 'var(--ink-faint)', training: 'var(--green)', other: 'var(--public-link)' };
     const total = props.statistics.statuses.reduce((sum, item) => sum + item.total, 0);
     let offset = 0;
     return props.statistics.statuses.map((item) => {
         const size = total ? item.total / total * 100 : 0;
-        const segment = { ...item, color: colors[item.status] || '#10b981', size, offset };
+        const segment = { ...item, color: colors[item.status] || 'var(--green)', size, offset };
         offset += size;
         return segment;
     });
@@ -1096,12 +1096,12 @@ const initials = (name: string) =>
                     <i class="fa-solid fa-xmark" aria-hidden="true"></i>
                 </button>
                 <div class="text-center mb-6">
-                    <span class="inline-block bg-blue-100 text-blue-900 text-[10px] font-bold px-3 py-1 rounded-full uppercase">{{ publicText("copy.vue_alumni_home", "text_094", "DATA REALTIME") }}</span>
-                    <h3 class="text-xl font-extrabold text-slate-900 mt-1">{{ publicText("copy.vue_alumni_home", "text_095", "Statistik Sebaran Alumni & Tracer Study") }}</h3>
+                    <span class="inline-block bg-blue-100 text-blue-900 text-xs font-bold px-3 py-1 rounded-full">{{ publicText("copy.vue_alumni_home", "text_094", "Data realtime") }}</span>
+                    <h3 class="text-xl font-bold text-slate-900 mt-1">{{ publicText("copy.vue_alumni_home", "text_095", "Statistik Sebaran Alumni & Tracer Study") }}</h3>
                 </div>
                 <div class="ika-statistics-charts">
                     <section class="ika-statistics-chart">
-                        <h4>{{ publicText("copy.vue_alumni_home", "text_096", "DISTRIBUSI STATUS KARIR") }}</h4>
+                        <h4>{{ publicText("copy.vue_alumni_home", "text_096", "Distribusi status karir") }}</h4>
                         <svg v-if="statusSegments.length" class="ika-status-donut" viewBox="0 0 200 200" role="img" aria-labelledby="ika-status-chart-title">
                             <title id="ika-status-chart-title">{{ publicText("copy.vue_alumni_home", "text_9013", "Distribusi") }} {{ summary.total }} {{ publicText("copy.vue_alumni_home", "text_9014", "alumni berdasarkan status aktivitas") }}</title>
                             <circle v-for="segment in statusSegments" :key="segment.status" cx="100" cy="100" r="72" fill="none" :stroke="segment.color" stroke-width="36" pathLength="100" :stroke-dasharray="`${Math.max(0, segment.size - .4)} ${100 - Math.max(0, segment.size - .4)}`" :stroke-dashoffset="-segment.offset" transform="rotate(-90 100 100)">
@@ -1112,12 +1112,12 @@ const initials = (name: string) =>
                         <ul class="ika-chart-legend"><li v-for="segment in statusSegments" :key="segment.status"><span :style="{ background: segment.color }"></span>{{ segment.label }} ({{ segment.total }})</li></ul>
                     </section>
                     <section class="ika-statistics-chart">
-                        <h4>{{ publicText("copy.vue_alumni_home", "text_098", "TOP KAMPUS / PERGURUAN TINGGI") }}</h4>
+                        <h4>{{ publicText("copy.vue_alumni_home", "text_098", "Top kampus / perguruan tinggi") }}</h4>
                         <svg v-if="statistics.campuses.length" class="ika-campus-bars" viewBox="0 0 320 260" role="img" aria-labelledby="ika-campus-chart-title">
                             <title id="ika-campus-chart-title">{{ publicText("copy.vue_alumni_home", "text_099", "Lima kampus terbanyak dari alumni yang mengizinkan publikasi karir") }}</title>
                             <g v-for="tick in campusTicks" :key="tick" class="ika-chart-grid"><line x1="42" x2="306" :y1="150 - tick / campusScale * 125" :y2="150 - tick / campusScale * 125" /><text x="32" :y="154 - tick / campusScale * 125" text-anchor="end">{{ tick }}</text></g>
                             <g v-for="(campus, index) in statistics.campuses" :key="campus.name">
-                                <rect :x="50 + index * 51" :y="150 - campus.total / campusScale * 125" width="28" :height="campus.total / campusScale * 125" rx="9" fill="#f59e0b"><title>{{ campus.name }}: {{ campus.total }} {{ publicText("copy.vue_alumni_home", "text_9015", "alumni") }}</title></rect>
+                                <rect :x="50 + index * 51" :y="150 - campus.total / campusScale * 125" width="28" :height="campus.total / campusScale * 125" rx="6" fill="var(--public-accent)"><title>{{ campus.name }}: {{ campus.total }} {{ publicText("copy.vue_alumni_home", "text_9015", "alumni") }}</title></rect>
                                 <text :transform="`translate(${72 + index * 51} 170) rotate(-25)`" text-anchor="end" class="ika-campus-label">{{ campus.name.length > 25 ? campus.name.slice(0, 24) + '…' : campus.name }}<title>{{ campus.name }}</title></text>
                             </g>
                         </svg>
@@ -1132,53 +1132,35 @@ const initials = (name: string) =>
 <style scoped>
 .ika-statistics-modal { max-width: 768px; max-height: 90dvh; overflow-y: auto; }
 .ika-statistics-charts { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
-.ika-statistics-chart { min-width: 0; border: 1px solid #dce4ef; border-radius: 16px; background: #f8fafc; padding: 16px; text-align: center; }
-.ika-statistics-chart h4 { font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 10px; }
+.ika-statistics-chart { min-width: 0; border: 1px solid var(--public-line); border-radius: var(--public-radius-md); background: var(--public-surface-alt); padding: 16px; text-align: center; }
+.ika-statistics-chart h4 { font-size: var(--type-xs); font-weight: var(--weight-bold); color: var(--public-ink); margin-bottom: 10px; }
 .ika-status-donut { display: block; width: 184px; height: 184px; margin: 0 auto 4px; }
 .ika-chart-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px 10px; margin: 0; padding: 0; list-style: none; }
-.ika-chart-legend li { display: inline-flex; align-items: center; gap: 4px; font-size: 9px; color: #62666c; font-weight: 600; }
+.ika-chart-legend li { display: inline-flex; align-items: center; gap: 4px; font-size: var(--type-xs); color: var(--public-muted); font-weight: var(--weight-semibold); }
 .ika-chart-legend span { width: 9px; height: 9px; }
 .ika-status-donut circle { stroke-linecap: butt; }
 .ika-campus-bars { display: block; width: 100%; height: auto; aspect-ratio: 320 / 260; }
 .ika-campus-bars rect { stroke: none; }
-.ika-campus-bars text { stroke: none; font-weight: 400; }
-.ika-chart-grid line { stroke: #d4d8df; stroke-width: 1; }
-.ika-chart-grid text,.ika-campus-label { fill: #666; font: 11px Arial,sans-serif; }
-.ika-chart-empty { color: #64748b; padding: 56px 12px; font-size: 13px; }
+.ika-campus-bars text { stroke: none; font-weight: var(--weight-regular); }
+.ika-chart-grid line { stroke: var(--public-line); stroke-width: 1; }
+.ika-chart-grid text,.ika-campus-label { fill: var(--public-muted); font: var(--type-xs) var(--font-ui); }
+.ika-chart-empty { color: var(--public-muted); padding: 56px 12px; font-size: var(--type-sm); }
 @media(max-width:600px) { .ika-statistics-charts { grid-template-columns: 1fr; gap: 16px; } }
 .ika-home-page {
-    background: #f8fafc;
-    color: #1e293b;
+    background: var(--public-paper);
+    color: var(--public-ink);
 }
 
-/* ================= HERO 12-COLUMN LUXURY ================= */
+/* ================= HERO 12-COLUMN ================= */
 .ika-home-hero {
     position: relative;
     overflow: hidden;
-    color: white;
-    background:
-        radial-gradient(circle, rgba(255, 255, 255, 0.09) 1px, transparent 1px),
-        linear-gradient(135deg, var(--ika-start, #0f172a) 0%, var(--ika-mid, #1e3a8a) 50%, var(--ika-end, #060a17) 100%);
-    background-size: 16px 16px, auto;
+    color: var(--public-on-deep);
+    background: linear-gradient(135deg, var(--public-deep) 0%, var(--public-primary) 100%);
     padding: 56px 32px 64px;
 }
 .ika-hero-glow {
-    position: absolute;
-    width: 384px;
-    height: 384px;
-    border-radius: 9999px;
-    filter: blur(64px);
-    pointer-events: none;
-}
-.ika-hero-glow--top {
-    right: -80px;
-    top: -80px;
-    background: rgba(255, 255, 255, 0.1);
-}
-.ika-hero-glow--bottom {
-    left: -80px;
-    bottom: -80px;
-    background: rgba(245, 158, 11, 0.2);
+    display: none;
 }
 .ika-home-container {
     position: relative;
@@ -1202,38 +1184,34 @@ const initials = (name: string) =>
     align-items: center;
     gap: 8px;
     padding: 6px 14px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    background: rgba(255, 255, 255, 0.15);
-    border-radius: 9999px;
-    font-size: 12px;
-    font-weight: 600;
-    backdrop-filter: blur(4px);
+    border: 1px solid color-mix(in srgb, var(--public-on-deep) 24%, transparent);
+    background: color-mix(in srgb, var(--public-on-deep) 14%, transparent);
+    border-radius: 999px;
+    font-size: var(--type-xs);
+    font-weight: var(--weight-semibold);
 }
 .ika-home-badge span:first-child {
     width: 8px;
     height: 8px;
-    background: #fbbf24;
+    background: var(--public-accent);
     border-radius: 50%;
 }
 .ika-home-hero h1 {
     font-size: clamp(30px, 3.8vw, 54px);
-    font-weight: 800;
+    font-weight: var(--weight-bold);
     line-height: 1.15;
     letter-spacing: -0.025em;
     margin: 20px 0;
-    color: white;
+    color: var(--public-on-deep);
 }
 .ika-home-hero h1 span {
-    background: linear-gradient(90deg, #fbbf24, #fef08a, #fde68a);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: var(--public-accent);
 }
 .ika-home-description {
-    font-size: 15.5px;
+    font-size: var(--type-md);
     line-height: 1.625;
     max-width: 672px;
-    color: rgba(255, 255, 255, 0.9);
+    color: var(--public-on-deep-muted);
     margin: 0 0 24px;
 }
 .ika-home-search {
@@ -1242,41 +1220,39 @@ const initials = (name: string) =>
     gap: 10px;
     max-width: 576px;
     padding: 6px 6px 6px 16px;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    border-radius: 16px;
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(12px);
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+    border: 1px solid color-mix(in srgb, var(--public-on-deep) 25%, transparent);
+    border-radius: var(--public-radius-md);
+    background: color-mix(in srgb, var(--public-on-deep) 10%, transparent);
 }
 .ika-home-search i {
-    color: #fbbf24;
-    font-size: 14px;
+    color: var(--public-accent);
+    font-size: var(--type-sm);
 }
 .ika-home-search input {
     flex: 1;
     min-width: 0;
-    color: white;
+    color: var(--public-on-deep);
     border: 0;
     background: transparent;
     outline: 0;
-    font-size: 13.5px;
+    font-size: var(--type-sm);
     padding: 8px 4px;
 }
 .ika-home-search input::placeholder {
-    color: rgba(255, 255, 255, 0.7);
+    color: var(--public-on-deep-muted);
 }
 .ika-home-search button {
     padding: 10px 18px;
-    border-radius: 12px;
-    color: #020617;
-    font-size: 12px;
-    font-weight: 800;
-    background: #f59e0b;
+    border-radius: var(--public-radius-sm);
+    color: var(--mix-deep);
+    font-size: var(--type-xs);
+    font-weight: var(--weight-bold);
+    background: var(--public-accent);
     white-space: nowrap;
-    transition: background 0.15s ease;
+    transition: opacity 0.15s ease;
 }
 .ika-home-search button:hover {
-    background: #fbbf24;
+    opacity: 0.92;
 }
 .ika-home-filters {
     display: flex;
@@ -1284,21 +1260,21 @@ const initials = (name: string) =>
     align-items: center;
     gap: 8px;
     margin-top: 10px;
-    font-size: 11px;
+    font-size: var(--type-xs);
 }
 .ika-home-filters strong {
-    color: #fbbf24;
+    color: var(--public-accent);
 }
 .ika-home-filters a {
     padding: 3px 10px;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 9999px;
-    background: rgba(255, 255, 255, 0.1);
-    color: rgba(255, 255, 255, 0.85);
+    border: 1px solid color-mix(in srgb, var(--public-on-deep) 18%, transparent);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--public-on-deep) 10%, transparent);
+    color: var(--public-on-deep-muted);
     transition: background 0.15s ease;
 }
 .ika-home-filters a:hover {
-    background: rgba(255, 255, 255, 0.2);
+    background: color-mix(in srgb, var(--public-on-deep) 20%, transparent);
 }
 .ika-home-actions {
     display: flex;
@@ -1312,32 +1288,32 @@ const initials = (name: string) =>
     align-items: center;
     gap: 8px;
     padding: 12px 20px;
-    border-radius: 12px;
-    font-size: 14px;
-    font-weight: 800;
-    background: white;
-    color: #0f172a;
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.15);
+    border-radius: var(--public-radius-sm);
+    font-size: var(--type-sm);
+    font-weight: var(--weight-bold);
+    background: var(--public-surface);
+    color: var(--public-ink);
+    box-shadow: var(--public-shadow);
     transition: transform 0.15s ease;
 }
 .ika-home-actions a:hover {
-    transform: scale(1.03);
+    transform: scale(1.02);
 }
 .ika-home-actions a:nth-child(2) {
-    background: #f59e0b;
-    color: #020617;
+    background: var(--public-accent);
+    color: var(--mix-deep);
 }
 .ika-home-actions a:nth-child(3) {
-    background: rgba(255, 255, 255, 0.15);
-    color: white;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    font-weight: 700;
+    background: color-mix(in srgb, var(--public-on-deep) 15%, transparent);
+    color: var(--public-on-deep);
+    border: 1px solid color-mix(in srgb, var(--public-on-deep) 30%, transparent);
+    font-weight: var(--weight-bold);
 }
 .ika-home-stats {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 12px;
-    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    border-top: 1px solid color-mix(in srgb, var(--public-on-deep) 20%, transparent);
     padding-top: 24px;
 }
 .ika-home-stats > div {
@@ -1345,40 +1321,38 @@ const initials = (name: string) =>
     gap: 4px;
     justify-items: center;
     padding: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(4px);
+    border: 1px solid color-mix(in srgb, var(--public-on-deep) 15%, transparent);
+    border-radius: var(--public-radius-md);
+    background: color-mix(in srgb, var(--public-on-deep) 10%, transparent);
     cursor: pointer;
     transition: background 0.15s ease;
 }
 .ika-home-stats > div:hover {
-    background: rgba(255, 255, 255, 0.16);
+    background: color-mix(in srgb, var(--public-on-deep) 16%, transparent);
 }
 .ika-home-stats strong {
-    font-size: 28px;
-    font-weight: 800;
+    font-size: var(--type-3xl);
+    font-weight: var(--weight-bold);
     line-height: 1.1;
 }
 .ika-home-stats > div:nth-child(even) strong {
-    color: #fbbf24;
+    color: var(--public-accent);
 }
 .ika-home-stats span {
-    text-transform: uppercase;
-    font-size: 11px;
-    color: rgba(255, 255, 255, 0.8);
+    font-size: var(--type-xs);
+    color: var(--public-on-deep-muted);
     text-align: center;
-    font-weight: 500;
+    font-weight: var(--weight-medium);
 }
 
 /* Right Hero Image Frame */
 .ika-home-visual {
     position: relative;
-    border-radius: 24px;
+    border-radius: var(--public-radius-lg);
     overflow: hidden;
-    border: 4px solid rgba(255, 255, 255, 0.2);
-    background: var(--ika-theme-900, #0f172a);
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
+    border: 3px solid color-mix(in srgb, var(--public-on-deep) 20%, transparent);
+    background: var(--public-deep);
+    box-shadow: var(--public-shadow);
 }
 .ika-home-visual img {
     width: 100%;
@@ -1387,12 +1361,12 @@ const initials = (name: string) =>
     transition: transform 0.7s ease;
 }
 .ika-home-visual:hover img {
-    transform: scale(1.05);
+    transform: scale(1.03);
 }
 .ika-visual-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, #020617 0%, rgba(2, 6, 23, 0.25) 55%, transparent 100%);
+    background: linear-gradient(to top, var(--mix-deep) 0%, color-mix(in srgb, var(--mix-deep) 25%, transparent) 55%, transparent 100%);
 }
 .ika-floating-badge {
     position: absolute;
@@ -1401,11 +1375,9 @@ const initials = (name: string) =>
     align-items: center;
     gap: 10px;
     padding: 8px 14px;
-    border-radius: 16px;
-    background: rgba(2, 6, 23, 0.9);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    backdrop-filter: blur(12px);
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.35);
+    border-radius: var(--public-radius-md);
+    background: color-mix(in srgb, var(--mix-deep) 90%, transparent);
+    border: 1px solid color-mix(in srgb, var(--public-on-deep) 20%, transparent);
 }
 .ika-floating-badge--top {
     top: 16px;
@@ -1418,32 +1390,31 @@ const initials = (name: string) =>
 .ika-badge-icon {
     width: 32px;
     height: 32px;
-    border-radius: 12px;
+    border-radius: var(--public-radius-sm);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 14px;
-    font-weight: 700;
+    font-size: var(--type-sm);
+    font-weight: var(--weight-bold);
 }
 .ika-badge-icon--gold {
-    background: #f59e0b;
-    color: #020617;
+    background: var(--public-accent);
+    color: var(--mix-deep);
 }
 .ika-badge-icon--emerald {
-    background: #10b981;
-    color: white;
+    background: var(--green);
+    color: var(--public-on-deep);
 }
 .ika-badge-eyebrow {
     display: block;
-    font-size: 10px;
-    font-weight: 700;
-    text-transform: uppercase;
+    font-size: var(--type-xs);
+    font-weight: var(--weight-semibold);
 }
 .ika-badge-title {
     display: block;
-    font-size: 12px;
-    font-weight: 800;
-    color: white;
+    font-size: var(--type-xs);
+    font-weight: var(--weight-bold);
+    color: var(--public-on-deep);
 }
 .ika-visual-caption {
     position: absolute;
@@ -1451,36 +1422,34 @@ const initials = (name: string) =>
     left: 16px;
     right: 16px;
     z-index: 2;
-    color: white;
+    color: var(--public-on-deep);
 }
 .ika-caption-pill {
     display: inline-block;
-    background: #f59e0b;
-    color: #0f172a;
-    font-size: 10px;
-    font-weight: 800;
+    background: var(--public-accent);
+    color: var(--mix-deep);
+    font-size: var(--type-xs);
+    font-weight: var(--weight-bold);
     padding: 2px 10px;
-    border-radius: 9999px;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    border-radius: 999px;
 }
 .ika-visual-caption h3 {
-    font-size: 16px;
-    font-weight: 800;
+    font-size: var(--type-md);
+    font-weight: var(--weight-bold);
     margin-top: 4px;
-    color: white;
+    color: var(--public-on-deep);
 }
 .ika-visual-caption p {
-    font-size: 12px;
-    color: rgba(255, 255, 255, 0.8);
+    font-size: var(--type-xs);
+    color: var(--public-on-deep-muted);
 }
 
 /* ================= 5. RUNNING QUICK CARDS STRIP ================= */
 .ika-quick-strip {
     position: relative;
-    background: var(--ika-theme-950, #060a17);
+    background: var(--public-deep);
     padding: 14px 0;
-    border-bottom: 1px solid rgba(30, 58, 138, 0.4);
+    border-bottom: 1px solid color-mix(in srgb, var(--public-primary) 40%, transparent);
     overflow: hidden;
 }
 .ika-quick-inner {
@@ -1491,7 +1460,7 @@ const initials = (name: string) =>
 }
 .ika-quick-viewport {
     overflow: hidden;
-    border-radius: 16px;
+    border-radius: var(--public-radius-md);
 }
 .ika-quick-track {
     display: flex;
@@ -1520,28 +1489,28 @@ const initials = (name: string) =>
     align-items: center;
     gap: 12px;
     padding: 8px 14px;
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    color: white;
+    border-radius: var(--public-radius-md);
+    background: color-mix(in srgb, var(--public-on-deep) 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--public-on-deep) 15%, transparent);
+    color: var(--public-on-deep);
     white-space: nowrap;
     transition: border-color 0.15s ease;
 }
 .ika-shortcuts a:hover {
-    border-color: #fbbf24;
+    border-color: var(--public-accent);
 }
 .ika-shortcuts i {
-    font-size: 15px;
+    font-size: var(--type-md);
 }
 .ika-shortcuts strong {
     display: block;
-    font-size: 12px;
-    font-weight: 700;
+    font-size: var(--type-xs);
+    font-weight: var(--weight-bold);
 }
 .ika-shortcuts span {
     display: block;
-    font-size: 10px;
-    color: rgba(255, 255, 255, 0.7);
+    font-size: var(--type-xs);
+    color: var(--public-on-deep-muted);
 }
 
 /* ================= 6. MAIN CONTENT & TABS ================= */
@@ -1564,7 +1533,7 @@ const initials = (name: string) =>
     justify-content: space-between;
     gap: 12px;
     padding-bottom: 20px;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid var(--public-line);
 }
 .ika-tabs {
     display: flex;
@@ -1576,34 +1545,34 @@ const initials = (name: string) =>
     align-items: center;
     gap: 8px;
     padding: 9px 16px;
-    border-radius: 12px;
-    background: white;
-    border: 1px solid #e2e8f0;
-    color: #334155;
-    font-size: 13px;
-    font-weight: 700;
+    border-radius: var(--public-radius-sm);
+    background: var(--public-surface);
+    border: 1px solid var(--public-line);
+    color: var(--public-ink);
+    font-size: var(--type-sm);
+    font-weight: var(--weight-semibold);
     transition: all 0.15s ease;
 }
 .ika-tabs button:hover {
-    background: #f1f5f9;
+    background: var(--public-surface-alt);
 }
 .ika-tabs button[aria-selected='true'] {
-    background: var(--ika-theme-600, #1e40af);
-    border-color: var(--ika-theme-600, #1e40af);
-    color: white;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    background: var(--public-primary);
+    border-color: var(--public-primary);
+    color: var(--public-on-deep);
+    box-shadow: var(--public-shadow);
 }
 .ika-update-cta {
     display: inline-flex;
     align-items: center;
     gap: 6px;
     padding: 9px 16px;
-    border-radius: 12px;
-    background: linear-gradient(90deg, #f59e0b, #f97316);
-    color: white;
-    font-size: 13px;
-    font-weight: 700;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    border-radius: var(--public-radius-sm);
+    background: var(--public-accent);
+    color: var(--mix-deep);
+    font-size: var(--type-sm);
+    font-weight: var(--weight-bold);
+    box-shadow: var(--public-shadow);
 }
 .ika-tab-content {
     display: grid;
@@ -1611,24 +1580,24 @@ const initials = (name: string) =>
 }
 .ika-panel {
     padding: 28px 32px;
-    background: white;
-    border: 1px solid #e2e8f0;
-    border-radius: 24px;
+    background: var(--public-surface);
+    border: 1px solid var(--public-line);
+    border-radius: var(--public-radius-md);
     min-width: 0;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    box-shadow: var(--public-shadow);
 }
 .ika-panel h2,
 .ika-program h2 {
-    font-size: 24px;
-    font-weight: 800;
-    letter-spacing: -0.025em;
+    font-size: var(--type-2xl);
+    font-weight: var(--weight-bold);
+    letter-spacing: -0.02em;
     line-height: 1.3;
-    color: #0f172a;
+    color: var(--public-ink);
 }
 .ika-panel p,
 .ika-program p {
-    font-size: 13.5px;
-    color: #64748b;
+    font-size: var(--type-sm);
+    color: var(--public-muted);
     line-height: 1.6;
 }
 .ika-section-heading {
@@ -1639,44 +1608,42 @@ const initials = (name: string) =>
     margin-bottom: 20px;
 }
 .ika-section-heading h2 i {
-    color: var(--ika-theme-600, #1e40af);
+    color: var(--public-primary);
     margin-right: 6px;
 }
 .ika-outline-link,
 .ika-reset {
     flex-shrink: 0;
-    font-size: 12px;
-    font-weight: 700;
+    font-size: var(--type-xs);
+    font-weight: var(--weight-bold);
     padding: 8px 14px;
-    border-radius: 9999px;
-    border: 1px solid #e2e8f0;
-    color: var(--ika-theme-700, #1e3a8a);
-    background: white;
+    border-radius: 999px;
+    border: 1px solid var(--public-line);
+    color: var(--public-primary);
+    background: var(--public-surface);
 }
 .ika-reset {
-    background: #f1f5f9;
+    background: var(--public-surface-alt);
     border: 0;
-    color: #475569;
-    border-radius: 12px;
+    color: var(--public-muted);
+    border-radius: var(--public-radius-sm);
 }
 
 /* HALL OF FAME */
 .ika-spotlight {
-    background: linear-gradient(90deg, rgba(255, 251, 235, 0.7), rgba(255, 247, 237, 0.4), #f8fafc);
-    border-color: rgba(253, 230, 138, 0.8);
+    background: var(--gold-soft);
+    border-color: color-mix(in srgb, var(--gold) 35%, transparent);
 }
 .ika-eyebrow {
     display: inline-flex;
     align-items: center;
-    font-size: 10px;
-    font-weight: 800;
-    color: #78350f;
-    background: #fef3c7;
-    border-radius: 9999px;
+    font-size: var(--type-xs);
+    font-weight: var(--weight-semibold);
+    color: var(--gold);
+    background: var(--gold-soft);
+    border-radius: 999px;
     padding: 3px 10px;
     margin-bottom: 6px;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
 }
 .ika-spotlight-grid {
     display: grid;
@@ -1688,16 +1655,16 @@ const initials = (name: string) =>
     align-items: center;
     gap: 14px;
     padding: 16px;
-    background: white;
-    border: 1px solid #fef3c7;
-    border-radius: 16px;
+    background: var(--public-surface);
+    border: 1px solid var(--public-line);
+    border-radius: var(--public-radius-md);
     min-width: 0;
     cursor: pointer;
     transition: all 0.2s ease;
 }
 .ika-person:hover {
-    border-color: #fbbf24;
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+    border-color: var(--public-primary);
+    box-shadow: var(--public-shadow);
 }
 .ika-avatar {
     display: grid;
@@ -1705,33 +1672,33 @@ const initials = (name: string) =>
     width: 56px;
     height: 56px;
     flex-shrink: 0;
-    background: #e0e7ff;
-    border: 2px solid #fbbf24;
+    background: var(--primary-soft);
+    border: 2px solid var(--public-accent);
     border-radius: 50%;
-    color: #4f46e5;
-    font-size: 18px;
-    font-weight: 800;
+    color: var(--public-primary);
+    font-size: var(--type-lg);
+    font-weight: var(--weight-bold);
 }
 .ika-person h3 {
-    font-size: 13.5px;
-    font-weight: 800;
-    color: #0f172a;
+    font-size: var(--type-sm);
+    font-weight: var(--weight-bold);
+    color: var(--public-ink);
 }
 .ika-person p {
-    font-size: 11px;
-    font-weight: 600;
-    color: #64748b;
+    font-size: var(--type-xs);
+    font-weight: var(--weight-semibold);
+    color: var(--public-muted);
 }
 .ika-status {
     display: inline-flex;
     align-items: center;
     margin-top: 4px;
     padding: 2px 8px;
-    border-radius: 6px;
-    background: #ecfdf5;
-    color: #047857;
-    font-size: 10px;
-    font-weight: 700;
+    border-radius: var(--public-radius-sm);
+    background: var(--green-soft);
+    color: var(--green);
+    font-size: var(--type-xs);
+    font-weight: var(--weight-bold);
 }
 
 /* DIRECTORY FILTERS & TOOLBAR */
@@ -1743,69 +1710,69 @@ const initials = (name: string) =>
     gap: 12px;
     padding-bottom: 16px;
     margin-bottom: 18px;
-    border-bottom: 1px solid #f1f5f9;
+    border-bottom: 1px solid var(--public-line);
 }
 .ika-year-chips {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 6px;
-    font-size: 11.5px;
+    font-size: var(--type-xs);
 }
 .ika-year-chips strong {
-    color: #64748b;
+    color: var(--public-muted);
     margin-right: 4px;
 }
 .ika-year-chips button {
     padding: 4px 12px;
-    border-radius: 9999px;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    color: #334155;
-    font-weight: 700;
-    font-size: 12px;
+    border-radius: 999px;
+    background: var(--public-surface-alt);
+    border: 1px solid var(--public-line);
+    color: var(--public-ink);
+    font-weight: var(--weight-bold);
+    font-size: var(--type-xs);
 }
 .ika-year-chips button.selected {
-    color: white;
-    background: var(--ika-theme-600, #1e40af);
-    border-color: var(--ika-theme-600, #1e40af);
+    color: var(--public-on-deep);
+    background: var(--public-primary);
+    border-color: var(--public-primary);
 }
 .ika-directory-toolbar {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
     align-items: center;
-    font-size: 11px;
-    font-weight: 700;
-    color: #64748b;
+    font-size: var(--type-xs);
+    font-weight: var(--weight-bold);
+    color: var(--public-muted);
 }
 .ika-view-buttons {
     display: flex;
     padding: 2px;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    background: #f1f5f9;
+    border: 1px solid var(--public-line);
+    border-radius: var(--public-radius-sm);
+    background: var(--public-surface-alt);
 }
 .ika-view-buttons button {
     padding: 5px 10px;
-    font-weight: 700;
-    font-size: 12px;
-    border-radius: 8px;
-    color: #475569;
+    font-weight: var(--weight-bold);
+    font-size: var(--type-xs);
+    border-radius: var(--public-radius-sm);
+    color: var(--public-muted);
 }
 .ika-view-buttons button[aria-pressed='true'] {
-    background: white;
-    color: var(--ika-theme-700, #1e3a8a);
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    background: var(--public-surface);
+    color: var(--public-primary);
+    box-shadow: var(--public-shadow);
 }
 .ika-directory-toolbar select {
     margin-left: 6px;
     padding: 5px 10px;
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
-    background: #f8fafc;
-    font-weight: 700;
-    color: #334155;
+    border: 1px solid var(--public-line);
+    border-radius: var(--public-radius-sm);
+    background: var(--public-surface-alt);
+    font-weight: var(--weight-bold);
+    color: var(--public-ink);
 }
 .ika-directory-filters {
     display: grid;
@@ -1825,22 +1792,22 @@ const initials = (name: string) =>
 .ika-directory-filters label {
     display: grid;
     gap: 6px;
-    font-size: 12px;
-    color: #334155;
-    font-weight: 700;
+    font-size: var(--type-xs);
+    color: var(--public-ink);
+    font-weight: var(--weight-bold);
     min-width: 0;
 }
 .ika-directory-filters select,
 .ika-directory-filters input {
     min-width: 0;
     width: 100%;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    background: #f8fafc;
+    border: 1px solid var(--public-line);
+    border-radius: var(--public-radius-sm);
+    background: var(--public-surface-alt);
     padding: 9px 12px;
-    font-size: 13px;
-    font-weight: 600;
-    color: #1e293b;
+    font-size: var(--type-sm);
+    font-weight: var(--weight-semibold);
+    color: var(--public-ink);
 }
 .ika-filter-search {
     display: flex;
@@ -1848,12 +1815,12 @@ const initials = (name: string) =>
 }
 .ika-filter-search button,
 .ika-primary-link {
-    background: var(--ika-theme-600, #1e40af);
-    color: white;
+    background: var(--public-primary);
+    color: var(--public-on-deep);
     padding: 9px 16px;
-    border-radius: 10px;
-    font-size: 12.5px;
-    font-weight: 700;
+    border-radius: var(--public-radius-sm);
+    font-size: var(--type-xs);
+    font-weight: var(--weight-bold);
 }
 .ika-summary-bar {
     display: flex;
@@ -1862,16 +1829,16 @@ const initials = (name: string) =>
     justify-content: space-between;
     gap: 8px;
     margin-bottom: 16px;
-    font-size: 12.5px;
-    color: #64748b;
+    font-size: var(--type-xs);
+    color: var(--public-muted);
 }
 .ika-result-count,
 .ika-summary-hint {
-    font-size: 12.5px !important;
+    font-size: var(--type-xs) !important;
     margin: 0;
 }
 
-/* ================= MARQUEE & GRID CARDS (EXACT REFERENCE CSS) ================= */
+/* ================= MARQUEE & GRID CARDS ================= */
 .alumni-photo-img {
     width: 100% !important;
     height: 100% !important;
@@ -1882,11 +1849,11 @@ const initials = (name: string) =>
     transition: transform 0.35s ease;
 }
 .alumni-angkatan-box {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 20px;
+    background: var(--public-surface);
+    border: 1px solid var(--public-line);
+    border-radius: var(--public-radius-md);
     padding: 16px 20px;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.03);
+    box-shadow: var(--public-shadow);
 }
 .alumni-angkatan-header {
     display: flex;
@@ -1896,47 +1863,47 @@ const initials = (name: string) =>
     gap: 12px;
     margin-bottom: 14px;
     padding-bottom: 12px;
-    border-bottom: 1px solid #f1f5f9;
+    border-bottom: 1px solid var(--public-line);
 }
 .badge-angkatan-pill {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: var(--ika-theme-50, #eff6ff);
-    color: var(--ika-theme-700, #1d4ed8);
-    border: 1px solid var(--ika-theme-200, #bfdbfe);
-    font-weight: 800;
-    font-size: 13px;
+    background: var(--primary-soft);
+    color: var(--public-primary);
+    border: 1px solid var(--public-line);
+    font-weight: var(--weight-bold);
+    font-size: var(--type-sm);
     padding: 4px 14px;
-    border-radius: 9999px;
+    border-radius: 999px;
 }
 .badge-count-pill {
     display: inline-flex;
     align-items: center;
-    background: #f8fafc;
-    color: #475569;
-    border: 1px solid #e2e8f0;
-    font-weight: 700;
-    font-size: 11.5px;
+    background: var(--public-surface-alt);
+    color: var(--public-muted);
+    border: 1px solid var(--public-line);
+    font-weight: var(--weight-bold);
+    font-size: var(--type-xs);
     padding: 4px 12px;
-    border-radius: 9999px;
+    border-radius: 999px;
 }
 .btn-link-grid {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--ika-theme-600, #1e40af);
-    background: var(--ika-theme-50, #eff6ff);
-    border: 1px solid var(--ika-theme-200, #bfdbfe);
+    font-size: var(--type-xs);
+    font-weight: var(--weight-bold);
+    color: var(--public-primary);
+    background: var(--primary-soft);
+    border: 1px solid var(--public-line);
     padding: 5px 14px;
-    border-radius: 12px;
+    border-radius: var(--public-radius-sm);
     transition: all 0.2s ease;
 }
 .btn-link-grid:hover {
-    background: var(--ika-theme-600, #1e40af);
-    color: #ffffff;
+    background: var(--public-primary);
+    color: var(--public-on-deep);
 }
 .alumni-marquee-container {
     position: relative;
@@ -1972,48 +1939,48 @@ const initials = (name: string) =>
     flex: 0 0 165px;
     width: 165px;
     max-width: 165px;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 18px;
+    background: var(--public-surface);
+    border: 1px solid var(--public-line);
+    border-radius: var(--public-radius-md);
     padding: 10px;
     cursor: pointer;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     transition: all 0.25s ease;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    box-shadow: var(--public-shadow);
 }
 .alumni-marquee-card:hover,
 .alumni-grid-card:hover {
-    transform: translateY(-5px);
-    border-color: var(--ika-theme-500, #3b82f6);
-    box-shadow: 0 12px 24px -4px rgba(0, 0, 0, 0.12);
+    transform: translateY(-2px);
+    border-color: var(--public-primary);
+    box-shadow: var(--public-shadow);
 }
 .alumni-card-photo-box {
     position: relative;
     width: 100%;
     aspect-ratio: 3 / 4;
     height: 195px;
-    border-radius: 13px;
+    border-radius: var(--public-radius-lg);
     overflow: hidden;
-    background: #f1f5f9;
+    background: var(--public-surface-alt);
 }
 .alumni-card-year-badge {
     position: absolute;
     top: 7px;
     right: 7px;
-    background: rgba(15, 23, 42, 0.88);
-    color: #fbbf24;
-    font-size: 10px;
-    font-weight: 800;
+    background: var(--mix-deep);
+    color: var(--public-accent);
+    font-size: var(--type-xs);
+    font-weight: var(--weight-bold);
     padding: 2px 7.5px;
-    border-radius: 9999px;
+    border-radius: 999px;
     z-index: 2;
 }
 .alumni-card-name {
-    font-size: 12.5px;
-    font-weight: 800;
-    color: #0f172a;
+    font-size: var(--type-xs);
+    font-weight: var(--weight-bold);
+    color: var(--public-ink);
     margin-top: 9px;
     margin-bottom: 2px;
     white-space: nowrap;
@@ -2021,9 +1988,9 @@ const initials = (name: string) =>
     text-overflow: ellipsis;
 }
 .alumni-card-jurusan {
-    font-size: 11px;
-    color: #64748b;
-    font-weight: 600;
+    font-size: var(--type-xs);
+    color: var(--public-muted);
+    font-weight: var(--weight-semibold);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -2033,54 +2000,54 @@ const initials = (name: string) =>
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    font-size: 10px;
-    font-weight: 700;
+    font-size: var(--type-xs);
+    font-weight: var(--weight-bold);
     padding: 2.5px 8.5px;
-    border-radius: 9999px;
+    border-radius: 999px;
     white-space: nowrap;
     max-width: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
 }
 .badge-status-kuliah {
-    background: #ecfdf5;
-    color: #047857;
-    border: 1px solid #a7f3d0;
+    background: var(--green-soft);
+    color: var(--green);
+    border: 1px solid var(--green);
 }
 .badge-status-bekerja {
-    background: #eff6ff;
-    color: #1d4ed8;
-    border: 1px solid #bfdbfe;
+    background: var(--blue-soft);
+    color: var(--blue);
+    border: 1px solid var(--blue);
 }
 .badge-status-asn {
-    background: #faf5ff;
-    color: #6b21a8;
-    border: 1px solid #e9d5ff;
+    background: var(--violet-soft);
+    color: var(--violet);
+    border: 1px solid var(--violet);
 }
 .badge-status-wirausaha {
-    background: #fffbeb;
-    color: #b45309;
-    border: 1px solid #fde68a;
+    background: var(--gold-soft);
+    color: var(--gold);
+    border: 1px solid var(--gold);
 }
 .badge-status-freelance {
-    background: #f0fdfa;
-    color: #0f766e;
-    border: 1px solid #99f6e4;
+    background: var(--primary-soft);
+    color: var(--public-primary);
+    border: 1px solid var(--public-primary);
 }
 .badge-status-irt {
-    background: #fff1f2;
-    color: #be123c;
-    border: 1px solid #fecdd3;
+    background: var(--red-soft);
+    color: var(--red);
+    border: 1px solid var(--red);
 }
 .badge-status-pelatihan {
-    background: #fdf4ff;
-    color: #a21caf;
-    border: 1px solid #f0abfc;
+    background: var(--pink-soft);
+    color: var(--pink);
+    border: 1px solid var(--pink);
 }
 .badge-status-lainnya {
-    background: #f8fafc;
-    color: #475569;
-    border: 1px solid #e2e8f0;
+    background: var(--public-surface-alt);
+    color: var(--public-muted);
+    border: 1px solid var(--public-line);
 }
 
 /* Grid 6 Kolom */
@@ -2090,122 +2057,122 @@ const initials = (name: string) =>
     gap: 16px;
 }
 .alumni-grid-card {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 18px;
+    background: var(--public-surface);
+    border: 1px solid var(--public-line);
+    border-radius: var(--public-radius-md);
     padding: 10px;
     cursor: pointer;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     transition: all 0.25s ease;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    box-shadow: var(--public-shadow);
 }
 .alumni-grid-photo-box {
     position: relative;
     width: 100%;
     aspect-ratio: 3 / 4;
     min-height: 170px;
-    border-radius: 13px;
+    border-radius: var(--public-radius-lg);
     overflow: hidden;
-    background: #f1f5f9;
+    background: var(--public-surface-alt);
 }
 .alumni-activity-box {
-    background: #f8fafc;
-    border: 1px solid #f1f5f9;
-    border-radius: 10px;
+    background: var(--public-surface-alt);
+    border: 1px solid var(--public-line);
+    border-radius: var(--public-radius-sm);
     padding: 6px 8px;
     margin-bottom: 8px;
-    font-size: 10.5px;
+    font-size: var(--type-xs);
 }
 .alumni-activity-title {
     display: block;
-    font-weight: 700;
-    color: #0f172a;
+    font-weight: var(--weight-bold);
+    color: var(--public-ink);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
 }
 .alumni-activity-sub {
     display: block;
-    color: #64748b;
+    color: var(--public-muted);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
 }
 .btn-profile-card {
     width: 100%;
-    border-radius: 9999px;
-    font-size: 11px;
-    font-weight: 700;
+    border-radius: 999px;
+    font-size: var(--type-xs);
+    font-weight: var(--weight-bold);
     padding: 5px 10px;
-    color: var(--ika-theme-700, #1d4ed8);
-    background: var(--ika-theme-50, #eff6ff);
-    border: 1px solid var(--ika-theme-200, #bfdbfe);
+    color: var(--public-primary);
+    background: var(--primary-soft);
+    border: 1px solid var(--public-line);
     margin-top: 6px;
 }
 .alumni-table-thumb {
     width: 40px;
     height: 40px;
-    border-radius: 10px;
-    background: #e0e7ff;
-    color: #1e40af;
-    font-weight: 800;
-    font-size: 13px;
+    border-radius: var(--public-radius-sm);
+    background: var(--primary-soft);
+    color: var(--public-primary);
+    font-weight: var(--weight-bold);
+    font-size: var(--type-sm);
     display: inline-grid;
     place-items: center;
 }
 
 /* TRACER TAB BOX */
 .ika-tracer-box {
-    background: white;
-    border-radius: 24px;
-    border: 1px solid #e2e8f0;
+    background: var(--public-surface);
+    border-radius: var(--public-radius-md);
+    border: 1px solid var(--public-line);
     overflow: hidden;
     max-width: 896px;
     margin-inline: auto;
     width: 100%;
-    box-shadow: 0 20px 25px -5px rgba(226, 232, 240, 0.6);
+    box-shadow: var(--public-shadow);
 }
 .ika-tracer-banner {
-    background: linear-gradient(90deg, var(--ika-theme-950, #060a17), var(--ika-theme-900, #0f172a), var(--ika-theme-800, #172554));
+    background: linear-gradient(90deg, var(--public-deep), var(--public-primary));
     padding: 28px 32px;
-    color: white;
+    color: var(--public-on-deep);
 }
 .ika-tracer-badge {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: rgba(245, 158, 11, 0.2);
-    color: #fbbf24;
-    border: 1px solid rgba(245, 158, 11, 0.4);
-    font-size: 11px;
-    font-weight: 800;
+    background: color-mix(in srgb, var(--public-accent) 20%, transparent);
+    color: var(--public-accent);
+    border: 1px solid color-mix(in srgb, var(--public-accent) 40%, transparent);
+    font-size: var(--type-xs);
+    font-weight: var(--weight-bold);
     padding: 4px 12px;
-    border-radius: 9999px;
+    border-radius: 999px;
     margin-bottom: 10px;
 }
 .ika-tracer-banner h2 {
-    font-size: 26px;
-    font-weight: 900;
-    color: white;
+    font-size: var(--type-2xl);
+    font-weight: var(--weight-bold);
+    color: var(--public-on-deep);
 }
 .ika-tracer-banner p {
-    font-size: 13.5px;
-    color: #e2e8f0;
+    font-size: var(--type-sm);
+    color: var(--public-on-deep-muted);
     margin-top: 4px;
 }
 .ika-tracer-db-pill {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: rgba(16, 185, 129, 0.2);
-    color: #6ee7b7;
-    border: 1px solid rgba(52, 211, 153, 0.4);
+    background: var(--green-soft);
+    color: var(--green);
+    border: 1px solid var(--green);
     padding: 6px 14px;
-    border-radius: 9999px;
-    font-size: 12px;
-    font-weight: 700;
+    border-radius: 999px;
+    font-size: var(--type-xs);
+    font-weight: var(--weight-bold);
 }
 .ika-tracer-steps {
     display: grid;
@@ -2213,24 +2180,24 @@ const initials = (name: string) =>
     gap: 10px;
     margin-top: 22px;
     padding-top: 18px;
-    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    border-top: 1px solid color-mix(in srgb, var(--public-on-deep) 15%, transparent);
 }
 .ika-tracer-steps > div {
     display: flex;
     align-items: center;
     gap: 10px;
-    background: rgba(255, 255, 255, 0.1);
+    background: color-mix(in srgb, var(--public-on-deep) 10%, transparent);
     padding: 8px 14px;
-    border-radius: 12px;
-    font-size: 12px;
+    border-radius: var(--public-radius-sm);
+    font-size: var(--type-xs);
 }
 .ika-tracer-steps span {
     width: 24px;
     height: 24px;
-    border-radius: 9999px;
-    background: #fbbf24;
-    color: #020617;
-    font-weight: 900;
+    border-radius: 999px;
+    background: var(--public-accent);
+    color: var(--mix-deep);
+    font-weight: var(--weight-bold);
     display: inline-grid;
     place-items: center;
 }
@@ -2238,9 +2205,9 @@ const initials = (name: string) =>
     padding: 28px 32px;
 }
 .ika-tracer-step1-box {
-    background: linear-gradient(135deg, #fffbeb, #ffedd5);
-    border: 2px solid #fcd34d;
-    border-radius: 16px;
+    background: var(--gold-soft);
+    border: 1px solid var(--gold);
+    border-radius: var(--public-radius-md);
     padding: 22px;
 }
 .ika-ekartu-box {
@@ -2253,7 +2220,7 @@ const initials = (name: string) =>
 /* PILAR PROGRAM */
 .ika-program {
     padding-top: 24px;
-    border-top: 1px solid #e2e8f0;
+    border-top: 1px solid var(--public-line);
 }
 .ika-program-header {
     text-align: center;
@@ -2262,14 +2229,12 @@ const initials = (name: string) =>
 }
 .ika-program-badge {
     display: inline-block;
-    background: var(--ika-theme-100, #e0effe);
-    color: var(--ika-theme-800, #172554);
-    font-size: 10px;
-    font-weight: 800;
+    background: var(--primary-soft);
+    color: var(--public-primary);
+    font-size: var(--type-xs);
+    font-weight: var(--weight-semibold);
     padding: 4px 12px;
-    border-radius: 9999px;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    border-radius: 999px;
     margin-bottom: 8px;
 }
 .ika-program-grid {
@@ -2282,27 +2247,27 @@ const initials = (name: string) =>
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    background: white;
-    border: 1px solid #e2e8f0;
-    border-radius: 18px;
+    background: var(--public-surface);
+    border: 1px solid var(--public-line);
+    border-radius: var(--public-radius-md);
     padding: 24px;
     transition: all 0.2s ease;
 }
 .ika-program-grid article:hover {
-    border-color: #60a5fa;
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08);
+    border-color: var(--public-primary);
+    box-shadow: var(--public-shadow);
 }
 .ika-program-grid h3,
 .ika-opportunities h3 {
-    font-size: 16px;
-    font-weight: 800;
-    color: #0f172a;
+    font-size: var(--type-md);
+    font-weight: var(--weight-bold);
+    color: var(--public-ink);
     margin-bottom: 6px;
 }
 .ika-program-grid a,
 .ika-opportunities a {
-    font-size: 12px;
-    font-weight: 800;
+    font-size: var(--type-xs);
+    font-weight: var(--weight-bold);
 }
 .ika-opportunities {
     display: grid;
@@ -2312,9 +2277,9 @@ const initials = (name: string) =>
 .ika-empty {
     padding: 32px 20px;
     text-align: center;
-    border: 1px dashed #cbd5e1;
-    border-radius: 16px;
-    background: #f8fafc;
+    border: 1px dashed var(--public-line-strong);
+    border-radius: var(--public-radius-md);
+    background: var(--public-surface-alt);
 }
 .ika-table-scroll {
     overflow: auto;
@@ -2322,18 +2287,18 @@ const initials = (name: string) =>
 .ika-table-scroll table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 13px;
+    font-size: var(--type-sm);
     text-align: left;
 }
 .ika-table-scroll td,
 .ika-table-scroll th {
     padding: 12px;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid var(--public-line);
 }
 .ika-table-scroll th {
-    background: #f1f5f9;
-    font-weight: 800;
-    color: #334155;
+    background: var(--primary-soft);
+    font-weight: var(--weight-semibold);
+    color: var(--public-ink);
 }
 .ika-pagination {
     display: flex;
@@ -2342,38 +2307,38 @@ const initials = (name: string) =>
     align-items: center;
     gap: 14px;
     margin-top: 24px;
-    font-size: 12px;
+    font-size: var(--type-xs);
 }
 .ika-pagination button {
     padding: 8px 14px;
-    border: 1px solid #dce4ef;
-    border-radius: 8px;
-    font-weight: 700;
+    border: 1px solid var(--public-line);
+    border-radius: var(--public-radius-sm);
+    font-weight: var(--weight-bold);
 }
 .ika-faq {
     padding: 24px 28px;
-    background: white;
-    border: 1px solid #e2e8f0;
-    border-radius: 20px;
+    background: var(--public-surface);
+    border: 1px solid var(--public-line);
+    border-radius: var(--public-radius-md);
 }
 .ika-faq h2 {
-    font-size: 20px;
-    font-weight: 800;
+    font-size: var(--type-xl);
+    font-weight: var(--weight-bold);
     margin-bottom: 10px;
 }
 .ika-faq details {
-    border-top: 1px solid #e2e8f0;
+    border-top: 1px solid var(--public-line);
     padding: 14px 0;
 }
 .ika-faq summary {
     cursor: pointer;
-    font-weight: 700;
-    font-size: 14px;
+    font-weight: var(--weight-bold);
+    font-size: var(--type-sm);
 }
 .ika-faq p {
     margin-top: 8px;
-    color: #64748b;
-    font-size: 13.5px;
+    color: var(--public-muted);
+    font-size: var(--type-sm);
 }
 
 @media (max-width: 1024px) {
