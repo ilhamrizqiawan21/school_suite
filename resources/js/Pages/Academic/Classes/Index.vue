@@ -2,6 +2,7 @@
 import { requestConfirmation } from '@/composables/useActionConfirmation';
 import AppButton from '@/components/AppButton.vue';
 import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
+import StateFeedback from '@/components/StateFeedback.vue';
 import { Head, router, useForm, usePage } from '@inertiajs/vue3';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import AppLayout from '../../../layouts/AppLayout.vue';
@@ -249,9 +250,15 @@ const submitAssignHomeroom = () => {
                     </div>
                 </article>
 
-                <div v-if="visibleClasses.length === 0" class="panel class-empty-state col-span-full p-12 text-center">
-                    {{ classes.length ? 'Tidak ada rombel yang cocok dengan filter.' : 'Belum ada rombel pada tahun ajaran ini.' }}
-                </div>
+                <StateFeedback
+                    v-if="visibleClasses.length === 0"
+                    class="col-span-full"
+                    :state="classes.length ? 'filtered-empty' : 'empty'"
+                    :title="classes.length ? 'Tidak ada rombel yang cocok' : 'Belum ada rombel'"
+                    :description="classes.length ? 'Tidak ada rombel yang sesuai dengan pencarian saat ini.' : 'Belum ada rombel pada tahun ajaran ini. Tambah rombel untuk menempatkan siswa.'"
+                    :action-label="classes.length ? 'Reset filter' : (can_manage ? 'Tambah rombel' : undefined)"
+                    @action="classes.length ? (search = '') : openAdd()"
+                />
             </div>
         </div>
 

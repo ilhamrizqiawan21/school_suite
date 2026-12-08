@@ -2,6 +2,7 @@
 import { requestConfirmation } from '@/composables/useActionConfirmation';
 import AppButton from '@/components/AppButton.vue';
 import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
+import StateFeedback from '@/components/StateFeedback.vue';
 import StatusBadge from '@/components/StatusBadge.vue';
 import TablePagination from '@/components/TablePagination.vue';
 import { Head, router, useForm, usePage } from '@inertiajs/vue3';
@@ -347,8 +348,14 @@ const submitImport = () => {
                                 </td>
                             </tr>
                             <tr v-if="teachers.data.length === 0">
-                                <td :colspan="can_manage ? 9 : 7" class="px-5 py-12 text-center text-[var(--ink-soft)]">
-                                    Tidak ada data guru yang cocok dengan filter.
+                                <td :colspan="can_manage ? 9 : 7" class="p-4">
+                                    <StateFeedback
+                                        :state="(filters.search || filters.employment_status || filters.is_active) ? 'filtered-empty' : 'empty'"
+                                        :title="(filters.search || filters.employment_status || filters.is_active) ? 'Tidak ada data guru yang cocok' : 'Belum ada data guru'"
+                                        :description="(filters.search || filters.employment_status || filters.is_active) ? 'Tidak ada data guru yang sesuai dengan pencarian atau filter saat ini.' : 'Belum ada data guru yang terdaftar di sekolah ini.'"
+                                        :action-label="(filters.search || filters.employment_status || filters.is_active) ? 'Reset filter' : (can_manage ? 'Tambah guru' : undefined)"
+                                        @action="(filters.search || filters.employment_status || filters.is_active) ? resetFilters() : openAdd()"
+                                    />
                                 </td>
                             </tr>
                         </tbody>
@@ -373,7 +380,14 @@ const submitImport = () => {
                             <AppButton variant="danger" icon-only icon="delete" type="button" class="teacher-mobile-delete" :aria-label="`Hapus data ${t.name}`" :title="`Hapus data ${t.name}`" @click="deleteTeacher(t)"></AppButton>
                         </div>
                     </article>
-                    <p v-if="teachers.data.length === 0" class="teacher-mobile-empty">Tidak ada data guru yang cocok dengan filter.</p>
+                    <StateFeedback
+                        v-if="teachers.data.length === 0"
+                        :state="(filters.search || filters.employment_status || filters.is_active) ? 'filtered-empty' : 'empty'"
+                        :title="(filters.search || filters.employment_status || filters.is_active) ? 'Tidak ada data guru yang cocok' : 'Belum ada data guru'"
+                        :description="(filters.search || filters.employment_status || filters.is_active) ? 'Tidak ada data guru yang sesuai dengan pencarian atau filter saat ini.' : 'Belum ada data guru yang terdaftar di sekolah ini.'"
+                        :action-label="(filters.search || filters.employment_status || filters.is_active) ? 'Reset filter' : (can_manage ? 'Tambah guru' : undefined)"
+                        @action="(filters.search || filters.employment_status || filters.is_active) ? resetFilters() : openAdd()"
+                    />
                 </div>
 
                 <TablePagination :links="teachers.links" :summary="`Total ${teachers.total} guru`" />

@@ -3,6 +3,7 @@ import { requestConfirmation } from '@/composables/useActionConfirmation';
 import { watchPostEffect, onUnmounted } from 'vue';
 import AppButton from '@/components/AppButton.vue';
 import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
+import StateFeedback from '@/components/StateFeedback.vue';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { Head, Link, router, useForm, usePage } from '@inertiajs/vue3';
 import { computed, nextTick, reactive, ref, watch } from 'vue';
@@ -621,7 +622,7 @@ onUnmounted(() => document.removeEventListener('keydown', trapDialogFocus));
                     <div v-if="wizardStep === maxStep" class="review-card"><div><span>Nomor</span><strong>{{ form.letter_number || 'Nomor agenda otomatis' }}</strong></div><div><span>Perihal</span><strong>{{ form.subject }}</strong></div><div><span>{{ form.letter_type === 'incoming' ? 'Asal' : 'Tujuan' }}</span><strong>{{ form.sender || form.recipient }}</strong></div><div v-if="form.letter_type === 'outgoing'"><span>Penandatangan</span><strong>{{ form.signer_name }} · {{ form.signature_method === 'bsre' ? 'TTE BSrE' : 'Tanda tangan basah' }}</strong></div><AppButton icon="pdf" as="a" v-if="editingId && form.letter_type === 'outgoing'" :href="`/administrasi/persuratan/surat/${editingId}/pdf`" target="_blank" rel="noopener">Buka preview PDF</AppButton><p v-else-if="form.letter_type === 'outgoing'">Simpan draf terlebih dahulu untuk membuka preview PDF.</p></div>
                     <p v-if="wizardError" class="wizard-error" role="alert">{{ wizardError }}</p>
                     <div v-if="Object.keys(form.errors).length" class="wizard-error" role="alert"><strong>Periksa kembali isian:</strong><ul><li v-for="(message, field) in form.errors" :key="field">{{ message }}</li></ul></div>
-                    <div class="wizard-actions"><AppButton variant="secondary" v-if="wizardStep > 1" class="secondary-button" type="button" @click="previousStep">← Sebelumnya</AppButton><span></span><AppButton variant="secondary" class="secondary-button" type="button" @click="creating = false">Batal</AppButton><AppButton variant="primary" v-if="wizardStep < maxStep" class="primary-button" type="button" @click="nextStep">Lanjutkan →</AppButton><AppButton variant="primary" :loading="form.processing" v-else class="primary-button" type="submit" :disabled="form.processing">{{ form.processing ? 'Menyimpan…' : editingId ? 'Simpan perubahan' : form.letter_type === 'incoming' ? 'Catat surat' : 'Simpan draf' }}</AppButton></div>
+                    <div class="wizard-actions"><AppButton variant="secondary" v-if="wizardStep > 1" class="secondary-button" type="button" @click="previousStep">Sebelumnya</AppButton><span></span><AppButton variant="secondary" class="secondary-button" type="button" @click="creating = false">Batal</AppButton><AppButton variant="primary" v-if="wizardStep < maxStep" class="primary-button" type="button" @click="nextStep">Lanjutkan</AppButton><AppButton variant="primary" :loading="form.processing" v-else class="primary-button" type="submit" :disabled="form.processing">{{ form.processing ? 'Menyimpan…' : editingId ? 'Simpan perubahan' : form.letter_type === 'incoming' ? 'Catat surat' : 'Simpan draf' }}</AppButton></div>
                 </form>
             </section>
             </div>
@@ -749,7 +750,14 @@ onUnmounted(() => document.removeEventListener('keydown', trapDialogFocus));
                         </tbody>
                     </table>
                 </div>
-                <p v-else class="empty-state">{{ search ? 'Tidak ada surat yang cocok dengan pencarian.' : 'Belum ada surat pada filter ini. Surat yang dicatat akan muncul di sini.' }}</p>
+                <StateFeedback
+                    v-else
+                    :state="search ? 'filtered-empty' : 'empty'"
+                    :title="search ? 'Tidak ada surat yang cocok' : 'Belum ada surat'"
+                    :description="search ? 'Tidak ada surat yang sesuai dengan pencarian saat ini.' : 'Surat yang dicatat akan muncul di sini.'"
+                    :action-label="search ? 'Reset filter' : undefined"
+                    @action="search = ''"
+                />
                 <div v-if="filteredRecords.length" class="table-footer">
                     <span class="table-count">Menampilkan {{ visibleRecords.length }} dari {{ filteredRecords.length }} surat</span>
                     <div v-if="pageCount > 1" class="pagination">

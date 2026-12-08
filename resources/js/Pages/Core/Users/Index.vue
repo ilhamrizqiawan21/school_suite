@@ -201,7 +201,7 @@ const confirmDeleteUser = () => {
         <div class="view user-page space-y-6">
             <Head title="Manajemen Pengguna" />
             <section v-if="detailUser" class="user-detail space-y-5">
-                <div class="page-heading"><h1>Detail Pengguna: {{ detailUser.name }}</h1><div class="flex flex-wrap gap-2"><AppButton variant="secondary" @click="detailUser = null">← Kembali</AppButton><AppButton v-if="detailUser.can_update" icon="edit" @click="openEditModal(detailUser)">Edit data</AppButton></div></div>
+                <div class="page-heading"><h1>Detail Pengguna: {{ detailUser.name }}</h1><div class="flex flex-wrap gap-2"><AppButton variant="secondary" @click="detailUser = null">Kembali</AppButton><AppButton v-if="detailUser.can_update" icon="edit" @click="openEditModal(detailUser)">Edit data</AppButton></div></div>
                 <section class="panel user-detail-panel"><h2>Informasi akun & peran</h2><dl class="user-detail-grid"><div><dt>Nama lengkap</dt><dd>{{ detailUser.name }}</dd></div><div><dt>Peran</dt><dd>{{ detailUser.role?.label ?? 'Tanpa peran' }}</dd></div><div><dt>Status</dt><dd>{{ detailUser.is_active ? 'Aktif' : 'Nonaktif' }}</dd></div><div><dt>Email</dt><dd>{{ detailUser.email }}</dd></div><div><dt>Username</dt><dd>{{ detailUser.username || '—' }}</dd></div><div><dt>Nomor telepon</dt><dd>{{ detailUser.phone || '—' }}</dd></div></dl></section>
             </section>
             <template v-if="!detailUser">
@@ -291,8 +291,14 @@ const confirmDeleteUser = () => {
                                 </td>
                             </tr>
                             <tr v-if="users.data.length === 0">
-                                <td colspan="5" class="py-8 text-center text-[var(--ink-soft)]">
-                                    <StateFeedback state="empty" :title="users.total ? 'Pengguna tidak ditemukan' : 'Belum ada pengguna'" description="Ubah filter pencarian atau tambahkan akun sesuai kewenangan Anda." />
+                                <td colspan="5" class="p-4">
+                                    <StateFeedback
+                                        :state="(filters.search || filters.role || filters.status) ? 'filtered-empty' : 'empty'"
+                                        :title="(filters.search || filters.role || filters.status) ? 'Pengguna tidak ditemukan' : 'Belum ada pengguna'"
+                                        :description="(filters.search || filters.role || filters.status) ? 'Tidak ada pengguna yang sesuai dengan filter atau pencarian saat ini.' : 'Belum ada akun pengguna terdaftar di sekolah ini.'"
+                                        :action-label="(filters.search || filters.role || filters.status) ? 'Reset filter' : (can_create ? 'Tambah pengguna' : undefined)"
+                                        @action="(filters.search || filters.role || filters.status) ? resetFilters() : openCreate()"
+                                    />
                                 </td>
                             </tr>
                         </tbody>

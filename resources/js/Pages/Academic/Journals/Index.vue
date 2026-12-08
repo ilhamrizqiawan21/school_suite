@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { requestConfirmation } from '@/composables/useActionConfirmation';
 import AppButton from '@/components/AppButton.vue';
+import StateFeedback from '@/components/StateFeedback.vue';
 import { Head, Link, router, useForm } from '@inertiajs/vue3';
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue';
 import AppLayout from '@/layouts/AppLayout.vue';
@@ -591,15 +592,14 @@ const chart = computed(() => {
                         </div>
                     </article>
                 </div>
-                <div v-else class="empty-state">
-                    <div class="empty-icon">—</div>
-                    <h3>Belum ada pertemuan di tanggal ini</h3>
-                    <p>Pilih tanggal lain, atau catat pertemuan dari penugasan mapel dan rombel Anda.</p>
-                    <div class="empty-actions">
-                        <AppButton variant="primary" class="primary-button" type="button" :disabled="!assignments.length" @click="openNewSession()">Catat pertemuan</AppButton>
-                        <Link class="secondary-button ui-button ui-button--secondary ui-button--md" href="/akademik/jadwal">Lihat jadwal pelajaran</Link>
-                    </div>
-                </div>
+                <StateFeedback
+                    v-else
+                    state="empty"
+                    title="Belum ada pertemuan di tanggal ini"
+                    description="Pilih tanggal lain, atau catat pertemuan dari penugasan mapel dan rombel Anda."
+                    :action-label="assignments.length ? 'Catat pertemuan' : undefined"
+                    @action="openNewSession()"
+                />
             </section>
 
             <section v-else-if="activeTab === 'history'" class="journal-section">
@@ -632,7 +632,12 @@ const chart = computed(() => {
                         </div>
                     </article>
                 </div>
-                <div v-else class="empty-state compact"><h3>Riwayat belum tersedia</h3><p>Gunakan filter lain atau isi jurnal dari agenda hari ini.</p></div>
+                <StateFeedback
+                    v-else
+                    :state="(filters?.search || filters?.subject || filters?.class_group_id) ? 'filtered-empty' : 'empty'"
+                    title="Riwayat belum tersedia"
+                    description="Gunakan filter lain atau isi jurnal dari agenda hari ini."
+                />
                 <div v-if="journal_sessions.links.length > 3" class="pagination">
                     <Link v-for="link in journal_sessions.links" :key="link.label" :href="link.url || '#'" :class="{ active: link.active, disabled: !link.url }" v-html="link.label" />
                 </div>
@@ -658,7 +663,12 @@ const chart = computed(() => {
                         </svg>
                         <div class="chart-labels"><span v-for="month in recap.months" :key="month.month_key">{{ month.label }}</span></div>
                     </div>
-                    <div v-else class="empty-state compact"><h3>Belum ada data rekap</h3><p>Data akan muncul setelah ada sesi mengajar dan jurnal.</p></div>
+                    <StateFeedback
+                        v-else
+                        state="empty"
+                        title="Belum ada data rekap"
+                        description="Data akan muncul setelah ada sesi mengajar dan jurnal."
+                    />
                 </div>
                 <div class="recap-table-wrap table-scroll" tabindex="0" role="region" aria-label="Rekap jurnal">
                     <table class="app-table"><thead><tr><th scope="col">Bulan</th><th scope="col">Sesi</th><th scope="col">Selesai</th><th scope="col">Belum diisi</th><th scope="col">Kelengkapan</th><th scope="col">Hadir</th></tr></thead><tbody><tr v-for="month in recap.months" :key="month.month_key"><td><strong>{{ month.label }}</strong></td><td>{{ month.total_sessions }}</td><td>{{ month.completed_journals }}</td><td>{{ month.pending_journals }}</td><td><span class="progress-value">{{ month.completion_rate }}%</span></td><td>{{ month.present }}</td></tr></tbody></table>

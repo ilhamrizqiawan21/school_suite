@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
 import AppButton from '@/components/AppButton.vue';
+import StateFeedback from '@/components/StateFeedback.vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import AppLayout from '../../layouts/AppLayout.vue';
@@ -124,7 +125,7 @@ const formatDate = (value?: string | null) => value ? new Intl.DateTimeFormat('i
             <section class="panel overflow-hidden">
                 <div class="submission-toolbar">
                     <div><p class="eyebrow">Daftar pengumpulan</p><h2>Jawaban siswa</h2></div>
-                    <div class="submission-tools"><label class="table-search search-control-shell"><span>⌕</span><input v-model="search" type="search" placeholder="Cari siswa" /></label><select v-model="statusFilter"><option value="all">Semua status</option><option value="submitted">Terkirim</option><option value="graded">Dinilai</option><option value="needs_revision">Perlu perbaikan</option><option value="not_submitted">Belum mengumpulkan</option></select><AppButton variant="secondary" icon="excel" class="file-action-button file-action-button--excel compact" type="button" @click="exportCsv">Excel</AppButton><AppButton variant="secondary" icon="pdf" class="file-action-button file-action-button--pdf compact" type="button" @click="printPage">PDF</AppButton></div>
+                    <div class="submission-tools"><label class="table-search search-control-shell"><span>⌕</span><input v-model="search" type="search" placeholder="Cari siswa" /></label><select v-model="statusFilter"><option value="all">Semua status</option><option value="submitted">Terkirim</option><option value="graded">Dinilai</option><option value="needs_revision">Perlu perbaikan</option><option value="not_submitted">Belum mengumpulkan</option></select><AppButton variant="secondary" icon="excel" class="file-action-button file-action-button--excel compact" type="button" title="Ekspor Excel" @click="exportCsv">Ekspor Excel</AppButton><AppButton variant="secondary" icon="pdf" class="file-action-button file-action-button--pdf compact" type="button" title="Cetak / Simpan PDF" @click="printPage">Cetak PDF</AppButton></div>
                 </div>
                 <div class="table-scroll" tabindex="0" role="region" aria-label="Tabel data">
                     <table class="app-table submission-table">
@@ -142,7 +143,17 @@ const formatDate = (value?: string | null) => value ? new Intl.DateTimeFormat('i
                                 <td>{{ row.score ?? '—' }}</td>
                                 <td><AppButton variant="secondary" v-if="row.id" class="secondary-button compact" type="button" @click="openDetail(row)">{{ row.score === null || row.score === undefined ? 'Buka' : 'Ubah nilai' }}</AppButton></td>
                             </tr>
-                            <tr v-if="filteredSubmissions.length === 0"><td colspan="6" class="empty-state">Tidak ada data yang sesuai dengan filter.</td></tr>
+                            <tr v-if="filteredSubmissions.length === 0">
+                                <td colspan="6" class="p-4">
+                                    <StateFeedback
+                                        :state="(search || statusFilter !== 'all') ? 'filtered-empty' : 'empty'"
+                                        :title="(search || statusFilter !== 'all') ? 'Tidak ada pengumpulan yang cocok' : 'Belum ada pengumpulan'"
+                                        :description="(search || statusFilter !== 'all') ? 'Tidak ada data yang sesuai dengan filter atau pencarian saat ini.' : 'Belum ada siswa yang mengumpulkan tugas ini.'"
+                                        :action-label="(search || statusFilter !== 'all') ? 'Reset filter' : undefined"
+                                        @action="search = ''; statusFilter = 'all'"
+                                    />
+                                </td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>

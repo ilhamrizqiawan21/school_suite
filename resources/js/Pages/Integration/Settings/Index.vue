@@ -381,7 +381,7 @@ const retryBatch = (logId: number) => {
                             <div class="space-y-2 text-xs">
                                 <label class="block">
                                     <span class="font-medium text-[var(--ink-soft)]">Endpoint / Gateway URL</span>
-                                    <input v-model="channelDrafts[ch.system_key].endpoint_url" type="url" placeholder="https://api.contoh.sch.id/..." class="mt-1 w-full rounded-lg border border-[var(--line)] px-2.5 py-1.5 text-sm">
+                                    <input v-model="channelDrafts[ch.system_key].endpoint_url" type="url" placeholder="https://api.sekolah.sch.id/..." class="mt-1 w-full rounded-lg border border-[var(--line)] px-2.5 py-1.5 text-sm">
                                 </label>
 
                                 <label class="block">

@@ -259,7 +259,7 @@ watch(() => documentForm.wasSuccessful, (success) => { if (success) documentForm
                         class="secondary-button ui-button ui-button--secondary ui-button--md"
                         :title="`Sebelumnya: ${adjacent_students.previous.name}`"
                     >
-                        ← Sebelumnya
+                        Sebelumnya
                     </Link>
                     <Link
                         v-if="adjacent_students?.next"
@@ -267,7 +267,7 @@ watch(() => documentForm.wasSuccessful, (success) => { if (success) documentForm
                         class="secondary-button ui-button ui-button--secondary ui-button--md"
                         :title="`Berikutnya: ${adjacent_students.next.name}`"
                     >
-                        Berikutnya →
+                        Berikutnya
                     </Link>
                     <Link href="/akademik/buku-induk" class="secondary-button ui-button ui-button--secondary ui-button--md">Kembali ke daftar</Link>
                     <AppButton variant="secondary" icon="pdf" as="a" class="file-action-button file-action-button--pdf inline-flex items-center" target="_blank" rel="noopener noreferrer" :href="ledgerPdfUrl">Pratinjau / Cetak PDF</AppButton>
@@ -507,7 +507,7 @@ watch(() => documentForm.wasSuccessful, (success) => { if (success) documentForm
                             :disabled="detailsForm.processing"
                             @click="saveDetails(adjacent_students.next.id)"
                         >
-                            Simpan &amp; Lanjut ke {{ adjacent_students.next.name }} →
+                            Simpan &amp; Lanjut ke {{ adjacent_students.next.name }}
                         </AppButton>
                         <AppButton
                             variant="primary"

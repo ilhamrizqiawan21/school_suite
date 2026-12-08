@@ -3,6 +3,7 @@ import { useConfirmedDialogClose } from '@/composables/useUnsavedDialog';
 import { requestConfirmation } from '@/composables/useActionConfirmation';
 import AppButton from '@/components/AppButton.vue';
 import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
+import StateFeedback from '@/components/StateFeedback.vue';
 import { Head, Link, router, useForm, usePage } from '@inertiajs/vue3';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import RowActionButton from '@/components/RowActionButton.vue';
@@ -524,13 +525,13 @@ watch(() => assignmentForm.wasSuccessful, (success) => { if (success) assignment
                             <div class="task-class-card-top"><div><small>SEMESTER AKTIF</small><h3>{{ item.class_group }}</h3><p>{{ item.subject }}</p></div><span class="task-class-bookmark">▣</span></div>
                             <div class="task-class-metrics"><span><strong>{{ item.assignment_count }}</strong> tugas</span><span><strong>{{ item.submission_count }}</strong> kumpul</span><span><strong>{{ item.needs_grading }}</strong> dinilai</span><span><strong>{{ item.overdue }}</strong> lewat</span></div>
                             <p class="task-class-latest">{{ item.latest_title || 'Belum ada tugas diterbitkan' }}</p>
-                            <Link class="task-card-action ui-button ui-button--secondary ui-button--md" :href="`/pembelajaran/tugas?kelas=${item.id}`">Lihat tugas kelas →</Link>
+                            <Link class="task-card-action ui-button ui-button--secondary ui-button--md" :href="`/pembelajaran/tugas?kelas=${item.id}`">Lihat tugas kelas</Link>
                         </article>
                     </div>
                 </section>
 
                 <section v-if="taskClassView" class="task-list-panel panel">
-                    <Link href="/pembelajaran/tugas" class="secondary-button ui-button ui-button--secondary ui-button--md">← Kembali ke daftar kelas</Link>
+                    <Link href="/pembelajaran/tugas" class="secondary-button ui-button ui-button--secondary ui-button--md">Kembali ke daftar kelas</Link>
                     <p class="task-empty-copy">{{ taskClassView.class_group }} · {{ taskClassView.subject }}</p>
                     <div class="task-panel-heading"><div><p class="eyebrow">Daftar tugas</p><h2>Tugas yang diterbitkan</h2></div><label class="task-search search-control-shell task-search-wide"><span>⌕</span><input v-model="taskSearch" type="search" placeholder="Cari tugas" /></label></div>
                     <div class="task-table-wrap table-scroll" tabindex="0" role="region" aria-label="Daftar tugas yang diterbitkan">
@@ -675,10 +676,12 @@ watch(() => assignmentForm.wasSuccessful, (success) => { if (success) assignment
                             <RowActionButton v-if="capabilities.manage" action="delete" label="Hapus" :aria-label="`Hapus materi ${material.title}`" @click="removeResource(`/pembelajaran/materi/${material.id}`)" />
                         </div>
                     </article>
-                    <div v-if="materials.length === 0" class="empty-state">
-                        <strong>Belum ada materi</strong>
-                        <p>Materi yang diterbitkan akan tampil di sini.</p>
-                    </div>
+                    <StateFeedback
+                        v-if="materials.length === 0"
+                        state="empty"
+                        title="Belum ada materi"
+                        description="Materi yang diterbitkan akan tampil di sini."
+                    />
                 </div>
 
                 <div v-else class="assignment-list">
@@ -719,10 +722,12 @@ watch(() => assignmentForm.wasSuccessful, (success) => { if (success) assignment
                             </div>
                         </div>
                     </article>
-                    <div v-if="assignments.length === 0" class="empty-state">
-                        <strong>Belum ada tugas</strong>
-                        <p>Tugas kelas dan status pengumpulan akan tampil di sini.</p>
-                    </div>
+                    <StateFeedback
+                        v-if="assignments.length === 0"
+                        state="empty"
+                        title="Belum ada tugas"
+                        description="Tugas kelas dan status pengumpulan akan tampil di sini."
+                    />
                 </div>
             </section>
         </div>

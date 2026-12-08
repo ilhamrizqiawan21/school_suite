@@ -3,6 +3,7 @@ import { useConfirmedDialogClose } from '@/composables/useUnsavedDialog';
 import { requestConfirmation } from '@/composables/useActionConfirmation';
 import AppButton from '@/components/AppButton.vue';
 import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
+import StateFeedback from '@/components/StateFeedback.vue';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { Head, Link, router, useForm } from '@inertiajs/vue3';
 import { computed, ref, watch } from 'vue';
@@ -227,7 +228,7 @@ watch(() => importForm.wasSuccessful, (success) => { if (success) importForm.def
                     <label>Kategori<select v-model="filterForm.category_id"><option value="">Semua kategori</option><option v-for="category in categories" :key="category.id" :value="String(category.id)">{{ category.name }}</option></select></label>
                     <label>Tag<select v-model="filterForm.tag_id"><option value="">Semua tag</option><option v-for="tag in tags" :key="tag.id" :value="String(tag.id)">{{ tag.name }}</option></select></label>
                     <label>Status<select v-model="filterForm.status"><option value="active">Aktif</option><option value="archived">Arsip</option><option value="all">Semua</option></select></label>
-                    <AppButton variant="primary" type="submit" class="primary-button filter-button">Terapkan filter <span aria-hidden="true">→</span></AppButton>
+                    <AppButton variant="primary" type="submit" class="primary-button filter-button">Terapkan filter</AppButton>
                 </form>
             </section>
 
@@ -250,7 +251,14 @@ watch(() => importForm.wasSuccessful, (success) => { if (success) importForm.def
                         <AppButton variant="ghost" size="sm" v-else type="button" class="text-button" @click="action(`/penilaian/bank-soal/${question.id}/pulihkan`, 'Pulihkan soal ini ke katalog aktif?')">Pulihkan</AppButton>
                     </div>
                 </article>
-                <div v-if="!questions.data.length" class="empty-state"><span class="empty-mark" aria-hidden="true">∅</span><div><strong>Belum ada soal untuk filter ini.</strong><p>Perluas pencarian atau tambahkan butir soal pertama untuk memulai.</p></div><AppButton variant="primary" icon="plus" type="button" class="primary-button" @click="openCreate"> Tambah soal</AppButton></div>
+                <StateFeedback
+                    v-if="!questions.data.length"
+                    :state="(filters?.search || filters?.subject_id || filters?.grade_level || filters?.question_type) ? 'filtered-empty' : 'empty'"
+                    :title="(filters?.search || filters?.subject_id || filters?.grade_level || filters?.question_type) ? 'Tidak ada soal yang cocok' : 'Belum ada soal'"
+                    description="Perluas pencarian atau tambahkan butir soal pertama untuk memulai."
+                    :action-label="(filters?.search || filters?.subject_id || filters?.grade_level || filters?.question_type) ? 'Reset filter' : 'Tambah soal'"
+                    @action="(filters?.search || filters?.subject_id || filters?.grade_level || filters?.question_type) ? resetFilters() : openCreate()"
+                />
                 <nav v-if="questions.links.length > 3" class="pagination" aria-label="Halaman bank soal">
                     <Link v-for="(link, index) in questions.links" :key="index" :href="link.url ?? '# '" :class="{ current: link.active, disabled: !link.url }" v-html="link.label" />
                 </nav>

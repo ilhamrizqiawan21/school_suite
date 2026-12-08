@@ -44,7 +44,19 @@ onBeforeUnmount(() => { stopNavigation(); cancel(); });
 </template>
 
 <style scoped>
-.action-input { display: grid; gap: .5rem; margin-bottom: 1rem; color: var(--ink); }
-.action-input input { width: 100%; min-width: 0; padding: .6rem .75rem; border: 1px solid var(--line); border-radius: var(--radius-sm); color: var(--ink); background: var(--surface); }
-.action-input small { color: var(--delete); }
+.action-input { display: grid; gap: 6px; margin-bottom: 1rem; color: var(--ink); }
+.action-input span { font-size: var(--type-sm, .875rem); font-weight: var(--weight-medium, 500); line-height: 1.35; }
+.action-input input {
+    width: 100%;
+    min-width: 0;
+    height: var(--control-height-sm, 36px);
+    min-height: var(--control-height-sm, 36px);
+    padding: 6px 12px;
+    border: 1px solid var(--line-strong, #c8d1df);
+    border-radius: 6px;
+    font-size: var(--type-sm, .875rem);
+    color: var(--ink);
+    background: var(--surface);
+}
+.action-input small { color: var(--red, var(--delete)); font-size: var(--type-xs, .75rem); font-weight: var(--weight-medium, 500); line-height: 1.45; }
 </style>

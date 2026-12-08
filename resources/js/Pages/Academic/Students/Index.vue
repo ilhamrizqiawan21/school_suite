@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { requestConfirmation } from '@/composables/useActionConfirmation';
 import AppButton from '@/components/AppButton.vue';
+import FormField from '@/components/FormField.vue';
 import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
+import StateFeedback from '@/components/StateFeedback.vue';
 import StatusBadge from '@/components/StatusBadge.vue';
 import TablePagination from '@/components/TablePagination.vue';
 import { Head, router, useForm, usePage } from '@inertiajs/vue3';
@@ -438,8 +440,14 @@ const deleteStudent = async (student: Student) => {
                                 </td>
                             </tr>
                             <tr v-if="students.data.length === 0">
-                                <td :colspan="can_manage ? 8 : 6" class="px-5 py-12 text-center text-[var(--ink-soft)]">
-                                    Tidak ada data siswa yang cocok dengan filter.
+                                <td :colspan="can_manage ? 8 : 6" class="p-4">
+                                    <StateFeedback
+                                        :state="(filters.search || filters.status || filters.class_group_id) ? 'filtered-empty' : 'empty'"
+                                        :title="(filters.search || filters.status || filters.class_group_id) ? 'Tidak ada data siswa yang cocok' : 'Belum ada data siswa'"
+                                        :description="(filters.search || filters.status || filters.class_group_id) ? 'Tidak ada data siswa yang sesuai dengan pencarian atau filter saat ini.' : 'Belum ada data siswa yang terdaftar di sekolah ini.'"
+                                        :action-label="(filters.search || filters.status || filters.class_group_id) ? 'Reset filter' : (can_manage ? 'Tambah siswa' : undefined)"
+                                        @action="(filters.search || filters.status || filters.class_group_id) ? resetFilters() : (showAddModal = true)"
+                                    />
                                 </td>
                             </tr>
                         </tbody>
@@ -466,7 +474,14 @@ const deleteStudent = async (student: Student) => {
                             <AppButton variant="danger" icon-only icon="delete" type="button" class="student-mobile-delete" :aria-label="`Hapus data ${s.name}`" :title="`Hapus data ${s.name}`" @click="deleteStudent(s)"></AppButton>
                         </div></div>
                     </article>
-                    <p v-if="students.data.length === 0" class="student-mobile-empty">Tidak ada data siswa yang cocok dengan filter.</p>
+                    <StateFeedback
+                        v-if="students.data.length === 0"
+                        :state="(filters.search || filters.status || filters.class_group_id) ? 'filtered-empty' : 'empty'"
+                        :title="(filters.search || filters.status || filters.class_group_id) ? 'Tidak ada data siswa yang cocok' : 'Belum ada data siswa'"
+                        :description="(filters.search || filters.status || filters.class_group_id) ? 'Tidak ada data siswa yang sesuai dengan pencarian atau filter saat ini.' : 'Belum ada data siswa yang terdaftar di sekolah ini.'"
+                        :action-label="(filters.search || filters.status || filters.class_group_id) ? 'Reset filter' : (can_manage ? 'Tambah siswa' : undefined)"
+                        @action="(filters.search || filters.status || filters.class_group_id) ? resetFilters() : (showAddModal = true)"
+                    />
                 </div>
 
                 <!-- Pagination footer -->
@@ -478,64 +493,63 @@ const deleteStudent = async (student: Student) => {
         <div v-if="showAddModal" ref="overlayRoot" role="dialog" aria-modal="true" aria-labelledby="student-add-title" class="student-overlay">
             <div class="student-drawer space-y-4">
                 <div class="student-drawer-header flex items-center justify-between border-b pb-3">
-                    <h3 id="student-add-title" class="text-lg font-bold text-[var(--ink)]">Tambah siswa</h3>
-                    <AppButton variant="ghost" icon-only icon="close" type="button" @click="showAddModal = false" class="modal-close-button" aria-label="Tutup formulir tambah siswa">✕</AppButton>
+                    <h3 id="student-add-title" class="text-lg font-semibold text-[var(--ink)]">Tambah siswa</h3>
+                    <AppButton variant="ghost" icon-only icon="close" type="button" @click="showAddModal = false" class="modal-close-button" aria-label="Tutup formulir tambah siswa">Tutup</AppButton>
                 </div>
 
-                <form @submit.prevent="submitAdd" class="space-y-3">
-                    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                        <div>
-                            <label for="student-add-nis" class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">NIS *</label>
-                            <input id="student-add-nis" v-model="form.nis" type="text" required class="w-full px-3 py-2 text-sm border rounded-lg" />
-                            <div v-if="form.errors.nis" class="text-meta text-red-600 mt-1">{{ form.errors.nis }}</div>
-                        </div>
-                        <div>
-                            <label for="student-add-nisn" class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">NISN</label>
-                            <input id="student-add-nisn" v-model="form.nisn" type="text" class="w-full px-3 py-2 text-sm border rounded-lg" />
-                        </div>
+                <form @submit.prevent="submitAdd" novalidate class="space-y-4">
+                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                        <FormField id="student-add-nis" label="NIS" required :error="form.errors.nis" v-slot="{ inputId, describedBy, invalid }">
+                            <input :id="inputId" v-model="form.nis" type="text" required :aria-invalid="invalid" :aria-describedby="describedBy" />
+                        </FormField>
+                        <FormField id="student-add-nisn" label="NISN" :error="form.errors.nisn" v-slot="{ inputId, describedBy, invalid }">
+                            <input :id="inputId" v-model="form.nisn" type="text" :aria-invalid="invalid" :aria-describedby="describedBy" />
+                        </FormField>
                     </div>
 
-                    <div>
-                        <label for="student-add-name" class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Nama Lengkap *</label>
-                        <input id="student-add-name" v-model="form.name" type="text" required class="w-full px-3 py-2 text-sm border rounded-lg" />
-                        <div v-if="form.errors.name" class="text-meta text-red-600 mt-1">{{ form.errors.name }}</div>
-                    </div>
+                    <FormField id="student-add-name" label="Nama Lengkap" required :error="form.errors.name" v-slot="{ inputId, describedBy, invalid }">
+                        <input :id="inputId" v-model="form.name" type="text" required :aria-invalid="invalid" :aria-describedby="describedBy" />
+                    </FormField>
 
-                    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                        <div>
-                            <label for="student-add-gender" class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Jenis Kelamin *</label>
-                            <select id="student-add-gender" v-model="form.gender" class="w-full px-3 py-2 text-sm border rounded-lg bg-[var(--surface)]">
+                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                        <FormField id="student-add-gender" label="Jenis Kelamin" required :error="form.errors.gender" v-slot="{ inputId, describedBy, invalid }">
+                            <select :id="inputId" v-model="form.gender" :aria-invalid="invalid" :aria-describedby="describedBy">
                                 <option value="L">Laki-laki (L)</option>
                                 <option value="P">Perempuan (P)</option>
                             </select>
-                        </div>
-                        <div>
-                            <label for="student-add-class" class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Daftarkan ke Rombel</label>
-                            <select id="student-add-class" v-model="form.class_group_id" class="w-full px-3 py-2 text-sm border rounded-lg bg-[var(--surface)]">
+                        </FormField>
+                        <FormField id="student-add-class" label="Daftarkan ke Rombel" :required="Boolean(active_term)" :error="form.errors.class_group_id" v-slot="{ inputId, describedBy, invalid }">
+                            <select :id="inputId" v-model="form.class_group_id" :aria-invalid="invalid" :aria-describedby="describedBy">
                                 <option value="">(Belum Ditempatkan)</option>
                                 <option v-for="c in classes" :key="c.id" :value="String(c.id)">Kelas {{ c.name }}</option>
                             </select>
-                        </div>
+                        </FormField>
                     </div>
 
-                    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                        <div><label for="student-add-birth-place" class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Tempat lahir</label><input id="student-add-birth-place" v-model="form.birth_place" type="text" class="w-full px-3 py-2 text-sm border rounded-lg" /></div>
-                        <div><label for="student-add-birth-date" class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Tanggal lahir</label><input id="student-add-birth-date" v-model="form.birth_date" type="date" class="w-full px-3 py-2 text-sm border rounded-lg" /></div>
+                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                        <FormField id="student-add-birth-place" label="Tempat lahir" :error="form.errors.birth_place" v-slot="{ inputId, describedBy, invalid }">
+                            <input :id="inputId" v-model="form.birth_place" type="text" :aria-invalid="invalid" :aria-describedby="describedBy" />
+                        </FormField>
+                        <FormField id="student-add-birth-date" label="Tanggal lahir" :error="form.errors.birth_date" v-slot="{ inputId, describedBy, invalid }">
+                            <input :id="inputId" v-model="form.birth_date" type="date" :aria-invalid="invalid" :aria-describedby="describedBy" />
+                        </FormField>
                     </div>
-                    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                        <div><label for="student-add-religion" class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Agama</label><input id="student-add-religion" v-model="form.religion" type="text" class="w-full px-3 py-2 text-sm border rounded-lg" /></div>
-                        <div><label for="student-add-address" class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Alamat</label><input id="student-add-address" v-model="form.address" type="text" class="w-full px-3 py-2 text-sm border rounded-lg" /></div>
+                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                        <FormField id="student-add-religion" label="Agama" :error="form.errors.religion" v-slot="{ inputId, describedBy, invalid }">
+                            <input :id="inputId" v-model="form.religion" type="text" :aria-invalid="invalid" :aria-describedby="describedBy" />
+                        </FormField>
+                        <FormField id="student-add-address" label="Alamat" :error="form.errors.address" v-slot="{ inputId, describedBy, invalid }">
+                            <input :id="inputId" v-model="form.address" type="text" :aria-invalid="invalid" :aria-describedby="describedBy" />
+                        </FormField>
                     </div>
 
-                    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                        <div>
-                            <label for="student-add-parent" class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Nama Wali / Orang Tua</label>
-                            <input id="student-add-parent" v-model="form.parent_name" type="text" class="w-full px-3 py-2 text-sm border rounded-lg" />
-                        </div>
-                        <div>
-                            <label for="student-add-phone" class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">No. HP Orang Tua</label>
-                            <input id="student-add-phone" v-model="form.parent_phone" type="text" class="w-full px-3 py-2 text-sm border rounded-lg" />
-                        </div>
+                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                        <FormField id="student-add-parent" label="Nama Wali / Orang Tua" :error="form.errors.parent_name" v-slot="{ inputId, describedBy, invalid }">
+                            <input :id="inputId" v-model="form.parent_name" type="text" :aria-invalid="invalid" :aria-describedby="describedBy" />
+                        </FormField>
+                        <FormField id="student-add-phone" label="No. HP Orang Tua" :error="form.errors.parent_phone" v-slot="{ inputId, describedBy, invalid }">
+                            <input :id="inputId" v-model="form.parent_phone" type="text" :aria-invalid="invalid" :aria-describedby="describedBy" />
+                        </FormField>
                     </div>
 
                     <div class="student-drawer-footer flex justify-end gap-2 pt-3 border-t">
@@ -555,71 +569,63 @@ const deleteStudent = async (student: Student) => {
             <div class="student-drawer space-y-4">
                 <div class="student-drawer-header flex items-center justify-between border-b pb-3">
                     <div>
-                        <p class="text-meta font-bold tracking-[.12em] text-indigo-600">Perbarui data</p>
-                        <h3 id="student-edit-title" class="text-lg font-bold text-[var(--ink)]">Edit data siswa</h3>
+                        <h3 id="student-edit-title" class="text-lg font-semibold text-[var(--ink)]">Edit data siswa</h3>
                         <p v-if="editingStudent" class="student-edit-context">{{ editingStudent.name }} · NIS {{ editingStudent.nis }}</p>
                     </div>
-                    <AppButton variant="ghost" icon-only icon="close" type="button" @click="closeEdit()" class="modal-close-button" aria-label="Tutup formulir edit siswa">✕</AppButton>
+                    <AppButton variant="ghost" icon-only icon="close" type="button" @click="closeEdit()" class="modal-close-button" aria-label="Tutup formulir edit siswa">Tutup</AppButton>
                 </div>
 
-                <form @submit.prevent="submitEdit" class="space-y-4">
-                    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                        <label class="text-meta font-semibold text-[var(--ink-soft)]">NIS
-                            <input v-model="editForm.nis" type="text" required class="mt-1 w-full rounded-lg border border-[var(--line)] px-3 py-2 text-sm" />
-                            <span v-if="editForm.errors.nis" class="mt-1 block text-meta font-medium text-red-600">{{ editForm.errors.nis }}</span>
-                        </label>
-                        <label class="text-meta font-semibold text-[var(--ink-soft)]">NISN
-                            <input v-model="editForm.nisn" type="text" class="mt-1 w-full rounded-lg border border-[var(--line)] px-3 py-2 text-sm" />
-                            <span v-if="editForm.errors.nisn" class="mt-1 block text-meta font-medium text-red-600">{{ editForm.errors.nisn }}</span>
-                        </label>
+                <form @submit.prevent="submitEdit" novalidate class="space-y-4">
+                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                        <FormField id="student-edit-nis" label="NIS" required :error="editForm.errors.nis" v-slot="{ inputId, describedBy, invalid }">
+                            <input :id="inputId" v-model="editForm.nis" type="text" required :aria-invalid="invalid" :aria-describedby="describedBy" />
+                        </FormField>
+                        <FormField id="student-edit-nisn" label="NISN" :error="editForm.errors.nisn" v-slot="{ inputId, describedBy, invalid }">
+                            <input :id="inputId" v-model="editForm.nisn" type="text" :aria-invalid="invalid" :aria-describedby="describedBy" />
+                        </FormField>
                     </div>
-                    <label class="block text-meta font-semibold text-[var(--ink-soft)]">Nama lengkap
-                        <input v-model="editForm.name" type="text" required class="mt-1 w-full rounded-lg border border-[var(--line)] px-3 py-2 text-sm" />
-                        <span v-if="editForm.errors.name" class="mt-1 block text-meta font-medium text-red-600">{{ editForm.errors.name }}</span>
-                    </label>
-                    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                        <label class="text-meta font-semibold text-[var(--ink-soft)]">Gender
-                            <select v-model="editForm.gender" class="mt-1 w-full rounded-lg border border-[var(--line)] bg-[var(--surface)] px-3 py-2 text-sm">
+                    <FormField id="student-edit-name" label="Nama lengkap" required :error="editForm.errors.name" v-slot="{ inputId, describedBy, invalid }">
+                        <input :id="inputId" v-model="editForm.name" type="text" required :aria-invalid="invalid" :aria-describedby="describedBy" />
+                    </FormField>
+                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                        <FormField id="student-edit-gender" label="Gender" :error="editForm.errors.gender" v-slot="{ inputId, describedBy, invalid }">
+                            <select :id="inputId" v-model="editForm.gender" :aria-invalid="invalid" :aria-describedby="describedBy">
                                 <option value="L">Laki-laki</option>
                                 <option value="P">Perempuan</option>
                             </select>
-                        </label>
-                        <label class="text-meta font-semibold text-[var(--ink-soft)]">Status
-                            <select v-model="editForm.status" class="mt-1 w-full rounded-lg border border-[var(--line)] bg-[var(--surface)] px-3 py-2 text-sm">
+                        </FormField>
+                        <FormField id="student-edit-status" label="Status" :error="editForm.errors.status" v-slot="{ inputId, describedBy, invalid }">
+                            <select :id="inputId" v-model="editForm.status" :aria-invalid="invalid" :aria-describedby="describedBy">
                                 <option value="active">Aktif</option>
                                 <option value="graduated">Lulus</option>
                                 <option value="transferred">Pindah</option>
                                 <option value="dropped_out">Keluar</option>
                             </select>
-                        </label>
+                        </FormField>
                     </div>
-                    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                        <label class="text-meta font-semibold text-[var(--ink-soft)]">Tempat lahir
-                            <input v-model="editForm.birth_place" type="text" class="mt-1 w-full rounded-lg border border-[var(--line)] px-3 py-2 text-sm" />
-                            <span v-if="editForm.errors.birth_place" class="mt-1 block text-meta font-medium text-red-600">{{ editForm.errors.birth_place }}</span>
-                        </label>
-                        <label class="text-meta font-semibold text-[var(--ink-soft)]">Tanggal lahir
-                            <input v-model="editForm.birth_date" type="date" class="mt-1 w-full rounded-lg border border-[var(--line)] px-3 py-2 text-sm" />
-                            <span v-if="editForm.errors.birth_date" class="mt-1 block text-meta font-medium text-red-600">{{ editForm.errors.birth_date }}</span>
-                        </label>
+                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                        <FormField id="student-edit-birth-place" label="Tempat lahir" :error="editForm.errors.birth_place" v-slot="{ inputId, describedBy, invalid }">
+                            <input :id="inputId" v-model="editForm.birth_place" type="text" :aria-invalid="invalid" :aria-describedby="describedBy" />
+                        </FormField>
+                        <FormField id="student-edit-birth-date" label="Tanggal lahir" :error="editForm.errors.birth_date" v-slot="{ inputId, describedBy, invalid }">
+                            <input :id="inputId" v-model="editForm.birth_date" type="date" :aria-invalid="invalid" :aria-describedby="describedBy" />
+                        </FormField>
                     </div>
-                    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                        <label class="text-meta font-semibold text-[var(--ink-soft)]">Agama
-                            <input v-model="editForm.religion" type="text" class="mt-1 w-full rounded-lg border border-[var(--line)] px-3 py-2 text-sm" />
-                            <span v-if="editForm.errors.religion" class="mt-1 block text-meta font-medium text-red-600">{{ editForm.errors.religion }}</span>
-                        </label>
-                        <label class="text-meta font-semibold text-[var(--ink-soft)]">Alamat
-                            <input v-model="editForm.address" type="text" class="mt-1 w-full rounded-lg border border-[var(--line)] px-3 py-2 text-sm" />
-                            <span v-if="editForm.errors.address" class="mt-1 block text-meta font-medium text-red-600">{{ editForm.errors.address }}</span>
-                        </label>
+                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                        <FormField id="student-edit-religion" label="Agama" :error="editForm.errors.religion" v-slot="{ inputId, describedBy, invalid }">
+                            <input :id="inputId" v-model="editForm.religion" type="text" :aria-invalid="invalid" :aria-describedby="describedBy" />
+                        </FormField>
+                        <FormField id="student-edit-address" label="Alamat" :error="editForm.errors.address" v-slot="{ inputId, describedBy, invalid }">
+                            <input :id="inputId" v-model="editForm.address" type="text" :aria-invalid="invalid" :aria-describedby="describedBy" />
+                        </FormField>
                     </div>
-                    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                        <label class="text-meta font-semibold text-[var(--ink-soft)]">Nama wali / orang tua
-                            <input v-model="editForm.parent_name" type="text" class="mt-1 w-full rounded-lg border border-[var(--line)] px-3 py-2 text-sm" />
-                        </label>
-                        <label class="text-meta font-semibold text-[var(--ink-soft)]">No. HP orang tua
-                            <input v-model="editForm.parent_phone" type="text" class="mt-1 w-full rounded-lg border border-[var(--line)] px-3 py-2 text-sm" />
-                        </label>
+                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                        <FormField id="student-edit-parent-name" label="Nama wali / orang tua" :error="editForm.errors.parent_name" v-slot="{ inputId, describedBy, invalid }">
+                            <input :id="inputId" v-model="editForm.parent_name" type="text" :aria-invalid="invalid" :aria-describedby="describedBy" />
+                        </FormField>
+                        <FormField id="student-edit-parent-phone" label="No. HP orang tua" :error="editForm.errors.parent_phone" v-slot="{ inputId, describedBy, invalid }">
+                            <input :id="inputId" v-model="editForm.parent_phone" type="text" :aria-invalid="invalid" :aria-describedby="describedBy" />
+                        </FormField>
                     </div>
                     <div class="student-drawer-footer flex justify-end gap-2 border-t pt-4">
                         <span v-if="editForm.isDirty" class="student-unsaved-note">Perubahan belum disimpan</span>

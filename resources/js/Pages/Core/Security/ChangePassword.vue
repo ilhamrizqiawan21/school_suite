@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import AppButton from '@/components/AppButton.vue';
+import FormField from '@/components/FormField.vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
 import { computed, ref, watch } from 'vue';
 
@@ -18,6 +19,7 @@ const criteria = computed(() => [
 ]);
 let checkTimer: ReturnType<typeof setTimeout> | undefined;
 let checkSequence = 0;
+
 watch(() => form.current_password, (password) => {
     form.clearErrors('current_password');
     if (checkTimer) clearTimeout(checkTimer);
@@ -29,27 +31,44 @@ watch(() => form.current_password, (password) => {
     currentStatus.value = 'checking';
     checkTimer = setTimeout(() => { void checkCurrent(password, sequence); }, 500);
 });
+
 const checkCurrent = async (password: string, sequence: number) => {
     try {
         const response = await fetch('/ganti-password/periksa', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': document.querySelector<HTMLMetaElement>('meta[name="csrf-token"]')?.content ?? '' },
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json',
+                'X-CSRF-TOKEN': document.querySelector<HTMLMetaElement>('meta[name="csrf-token"]')?.content ?? '',
+            },
             body: JSON.stringify({ current_password: password }),
         });
         if (!response.ok) throw new Error('Pemeriksaan gagal');
         const result = await response.json();
-        if (sequence === checkSequence && form.current_password === password) currentStatus.value = result.valid ? 'valid' : 'invalid';
+        if (sequence === checkSequence && form.current_password === password) {
+            currentStatus.value = result.valid ? 'valid' : 'invalid';
+        }
     } catch {
-        if (sequence === checkSequence && form.current_password === password) currentStatus.value = 'error';
+        if (sequence === checkSequence && form.current_password === password) {
+            currentStatus.value = 'error';
+        }
     }
 };
+
+const currentPasswordError = computed(() => {
+    if (form.errors.current_password) return form.errors.current_password;
+    if (currentStatus.value === 'invalid') return 'Kata sandi saat ini salah.';
+    if (currentStatus.value === 'error') return 'Pemeriksaan gagal. Coba lagi nanti.';
+    return undefined;
+});
+
 const submit = () => form.put('/ganti-password', { onSuccess: () => form.reset() });
 </script>
 
 <template>
     <Head title="Ganti Kata Sandi" />
     <main class="password-page">
-        <form class="password-card" @submit.prevent="submit">
+        <form class="password-card" novalidate @submit.prevent="submit">
             <div class="password-top">
                 <div class="shield" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -57,60 +76,168 @@ const submit = () => form.put('/ganti-password', { onSuccess: () => form.reset()
                         <path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4" />
                     </svg>
                 </div>
-                <Link v-if="!must_change_password" href="/profil" class="back-link">← Kembali ke Profil</Link>
+                <Link v-if="!must_change_password" href="/profil" class="back-link">Kembali ke Profil</Link>
             </div>
             <div class="password-intro">
                 <h1>Ganti kata sandi</h1>
                 <p>Gunakan minimal 10 karakter dengan huruf besar, huruf kecil, dan angka.</p>
             </div>
-            <label>Kata sandi saat ini
-                <span class="password-input-wrap"><input v-model="form.current_password" :type="showCurrent ? 'text' : 'password'" autocomplete="current-password" required /><button type="button" class="eye-toggle" :aria-label="showCurrent ? 'Sembunyikan kata sandi saat ini' : 'Tampilkan kata sandi saat ini'" :aria-pressed="showCurrent" @click="showCurrent = !showCurrent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/><path v-if="showCurrent" stroke-linecap="round" d="m4 4 16 16"/></svg></button></span>
-                <span v-if="currentStatus === 'checking'" class="criterion" role="status">Memeriksa kata sandi…</span>
-                <span v-if="currentStatus === 'valid'" class="feedback-valid" role="status">Kata sandi saat ini benar.</span>
-                <small v-else-if="currentStatus === 'invalid'" role="status">Kata sandi saat ini salah.</small>
-                <small v-else-if="currentStatus === 'error'" role="status">Pemeriksaan gagal. Coba lagi nanti.</small>
-                <small v-if="form.errors.current_password">{{ form.errors.current_password }}</small>
-            </label>
-            <label>Kata sandi baru
-                <span class="password-input-wrap"><input v-model="form.password" :type="showNew ? 'text' : 'password'" autocomplete="new-password" minlength="10" required /><button type="button" class="eye-toggle" :aria-label="showNew ? 'Sembunyikan kata sandi baru' : 'Tampilkan kata sandi baru'" :aria-pressed="showNew" @click="showNew = !showNew"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/><path v-if="showNew" stroke-linecap="round" d="m4 4 16 16"/></svg></button></span>
-                <span v-for="criterion in criteria" :key="criterion.label" :class="criterion.met ? 'feedback-valid' : 'criterion'">{{ criterion.met ? '✓' : '○' }} {{ criterion.label }}</span>
-                <small v-if="form.errors.password">{{ form.errors.password }}</small>
-            </label>
-            <label>Konfirmasi kata sandi
-                <span class="password-input-wrap"><input v-model="form.password_confirmation" :type="showConfirmation ? 'text' : 'password'" autocomplete="new-password" minlength="10" required /><button type="button" class="eye-toggle" :aria-label="showConfirmation ? 'Sembunyikan konfirmasi kata sandi' : 'Tampilkan konfirmasi kata sandi'" :aria-pressed="showConfirmation" @click="showConfirmation = !showConfirmation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/><path v-if="showConfirmation" stroke-linecap="round" d="m4 4 16 16"/></svg></button></span>
-                <span v-if="form.password_confirmation" :class="form.password === form.password_confirmation ? 'feedback-valid' : 'criterion'">{{ form.password === form.password_confirmation ? 'Kata sandi cocok.' : 'Kata sandi belum cocok.' }}</span>
-                <small v-if="form.errors.password_confirmation">{{ form.errors.password_confirmation }}</small>
-            </label>
-            <AppButton variant="primary" :loading="form.processing" type="submit" class="primary-button" :disabled="form.processing">{{ form.processing ? 'Menyimpan…' : 'Simpan dan lanjutkan' }}</AppButton>
+
+            <div class="password-fields">
+                <FormField
+                    id="current-password"
+                    label="Kata sandi saat ini"
+                    required
+                    :error="currentPasswordError"
+                    :hint="currentStatus === 'checking' ? 'Memeriksa kata sandi…' : undefined"
+                    v-slot="{ inputId, describedBy, invalid }"
+                >
+                    <div class="password-input-wrap">
+                        <input
+                            :id="inputId"
+                            v-model="form.current_password"
+                            :type="showCurrent ? 'text' : 'password'"
+                            autocomplete="current-password"
+                            required
+                            :aria-invalid="invalid"
+                            :aria-describedby="describedBy"
+                        />
+                        <button
+                            type="button"
+                            class="eye-toggle"
+                            :aria-label="showCurrent ? 'Sembunyikan kata sandi saat ini' : 'Tampilkan kata sandi saat ini'"
+                            :aria-pressed="showCurrent"
+                            @click="showCurrent = !showCurrent"
+                        >
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z" />
+                                <circle cx="12" cy="12" r="2.5" />
+                                <path v-if="showCurrent" stroke-linecap="round" d="m4 4 16 16" />
+                            </svg>
+                        </button>
+                    </div>
+                    <p v-if="currentStatus === 'valid' && !currentPasswordError" class="feedback-valid" role="status">Kata sandi saat ini benar.</p>
+                </FormField>
+
+                <FormField
+                    id="new-password"
+                    label="Kata sandi baru"
+                    required
+                    :error="form.errors.password"
+                    v-slot="{ inputId, describedBy, invalid }"
+                >
+                    <div class="password-input-wrap">
+                        <input
+                            :id="inputId"
+                            v-model="form.password"
+                            :type="showNew ? 'text' : 'password'"
+                            autocomplete="new-password"
+                            minlength="10"
+                            required
+                            :aria-invalid="invalid"
+                            :aria-describedby="describedBy"
+                        />
+                        <button
+                            type="button"
+                            class="eye-toggle"
+                            :aria-label="showNew ? 'Sembunyikan kata sandi baru' : 'Tampilkan kata sandi baru'"
+                            :aria-pressed="showNew"
+                            @click="showNew = !showNew"
+                        >
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z" />
+                                <circle cx="12" cy="12" r="2.5" />
+                                <path v-if="showNew" stroke-linecap="round" d="m4 4 16 16" />
+                            </svg>
+                        </button>
+                    </div>
+                    <ul class="criteria-list" aria-label="Kriteria kata sandi">
+                        <li v-for="criterion in criteria" :key="criterion.label" :class="criterion.met ? 'feedback-valid' : 'criterion'">
+                            {{ criterion.met ? '✓' : '○' }} {{ criterion.label }}
+                        </li>
+                    </ul>
+                </FormField>
+
+                <FormField
+                    id="confirm-password"
+                    label="Konfirmasi kata sandi"
+                    required
+                    :error="form.errors.password_confirmation"
+                    v-slot="{ inputId, describedBy, invalid }"
+                >
+                    <div class="password-input-wrap">
+                        <input
+                            :id="inputId"
+                            v-model="form.password_confirmation"
+                            :type="showConfirmation ? 'text' : 'password'"
+                            autocomplete="new-password"
+                            minlength="10"
+                            required
+                            :aria-invalid="invalid"
+                            :aria-describedby="describedBy"
+                        />
+                        <button
+                            type="button"
+                            class="eye-toggle"
+                            :aria-label="showConfirmation ? 'Sembunyikan konfirmasi kata sandi' : 'Tampilkan konfirmasi kata sandi'"
+                            :aria-pressed="showConfirmation"
+                            @click="showConfirmation = !showConfirmation"
+                        >
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z" />
+                                <circle cx="12" cy="12" r="2.5" />
+                                <path v-if="showConfirmation" stroke-linecap="round" d="m4 4 16 16" />
+                            </svg>
+                        </button>
+                    </div>
+                    <p v-if="form.password_confirmation && !form.errors.password_confirmation" :class="form.password === form.password_confirmation ? 'feedback-valid' : 'criterion'">
+                        {{ form.password === form.password_confirmation ? 'Kata sandi cocok.' : 'Kata sandi belum cocok.' }}
+                    </p>
+                </FormField>
+            </div>
+
+            <div class="password-actions">
+                <AppButton variant="primary" :loading="form.processing" type="submit" :disabled="form.processing" class="w-full justify-center">
+                    {{ form.processing ? 'Menyimpan…' : 'Simpan dan lanjutkan' }}
+                </AppButton>
+            </div>
         </form>
     </main>
 </template>
 
 <style scoped>
-.password-page { min-height: 100vh; display: grid; place-items: center; padding: 1.5rem; background: var(--canvas); }
-.password-card { width: min(480px, 100%); display: grid; gap: 1.1rem; padding: clamp(1.5rem, 4vw, 2.5rem); border: 1px solid var(--line); border-radius: 8px; background: var(--surface); box-shadow: 0 20px 60px rgb(15 23 42 / .08); }
-.shield { width: 3.25rem; height: 3.25rem; display: grid; place-items: center; border-radius: 8px; background: var(--primary-soft); color: var(--primary-strong); }
-.shield svg { width: 1.75rem; height: 1.75rem; }
-.password-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-.back-link { color: var(--ink-soft); font-size: var(--type-sm); font-weight: var(--weight-semibold); text-decoration: none; }
+.password-page { min-height: 100dvh; display: grid; place-items: center; padding: 24px 16px; background: var(--canvas); }
+.password-card { width: min(460px, 100%); display: grid; gap: 20px; padding: clamp(20px, 4vw, 32px); border: 1px solid var(--line); border-radius: var(--admin-radius, 8px); background: var(--surface); }
+.shield { width: 40px; height: 40px; display: grid; place-items: center; border-radius: var(--admin-radius, 8px); background: var(--primary-soft); color: var(--primary-strong); }
+.shield svg { width: 20px; height: 20px; }
+.password-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.back-link { color: var(--ink-soft); font-size: var(--type-sm); font-weight: var(--weight-medium); text-decoration: none; }
 .back-link:hover { color: var(--primary); text-decoration: underline; }
-.back-link:focus-visible { outline: 3px solid color-mix(in srgb, var(--primary) 42%, transparent); outline-offset: 2px; border-radius: .35rem; }
-.password-intro { display: grid; gap: .35rem; }
-.password-card h1 { font-size: var(--type-2xl); line-height: 1.15; font-weight: var(--weight-semibold); color: var(--ink); }
-.password-card p { color: var(--ink-soft); line-height: 1.6; }
-.password-card .eyebrow { color: var(--primary-strong); }
-.password-card label { display: grid; gap: .45rem; color: var(--ink); font-size: var(--type-sm); font-weight: var(--weight-semibold); }
-.password-card input { min-height: 48px; padding: .7rem .85rem; border: 1px solid var(--line-strong); border-radius: 8px; color: var(--ink); background: var(--surface); }
-.password-input-wrap { display: flex; align-items: center; position: relative; }
-.password-input-wrap input { width: 100%; padding-right: 3rem; }
-.password-card .eye-toggle { position: absolute; right: .35rem; display: grid; place-items: center; width: 2.35rem; height: 2.35rem; min-height: 0; padding: .45rem; color: var(--ink-soft); background: transparent; border-radius: .5rem; }
-.password-card .eye-toggle:hover { color: var(--ink); background: var(--primary-soft); }
-.eye-toggle svg { width: 1.25rem; height: 1.25rem; }
-.password-card input:focus-visible, .password-card button:focus-visible { outline: 3px solid color-mix(in srgb, var(--primary) 42%, transparent); outline-offset: 2px; }
-.password-card small { color: var(--delete); }
-.feedback-valid { color: #16803c; font-size: var(--type-meta); }
-.criterion { color: var(--ink-soft); font-size: var(--type-meta); }
-.password-card button { min-height: 48px; background: var(--primary-action); }
-.password-card button:hover:not(:disabled) { background: var(--primary-action-strong); }
-.password-card button:disabled { opacity: .55; cursor: not-allowed; }
+.back-link:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 6px; }
+.password-intro { display: grid; gap: 6px; }
+.password-card h1 { margin: 0; font-size: var(--type-2xl); line-height: 1.333; font-weight: var(--weight-semibold); color: var(--ink); }
+.password-card p { margin: 0; font-size: var(--type-sm); color: var(--ink-soft); line-height: 1.5; }
+.password-fields { display: grid; gap: 16px; }
+.password-input-wrap { position: relative; display: flex; align-items: center; }
+.password-input-wrap input { padding-right: 40px; }
+.eye-toggle {
+    position: absolute;
+    right: 4px;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    color: var(--ink-soft);
+    background: transparent;
+}
+.eye-toggle:hover { color: var(--ink); background: var(--primary-soft); }
+.eye-toggle:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+.eye-toggle svg { width: 16px; height: 16px; }
+.criteria-list { display: grid; gap: 2px; margin: 4px 0 0; padding: 0; list-style: none; }
+.feedback-valid { margin: 4px 0 0; color: var(--green); font-size: var(--type-xs); font-weight: var(--weight-medium); }
+.criterion { color: var(--ink-soft); font-size: var(--type-xs); }
+.password-actions { display: grid; }
 </style>

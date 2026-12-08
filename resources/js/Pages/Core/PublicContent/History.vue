@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import AppButton from '@/components/AppButton.vue';
+import StateFeedback from '@/components/StateFeedback.vue';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import StatusBadge from '@/components/StatusBadge.vue';
 import DraftStatusBar from '@/components/public-content/DraftStatusBar.vue';
@@ -131,10 +132,12 @@ const formatDate = (iso: string | null) => {
                     </table>
                 </div>
 
-                <div v-else class="empty-state">
-                    <h2>Belum ada riwayat revisi</h2>
-                    <p>Revisi akan tercatat setelah Anda menerbitkan atau menjadwalkan perubahan pertama.</p>
-                </div>
+                <StateFeedback
+                    v-else
+                    state="empty"
+                    title="Belum ada riwayat revisi"
+                    description="Revisi akan tercatat setelah Anda menerbitkan atau menjadwalkan perubahan pertama."
+                />
             </section>
 
             <ConfirmDialog

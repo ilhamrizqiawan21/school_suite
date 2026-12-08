@@ -1,31 +1,22 @@
 :root { color-scheme: light; }
-.error-page { min-height: 100dvh; display: grid; place-items: center; padding: 24px; background: #f8fafc; color: #0f172a; }
-.error-panel { width: min(680px, 100%); display: grid; justify-items: center; gap: 20px; padding: clamp(24px, 6vw, 72px); text-align: center; border: 1px solid #e2e8f0; border-radius: 8px; background: #fff; }
-.error-panel h1 { margin: 0; font-size: clamp(24px, 4vw, 30px); line-height: 1.3; }
-.error-code { margin: 0; padding: 6px 14px; border: 1px solid #cbd5e1; border-radius: 999px; font-size: 12px; }
-.error-description { margin: 0; color: #475569; line-height: 1.6; }
-.error-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
-.error-action { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 8px 16px; border: 1px solid #cbd5e1; border-radius: 6px; color: inherit; text-decoration: none; font-size: 14px; }
-.error-action--primary { color: #fff; background: var(--school-primary, #3157a4); border-color: var(--school-primary, #3157a4); }
-.error-action:focus-visible { outline: 3px solid var(--school-primary, #3157a4); outline-offset: 3px; }
-.error-panel--403 { border-color: #d97706; }
-.error-panel--500 { border-color: #dc2626; }
-@media (prefers-color-scheme: dark) {
-    .error-page { background: #020617; color: #f8fafc; }
-    .error-panel { background: #0f172a; border-color: #334155; }
-    .error-description { color: #cbd5e1; }
-    .error-code, .error-action { border-color: #475569; }
-    .error-action--primary { background: var(--school-primary, #3157a4); border-color: var(--school-primary, #3157a4); }
-}
+.error-page { min-height: 100dvh; display: grid; place-items: center; padding: 24px; background: var(--canvas); color: var(--ink); font-family: var(--font-ui); }
+.error-panel { width: min(520px, 100%); display: grid; justify-items: center; gap: 16px; padding: clamp(24px, 5vw, 48px); text-align: center; border: 1px solid var(--line); border-radius: var(--admin-radius, 8px); background: var(--surface); }
+.error-panel h1 { margin: 0; font-size: var(--type-2xl, 24px); font-weight: var(--weight-semibold, 600); line-height: 1.333; color: var(--ink); }
+.error-description { margin: 0; color: var(--ink-soft); font-size: var(--type-sm, 14px); line-height: 1.55; max-width: 44ch; }
+.error-actions { display: flex; justify-content: center; margin-top: 4px; }
+.error-action { display: inline-flex; align-items: center; justify-content: center; height: 36px; min-height: 36px; padding: 0 16px; border: 1px solid var(--line-strong); border-radius: 6px; color: var(--ink); text-decoration: none; font-size: var(--type-sm, 14px); font-weight: var(--weight-medium, 500); }
+.error-action--primary { color: #ffffff; background: var(--primary-action); border-color: var(--primary-action); }
+.error-action--primary:hover { background: var(--primary-action-strong); border-color: var(--primary-action-strong); }
+.error-action:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 html[data-theme='dark'] { color-scheme: dark; }
 
 html[data-admin-branding] {
     --school-primary: var(--admin-primary);
     --topbar-accent: var(--admin-accent, #fbc128);
-    --topbar-ribbon-bg: color-mix(in srgb, var(--admin-primary) 42%, var(--mix-deep, #0b0f14));
-    --topbar-ribbon-border: color-mix(in srgb, var(--admin-primary) 55%, var(--mix-deep, #0b0f14));
+    --topbar-ribbon-bg: color-mix(in srgb, var(--admin-primary) 42%, #022018);
+    --topbar-ribbon-border: color-mix(in srgb, var(--admin-primary) 55%, #022018);
     --font-ui: var(--admin-font);
-    --button-radius: var(--admin-radius);
+    --button-radius: 6px;
     --radius-sm: var(--admin-radius);
     --radius-md: var(--admin-radius);
     --radius-lg: var(--admin-radius);

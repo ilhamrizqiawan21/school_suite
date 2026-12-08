@@ -181,8 +181,8 @@ watch(() => caseForm.wasSuccessful, (success) => { if (success) caseForm.default
 
         <OperationsScanner v-model="studentLookup" title="Scan Kartu Pelajar" description="Lapor Pelanggaran Siswa (BK & Kedisiplinan)"
             :busy="studentLookupLoading" @lookup="searchStudentByCodeOrName">
-            <a href="/e-layanan">Form / Beranda →</a>
-            <a href="/dashboard">Pos BK / Guru →</a>
+            <a href="/e-layanan">Form / Beranda</a>
+            <a href="/dashboard">Pos BK / Guru</a>
         </OperationsScanner>
         <details class="operations-workflow" :open="studentOptions.length > 0 || !!editingCase">
             <summary>Form Kasus & Riwayat Konseling</summary>

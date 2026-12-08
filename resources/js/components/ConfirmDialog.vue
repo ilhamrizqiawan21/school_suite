@@ -139,8 +139,8 @@ onBeforeUnmount(() => {
 .ss-confirm-dialog__title {
     margin: 0 0 .5rem;
     color: var(--ink, #172033);
-    font-size: var(--type-lg, 1.0625rem);
-    font-weight: var(--weight-bold, 700);
+    font-size: var(--type-lg, 1.125rem);
+    font-weight: var(--weight-semibold, 600);
 }
 
 .ss-confirm-dialog--danger .ss-confirm-dialog__title { color: var(--red); }

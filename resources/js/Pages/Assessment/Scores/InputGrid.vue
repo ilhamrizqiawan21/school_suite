@@ -305,9 +305,9 @@ const printScores = () => window.print();
 
                 </div>
                 <div class="score-hero-actions">
-                    <AppButton variant="secondary" as="a" href="/dashboard" class="secondary-button score-back">← Kembali</AppButton>
-                    <AppButton icon="excel" variant="secondary" type="button" class="secondary-button" @click="exportExcel">Excel</AppButton>
-                    <AppButton icon="pdf" variant="secondary" type="button" class="secondary-button" @click="printScores">PDF</AppButton>
+                    <AppButton variant="secondary" as="a" href="/dashboard" class="secondary-button score-back">Kembali</AppButton>
+                    <AppButton icon="excel" variant="secondary" type="button" class="secondary-button" title="Ekspor Excel" @click="exportExcel">Ekspor Excel</AppButton>
+                    <AppButton icon="pdf" variant="secondary" type="button" class="secondary-button" title="Cetak / Simpan PDF" @click="printScores">Cetak PDF</AppButton>
                 </div>
             </div>
 

@@ -33,7 +33,7 @@ async function copyShare(id: number) {
     <Head title="Detail berbagi" />
     <AppLayout>
         <div class="view share-detail-page mx-auto max-w-4xl space-y-5">
-            <Link href="/penilaian/berbagi-soal" class="inline-flex items-center text-sm font-medium text-indigo-700 underline">← Kembali ke berbagi</Link>
+            <Link href="/penilaian/berbagi-soal" class="inline-flex items-center text-sm font-medium text-indigo-700 underline">Kembali ke berbagi</Link>
             <header class="share-panel rounded-lg border border-[var(--line)] bg-[var(--surface)] p-5">
                 <p class="text-meta font-semibold text-indigo-600">{{ share.resource_type === 'question' ? 'Soal' : 'Paket soal' }}</p>
                 <div class="mt-2 flex flex-wrap items-start justify-between gap-3"><div><h1 class="text-2xl font-semibold text-[var(--ink)]">{{ resource.name }}</h1><p class="mt-1 text-sm text-[var(--ink-soft)]">Dari {{ share.sender?.name }} kepada {{ share.recipient?.name }}</p></div><span class="rounded-full bg-[var(--surface-strong)] px-3 py-1 text-sm font-medium text-[var(--ink-soft)]">{{ labelStatus(share.status) }}</span></div>

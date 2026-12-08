@@ -11,9 +11,9 @@
 @import './theme.css';
 
 .admin-form-overlay { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 1rem; background: rgb(15 23 42 / 56%); }
-.admin-form-dialog { width: min(1080px, 100%); max-height: calc(100dvh - 2rem); overflow-y: auto; overscroll-behavior: contain; padding: 1.25rem; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.admin-form-dialog { width: min(1080px, 100%); max-height: calc(100dvh - 2rem); overflow-y: auto; overscroll-behavior: contain; padding: 1.25rem; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: var(--admin-radius, 8px); }
 .admin-form-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; }
-.admin-form-header h2 { font-weight: var(--weight-bold); }
+.admin-form-header h2 { font-size: var(--type-lg); font-weight: var(--weight-semibold); }
 .admin-form-dialog > .admin-form-header { position: sticky; top: 0; z-index: 2; padding: .5rem 0; background: var(--surface); }
 .admin-form-dialog :where(form, fieldset, label, .grid, .grid > *) { min-width: 0; }
 .admin-form-dialog :where(input, select, textarea) { max-width: 100%; min-width: 0; }
@@ -22,13 +22,22 @@
 .password-field input { flex: 1; min-width: 0; }
 @media (max-width: 600px) { .admin-form-overlay { padding: .5rem; } .admin-form-dialog { padding: .75rem; max-height: calc(100dvh - 1rem); } }
 
-.app-toast { position: fixed; z-index: 100; right: max(20px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); display: flex; align-items: flex-start; gap: 12px; width: min(440px, calc(100vw - 32px)); padding: 14px 16px; color: #fff; background: #26344d; border: 1px solid #26344d; border-radius: 8px; box-shadow: var(--shadow-md); font-size: var(--type-md); overflow-wrap: anywhere; }
-.app-toast--error { color: var(--red); background: var(--red-soft); border-color: var(--delete-line); }
-.app-toast-mark { display: grid; place-items: center; flex: 0 0 22px; width: 22px; height: 22px; color: #bde2d1; font-weight: var(--weight-bold); }
+@keyframes ssToastIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+}
+.app-toast { position: fixed; z-index: 100; right: max(20px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 12px; width: min(440px, calc(100vw - 32px)); padding: 12px 14px; color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-left: 4px solid var(--blue); border-radius: var(--admin-radius, 8px); box-shadow: var(--shadow-md); font-size: var(--type-sm); line-height: 1.45; overflow-wrap: anywhere; animation: ssToastIn 200ms var(--ease, ease) both; }
+.app-toast--success { border-color: color-mix(in srgb, var(--green) 40%, var(--line)); border-left: 4px solid var(--green); }
+.app-toast--error { border-color: color-mix(in srgb, var(--red) 45%, var(--line)); border-left: 4px solid var(--red); }
+.app-toast--info { border-color: color-mix(in srgb, var(--blue) 40%, var(--line)); border-left: 4px solid var(--blue); }
+.app-toast-mark { display: grid; place-items: center; flex: 0 0 20px; width: 20px; height: 20px; color: var(--blue); }
+.app-toast--success .app-toast-mark { color: var(--green); }
 .app-toast--error .app-toast-mark { color: var(--red); }
-.app-toast button { margin-left: auto; padding: 0 4px; color: inherit; background: none; border: 0; font-size: 1.5rem; line-height: 1; }
-.app-toast button:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+.app-toast--info .app-toast-mark { color: var(--blue); }
+.app-toast-message { flex: 1 1 auto; min-width: 0; }
+.app-toast-close { margin-left: auto; flex: 0 0 32px; }
 @media (max-width: 600px) { .app-toast { right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); left: 16px; width: auto; } }
+@media (prefers-reduced-motion: reduce) { .app-toast { animation: none; transition: none; } }
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
@@ -40,15 +49,15 @@
     box-sizing: border-box;
     display: flex !important;
     min-width: 0;
-    height: var(--control-height);
-    min-height: var(--control-height);
+    height: var(--control-height-sm, 36px);
+    min-height: var(--control-height-sm, 36px);
     align-items: center;
     gap: 10px;
     padding: 0 12px !important;
     color: var(--ink-faint);
     background: var(--surface) !important;
-    border: 1px solid var(--line) !important;
-    border-radius: 10px !important;
+    border: 1px solid var(--line-strong) !important;
+    border-radius: 6px !important;
     transition: border-color .16s ease, background-color .16s ease, box-shadow .16s ease;
 }
 
@@ -296,17 +305,16 @@ html[data-theme='dark'] .border-pink-200,
 html[data-theme='dark'] .border-indigo-300,
 html[data-theme='dark'] .border-emerald-300 { border-color: var(--line) !important; }
 
-html[data-theme='dark'] input:not([type='checkbox']):not([type='radio']):not([type='file']),
+html[data-theme='dark'] input:not([type='checkbox']):not([type='radio']):not([type='file']):not(.kp-search-input),
 html[data-theme='dark'] select,
 html[data-theme='dark'] textarea {
     color: var(--ink) !important;
     background-color: var(--surface) !important;
     border-color: var(--line-strong) !important;
 }
-html[data-theme='dark'] input::placeholder,
+html[data-theme='dark'] input:not(.kp-search-input)::placeholder,
 html[data-theme='dark'] textarea::placeholder { color: var(--ink-faint) !important; }
 html[data-theme='dark'] option { color: var(--ink); background: var(--surface); }
-html[data-theme='dark'] .global-search input,
 html[data-theme='dark'] .table-search input { background: transparent !important; }
 html[data-theme='dark'] .shadow-xs,
 html[data-theme='dark'] .shadow-sm,
@@ -749,6 +757,8 @@ body:has(.public-site) {
 }
 
 :is(
+    .admin-form-overlay,
+    .ss-confirm-overlay,
     .modal-backdrop,
     .student-overlay,
     .teacher-overlay,
@@ -761,10 +771,12 @@ body:has(.public-site) {
     .observation-modal,
     .scheme-backdrop
 ) {
-    animation: ssOverlayFadeIn 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: ssOverlayFadeIn 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 :is(
+    .admin-form-overlay,
+    .ss-confirm-overlay,
     .modal-backdrop,
     .student-overlay,
     .teacher-overlay,
@@ -777,12 +789,14 @@ body:has(.public-site) {
     .observation-modal,
     .scheme-backdrop
 ) > * {
-    animation: ssModalPopIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: ssModalPopIn 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
     will-change: opacity, transform;
 }
 
 @media (prefers-reduced-motion: reduce) {
     :is(
+        .admin-form-overlay,
+        .ss-confirm-overlay,
         .modal-backdrop,
         .student-overlay,
         .teacher-overlay,
@@ -796,6 +810,8 @@ body:has(.public-site) {
         .scheme-backdrop
     ),
     :is(
+        .admin-form-overlay,
+        .ss-confirm-overlay,
         .modal-backdrop,
         .student-overlay,
         .teacher-overlay,
