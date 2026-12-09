@@ -2,6 +2,7 @@
 import AppButton from '@/components/AppButton.vue';
 import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
 import AppLayout from '../layouts/AppLayout.vue';
+import { formatDate, formatDateTime as formatDateTimeShared } from '@/lib/format';
 import { Link, router, usePage } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
 
@@ -70,7 +71,7 @@ const latestAnnouncements = computed(() => props.stats?.latest_announcements ?? 
 const latestLoginLogs = computed(() => props.stats?.latest_login_logs ?? []);
 const attendanceTrend = computed(() => props.stats?.attendance_trend ?? []);
 const teacherOverview = computed(() => props.stats?.teacher_overview);
-const teacherDate = computed(() => teacherOverview.value ? new Intl.DateTimeFormat('id-ID', { dateStyle: 'full' }).format(new Date(`${teacherOverview.value.date}T00:00:00`)) : '');
+const teacherDate = computed(() => teacherOverview.value ? formatDate(teacherOverview.value.date, { weekday: 'long' }) : '');
 const teacherAttendanceStatusLabel = computed(() => {
     const status = teacherOverview.value?.attendance_status;
     if (!status) return 'Belum tercatat';
@@ -119,10 +120,8 @@ const isPrincipal = computed(() => role.value === 'principal');
 const isHomeroom = computed(() => role.value === 'homeroom');
 const isTeacher = computed(() => role.value === 'teacher');
 const isStudent = computed(() => role.value === 'student');
-const today = computed(() => new Intl.DateTimeFormat('id-ID', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' }).format(new Date()));
-const formatDateTime = (value?: string | null) => value
-    ? new Intl.DateTimeFormat('id-ID', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(value))
-    : '—';
+const today = computed(() => formatDate(new Date(), { weekday: 'long' }));
+const formatDateTime = (value?: string | null) => formatDateTimeShared(value);
 
 const adminActions = [
     { title: 'Kelola pengguna', description: 'Akun dan akses warga sekolah.', href: '/pengaturan/pengguna', icon: 'M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2m6-10a4 4 0 100-8 4 4 0 000 8zm14 10v-2a3 3 0 00-3-3.87M16 3.13a4 4 0 010 7.75' },

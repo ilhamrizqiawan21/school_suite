@@ -40,6 +40,91 @@ Dokumen kerja ini diisi ulang oleh Gemini untuk perubahan yang diserahkan untuk 
 
 ---
 
+## Prompt Paket U6 — untuk Gemini
+
+```text
+[Tempel blok "Pembuka" dari docs/UI_STANDARDISASI_ADMIN.md §6 terlebih dahulu.]
+
+Paket U6. Terapkan K12 (konten yang terlihat pengguna) dari docs/UI_STANDARDISASI_ADMIN.md. Lingkup: seeder, panel admin, DAN halaman publik (Pages/Public/*, components/Public*) khusus untuk teks placeholder/contoh dan format data. Jangan mengubah tata letak atau gaya halaman publik.
+
+Kondisi awal yang sudah diperiksa Claude:
+- DatabaseSeeder.php: seeder Demo* jalan di semua lingkungan selain production selama SEED_DEMO tidak false (default true), jadi staging/pilot ikut mendapat data "[DEMO]". 93 kemunculan "[DEMO]"/"DEMO-" di 7 seeder (DemoAdmissions, DemoAlumni, DemoCommunication, DemoCorrespondence, DemoReport, DemoSchoolOperations, DemoStaffFacilities). Pages/Public/Students/Index.vue:156-157 punya fallback teks "DEMO***".
+- Placeholder "Contoh" masih ada di 7 halaman publik: Public/Alumni/Portal.vue, Public/Services/{Complaint,ExternalLetter,Legalization,Ptsp,StudentPermit}.vue, Public/Tracking/Index.vue. Admin sudah 0 (U4).
+- Tidak ada helper format bersama; ±30 berkas memformat tanggal/uang sendiri (toLocaleDateString, Intl.NumberFormat, formatDate/formatRupiah lokal), mis. Dashboard.vue, Admissions/Index.vue, Academic/Attendance/Index.vue, Administration/Facilities/Index.vue, Integration/Proposals/*, ProposalBudgetEditor.vue.
+- Tindak lanjut U5: Login.vue menampilkan huruf "S" bila branding.logo_url kosong, sedangkan AppLayout memakai fallback logo (madrasah-theme/images/logo-kemenag.png). Samakan aturan fallback-nya.
+
+Tugas:
+1. Seeder: SEED_DEMO default true hanya bila app()->environment('local','testing'); lingkungan lain default false. Ganti label "[DEMO]"/"DEMO-" di seeder dengan nama dan nomor netral yang realistis (nama Indonesia, NIS berpola sama dengan data asli). Fallback "DEMO***" di Public/Students jadi "—" atau teks yang disamarkan tanpa kata demo. Pastikan test yang bergantung pada string DEMO diperbarui, bukan dihapus.
+2. Placeholder: ganti semua "Contoh: …" dan api.contoh.sch.id dengan placeholder format (mis. "08xx-xxxx-xxxx", "nama@email.com", "Tulis keluhan secara singkat") atau hapus bila label sudah jelas.
+3. Helper format: buat resources/js/lib/format.ts dengan formatDate (26 Nov 2026), formatDateTime (26 Nov 2026, 06.52), formatMoney (Rp 1.250.000), formatNumber, dan emptyText ("—") untuk null/''/undefined; zona waktu dari props sekolah bila ada, default Asia/Jakarta. Tambahkan komponen tipis DateText.vue dan MoneyText.vue bila memudahkan. Ganti pemformatan lokal di semua berkas yang memformat tanggal/uang (daftar dari grep di atas), hapus fungsi lokal yang jadi tidak terpakai. Jangan mengubah nilai yang dikirim ke server (input type=date tetap YYYY-MM-DD).
+4. Login logo: pakai fallback logo yang sama dengan AppLayout.
+
+Jangan dikerjakan di U6: paginasi lama, Rombel kartu, eyebrow judul seksi, sisa empty state lokal, pembersihan CSS umum (U7), kegagalan test backup/deployment yang sudah ada sebelumnya.
+
+Acceptance:
+- grep -rniE '\[DEMO\]|DEMO-|DEMO\*' resources/js database/seeders = 0 (kecuali nama kelas seeder Demo*).
+- grep -rniE 'placeholder="[^"]*contoh|contoh\.sch\.id' resources app = 0.
+- grep -rnE 'toLocaleDateString|toLocaleString\(|Intl\.(NumberFormat|DateTimeFormat)' resources/js hanya tersisa di resources/js/lib/format.ts.
+- Unit test kecil untuk format.ts (vitest bila sudah ada; bila belum, tulis skrip node di tests/js/format.test.mjs) yang mencakup tanggal, tanggal-jam, uang 0 / 1250000 / negatif, dan nilai kosong.
+- php artisan migrate:fresh --seed lulus di local; dengan APP_ENV=staging tanpa SEED_DEMO hanya InitialSchoolSeeder yang jalan (laporkan keluarannya).
+- Tangkapan 1440×900 terang: Dasbor, Data siswa, SPMB, Sarpras/Fasilitas, satu halaman Proposal, Login tanpa logo, dan 2 halaman layanan publik; tidak ada "[DEMO]" terlihat. Simpan skrip di tests/playwright/ui-standar/u6.mjs.
+- php artisan test: tidak ada kegagalan BARU dibanding 19 kegagalan lama yang tercatat di review U5. vendor/bin/pint --test dan npm run build lulus.
+- Tulis bagian "Paket U6" di docs/HANDOFF.md: daftar berkas, bukti, keputusan yang menyimpang, risiko tersisa. Jangan commit.
+```
+
+## Paket U6 — Konten Pengguna, Seeder, Placeholder, Helper Format & Logo Login (K12) — Gemini — 3 Desember 2026 — SIAP_REVIEW
+
+### Task & Requirement
+- **Referensi:** `docs/UI_STANDARDISASI_ADMIN.md` (K12: Konten yang terlihat pengguna) + Prompt Paket U6 di atas.
+- **Lingkup:** Seeder, panel admin, halaman publik (`Pages/Public/*`, `views/public/madrasah/perpustakaan.blade.php`) khusus placeholder/format data, serta `Pages/Auth/Login.vue`. Tanpa commit.
+
+### Ringkasan Perubahan
+- **Seeder (`DatabaseSeeder.php`, 8 seeder `Demo*`, `Public/Students/Index.vue`, & `DemoSchoolOperationsSeederTest.php`):**
+  - `database/seeders/DatabaseSeeder.php`: `SEED_DEMO` kini default `true` hanya saat `app()->environment('local', 'testing')`; lingkungan lain (`staging`, `production`) default `false` sehingga hanya menjalankan `InitialSchoolSeeder`.
+  - Mengganti seluruh label `[DEMO]`, `DEMO-`, dan `DEMO*` dengan nama Indonesia realistis serta nomor netral (`INV-SAR-001`, `SPMB-2026-001`, `001/SM/2026`, `2026101`, dll.) di: `DemoAdmissionsSeeder.php`, `DemoAlumniSeeder.php`, `DemoCommunicationSeeder.php`, `DemoCorrespondenceSeeder.php`, `DemoReportSeeder.php`, `DemoSchoolOperationsSeeder.php`, `DemoStaffFacilitiesSeeder.php`, `DemoTeacherSessionsSeeder.php`, dan `resources/js/Pages/Public/Students/Index.vue` (`"DEMO***"` / `"DEMO****"` → `"—"`).
+  - Memperbarui asersi pada `tests/Feature/DemoSchoolOperationsSeederTest.php` agar cocok dengan catatan/kode inventaris baru (`'Riwayat pengganti guru yang dapat ditinjau.'` dan `'INV-SAR-002'`).
+- **Placeholder `"Contoh"`:**
+  - Mengganti seluruh placeholder `"Contoh: ..."` / `"CONTOH: ..."` dengan placeholder format atau instruksi ringkas di 7 halaman publik (`Public/Alumni/Portal.vue`, `Public/Services/{Complaint,ExternalLetter,Legalization,Ptsp,StudentPermit}.vue`, `Public/Tracking/Index.vue`) serta `resources/views/public/madrasah/perpustakaan.blade.php` (8 input).
+- **Helper Format Bersama (`resources/js/lib/format.ts`, `DateText.vue`, `MoneyText.vue`):**
+  - Membuat `resources/js/lib/format.ts` (`formatDate`, `formatTime`, `formatDateTime`, `formatNumber`, `formatMoney`, `emptyText`, `formatDateTimeInput`) dengan default zona waktu `Asia/Jakarta`, nilai kosong `"—"`, format tanggal `"26 Nov 2026"`, tanggal-jam `"26 Nov 2026, 06.52"`, dan uang `"Rp 1.250.000"` (`"Rp 0"`, `"-Rp 1.250.000"`).
+  - Menambahkan komponen tipis `resources/js/components/DateText.vue` dan `resources/js/components/MoneyText.vue`.
+  - Menambahkan unit test `tests/js/format.test.mjs` (`node --test`).
+  - Memigrasikan seluruh 49 berkas `resources/js` yang sebelumnya memformat tanggal/jam/angka/uang secara lokal (`Dashboard.vue`, `ProposalBudgetEditor.vue`, `DraftStatusBar.vue`, `examLayout.js`, `Academic/*`, `Administration/*`, `Admissions/Index.vue`, `Assessment/*`, `Communication/*`, `Core/*`, `Integration/Proposals/*`, `Learning/*`, dan `Public/*`) ke `@/lib/format`.
+- **Logo Fallback Login (`resources/js/Pages/Auth/Login.vue`):**
+  - Menyamakan aturan fallback logo dengan `AppLayout.vue`: menggunakan `${appBasePath}/madrasah-theme/images/logo-kemenag.png` ketika `branding.logo_url` kosong (menggantikan kotak huruf `"S"`).
+
+### Daftar Berkas
+- **Diubah (69 berkas):** `database/seeders/{DatabaseSeeder,DemoAdmissionsSeeder,DemoAlumniSeeder,DemoCommunicationSeeder,DemoCorrespondenceSeeder,DemoReportSeeder,DemoSchoolOperationsSeeder,DemoStaffFacilitiesSeeder,DemoTeacherSessionsSeeder}.php`, `tests/Feature/DemoSchoolOperationsSeederTest.php`, `resources/js/Pages/Auth/Login.vue`, `resources/js/components/ProposalBudgetEditor.vue`, `resources/js/components/public-content/DraftStatusBar.vue`, `resources/js/lib/reference/examLayout.js`, `resources/views/public/madrasah/perpustakaan.blade.php`, `resources/js/Pages/Dashboard.vue`, `resources/js/Pages/Academic/{Attendance/Index,Attendance/Kiosk,Journals/Index,Lifecycle/Index,OnlineClasses/Attendance,OnlineClasses/Index,Students/Ledger/Show,TeacherOperations/Attendance,TeacherOperations/Leave,TeacherOperations/Substitutes,Teachers/Index}.vue`, `resources/js/Pages/Administration/{Facilities,Guestbook,Ptsp,StaffTasks}/Index.vue`, `resources/js/Pages/Admissions/Index.vue`, `resources/js/Pages/Assessment/{Analytics/Index,Exams/Index,Exams/Monitor,Exams/Results,QuestionPacks/Index,Reports/Index,Reports/Ledger,Reports/Show,Schemes/Index}.vue`, `resources/js/Pages/Communication/{Chat,Index,Whatsapp}.vue`, `resources/js/Pages/Core/{Integrity/Index,News/Index,PublicContent/History,PublicContent/PagesIndex,Security/Index}.vue`, `resources/js/Pages/Integration/Proposals/{IndependentPortal,ReviewQueue,TeacherIndex}.vue`, `resources/js/Pages/Learning/{Index,TaskShow,TaskSubmissions}.vue`, `resources/js/Pages/Public/{Admissions/Index,Alumni/Portal,News/Index,News/Show,School/Home,Services/Complaint,Services/ExternalLetter,Services/Graduation,Services/Legalization,Services/Ptsp,Services/PtspReceipt,Services/StudentPermit,Students/Index,Tracking/Index}.vue`.
+- **Ditambahkan:** `resources/js/lib/format.ts`, `resources/js/components/{DateText,MoneyText}.vue`, `tests/js/format.test.mjs`, `tests/playwright/ui-standar/u6.mjs`, dan 8 tangkapan layar di `output/playwright/ui-standar/u6/`.
+
+### Hasil Verifikasi & Bukti
+- **Grep acceptance:**
+  - `\[DEMO\]|DEMO-|DEMO\*` di `resources/js`, `database/seeders`, `tests` (selain nama kelas `Demo*` / kelas CSS `.demo-student-*`) = **0**.
+  - `placeholder="[^"]*contoh|contoh\.sch\.id` di `resources` dan `app` = **0**.
+  - `toLocaleDateString|toLocaleString\(|Intl\.(NumberFormat|DateTimeFormat)` di `resources/js` hanya tersisa di `resources/js/lib/format.ts` (6 baris).
+- **Unit test `format.ts` (`node --test tests/js/format.test.mjs`):** **6 passed, 0 failed**.
+- **Migrasi & Seeder:**
+  - `php artisan migrate:fresh --seed` (`APP_ENV=local`): **lulus** (exit code 0).
+  - `APP_ENV=staging` (tanpa `SEED_DEMO`, diuji pada SQLite terisolasi): hanya `Database\Seeders\InitialSchoolSeeder` yang berjalan (`842 ms DONE`).
+- **Pint & Build:**
+  - `php vendor/bin/pint --test` pada seluruh berkas PHP yang diubah: **passed**.
+  - `npm run build`: **lulus** (`1044 modules transformed`, `9.43s`, 0 error).
+- **PHPUnit:**
+  - `DemoSchoolOperationsSeederTest`: **2 passed, 76 assertions**.
+  - Suite penuh `php artisan test --no-ansi`: **647 tests, 626 passed, 13 failed, 6 errors, 2 skipped** (`19` kegagalan/error lama yang identik dengan catatan review U5; **0** regresi baru).
+- **Playwright (`node tests/playwright/ui-standar/u6.mjs`, `output/playwright/ui-standar/u6/`, 0 console error, 0 page error):**
+  - `loginLogoInfo`: `hasImg: true`, `src: "/madrasah-theme/images/logo-kemenag.png"`, `naturalWidth: 1578`.
+  - `demoMatches` pada 7 halaman (`public-ptsp`, `public-complaint`, `dashboard`, `students`, `spmb`, `facilities`, `proposals`): seluruhnya **0**.
+  - 8 tangkapan layar `1440×900` terang tersedia di `output/playwright/ui-standar/u6/`.
+
+### Risiko Tersisa
+- Beberapa halaman publik/admin masih memiliki blok `publicText(...)` dengan kunci historis atau teks statis di `PublicContent` database apabila sebelumnya sudah terbit dari seeder lama; `migrate:fresh --seed` lokal sudah memperbarui seluruh data seed.
+
+### Status & Langkah Berikutnya
+- **Status:** `SIAP_REVIEW` (belum di-commit, menunggu review Claude & User sebelum lanjut Paket U7).
+
+---
+
 ## Review Claude — U5 — 3 Desember 2026 — DITERIMA dengan perbaikan Claude
 
 **Diterima:** Login ditulis ulang (tanpa pill/feature grid/panah, satu `role="alert"` di atas form, ikut tema), ChangePassword memakai `FormField`, halaman galat satu judul/kalimat/tombol, `StateFeedback` membedakan kosong/tersaring-nol/izin/galat, locale `id` + `lang/id/*` ("NIS wajib diisi."), toast tidak lagi terpotong, skrip Playwright di `tests/playwright/ui-standar/` (kredensial lewat env, tidak di repo).

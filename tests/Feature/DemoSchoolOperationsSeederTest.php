@@ -37,19 +37,19 @@ class DemoSchoolOperationsSeederTest extends TestCase
             $this->assertDatabaseHas('students', ['id' => $studentId, 'status' => $status]);
         }
         $this->assertTrue(DB::table('teacher_substitute_assignments')
-            ->where('notes', '[DEMO] Riwayat pengganti guru yang dapat ditinjau.')
+            ->where('notes', 'Riwayat pengganti guru yang dapat ditinjau.')
             ->whereDate('date', '<=', today())->exists());
         $this->assertDatabaseHas('teacher_leave_requests', ['status' => 'approved']);
         $this->assertDatabaseHas('teacher_attendance_records', ['status' => 'sick']);
         $attendance = DB::table('teacher_attendance_records')->where('status', 'present')->first();
         DB::table('teacher_attendance_records')->where('id', $attendance->id)->update(['status' => 'permitted', 'notes' => 'Catatan operator']);
-        DB::table('facility_assets')->where('inventory_code', 'DEMO-SAR-2')->update(['name' => 'Nama hasil penyuntingan']);
+        DB::table('facility_assets')->where('inventory_code', 'INV-SAR-002')->update(['name' => 'Nama hasil penyuntingan']);
         $this->seed(DemoSchoolOperationsSeeder::class);
         foreach ($counts as $table => $count) {
             $this->assertDatabaseCount($table, $count);
         }
         $this->assertDatabaseHas('teacher_attendance_records', ['id' => $attendance->id, 'status' => 'permitted', 'notes' => 'Catatan operator']);
-        $this->assertDatabaseHas('facility_assets', ['inventory_code' => 'DEMO-SAR-2', 'name' => 'Nama hasil penyuntingan']);
+        $this->assertDatabaseHas('facility_assets', ['inventory_code' => 'INV-SAR-002', 'name' => 'Nama hasil penyuntingan']);
     }
 
     public function test_it_skips_databases_without_the_pilot_school(): void

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import AppButton from '@/components/AppButton.vue';
+import { formatNumber } from '@/lib/format';
 import { Head, useForm } from '@inertiajs/vue3';
 import { onBeforeUnmount, onMounted, ref } from 'vue';
 import AppLayout from '../../../layouts/AppLayout.vue';
@@ -205,7 +206,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', closeActiveDialog));
                             <div class="space-y-1 text-meta font-bold text-right">
                                 <p v-for="group in weightTotals(scheme.components)" :key="group.assignmentId ?? 'general'">
                                     {{ group.label }}:
-                                    <span :class="Math.abs(group.total - 100) < 0.001 ? 'text-emerald-600' : 'text-amber-800'">{{ group.total.toLocaleString('id-ID') }}%{{ Math.abs(group.total - 100) < 0.001 ? ' · sesuai' : ' · target 100%' }}</span>
+                                    <span :class="Math.abs(group.total - 100) < 0.001 ? 'text-emerald-600' : 'text-amber-800'">{{ formatNumber(group.total) }}%{{ Math.abs(group.total - 100) < 0.001 ? ' · sesuai' : ' · target 100%' }}</span>
                                 </p>
                             </div>
                         </div>

@@ -2,6 +2,7 @@
 import { requestConfirmation } from '@/composables/useActionConfirmation';
 import AppButton from '@/components/AppButton.vue';
 import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
+import { formatDate as formatDateShared, formatDateTime } from '@/lib/format';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { Head, Link, router, useForm, usePage } from '@inertiajs/vue3';
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
@@ -114,8 +115,8 @@ function recordError(index: number, field: string) {
     const submittedIndex = submittedIndices.value.indexOf(index);
     return submittedIndex < 0 ? undefined : (form.errors as Record<string, string>)[`records.${submittedIndex}.${field}`];
 }
-const formatDate = (value: string) => new Date(`${value}T12:00:00`).toLocaleDateString('id-ID', { dateStyle: 'full' });
-const formatUpdated = (value: string) => new Date(value).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
+const formatDate = (value: string) => formatDateShared(value, { weekday: 'long' });
+const formatUpdated = (value: string) => formatDateTime(value);
 const warnBeforeUnload = (event: BeforeUnloadEvent) => {
     if (changedCount.value > 0) { event.preventDefault(); event.returnValue = ''; }
 };

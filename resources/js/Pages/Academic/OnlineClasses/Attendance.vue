@@ -2,6 +2,7 @@
 import AppButton from '@/components/AppButton.vue';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
+import { formatDateTime } from '@/lib/format';
 const props = defineProps<{ session: any; students: any[] }>();
 const form = useForm({ records: props.students.map(s => ({ enrollment_id: s.enrollment_id, status: s.status, notes: s.notes ?? '' })) });
 const submit = () => form.put(`/akademik/kelas-daring/${props.session.id}/presensi`);
@@ -11,7 +12,7 @@ const submit = () => form.put(`/akademik/kelas-daring/${props.session.id}/presen
         <Head title="Presensi daring" />
         <div class="view online-attendance-page space-y-5">
             <header class="page-heading online-attendance-heading">
-                <div><h1>{{ session.title }}</h1><p>{{ session.class_group?.name }} · {{ new Date(session.starts_at).toLocaleString('id-ID') }}</p></div>
+                <div><h1>{{ session.title }}</h1><p>{{ session.class_group?.name }} · {{ formatDateTime(session.starts_at) }}</p></div>
                 <Link class="secondary-button ui-button ui-button--secondary ui-button--md" href="/akademik/kelas-daring">Kembali ke kelas daring</Link>
             </header>
             <form @submit.prevent="submit">

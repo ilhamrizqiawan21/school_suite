@@ -33,7 +33,7 @@ class DemoStaffFacilitiesSeeder extends Seeder
         $service = app(StaffTaskService::class);
         $demoTasks = [
             [
-                'title' => '[DEMO] Periksa kelengkapan arsip kelas',
+                'title' => 'Periksa kelengkapan arsip kelas',
                 'description' => 'Data contoh untuk mencoba penugasan, progres, dan riwayat pekerjaan.',
                 'category' => 'Administrasi',
                 'priority' => 'normal',
@@ -43,7 +43,7 @@ class DemoStaffFacilitiesSeeder extends Seeder
                 'status' => 'assigned',
             ],
             [
-                'title' => '[DEMO] Siapkan ruang pertemuan',
+                'title' => 'Siapkan ruang pertemuan',
                 'description' => 'Data contoh untuk mencoba penugasan, progres, dan riwayat pekerjaan.',
                 'category' => 'Sarana Prasarana',
                 'priority' => 'normal',
@@ -53,7 +53,7 @@ class DemoStaffFacilitiesSeeder extends Seeder
                 'status' => 'assigned',
             ],
             [
-                'title' => '[DEMO] Rekap nilai formatif IPA kelas VII-A',
+                'title' => 'Rekap nilai formatif IPA kelas VII-A',
                 'description' => 'Kumpulkan rekap nilai formatif harian dan sinkronkan dengan dokumen penilaian semester ganjil.',
                 'category' => 'Kurikulum',
                 'priority' => 'high',
@@ -63,7 +63,7 @@ class DemoStaffFacilitiesSeeder extends Seeder
                 'status' => 'assigned',
             ],
             [
-                'title' => '[DEMO] Verifikasi alat praktikum laboratorium IPA',
+                'title' => 'Verifikasi alat praktikum laboratorium IPA',
                 'description' => 'Periksa kelayakan mikroskop, tabung reaksi, serta catatan peminjaman alat minggu ini.',
                 'category' => 'Laboratorium',
                 'priority' => 'urgent',
@@ -73,7 +73,7 @@ class DemoStaffFacilitiesSeeder extends Seeder
                 'status' => 'in_progress',
             ],
             [
-                'title' => '[DEMO] Unggah berita acara supervisi akademik',
+                'title' => 'Unggah berita acara supervisi akademik',
                 'description' => 'Lengkapi tanda tangan dan unggah dokumen hasil supervisi pembelajaran kelas.',
                 'category' => 'Administrasi',
                 'priority' => 'high',
@@ -83,7 +83,7 @@ class DemoStaffFacilitiesSeeder extends Seeder
                 'status' => 'in_progress',
             ],
             [
-                'title' => '[DEMO] Penyerahan daftar hadir rapat dewan guru',
+                'title' => 'Penyerahan daftar hadir rapat dewan guru',
                 'description' => 'Rekap daftar hadir dan notulensi singkat rapat koordinasi awal semester.',
                 'category' => 'Tata Usaha',
                 'priority' => 'normal',
@@ -93,7 +93,7 @@ class DemoStaffFacilitiesSeeder extends Seeder
                 'status' => 'completed',
             ],
             [
-                'title' => '[DEMO] Inventarisasi buku pegangan guru semester ganjil',
+                'title' => 'Inventarisasi buku pegangan guru semester ganjil',
                 'description' => 'Catat jumlah buku paket IPA yang didistribusikan ke ruang guru.',
                 'category' => 'Perpustakaan',
                 'priority' => 'low',
@@ -103,7 +103,7 @@ class DemoStaffFacilitiesSeeder extends Seeder
                 'status' => 'completed',
             ],
             [
-                'title' => '[DEMO] Tinjau pengesahan surat keluar semester ganjil',
+                'title' => 'Tinjau pengesahan surat keluar semester ganjil',
                 'description' => 'Periksa draf surat undangan komite sekolah dan beri persetujuan pada modul persuratan.',
                 'category' => 'Pimpinan',
                 'priority' => 'urgent',
@@ -113,7 +113,7 @@ class DemoStaffFacilitiesSeeder extends Seeder
                 'status' => 'assigned',
             ],
             [
-                'title' => '[DEMO] Evaluasi capaian kehadiran siswa bulan berjalan',
+                'title' => 'Evaluasi capaian kehadiran siswa bulan berjalan',
                 'description' => 'Tinjau grafik kehadiran siswa per jenjang serta tindak lanjut kelas dengan tingkat izin/alpha tinggi.',
                 'category' => 'Akademik',
                 'priority' => 'high',
@@ -123,7 +123,7 @@ class DemoStaffFacilitiesSeeder extends Seeder
                 'status' => 'in_progress',
             ],
             [
-                'title' => '[DEMO] Penetapan kalender rapat evaluasi tengah semester',
+                'title' => 'Penetapan kalender rapat evaluasi tengah semester',
                 'description' => 'Finalisasi jadwal rapat dewan guru untuk penelaahan kesiapan STS dan rapor sementara.',
                 'category' => 'Pimpinan',
                 'priority' => 'normal',
@@ -149,11 +149,11 @@ class DemoStaffFacilitiesSeeder extends Seeder
                 }
             }
         }
-        foreach (['DEMO-INV-001' => 'Proyektor demo', 'DEMO-INV-002' => 'Laptop demo'] as $code => $name) {
+        foreach (['INV-TU-001' => 'Proyektor Ruang Rapat', 'INV-TU-002' => 'Laptop Tata Usaha'] as $code => $name) {
             if (! FacilityAsset::query()->where('school_id', $school->id)->where('inventory_code', $code)->exists()) {
                 app(FacilitiesService::class)->createAsset($actor, [
                     'inventory_code' => $code, 'name' => $name, 'category' => 'Elektronik',
-                    'location' => 'Ruang tata usaha', 'condition' => 'good', 'status' => 'available', 'notes' => '[DEMO] Data latihan inventaris.',
+                    'location' => 'Ruang tata usaha', 'condition' => 'good', 'status' => 'available', 'notes' => 'Inventaris aktif unit tata usaha.',
                 ]);
             }
         }

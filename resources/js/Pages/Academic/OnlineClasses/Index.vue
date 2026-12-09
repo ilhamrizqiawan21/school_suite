@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import AppButton from '@/components/AppButton.vue';
+import { formatDateTime as formatDateTimeShared } from '@/lib/format';
 import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
@@ -32,7 +33,7 @@ const form = useForm({ class_group_id: '', teaching_assignment_id: '', title: ''
 const submit = () => form.post('/akademik/kelas-daring', { onSuccess: () => { open.value = false; form.reset(); } });
 const setStatus = (id: number, status: string) => useForm({ status }).put(`/akademik/kelas-daring/${id}/status`);
 
-const formatDateTime = (value: string) => new Intl.DateTimeFormat('id-ID', { dateStyle: 'long', timeStyle: 'short' }).format(new Date(value));
+const formatDateTime = (value: string) => formatDateTimeShared(value);
 const statusLabel: Record<OnlineSession['status'], string> = { scheduled: 'Terjadwal', live: 'Sedang berlangsung', completed: 'Selesai', cancelled: 'Dibatalkan' };
 
 const studentStatusFilter = ref<'all' | 'live' | 'scheduled' | 'completed'>('all');

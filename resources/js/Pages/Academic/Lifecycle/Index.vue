@@ -3,6 +3,7 @@ import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
 import { useConfirmedDialogClose } from '@/composables/useUnsavedDialog';
 import { requestConfirmation } from '@/composables/useActionConfirmation';
 import AppButton from '@/components/AppButton.vue';
+import { formatDate as formatDateShared } from '@/lib/format';
 import { Head, useForm, usePage } from '@inertiajs/vue3';
 import { computed, ref, watch } from 'vue';
 import AppLayout from '@/layouts/AppLayout.vue';
@@ -49,7 +50,7 @@ const submit = async () => {
     if (['graduated', 'withdrawn'].includes(form.action) && !await requestConfirmation(`Konfirmasi keputusan “${actionLabels[form.action]}” untuk siswa ini? Status siswa akan diperbarui.`)) return;
     form.post('/akademik/siklus-siswa', { preserveScroll: true, onSuccess: () => form.reset('enrollment_id', 'target_term_id', 'target_class_group_id', 'notes') });
 };
-const formatDate = (value: string) => new Date(value).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+const formatDate = (value: string) => formatDateShared(value);
 
 const showLifecycleEditor = ref(false);
 const requestLifecycleEditorClose = useConfirmedDialogClose(form, () => { showLifecycleEditor.value = false; form.reset(); form.clearErrors(); });

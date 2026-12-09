@@ -2,6 +2,7 @@
 import { useConfirmedDialogClose } from '@/composables/useUnsavedDialog';
 import { requestConfirmation } from '@/composables/useActionConfirmation';
 import AppButton from '@/components/AppButton.vue';
+import { formatDateTime } from '@/lib/format';
 import { Head, Link, useForm } from '@inertiajs/vue3';
 import { computed, ref, watch } from 'vue';
 import AppLayout from '../../layouts/AppLayout.vue';
@@ -55,9 +56,7 @@ const submit = async () => {
     });
 };
 
-const formatDate = (value?: string | null) => value
-    ? new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(value))
-    : 'Tanpa batas waktu';
+const formatDate = (value?: string | null) => formatDateTime(value, { fallback: 'Tanpa batas waktu' });
 
 const showTaskSubmissionEditor = ref(false);
 const requestTaskSubmissionEditorClose = useConfirmedDialogClose(form, () => { showTaskSubmissionEditor.value = false; form.reset(); form.clearErrors(); });

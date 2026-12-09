@@ -3,6 +3,7 @@ import { requestConfirmation } from '@/composables/useActionConfirmation';
 import AppButton from '@/components/AppButton.vue';
 import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
 import StateFeedback from '@/components/StateFeedback.vue';
+import { formatDate } from '@/lib/format';
 import StatusBadge from '@/components/StatusBadge.vue';
 import TablePagination from '@/components/TablePagination.vue';
 import { Head, router, useForm, usePage } from '@inertiajs/vue3';
@@ -59,9 +60,7 @@ const retirementClasses = {
     upcoming: 'text-amber-700 bg-amber-50',
     reached: 'text-rose-700 bg-rose-50',
 } as const;
-const dateLabel = (value?: string | null) => value
-    ? new Intl.DateTimeFormat('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }).format(new Date(`${value}T00:00:00`))
-    : '—';
+const dateLabel = (value?: string | null) => formatDate(value);
 
 const showAddModal = ref(false);
 const showImportModal = ref(false);

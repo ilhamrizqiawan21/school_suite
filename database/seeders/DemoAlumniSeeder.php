@@ -65,7 +65,7 @@ class DemoAlumniSeeder extends Seeder
             };
 
             AlumniProfile::query()->firstOrCreate([
-                'school_id' => $school->id, 'email' => sprintf('alumni-demo-%03d@example.test', $number),
+                'school_id' => $school->id, 'email' => sprintf('alumni-%03d@pilot.sch.id', $number),
             ], [
                 'full_name' => $firstNames[$index % count($firstNames)].' '.$lastNames[intdiv($index, count($firstNames))],
                 'graduation_year' => match ($status) {
@@ -77,12 +77,12 @@ class DemoAlumniSeeder extends Seeder
                 'major_or_class' => $majors[intdiv($index, 3) % count($majors)],
                 'current_status' => $status, 'institution_or_company' => $institution, 'position_or_program' => $position,
                 'activity_location' => $cities[$variant], 'residence_city' => $cities[($variant + 1) % count($cities)],
-                'career_notes' => '[DEMO] Profil fiktif untuk pratinjau portal alumni; bukan riwayat orang nyata.',
-                'scholarship_info' => $status === 'studying' && $variant % 2 === 0 ? '[DEMO] Penerima bantuan pendidikan prestasi.' : null,
-                'testimonial' => $index % 4 === 0 ? '[DEMO] Pengalaman belajar dan dukungan guru menjadi bekal saya melanjutkan pendidikan serta berkarya.' : null,
+                'career_notes' => 'Profil alumni lulusan sekolah.',
+                'scholarship_info' => $status === 'studying' && $variant % 2 === 0 ? 'Penerima bantuan pendidikan prestasi.' : null,
+                'testimonial' => $index % 4 === 0 ? 'Pengalaman belajar dan dukungan guru menjadi bekal saya melanjutkan pendidikan serta berkarya.' : null,
                 'opt_in_directory' => true, 'opt_in_career' => true, 'opt_in_contact' => false,
                 'opt_in_testimonial' => $index % 4 === 0, 'moderation_status' => 'approved',
-                'moderation_note' => '[DEMO] Disetujui untuk pratinjau antarmuka lokal.', 'moderated_at' => now(),
+                'moderation_note' => 'Disetujui untuk direktori alumni.', 'moderated_at' => now(),
             ]);
         }
     }
@@ -102,11 +102,11 @@ class DemoAlumniSeeder extends Seeder
 
         foreach ($publications as $index => [$category, $title, $excerpt]) {
             SchoolNews::query()->firstOrCreate([
-                'school_id' => $school->id, 'slug' => 'demo-alumni-publikasi-'.($index + 1),
+                'school_id' => $school->id, 'slug' => 'alumni-publikasi-'.($index + 1),
             ], [
-                'title' => '[DEMO] '.$title, 'category' => $category,
-                'excerpt' => '[DEMO] '.$excerpt,
-                'body' => "Data fiktif untuk pratinjau portal alumni. Ini bukan penawaran kerja atau beasiswa yang sebenarnya.\n\n".$excerpt,
+                'title' => $title, 'category' => $category,
+                'excerpt' => $excerpt,
+                'body' => "Informasi peluang dan beasiswa alumni.\n\n".$excerpt,
                 'status' => 'published', 'is_archived' => false, 'published_at' => now()->subDays($index + 1),
             ]);
         }

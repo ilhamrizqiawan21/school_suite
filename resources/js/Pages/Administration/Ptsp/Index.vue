@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import AppButton from '@/components/AppButton.vue';
+import { formatDateTime } from '@/lib/format';
 import FormField from '@/components/FormField.vue';
 import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
 import StateFeedback from '@/components/StateFeedback.vue';
@@ -224,7 +225,7 @@ const toggleServiceActive = (svc: PtspCatalogItem) => {
     }, { preserveScroll: true });
 };
 
-const formatDate = (iso?: string | null) => iso ? new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(iso)) : '-';
+const formatDate = (iso?: string | null) => formatDateTime(iso);
 const catalogCounts = computed(() => ({
     total: props.catalog.length,
     active: props.catalog.filter((c) => c.is_active).length,

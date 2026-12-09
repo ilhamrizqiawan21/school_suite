@@ -3,6 +3,7 @@ import { useConfirmedDialogClose } from '@/composables/useUnsavedDialog';
 import { requestConfirmation } from '@/composables/useActionConfirmation';
 import AppButton from '@/components/AppButton.vue';
 import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
+import { formatNumber } from '@/lib/format';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { Head, Link, router, useForm } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
@@ -265,7 +266,7 @@ const requestFormClose = useConfirmedDialogClose(form, closeForm);
                         </div>
                     </div>
                     <p v-if="pack.description" class="pack-description">{{ pack.description }}</p>
-                    <div class="pack-metrics"><span>{{ pack.items_count }} soal</span><span>{{ Number(pack.items_sum_points ?? 0).toLocaleString('id-ID') }} poin</span><span>{{ pack.duration_minutes ? `${pack.duration_minutes} menit` : 'Tanpa durasi' }}</span><span v-if="capabilities.manage_all">Pembuat: {{ pack.creator?.name ?? '—' }}</span></div>
+                    <div class="pack-metrics"><span>{{ pack.items_count }} soal</span><span>{{ formatNumber(Number(pack.items_sum_points ?? 0)) }} poin</span><span>{{ pack.duration_minutes ? `${pack.duration_minutes} menit` : 'Tanpa durasi' }}</span><span v-if="capabilities.manage_all">Pembuat: {{ pack.creator?.name ?? '—' }}</span></div>
                     <p class="pack-randomization">{{ pack.randomize_questions ? 'Soal diacak' : 'Urutan tetap' }} · {{ pack.randomize_options ? 'Opsi diacak' : 'Opsi tetap' }}</p>
                     <details class="pack-items"><summary>Lihat item dan bobot</summary><ol><li v-for="item in pack.items" :key="item.id"><span>{{ item.sequence }}. {{ item.question_version?.prompt ?? 'Soal snapshot' }}</span><small>{{ typeLabel(item.question_version?.type ?? '') }} · {{ item.points }} poin</small></li></ol></details>
                 </article>
@@ -296,7 +297,7 @@ const requestFormClose = useConfirmedDialogClose(form, closeForm);
                 <ExamDocumentSettings v-model="form.document_settings" />
 
                 <section class="item-builder">
-                    <div class="item-builder-heading"><div><h3>Soal dalam paket</h3><p>{{ form.items.length }} soal · {{ totalPoints.toLocaleString('id-ID') }} poin total</p></div></div>
+                    <div class="item-builder-heading"><div><h3>Soal dalam paket</h3><p>{{ form.items.length }} soal · {{ formatNumber(totalPoints) }} poin total</p></div></div>
                     <div class="question-picker">
                         <label>Cari soal yang tersedia<input v-model="questionSearch" class="search-control" type="search" placeholder="Cari teks soal atau mapel" /></label>
                         <div class="question-options">

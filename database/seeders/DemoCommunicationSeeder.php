@@ -25,18 +25,18 @@ class DemoCommunicationSeeder extends Seeder
         }
 
         Announcement::query()->firstOrCreate(
-            ['school_id' => $school->id, 'author_id' => $author->id, 'title' => '[DEMO] Informasi kegiatan sekolah'],
+            ['school_id' => $school->id, 'author_id' => $author->id, 'title' => 'Informasi kegiatan sekolah'],
             [
-                'body' => 'Ini adalah contoh pengumuman. Periksa agenda sekolah untuk melihat jadwal kegiatan yang akan datang.',
+                'body' => 'Periksa agenda sekolah untuk melihat jadwal kegiatan yang akan datang.',
                 'published_at' => now()->subDay(),
                 'expires_at' => now()->addDays(30),
             ]
         );
 
         AcademicCalendarEvent::query()->firstOrCreate(
-            ['school_id' => $school->id, 'created_by' => $author->id, 'title' => '[DEMO] Pertemuan warga sekolah'],
+            ['school_id' => $school->id, 'created_by' => $author->id, 'title' => 'Pertemuan warga sekolah'],
             [
-                'description' => 'Contoh agenda untuk memperlihatkan tanggal, jenis kegiatan, dan sasaran.',
+                'description' => 'Agenda pertemuan untuk koordinasi tanggal, jenis kegiatan, dan sasaran.',
                 'event_type' => 'meeting',
                 'starts_at' => now()->addDays(7)->setTime(9, 0),
                 'ends_at' => now()->addDays(7)->setTime(10, 0),

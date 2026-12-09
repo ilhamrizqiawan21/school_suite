@@ -305,9 +305,9 @@ class DemoTeacherSessionsSeeder extends Seeder
                         'starts_at' => $startsAt,
                     ],
                     [
-                        'title' => 'Demo IPA: Eksplorasi Ekosistem Virtual — '.$assignment->classGroup?->name,
+                        'title' => 'IPA: Eksplorasi Ekosistem Virtual — '.$assignment->classGroup?->name,
                         'provider' => 'google_meet',
-                        'meeting_url' => 'https://meet.google.com/demo-ipa-'.$assignment->class_group_id,
+                        'meeting_url' => 'https://meet.google.com/ipa-kelas-'.$assignment->class_group_id,
                         'ends_at' => $startsAt->addMinutes(90),
                         'status' => $meeting['status'],
                         'created_by' => $userId,

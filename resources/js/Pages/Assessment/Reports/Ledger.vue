@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import AppButton from '@/components/AppButton.vue';
 import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
+import { formatNumber } from '@/lib/format';
 import { Head, Link, router, usePage } from '@inertiajs/vue3';
 import { computed, ref, watch } from 'vue';
 import AppLayout from '../../../layouts/AppLayout.vue';
@@ -115,7 +116,7 @@ const classAverage = computed(() => {
     const valid = props.ledger.students.filter((s) => s.average !== null && s.average !== undefined);
     if (!valid.length) return '—';
     const avg = valid.reduce((sum, s) => sum + Number(s.average ?? 0), 0) / valid.length;
-    return avg.toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return formatNumber(avg, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 });
 
 const page = usePage<{ auth?: { user?: { role?: string } } }>();

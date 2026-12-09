@@ -1817,7 +1817,7 @@
                                         <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
                                             <i class="fa fa-user text-base"></i>
                                         </div>
-                                        <input type="text" name="nama_tamu" class="w-full pl-10 pr-3.5 py-2.5 bg-slate-50 focus:bg-white border border-slate-300 focus:border-emerald-600 rounded-xl text-sm text-slate-800 transition outline-none shadow-sm focus:ring-2 focus:ring-emerald-500/20" placeholder="{{ ($contentBlocks['copy.blade_perpustakaan']['placeholder_353'] ?? 'Contoh: Drs. H. Suryadi, M.Pd') }}" required="">
+                                        <input type="text" name="nama_tamu" class="w-full pl-10 pr-3.5 py-2.5 bg-slate-50 focus:bg-white border border-slate-300 focus:border-emerald-600 rounded-xl text-sm text-slate-800 transition outline-none shadow-sm focus:ring-2 focus:ring-emerald-500/20" placeholder="{{ ($contentBlocks['copy.blade_perpustakaan']['placeholder_353'] ?? 'Nama lengkap tamu') }}" required="">
                                     </div>
                                 </div>
 
@@ -1829,7 +1829,7 @@
                                         <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
                                             <i class="fa fa-building-o text-base"></i>
                                         </div>
-                                        <input type="text" name="instansi_asal" class="w-full pl-10 pr-3.5 py-2.5 bg-slate-50 focus:bg-white border border-slate-300 focus:border-emerald-600 rounded-xl text-sm text-slate-800 transition outline-none shadow-sm focus:ring-2 focus:ring-emerald-500/20" placeholder="{{ ($contentBlocks['copy.blade_perpustakaan']['placeholder_354'] ?? 'Contoh: Balai Pustaka / Kemenag / UIN') }}" required="">
+                                        <input type="text" name="instansi_asal" class="w-full pl-10 pr-3.5 py-2.5 bg-slate-50 focus:bg-white border border-slate-300 focus:border-emerald-600 rounded-xl text-sm text-slate-800 transition outline-none shadow-sm focus:ring-2 focus:ring-emerald-500/20" placeholder="{{ ($contentBlocks['copy.blade_perpustakaan']['placeholder_354'] ?? 'Nama instansi atau sekolah asal') }}" required="">
                                     </div>
                                 </div>
 
@@ -1841,7 +1841,7 @@
                                         <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-emerald-600">
                                             <i class="fa fa-whatsapp text-base"></i>
                                         </div>
-                                        <input type="text" name="kontak_tamu" class="w-full pl-10 pr-3.5 py-2.5 bg-slate-50 focus:bg-white border border-slate-300 focus:border-emerald-600 rounded-xl text-sm text-slate-800 transition outline-none shadow-sm focus:ring-2 focus:ring-emerald-500/20" placeholder="{{ ($contentBlocks['copy.blade_perpustakaan']['placeholder_355'] ?? 'Contoh: 08123456789') }}">
+                                        <input type="text" name="kontak_tamu" class="w-full pl-10 pr-3.5 py-2.5 bg-slate-50 focus:bg-white border border-slate-300 focus:border-emerald-600 rounded-xl text-sm text-slate-800 transition outline-none shadow-sm focus:ring-2 focus:ring-emerald-500/20" placeholder="{{ ($contentBlocks['copy.blade_perpustakaan']['placeholder_355'] ?? '08xx-xxxx-xxxx') }}">
                                     </div>
                                 </div>
 
@@ -2150,7 +2150,7 @@
 
                         <div class="form-group">
                             <label class="font-weight-bold text-dark small mb-1">{{ ($contentBlocks['copy.blade_perpustakaan']['text_259'] ?? 'Catatan Tambahan (Opsional)') }}</label>
-                            <textarea name="catatan" class="form-control" rows="2" placeholder="{{ ($contentBlocks['copy.blade_perpustakaan']['placeholder_364'] ?? 'Contoh: Keperluan tugas mandiri, akan diambil istirahat pertama') }}" style="border-radius: 8px; font-size: 13px;"></textarea>
+                            <textarea name="catatan" class="form-control" rows="2" placeholder="{{ ($contentBlocks['copy.blade_perpustakaan']['placeholder_364'] ?? 'Tulis catatan peminjaman secara singkat') }}" style="border-radius: 8px; font-size: 13px;"></textarea>
                         </div>
 
                         <div class="alert alert-warning py-2 px-3 small border-0 mb-0" style="border-radius: 8px;">
@@ -2187,7 +2187,7 @@
                                 <div class="input-group-prepend">
                                     <span class="input-group-text bg-white"><i class="fa fa-id-card text-muted"></i></span>
                                 </div>
-                                <input type="text" name="nisn_or_nis" id="input-nisn-bebas" class="form-control" placeholder="{{ ($contentBlocks['copy.blade_perpustakaan']['placeholder_365'] ?? 'Contoh: 0114079139') }}" required="" style="border-radius: 0 8px 8px 0;" value="">
+                                <input type="text" name="nisn_or_nis" id="input-nisn-bebas" class="form-control" placeholder="{{ ($contentBlocks['copy.blade_perpustakaan']['placeholder_365'] ?? 'Masukkan NISN atau NIS siswa') }}" required="" style="border-radius: 0 8px 8px 0;" value="">
                             </div>
                         </div>
 
@@ -2235,12 +2235,12 @@
 
                         <div class="form-group mb-2">
                             <label class="font-weight-bold text-dark small mb-1">{{ ($contentBlocks['copy.blade_perpustakaan']['text_274'] ?? 'No. WhatsApp / Kontak (Opsional)') }}</label>
-                            <input type="text" name="kontak" class="form-control" placeholder="{{ ($contentBlocks['copy.blade_perpustakaan']['placeholder_368'] ?? 'Contoh: 08123456789 (Untuk info saat buku tersedia)') }}" style="border-radius: 8px;">
+                            <input type="text" name="kontak" class="form-control" placeholder="{{ ($contentBlocks['copy.blade_perpustakaan']['placeholder_368'] ?? '08xx-xxxx-xxxx (untuk info saat buku tersedia)') }}" style="border-radius: 8px;">
                         </div>
 
                         <div class="form-group mb-2">
                             <label class="font-weight-bold text-dark small mb-1">{{ ($contentBlocks['copy.blade_perpustakaan']['text_275'] ?? 'Judul Buku yang Diusulkan') }} <span class="text-danger">*</span></label>
-                            <input type="text" name="judul_buku" class="form-control" placeholder="{{ ($contentBlocks['copy.blade_perpustakaan']['placeholder_369'] ?? 'Contoh: Fisika Kuantum untuk Pemula / Laskar Pelangi') }}" required="" style="border-radius: 8px;">
+                            <input type="text" name="judul_buku" class="form-control" placeholder="{{ ($contentBlocks['copy.blade_perpustakaan']['placeholder_369'] ?? 'Judul buku yang diusulkan') }}" required="" style="border-radius: 8px;">
                         </div>
 
                         <div class="row">
@@ -2256,7 +2256,7 @@
 
                         <div class="form-group mb-0">
                             <label class="font-weight-bold text-dark small mb-1">{{ ($contentBlocks['copy.blade_perpustakaan']['text_278'] ?? 'Alasan / Kepentingan Rekomendasi') }}</label>
-                            <textarea name="alasan" class="form-control" rows="2" placeholder="{{ ($contentBlocks['copy.blade_perpustakaan']['placeholder_372'] ?? 'Contoh: Sangat dibutuhkan untuk bahan riset karya ilmiah remaja dan modul tambahan...') }}" style="border-radius: 8px; font-size: 13px; resize: vertical;"></textarea>
+                            <textarea name="alasan" class="form-control" rows="2" placeholder="{{ ($contentBlocks['copy.blade_perpustakaan']['placeholder_372'] ?? 'Tulis alasan pengusulan buku secara singkat') }}" style="border-radius: 8px; font-size: 13px; resize: vertical;"></textarea>
                         </div>
                     </div>
                     <div class="modal-footer bg-light px-4 py-3 border-0">

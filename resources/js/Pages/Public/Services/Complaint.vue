@@ -300,7 +300,7 @@ const publicText = usePublicContentText();
                                 </div>
                                 <label for="quick-complaint-ticket">{{ publicText("copy.vue_services_complaint", "text_027", "Nomor Tiket Laporan") }}</label>
                                 <div class="parity-lapor-ticket-input-wrap">
-                                    <input id="quick-complaint-ticket" name="code" required :placeholder="publicText('copy.vue_services_complaint', 'placeholder_074', 'CONTOH: LPR-2026-XXXX')" />
+                                    <input id="quick-complaint-ticket" name="code" required :placeholder="publicText('copy.vue_services_complaint', 'placeholder_074', 'LPR-YYYY-XXXX')" />
                                     <button type="submit" class="parity-lapor-ticket-btn">{{ publicText("copy.vue_services_complaint", "text_028", "Cek Status") }}</button>
                                 </div>
                                 <p class="parity-lapor-ticket-hint">{{ publicText("copy.vue_services_complaint", "text_029", "Kode tiket peka huruf kapital. Jika lupa nomor tiket, hubungi satgas madrasah.") }}</p>
@@ -492,12 +492,12 @@ const publicText = usePublicContentText();
                             <input id="adu-date" v-model="form.incident_date" type="date" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs" />
                         </FormField>
                         <FormField id="adu-location" :label="publicText('copy.vue_services_complaint', 'label_10006', 'Lokasi Kejadian')">
-                            <input id="adu-location" v-model="form.location" type="text" :placeholder="publicText('copy.vue_services_complaint', 'placeholder_077', 'Contoh: Gedung B')" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs" />
+                            <input id="adu-location" v-model="form.location" type="text" :placeholder="publicText('copy.vue_services_complaint', 'placeholder_077', 'Nama gedung atau ruang')" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs" />
                         </FormField>
                     </div>
 
                     <FormField id="adu-title" :label="publicText('copy.vue_services_complaint', 'label_10007', 'Judul Singkat Laporan')" :error="form.errors.title" required>
-                        <input id="adu-title" v-model="form.title" type="text" :placeholder="publicText('copy.vue_services_complaint', 'placeholder_078', 'Contoh: Lampu proyektor di Lab mati')" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs" />
+                        <input id="adu-title" v-model="form.title" type="text" :placeholder="publicText('copy.vue_services_complaint', 'placeholder_078', 'Tulis ringkasan keluhan secara singkat')" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs" />
                     </FormField>
 
                     <FormField id="adu-description" :label="publicText('copy.vue_services_complaint', 'label_10008', 'Kronologi Kejadian Lengkap')" :error="form.errors.description" required>

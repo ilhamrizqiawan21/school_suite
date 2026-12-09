@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import AppButton from '@/components/AppButton.vue';
+import { formatDateTimeInput } from '@/lib/format';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import { useUnsavedDialog } from '@/composables/useUnsavedDialog';
 import { Head, router, useForm, usePage } from '@inertiajs/vue3';
@@ -42,11 +43,7 @@ const page = usePage<{ flash?: { message?: string } }>();
 const pendingDelete = ref<SurveyItem | null>(null);
 const deleting = ref(false);
 const pendingQuestionIndex = ref<number | null>(null);
-const localDateTime = (value: string | null) => {
-    if (!value) return '';
-    const parts = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: props.schoolTimezone || 'Asia/Jakarta', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date(value)).map((part) => [part.type, part.value]));
-    return `${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}`;
-};
+const localDateTime = (value: string | null) => formatDateTimeInput(value, props.schoolTimezone || 'Asia/Jakarta');
 
 const contentForm = useForm({
     expected_revision: props.integrityConfig.config_revision,

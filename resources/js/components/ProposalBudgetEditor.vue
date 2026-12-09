@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import AppButton from '@/components/AppButton.vue';
+import { formatMoney } from '@/lib/format';
 
 export interface BudgetRow {
     name: string;
@@ -25,8 +26,7 @@ const totalAmount = computed(() =>
     props.modelValue.reduce((sum, item) => sum + Math.max(0, Number(item.qty) || 0) * Math.max(0, Number(item.unit_price) || 0), 0),
 );
 
-const formatCurrency = (amount: number) =>
-    new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(amount);
+const formatCurrency = (amount: number) => formatMoney(amount);
 
 const addRow = () => {
     emit('update:modelValue', [

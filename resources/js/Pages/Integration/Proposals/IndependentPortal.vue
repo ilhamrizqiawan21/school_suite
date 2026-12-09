@@ -8,6 +8,7 @@ import AppButton from '@/components/AppButton.vue';
 import FormField from '@/components/FormField.vue';
 import StatusBadge, { type StatusTone } from '@/components/StatusBadge.vue';
 import StateFeedback from '@/components/StateFeedback.vue';
+import { formatMoney } from '@/lib/format';
 import ProposalBudgetEditor, { type BudgetRow } from '@/components/ProposalBudgetEditor.vue';
 
 interface CommitteeMember {
@@ -84,8 +85,7 @@ const lpjForm = useForm({
     proof_file: null as File | null,
 });
 
-const formatCurrency = (amount: number) =>
-    new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(amount);
+const formatCurrency = (amount: number) => formatMoney(amount);
 
 const toneForStatus = (status: string): StatusTone => {
     if (status === 'approved' || status === 'closed') return 'success';

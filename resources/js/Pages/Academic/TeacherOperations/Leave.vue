@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { requestConfirmation } from '@/composables/useActionConfirmation';
 import AppButton from '@/components/AppButton.vue';
+import { formatDateTime } from '@/lib/format';
 import type { SharedProps } from '@/types';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { Head, Link, router, useForm, usePage } from '@inertiajs/vue3';
@@ -131,7 +132,7 @@ function setStartDate() {
                             <p class="text-sm text-[var(--ink-soft)]">{{ leave.reason }}</p>
                             <p v-if="leave.review_note" class="text-sm text-[var(--ink-soft)]">Catatan keputusan: {{ leave.review_note }}</p>
                         </div>
-                        <div v-if="leave.reviewer_name" class="text-meta text-[var(--ink-soft)]">Diputuskan oleh {{ leave.reviewer_name }}<span v-if="leave.reviewed_at"> · {{ new Date(leave.reviewed_at).toLocaleString('id-ID') }}</span></div>
+                        <div v-if="leave.reviewer_name" class="text-meta text-[var(--ink-soft)]">Diputuskan oleh {{ leave.reviewer_name }}<span v-if="leave.reviewed_at"> · {{ formatDateTime(leave.reviewed_at) }}</span></div>
                         <div v-if="leave.can_review" class="flex flex-col justify-center gap-2">
                             <input v-model="reviewNotes[leave.id]" class="min-h-10 rounded-lg border border-[var(--line)] bg-[var(--surface)] px-3 text-sm" maxlength="255" placeholder="Catatan keputusan (opsional)" :aria-label="`Catatan keputusan ${leave.teacher_name}`" />
                             <div class="flex flex-wrap justify-end gap-2"><AppButton variant="secondary" type="button" class="secondary-button" :disabled="busyId !== null" @click="review(leave, 'reject')">Tolak</AppButton><AppButton variant="primary" type="button" class="primary-button" :disabled="busyId !== null" @click="review(leave, 'approve')">Setujui</AppButton></div>

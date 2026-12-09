@@ -3,6 +3,7 @@ import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
 import QrScanPanel from '@/components/QrScanPanel.vue';
 import OperationsLayout from '@/layouts/OperationsLayout.vue';
 import { Head, Link } from '@inertiajs/vue3';
+import { formatDate, formatNumber } from '@/lib/format';
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 
 interface ScanFeedItem {
@@ -93,12 +94,7 @@ const updateClock = () => {
     const now = new Date();
     clockHm.value = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
     clockSec.value = String(now.getSeconds()).padStart(2, '0');
-    clockDate.value = new Intl.DateTimeFormat('id-ID', {
-        weekday: 'long',
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric',
-    }).format(now);
+    clockDate.value = formatDate(now, { weekday: 'long' });
 };
 
 const focusRfidInput = () => {
@@ -686,37 +682,37 @@ onBeforeUnmount(() => {
                 <div class="ss-summary-grid kiosk-summary-grid" aria-label="Statistik presensi hari ini">
                     <MetricSummaryCard
                         label="Total Siswa"
-                        :value="stats.total_students.toLocaleString('id-ID')"
+                        :value="formatNumber(stats.total_students)"
                         tone="blue"
                         icon="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"
                     />
                     <MetricSummaryCard
                         label="Hadir"
-                        :value="stats.present.toLocaleString('id-ID')"
+                        :value="formatNumber(stats.present)"
                         tone="green"
                         icon="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
                     />
                     <MetricSummaryCard
                         label="Tepat Waktu"
-                        :value="stats.on_time.toLocaleString('id-ID')"
+                        :value="formatNumber(stats.on_time)"
                         tone="violet"
                         icon="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
                     />
                     <MetricSummaryCard
                         label="Terlambat"
-                        :value="stats.late.toLocaleString('id-ID')"
+                        :value="formatNumber(stats.late)"
                         tone="amber"
                         icon="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"
                     />
                     <MetricSummaryCard
                         label="Sudah Pulang"
-                        :value="stats.checked_out.toLocaleString('id-ID')"
+                        :value="formatNumber(stats.checked_out)"
                         tone="slate"
                         icon="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
                     />
                     <MetricSummaryCard
                         label="Belum Hadir"
-                        :value="stats.absent.toLocaleString('id-ID')"
+                        :value="formatNumber(stats.absent)"
                         tone="rose"
                         icon="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"
                     />

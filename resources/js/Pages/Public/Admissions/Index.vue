@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { usePublicContentText } from '@/composables/usePublicContentText';
 import AppButton from '@/components/AppButton.vue';
+import { formatDate as formatDateShared } from '@/lib/format';
 import PublicHeader from '@/components/PublicHeader.vue';
 import { publicThemeStyle } from '@/composables/publicTheme';
 import { useForm } from '@inertiajs/vue3';
@@ -155,8 +156,7 @@ const submitReRegistration = () => {
 };
 
 const initial = computed(() => props.school.name.trim().charAt(0).toUpperCase() || 'S');
-const dateFormatter = new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
-const formatDate = (value?: string | null) => value ? dateFormatter.format(new Date(`${value}T00:00:00`)) : 'Menunggu jadwal';
+const formatDate = (value?: string | null) => formatDateShared(value, { fallback: 'Menunggu jadwal' });
 const statusLabel = (status: string) => ({
     registration_open: 'Pendaftaran dibuka',
     verification: 'Verifikasi berkas',

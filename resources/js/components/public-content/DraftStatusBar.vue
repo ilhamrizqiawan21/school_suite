@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import AppButton from '@/components/AppButton.vue';
+import { formatDateTime } from '@/lib/format';
 import { Link, useForm } from '@inertiajs/vue3';
 import { nextTick, ref, watch } from 'vue';
 import type { DraftStatus } from './types';
@@ -63,10 +64,7 @@ const previewHref = () => {
     return `${props.previewUrl}${sep}preview_draft=1`;
 };
 
-const formatDate = (iso: string | null) => {
-    if (!iso) return '';
-    return new Date(iso).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
-};
+const formatDate = (iso: string | null) => formatDateTime(iso, { fallback: '' });
 </script>
 
 <template>

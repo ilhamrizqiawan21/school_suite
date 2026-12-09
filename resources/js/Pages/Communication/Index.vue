@@ -3,6 +3,7 @@ import { useConfirmedDialogClose } from '@/composables/useUnsavedDialog';
 import { requestConfirmation } from '@/composables/useActionConfirmation';
 import AppButton from '@/components/AppButton.vue';
 import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
+import { formatDate as formatDateShared, formatDateTime } from '@/lib/format';
 import { Head, Link, router, useForm } from '@inertiajs/vue3';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import RowActionButton from '@/components/RowActionButton.vue';
@@ -81,9 +82,7 @@ const audienceLabel = (role?: string | null, group?: { name: string } | null) =>
 };
 const eventTypeLabel = (type: string) => ({ academic: 'Akademik', exam: 'Ujian', holiday: 'Libur', meeting: 'Rapat', activity: 'Kegiatan' } as Record<string, string>)[type] ?? type;
 
-const formatDate = (value?: string | null) => value
-    ? new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(value))
-    : '—';
+const formatDate = (value?: string | null) => formatDateTime(value);
 
 const handleAttachment = (event: Event) => {
     announcementForm.attachment = (event.target as HTMLInputElement).files?.[0] ?? null;
@@ -164,7 +163,7 @@ const requestEventClose = useConfirmedDialogClose(eventForm, () => { showEventFo
                 <div v-if="tab === 'announcements'" class="comm-list">
                     <div class="list-heading"><div><h2>Pengumuman sekolah</h2><p>Informasi yang masih berlaku untuk Anda dan pengumuman yang Anda buat.</p></div><AppButton variant="primary" v-if="can_manage" type="button" class="primary-button" @click="showAnnouncementForm = true">Buat pengumuman</AppButton></div>
                     <article v-for="item in announcements" :key="item.id" class="announcement-card">
-                        <div class="announcement-date"><template v-if="item.published_at"><strong>{{ new Date(item.published_at).getDate() }}</strong><span>{{ new Intl.DateTimeFormat('id-ID', { month: 'short' }).format(new Date(item.published_at)) }}</span></template><span v-else>—</span></div>
+                        <div class="announcement-date"><template v-if="item.published_at"><strong>{{ new Date(item.published_at).getDate() }}</strong><span>{{ formatDateShared(item.published_at).split(' ')[1] ?? '—' }}</span></template><span v-else>—</span></div>
                         <div class="comm-body">
                             <p class="eyebrow">{{ audienceLabel(item.audience_role, item.class_group) }}</p>
                             <h2>{{ item.title }}</h2>

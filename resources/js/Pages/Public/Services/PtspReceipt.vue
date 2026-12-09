@@ -6,6 +6,7 @@ import { computed, ref } from 'vue';
 import PublicHeader from '@/components/PublicHeader.vue';
 import StatusBadge from '@/components/StatusBadge.vue';
 import { publicThemeStyle } from '@/composables/publicTheme';
+import { formatDateTime } from '@/lib/format';
 
 const props = defineProps<{
     school: { name: string; logo_url?: string | null; theme?: { primary?: string | null } };
@@ -37,7 +38,7 @@ const props = defineProps<{
 const page = usePage();
 const flashMessage = computed(() => (page.props.flash as { message?: string } | undefined)?.message);
 const themeStyle = computed(() => publicThemeStyle(props.school.theme));
-const formatDate = (iso?: string | null) => iso ? new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(iso)) : '-';
+const formatDate = (iso?: string | null) => formatDateTime(iso);
 
 const showCancelForm = ref(false);
 const cancelForm = useForm({

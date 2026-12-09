@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import AppButton from '@/components/AppButton.vue';
+import { formatNumber } from '@/lib/format';
 import { Head, Link, usePage } from '@inertiajs/vue3';
 import { computed } from 'vue';
 import AppLayout from '../../../layouts/AppLayout.vue';
@@ -42,7 +43,7 @@ interface Report {
 
 const props = defineProps<{ report: Report }>();
 const isSts = computed(() => props.report.report_mode === 'sts');
-const scoreLabel = (score: number | null) => score == null ? '—' : Number(score).toLocaleString('id-ID', { maximumFractionDigits: 2 });
+const scoreLabel = (score: number | null) => formatNumber(score, { maximumFractionDigits: 2 });
 const total = computed(() => props.report.grades.some(g => g.final_score != null) ? props.report.grades.reduce((sum, g) => sum + Number(g.final_score ?? 0), 0) : null);
 const average = computed(() => {
     const valid = props.report.grades.filter(g => g.final_score != null);

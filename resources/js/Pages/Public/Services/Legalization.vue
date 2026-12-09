@@ -327,7 +327,7 @@ const publicText = usePublicContentText();
                             <input id="leg-email" v-model="form.email" type="email" :placeholder="publicText('copy.vue_services_legalization', 'placeholder_10006', 'nama@email.com')" class="legalisir-input" />
                         </FormField>
                         <FormField id="leg-cert-no" :label="publicText('copy.vue_services_legalization', 'label_10007', 'Nomor Seri Ijazah')" :error="form.errors.certificate_number" required>
-                            <input id="leg-cert-no" v-model="form.certificate_number" type="text" :placeholder="publicText('copy.vue_services_legalization', 'placeholder_057', 'DN-01/MA/13/...')" class="legalisir-input" />
+                            <input id="leg-cert-no" v-model="form.certificate_number" type="text" :placeholder="publicText('copy.vue_services_legalization', 'placeholder_057', 'DN-xx/MA/xx/...')" class="legalisir-input" />
                         </FormField>
                     </div>
 
@@ -376,7 +376,7 @@ const publicText = usePublicContentText();
 
                     <div class="grid gap-4 md:grid-cols-2">
                         <FormField id="leg-purpose" :label="publicText('copy.vue_services_legalization', 'label_10015', 'Keperluan Pengesahan / Legalisir')" :error="form.errors.purpose" required>
-                            <input id="leg-purpose" v-model="form.purpose" type="text" :placeholder="publicText('copy.vue_services_legalization', 'placeholder_061', 'Melanjutkan Kuliah / Daftar Kerja / CPNS')" class="legalisir-input" />
+                            <input id="leg-purpose" v-model="form.purpose" type="text" :placeholder="publicText('copy.vue_services_legalization', 'placeholder_061', 'Keperluan legalisir dokumen')" class="legalisir-input" />
                         </FormField>
                         <FormField id="leg-attachments" :label="publicText('copy.vue_services_legalization', 'label_10016', 'Unggah Pindaian Dokumen (Ijazah / KTP / Syarat)')">
                             <input id="leg-attachments" type="file" multiple accept=".pdf,.jpg,.jpeg,.png" class="legalisir-input" @change="pickFiles" />

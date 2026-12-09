@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import AppButton from '@/components/AppButton.vue';
 import StateFeedback from '@/components/StateFeedback.vue';
+import { formatDateTime, formatDateTimeInput } from '@/lib/format';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import { useUnsavedDialog } from '@/composables/useUnsavedDialog';
 import { Head, router, useForm, usePage } from '@inertiajs/vue3';
@@ -76,8 +77,7 @@ const edit = (item: NewsItem) => {
     form.status = item.status;
     form.is_archived = Boolean(item.is_archived);
     if (item.published_at) {
-        const parts = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: props.schoolTimezone || 'Asia/Jakarta', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date(item.published_at)).map((part) => [part.type, part.value]));
-        form.published_at = `${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}`;
+        form.published_at = formatDateTimeInput(item.published_at, props.schoolTimezone || 'Asia/Jakarta');
     } else form.published_at = '';
     clearPhotoPreviews();
     form.photos = [];
@@ -154,7 +154,7 @@ const confirmRemovePhoto = () => {
         },
     });
 };
-const formatDate = (value?: string | null) => value ? new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(value)) : 'Belum terbit';
+const formatDate = (value?: string | null) => formatDateTime(value, { fallback: 'Belum terbit' });
 </script>
 
 <template>

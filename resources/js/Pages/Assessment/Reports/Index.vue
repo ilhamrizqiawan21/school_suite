@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import AppButton from '@/components/AppButton.vue';
 import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
+import { formatDate } from '@/lib/format';
 import { Head, Link, router, useForm } from '@inertiajs/vue3';
 import { computed, ref, watch } from 'vue';
 import AppLayout from '../../../layouts/AppLayout.vue';
@@ -251,7 +252,7 @@ const saveSupplements = () => {
 };
 
 const dateLabel = (date: string | null) =>
-    date ? new Date(date).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Siap cetak';
+    date ? formatDate(date, { fallback: 'Siap cetak' }) : 'Siap cetak';
 const statusLabel = (value: ReportItem['status']) => ({ draft: 'Draf', reviewed: 'Ditinjau', published: 'Terbit' })[value];
 const modeLabel = () => reportMode.value === 'sts' ? 'STS (Tengah Semester)' : 'SAS (Akhir Semester)';
 

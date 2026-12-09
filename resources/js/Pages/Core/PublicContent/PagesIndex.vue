@@ -2,6 +2,7 @@
 import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
 import AppButton from '@/components/AppButton.vue';
 import StateFeedback from '@/components/StateFeedback.vue';
+import { formatDateTime } from '@/lib/format';
 import StatusBadge from '@/components/StatusBadge.vue';
 import DraftStatusBar from '@/components/public-content/DraftStatusBar.vue';
 import type { DraftStatus, PublicPageSummary } from '@/components/public-content/types';
@@ -34,7 +35,7 @@ const filteredPages = computed(() => {
 
 const formatDate = (iso: string | null) => {
     if (!iso) return '—';
-    return new Date(iso).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
+    return formatDateTime(iso, { fallback: '—' });
 };
 </script>
 

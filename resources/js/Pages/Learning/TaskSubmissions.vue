@@ -2,6 +2,7 @@
 import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
 import AppButton from '@/components/AppButton.vue';
 import StateFeedback from '@/components/StateFeedback.vue';
+import { formatDateTime } from '@/lib/format';
 import { Head, Link, useForm } from '@inertiajs/vue3';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import AppLayout from '../../layouts/AppLayout.vue';
@@ -104,7 +105,7 @@ const statusLabel = (row: SubmissionRow) => {
     if (row.status === 'late') return 'Terlambat';
     return 'Terkirim';
 };
-const formatDate = (value?: string | null) => value ? new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(value)) : '-';
+const formatDate = (value?: string | null) => formatDateTime(value);
 </script>
 
 <template>

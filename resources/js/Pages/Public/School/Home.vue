@@ -5,6 +5,7 @@ import Head from '@/components/PublicHead.vue';
 import { computed, onMounted, ref } from 'vue';
 import PublicHeader from '@/components/PublicHeader.vue';
 import { publicThemeStyle } from '@/composables/publicTheme';
+import { formatDate as formatDateShared } from '@/lib/format';
 
 interface School {
     name: string;
@@ -69,9 +70,7 @@ const heroAccent = computed(() => props.school.theme?.hero?.accent || 'tumbuh be
 const heroPrimaryLabel = computed(() => props.school.theme?.hero?.primary_label || 'Daftar SPMB');
 const heroSecondaryLabel = computed(() => props.school.theme?.hero?.secondary_label || 'Kenali sekolah');
 const heroVariant = computed(() => props.school.theme?.hero_variant || 'collage');
-const formatDate = (value?: string | null) => value
-    ? new Intl.DateTimeFormat('id-ID', { dateStyle: 'long' }).format(new Date(value))
-    : '';
+const formatDate = (value?: string | null) => formatDateShared(value, { fallback: '' });
 const publicText = usePublicContentText();
 const page = usePage<{ contentBlocks?: Record<string, any>; publicContentBlocks?: Record<string, any> }>();
 const notice = computed(() => page.props.contentBlocks?.['home.notice'] ?? page.props.publicContentBlocks?.['home.notice']);

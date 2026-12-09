@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { requestConfirmation } from '@/composables/useActionConfirmation';
 import AppButton from '@/components/AppButton.vue';
+import { formatDate } from '@/lib/format';
 import { Head, Link, router, useForm } from '@inertiajs/vue3';
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import AppLayout from '../../../layouts/AppLayout.vue';
@@ -295,7 +296,7 @@ onBeforeUnmount(() => { window.removeEventListener('beforeunload', warnBeforeUnl
                     <div class="border-b border-[var(--line)] px-4 py-3"><h3 class="font-bold text-[var(--ink)]">Riwayat pertemuan</h3><p class="mt-0.5 text-meta text-[var(--ink-soft)]">Pilih sesi untuk melihat atau memperbarui presensi.</p></div>
                     <div v-if="sessions.length" class="max-h-[70vh] divide-y divide-slate-100 overflow-y-auto">
                         <AppButton variant="secondary" v-for="session in sessions" :key="session.id" type="button" class="block w-full text-left transition" :class="String(session.id) === selectedSessionId ? 'bg-indigo-50' : 'bg-white'" @click="selectSession(session)">
-                            <div class="flex items-start justify-between gap-2"><span class="font-semibold text-[var(--ink)]">{{ new Date(`${session.date}T00:00:00`).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}) }}</span><span class="shrink-0 rounded-full px-2 py-0.5 text-meta font-bold" :class="sessionProgress(session) === 100 ? 'bg-emerald-100 text-emerald-800' : session.attendance_count ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-600'">{{ session.attendance_count }}/{{ session.student_count }}</span></div>
+                            <div class="flex items-start justify-between gap-2"><span class="font-semibold text-[var(--ink)]">{{ formatDate(session.date) }}</span><span class="shrink-0 rounded-full px-2 py-0.5 text-meta font-bold" :class="sessionProgress(session) === 100 ? 'bg-emerald-100 text-emerald-800' : session.attendance_count ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-600'">{{ session.attendance_count }}/{{ session.student_count }}</span></div>
                             <p class="mt-1 text-meta text-[var(--ink-soft)]">Pertemuan {{ session.meeting_number }} · {{ session.start_time }}–{{ session.end_time }}</p>
                             <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-[var(--surface-strong)]"><div class="h-full rounded-full bg-indigo-500" :style="{ width: `${sessionProgress(session)}%` }" /></div>
                         </AppButton>

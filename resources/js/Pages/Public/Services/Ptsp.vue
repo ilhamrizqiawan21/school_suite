@@ -447,12 +447,12 @@ const publicText = usePublicContentText();
                     </FormField>
 
                     <FormField id="ptsp-secret" :label="publicText('copy.vue_services_ptsp', 'label_10007', 'PIN Verifikasi Resi (Opsional)')" :hint="publicText('copy.vue_services_ptsp', 'hint_10008', 'Kosongkan agar sistem membuat PIN otomatis 6 digit.')" :error="form.errors.verification_secret" v-slot="{ inputId, describedBy, invalid }">
-                        <input :id="inputId" v-model="form.verification_secret" type="text" minlength="4" maxlength="24" :placeholder="publicText('copy.vue_services_ptsp', 'placeholder_075', '123456')" :aria-describedby="describedBy" :aria-invalid="invalid" />
+                        <input :id="inputId" v-model="form.verification_secret" type="text" minlength="4" maxlength="24" :placeholder="publicText('copy.vue_services_ptsp', 'placeholder_075', 'Kode verifikasi 4-24 karakter')" :aria-describedby="describedBy" :aria-invalid="invalid" />
                     </FormField>
 
                     <div class="full-span">
                         <FormField id="ptsp-purpose" :label="publicText('copy.vue_services_ptsp', 'label_10009', 'Keperluan / Judul Permohonan')" required :error="form.errors.purpose" v-slot="{ inputId, describedBy, invalid }">
-                            <input :id="inputId" v-model="form.purpose" type="text" required :placeholder="publicText('copy.vue_services_ptsp', 'placeholder_076', 'Pengajuan Surat Keterangan Aktif untuk Beasiswa')" :aria-describedby="describedBy" :aria-invalid="invalid" />
+                            <input :id="inputId" v-model="form.purpose" type="text" required :placeholder="publicText('copy.vue_services_ptsp', 'placeholder_076', 'Tulis keperluan pengajuan layanan')" :aria-describedby="describedBy" :aria-invalid="invalid" />
                         </FormField>
                     </div>
 

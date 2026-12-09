@@ -1,3 +1,4 @@
+import { formatDate } from '../format';
 // Reference: jurnal-harian-guru @ 27b2eaaf69c1f8e555fb3198c4150a837500322e
 // Browser adaptation: ES modules, Uint8Array images, Blob output.
 const imageBytes = value => Uint8Array.from(atob(value), c => c.charCodeAt(0));
@@ -21,8 +22,7 @@ function logoData(profile) {
 }
 function dateText(value) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return value || '................................';
-  const d = new Date(`${value}T00:00:00Z`);
-  return Number.isNaN(d.getTime()) ? value : d.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  return formatDate(value, { weekday: 'long', fallback: value });
 }
 function metadata(exam) {
   return [

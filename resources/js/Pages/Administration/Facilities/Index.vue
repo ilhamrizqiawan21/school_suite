@@ -2,6 +2,7 @@
 import { requestConfirmation } from '@/composables/useActionConfirmation';
 import { watchPostEffect, onUnmounted } from 'vue';
 import AppButton from '@/components/AppButton.vue';
+import { formatDate } from '@/lib/format';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { Head, Link, router, useForm } from '@inertiajs/vue3';
 import { computed, ref, watch } from 'vue';
@@ -138,7 +139,7 @@ async function returnAsset(loan: Loan) {
     });
 }
 
-const dateLabel = (value?: string | null) => value ? new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium' }).format(new Date(value)) : '—';
+const dateLabel = (value?: string | null) => formatDate(value);
 const statusLabel = (status: string) => ({ available: 'Tersedia', borrowed: 'Dipinjam', maintenance: 'Perawatan', inactive: 'Nonaktif' }[status] ?? status);
 const conditionLabel = (condition: string) => ({ good: 'Baik', fair: 'Cukup', poor: 'Kurang baik', damaged: 'Rusak' }[condition] ?? condition);
 const conditionClass = (condition: string) => `condition-${condition}`;

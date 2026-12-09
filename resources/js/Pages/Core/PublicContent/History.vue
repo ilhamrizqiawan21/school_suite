@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import AppButton from '@/components/AppButton.vue';
 import StateFeedback from '@/components/StateFeedback.vue';
+import { formatDateTime } from '@/lib/format';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import StatusBadge from '@/components/StatusBadge.vue';
 import DraftStatusBar from '@/components/public-content/DraftStatusBar.vue';
@@ -65,7 +66,7 @@ const statusLabel = (status: string) => ({
 
 const formatDate = (iso: string | null) => {
     if (!iso) return '—';
-    return new Date(iso).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
+    return formatDateTime(iso, { fallback: '—' });
 };
 </script>
 

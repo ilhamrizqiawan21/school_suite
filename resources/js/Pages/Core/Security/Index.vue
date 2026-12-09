@@ -2,6 +2,7 @@
 import { useConfirmedDialogClose } from '@/composables/useUnsavedDialog';
 import { watchPostEffect, onUnmounted } from 'vue';
 import AppButton from '@/components/AppButton.vue';
+import { formatDateTime } from '@/lib/format';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import { Head, Link, router, useForm } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
@@ -21,7 +22,7 @@ const form = useForm({ ip_address: '', reason: '', expires_at: '' });
 const tabs = computed(() => [ { key: 'ips' as Tab, label: 'Blokir IP' }, { key: 'login' as Tab, label: 'Riwayat login' }, { key: 'errors' as Tab, label: 'Error aplikasi' }, ...(props.can_manage ? [{ key: 'audit' as Tab, label: 'Audit aktivitas' }] : []) ]);
 const pages = computed(() => props.pagination[tab.value]);
 const help = computed(() => ({ ips: 'Periksa alamat dan masa berlaku sebelum memblokir. Blokir IP berlaku pada akses aplikasi dari jaringan tersebut.', login: 'Tinjau percobaan masuk untuk mengenali aktivitas yang tidak biasa.', errors: 'Tandai selesai setelah penyebab error sudah ditangani. Tindakan ini hanya memperbarui catatan.', audit: 'Riwayat perubahan membantu menelusuri siapa yang melakukan tindakan dan kapan.' }[tab.value]));
-const dt = (value: string) => new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(value));
+const dt = (value: string) => formatDateTime(value);
 const expired = (item: Block) => Boolean(item.expires_at && new Date(item.expires_at).getTime() <= Date.now());
 const active = (item: Block) => item.is_active && !expired(item);
 const confirmAction = ref<{ title: string; message: string; confirmLabel: string; variant: 'primary' | 'danger' | 'warning'; run: () => void } | null>(null);

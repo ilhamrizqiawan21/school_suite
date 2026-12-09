@@ -2,6 +2,7 @@
 import { requestConfirmation } from '@/composables/useActionConfirmation';
 import AppButton from '@/components/AppButton.vue';
 import StateFeedback from '@/components/StateFeedback.vue';
+import { formatDate as formatDateShared } from '@/lib/format';
 import { Head, Link, router, useForm } from '@inertiajs/vue3';
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue';
 import AppLayout from '@/layouts/AppLayout.vue';
@@ -231,28 +232,9 @@ const toDateInputValue = (date: Date) => [
     String(date.getDate()).padStart(2, '0'),
 ].join('-');
 
-const formatDate = (value: string | null | undefined) => {
-    const date = parseLocalDate(value);
-    if (!date) return 'Tanggal tidak tersedia';
+const formatDate = (value: string | null | undefined) => formatDateShared(value, { weekday: 'long', fallback: 'Tanggal tidak tersedia' });
 
-    return new Intl.DateTimeFormat('id-ID', {
-        weekday: 'long',
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric',
-    }).format(date);
-};
-
-const formatShortDate = (value: string | null | undefined) => {
-    const date = parseLocalDate(value);
-    if (!date) return '—';
-
-    return new Intl.DateTimeFormat('id-ID', {
-        day: '2-digit',
-        month: 'short',
-        year: 'numeric',
-    }).format(date);
-};
+const formatShortDate = (value: string | null | undefined) => formatDateShared(value);
 
 const ensureDraft = (session: SessionItem): JournalForm => {
     if (!drafts[session.id]) {

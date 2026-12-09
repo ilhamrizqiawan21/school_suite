@@ -3,6 +3,7 @@ import { useConfirmedDialogClose } from '@/composables/useUnsavedDialog';
 import { requestConfirmation } from '@/composables/useActionConfirmation';
 import { watchPostEffect, onUnmounted } from 'vue';
 import AppButton from '@/components/AppButton.vue';
+import { formatDateTime } from '@/lib/format';
 import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
 import { Head, router, useForm } from '@inertiajs/vue3';
 import { nextTick, reactive, ref } from 'vue';
@@ -76,7 +77,7 @@ const statusLabel = (status: string) => ({ assigned: 'Ditugaskan', in_progress: 
 const priorityLabel = (priority: string) => ({ low: 'Rendah', normal: 'Normal', high: 'Tinggi', urgent: 'Mendesak' }[priority] ?? priority);
 const statusClass = (status: string) => `task-status-${status}`;
 const priorityClass = (priority: string) => `task-priority-${priority}`;
-const dateLabel = (value?: string | null) => value ? new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(value)) : 'Tanpa tenggat';
+const dateLabel = (value?: string | null) => formatDateTime(value, { fallback: 'Tanpa tenggat' });
 
 let dialogTrigger: HTMLElement | null = null;
 let activeDialog: HTMLElement | null = null;

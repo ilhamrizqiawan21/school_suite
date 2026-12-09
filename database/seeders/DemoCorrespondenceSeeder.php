@@ -33,16 +33,16 @@ class DemoCorrespondenceSeeder extends Seeder
         $service = app(CorrespondenceService::class);
 
         $examples = [
-            ['type' => 'incoming', 'number' => 'DEMO-IN/001', 'subject' => 'Undangan rapat komite sekolah', 'sender' => 'Komite Sekolah', 'status' => 'received', 'days' => 1],
-            ['type' => 'incoming', 'number' => 'DEMO-IN/002', 'subject' => 'Permohonan data kegiatan siswa', 'sender' => 'Dinas Pendidikan Kota', 'status' => 'disposition', 'days' => 3, 'disposition' => 'Mohon ditindaklanjuti oleh Wakil Kepala Sekolah bidang kesiswaan.'],
-            ['type' => 'incoming', 'number' => 'DEMO-IN/003', 'subject' => 'Pemberitahuan jadwal supervisi', 'sender' => 'Pengawas Pembina', 'status' => 'done', 'days' => 6, 'disposition' => 'Jadwal sudah diteruskan kepada tim akademik.'],
-            ['type' => 'incoming', 'number' => 'DEMO-IN/004', 'subject' => 'Surat edaran kalender pendidikan', 'sender' => 'Dinas Pendidikan Provinsi', 'status' => 'archived', 'days' => 12, 'disposition' => 'Sudah dibaca dan disimpan pada arsip semester.'],
-            ['type' => 'outgoing', 'number' => 'DEMO-OUT/001', 'subject' => 'Undangan rapat wali kelas', 'recipient' => 'Seluruh wali kelas', 'status' => 'draft', 'days' => 0, 'approval_required' => false],
-            ['type' => 'outgoing', 'number' => 'DEMO-OUT/002', 'subject' => 'Permohonan narasumber kegiatan sekolah', 'recipient' => 'SMP Negeri 2 Percontohan', 'status' => 'pending_approval', 'days' => 2, 'approval_required' => true],
-            ['type' => 'outgoing', 'number' => 'DEMO-OUT/003', 'subject' => 'Pemberitahuan program literasi', 'recipient' => 'Orang tua dan wali siswa', 'status' => 'approved', 'days' => 4, 'approval_required' => true, 'approved_by' => true],
-            ['type' => 'outgoing', 'number' => 'DEMO-OUT/004', 'subject' => 'Surat tugas panitia kegiatan', 'recipient' => 'Panitia kegiatan sekolah', 'status' => 'awaiting_signature', 'days' => 7, 'approval_required' => false],
-            ['type' => 'outgoing', 'number' => 'DEMO-OUT/005', 'subject' => 'Konfirmasi kerja sama sekolah', 'recipient' => 'Mitra sekolah', 'status' => 'issued', 'days' => 10, 'approval_required' => false],
-            ['type' => 'outgoing', 'number' => 'DEMO-OUT/006', 'subject' => 'Laporan pelaksanaan kegiatan semester', 'recipient' => 'Dinas Pendidikan Kota', 'status' => 'archived', 'days' => 18, 'approval_required' => false],
+            ['type' => 'incoming', 'number' => '001/SM/2026', 'subject' => 'Undangan rapat komite sekolah', 'sender' => 'Komite Sekolah', 'status' => 'received', 'days' => 1],
+            ['type' => 'incoming', 'number' => '002/SM/2026', 'subject' => 'Permohonan data kegiatan siswa', 'sender' => 'Dinas Pendidikan Kota', 'status' => 'disposition', 'days' => 3, 'disposition' => 'Mohon ditindaklanjuti oleh Wakil Kepala Sekolah bidang kesiswaan.'],
+            ['type' => 'incoming', 'number' => '003/SM/2026', 'subject' => 'Pemberitahuan jadwal supervisi', 'sender' => 'Pengawas Pembina', 'status' => 'done', 'days' => 6, 'disposition' => 'Jadwal sudah diteruskan kepada tim akademik.'],
+            ['type' => 'incoming', 'number' => '004/SM/2026', 'subject' => 'Surat edaran kalender pendidikan', 'sender' => 'Dinas Pendidikan Provinsi', 'status' => 'archived', 'days' => 12, 'disposition' => 'Sudah dibaca dan disimpan pada arsip semester.'],
+            ['type' => 'outgoing', 'number' => '001/SK/2026', 'subject' => 'Undangan rapat wali kelas', 'recipient' => 'Seluruh wali kelas', 'status' => 'draft', 'days' => 0, 'approval_required' => false],
+            ['type' => 'outgoing', 'number' => '002/SK/2026', 'subject' => 'Permohonan narasumber kegiatan sekolah', 'recipient' => 'SMP Negeri 2 Nusantara', 'status' => 'pending_approval', 'days' => 2, 'approval_required' => true],
+            ['type' => 'outgoing', 'number' => '003/SK/2026', 'subject' => 'Pemberitahuan program literasi', 'recipient' => 'Orang tua dan wali siswa', 'status' => 'approved', 'days' => 4, 'approval_required' => true, 'approved_by' => true],
+            ['type' => 'outgoing', 'number' => '004/SK/2026', 'subject' => 'Surat tugas panitia kegiatan', 'recipient' => 'Panitia kegiatan sekolah', 'status' => 'awaiting_signature', 'days' => 7, 'approval_required' => false],
+            ['type' => 'outgoing', 'number' => '005/SK/2026', 'subject' => 'Konfirmasi kerja sama sekolah', 'recipient' => 'Mitra sekolah', 'status' => 'issued', 'days' => 10, 'approval_required' => false],
+            ['type' => 'outgoing', 'number' => '006/SK/2026', 'subject' => 'Laporan pelaksanaan kegiatan semester', 'recipient' => 'Dinas Pendidikan Kota', 'status' => 'archived', 'days' => 18, 'approval_required' => false],
         ];
 
         foreach ($examples as $example) {
@@ -63,11 +63,11 @@ class DemoCorrespondenceSeeder extends Seeder
                 'received_at' => $isIncoming ? $date : null,
                 'sender' => $isIncoming ? $example['sender'] : null,
                 'recipient' => $isIncoming ? null : $example['recipient'],
-                'subject' => '[DEMO] '.$example['subject'],
-                'summary' => '[DEMO] Data contoh untuk memeriksa alur persuratan.',
+                'subject' => $example['subject'],
+                'summary' => 'Catatan ringkasan surat untuk alur persuratan sekolah.',
                 'disposition' => $example['disposition'] ?? null,
-                'letter_body' => $isIncoming ? null : "Dengan hormat,\n\nSurat ini adalah data dummy untuk memeriksa alur surat keluar sekolah.\n\nDemikian disampaikan. Terima kasih.",
-                'signer_name' => $isIncoming ? null : ($school->principal_name ?: 'Kepala Sekolah Demo'),
+                'letter_body' => $isIncoming ? null : "Dengan hormat,\n\nBersama surat ini kami sampaikan informasi terkait agenda resmi sekolah.\n\nDemikian disampaikan. Terima kasih.",
+                'signer_name' => $isIncoming ? null : ($school->principal_name ?: 'Kepala Sekolah'),
                 'signer_title' => $isIncoming ? null : 'Kepala Sekolah',
                 'approval_required' => $example['approval_required'] ?? false,
                 'signature_method' => 'manual',
@@ -81,7 +81,7 @@ class DemoCorrespondenceSeeder extends Seeder
                 $updates['approval_status'] = 'approved';
                 $updates['approved_by'] = $principalId;
                 $updates['approved_at'] = now()->subDays(1);
-                $updates['approval_note'] = '[DEMO] Disetujui untuk pemeriksaan alur.';
+                $updates['approval_note'] = 'Disetujui untuk diteruskan sesuai jadwal.';
             }
             if ($example['status'] === 'pending_approval') {
                 $updates['approval_status'] = 'pending';

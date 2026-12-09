@@ -155,7 +155,7 @@ const publicText = usePublicContentText();
                     <legend class="alumni-legend"><i class="fa-solid fa-circle-user text-blue-600" aria-hidden="true"></i> {{ publicText("copy.vue_alumni_portal", "text_017", "1. Identitas Alumni") }}</legend>
                     <div class="alumni-fields">
                         <FormField id="al-nisn" :label="publicText('copy.vue_alumni_portal', 'label_10001', 'NISN / Nomor Induk')" :error="form.errors.nisn" :hint="publicText('copy.vue_alumni_portal', 'hint_10002', 'Jika belum memiliki NISN atau lupa nomornya, silakan dikosongkan.')">
-                            <input id="al-nisn" v-model="form.nisn" type="text" inputmode="numeric" :placeholder="publicText('copy.vue_alumni_portal', 'placeholder_031', '0051234567')" />
+                            <input id="al-nisn" v-model="form.nisn" type="text" inputmode="numeric" :placeholder="publicText('copy.vue_alumni_portal', 'placeholder_031', '10 digit NISN')" />
                         </FormField>
                         <FormField id="al-name" :label="publicText('copy.vue_alumni_portal', 'label_10003', 'Nama Lengkap Siswa / Alumni')" :error="form.errors.full_name" required>
                             <input id="al-name" v-model="form.full_name" type="text" :placeholder="publicText('copy.vue_alumni_portal', 'placeholder_032', 'Nama lengkap sesuai ijazah')" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
@@ -170,13 +170,13 @@ const publicText = usePublicContentText();
                             <input id="al-major" v-model="form.major_or_class" type="text" :placeholder="publicText('copy.vue_alumni_portal', 'placeholder_033', 'MIPA / IPS / Keagamaan')" />
                         </FormField>
                         <FormField id="al-phone" :label="publicText('copy.vue_alumni_portal', 'label_10006', 'Nomor WhatsApp Aktif')" :error="form.errors.phone">
-                            <input id="al-phone" v-model="form.phone" type="tel" :placeholder="publicText('copy.vue_alumni_portal', 'placeholder_034', '081234567890')" />
+                            <input id="al-phone" v-model="form.phone" type="tel" :placeholder="publicText('copy.vue_alumni_portal', 'placeholder_034', '08xx-xxxx-xxxx')" />
                         </FormField>
                         <FormField id="al-email" :label="publicText('copy.vue_alumni_portal', 'label_10007', 'Alamat Email')" :error="form.errors.email">
                             <input id="al-email" v-model="form.email" type="email" :placeholder="publicText('copy.vue_alumni_portal', 'placeholder_10008', 'email@gmail.com')" />
                         </FormField>
                         <FormField id="al-diploma" :label="publicText('copy.vue_alumni_portal', 'label_10009', 'Nomor Seri Ijazah')" :error="form.errors.diploma_serial">
-                            <input id="al-diploma" v-model="form.diploma_serial" type="text" maxlength="100" :placeholder="publicText('copy.vue_alumni_portal', 'placeholder_035', 'DN-01/MA/2026/001234')" />
+                            <input id="al-diploma" v-model="form.diploma_serial" type="text" maxlength="100" :placeholder="publicText('copy.vue_alumni_portal', 'placeholder_035', 'DN-xx/MA/xxxx/xxxxxx')" />
                         </FormField>
                         <FormField id="al-proof" :label="publicText('copy.vue_alumni_portal', 'label_10010', 'Scan Ijazah / SKL Asli')" :error="form.errors.proof_file" :hint="publicText('copy.vue_alumni_portal', 'hint_10011', 'PDF / JPG / PNG / WebP, maks. 5 MB')">
                             <input id="al-proof" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp" @change="pickProof" />
@@ -192,13 +192,13 @@ const publicText = usePublicContentText();
                             </select>
                         </FormField>
                         <FormField id="al-inst" :label="publicText('copy.vue_alumni_portal', 'label_10013', 'Nama Perusahaan / Kampus / Nama Usaha')">
-                            <input id="al-inst" v-model="form.institution_or_company" type="text" :placeholder="publicText('copy.vue_alumni_portal', 'placeholder_036', 'Universitas Lambung Mangkurat / PT. Telkom')" />
+                            <input id="al-inst" v-model="form.institution_or_company" type="text" :placeholder="publicText('copy.vue_alumni_portal', 'placeholder_036', 'Nama perguruan tinggi atau perusahaan')" />
                         </FormField>
                         <FormField id="al-pos" :label="publicText('copy.vue_alumni_portal', 'label_10014', 'Jabatan / Posisi / Program Studi')">
-                            <input id="al-pos" v-model="form.position_or_program" type="text" :placeholder="publicText('copy.vue_alumni_portal', 'placeholder_037', 'Staff IT / S1 Teknik Informatika')" />
+                            <input id="al-pos" v-model="form.position_or_program" type="text" :placeholder="publicText('copy.vue_alumni_portal', 'placeholder_037', 'Jabatan atau program studi')" />
                         </FormField>
                         <FormField id="al-location" :label="publicText('copy.vue_alumni_portal', 'label_10015', 'Kota / Lokasi Tempat Bekerja atau Kuliah')" :error="form.errors.activity_location">
-                            <input id="al-location" v-model="form.activity_location" type="text" maxlength="150" :placeholder="publicText('copy.vue_alumni_portal', 'placeholder_038', 'Kota Domisili / Jakarta Selatan')" />
+                            <input id="al-location" v-model="form.activity_location" type="text" maxlength="150" :placeholder="publicText('copy.vue_alumni_portal', 'placeholder_038', 'Kota atau kabupaten lokasi aktivitas')" />
                         </FormField>
                     </div>
 

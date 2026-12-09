@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import AppButton from '@/components/AppButton.vue';
+import { formatDate } from '@/lib/format';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { Head, Link, router, usePage } from '@inertiajs/vue3';
 import { computed, reactive } from 'vue';
@@ -11,7 +12,7 @@ const message = computed(() => (page.props.flash as { message?: string }).messag
 const errors = computed(() => page.props.errors as Record<string, string>);
 const choices = reactive<Record<number, string>>({});
 const notes = reactive<Record<number, string>>({});
-const dateLabel = computed(() => new Date(`${props.attendance.date}T00:00:00`).toLocaleDateString('id-ID', { dateStyle: 'long' }));
+const dateLabel = computed(() => formatDate(props.attendance.date, { weekday: 'long' }));
 
 function assign(slot: Slot) {
     router.post(`/akademik/absensi-guru/${props.attendance.id}/pengganti`, {

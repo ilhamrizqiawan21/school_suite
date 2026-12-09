@@ -7,6 +7,7 @@ import PublicHeader from '@/components/PublicHeader.vue';
 import StateFeedback from '@/components/StateFeedback.vue';
 import StatusBadge from '@/components/StatusBadge.vue';
 import { publicThemeStyle } from '@/composables/publicTheme';
+import { formatDateTime } from '@/lib/format';
 const publicText = usePublicContentText();
 
 const props = defineProps<{
@@ -55,7 +56,7 @@ const submitLookup = () => {
     form.post('/lacak', { preserveScroll: true });
 };
 
-const formatDate = (iso?: string | null) => iso ? new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(iso)) : '-';
+const formatDate = (iso?: string | null) => formatDateTime(iso);
 
 const categoryIcon = (value: string): string => {
     const map: Record<string, string> = {
@@ -92,7 +93,7 @@ const categoryIcon = (value: string): string => {
                 </div>
                 <form class="parity-tracking-pill" @submit.prevent="submitLookup">
                     <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-                    <input id="track-code" v-model="form.code" type="text" required :placeholder="heroBlock.placeholder || 'PTSP-2026..., IZN-2026..., MUT-2026..., LEG-2026..., ADU-2026...'" :aria-label="publicText('copy.vue_tracking_index', 'aria_label_037', 'Nomor Tiket atau Kode Resi')" />
+                    <input id="track-code" v-model="form.code" type="text" required :placeholder="heroBlock.placeholder || 'PTSP-YYYY..., IZN-YYYY..., MUT-YYYY..., LEG-YYYY..., ADU-YYYY...'" :aria-label="publicText('copy.vue_tracking_index', 'aria_label_037', 'Nomor Tiket atau Kode Resi')" />
                     <button type="submit" class="parity-tracking-btn" :disabled="form.processing">
                         <span>{{ publicText("copy.vue_tracking_index", "text_002", "Lacak Status") }}</span>
                         <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>

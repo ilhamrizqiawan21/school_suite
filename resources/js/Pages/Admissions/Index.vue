@@ -5,6 +5,7 @@ const validationPage = usePage();
 import AppButton from '@/components/AppButton.vue';
 import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
 import StateFeedback from '@/components/StateFeedback.vue';
+import { formatDate as formatDateShared } from '@/lib/format';
 import StatusBadge from '@/components/StatusBadge.vue';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { Head, Link, router, useForm } from '@inertiajs/vue3';
@@ -329,9 +330,7 @@ const paginatedReRegistrationApplicants = computed(() => paginateList(filteredRe
 watch([selectionSearch, selectionTrackFilter, selectionDecisionFilter, decisionPageSize], () => { selectionPage.value = 1; });
 watch([announcementSearch, announcementTrackFilter, announcementDecisionFilter, decisionPageSize], () => { announcementPage.value = 1; });
 watch([reRegistrationSearch, reRegistrationStatusFilter, decisionPageSize], () => { reRegistrationPage.value = 1; });
-const formatDate = (value?: string | null) => value
-    ? new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(`${value.slice(0, 10)}T00:00:00`))
-    : null;
+const formatDate = (value?: string | null) => value ? formatDateShared(value.slice(0, 10), { fallback: '' }) || null : null;
 const formatDateRange = (start?: string | null, end?: string | null) => {
     const from = formatDate(start);
     const to = formatDate(end);

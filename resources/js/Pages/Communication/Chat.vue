@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useConfirmedDialogClose } from '@/composables/useUnsavedDialog';
 import AppButton from '@/components/AppButton.vue';
+import { formatDateTime } from '@/lib/format';
 import { requestActionInput } from '@/composables/useActionConfirmation';
 import { Head, router, useForm } from '@inertiajs/vue3';
 import { ref } from 'vue';
@@ -114,7 +115,7 @@ const requestRoomClose = useConfirmedDialogClose(roomForm, () => { showRoom.valu
                             <article v-for="message in messages" :key="message.id" class="message-card">
                                 <div class="message-meta">
                                     <strong>{{ message.user?.name }}</strong>
-                                    <small>{{ new Date(message.created_at).toLocaleString('id-ID') }}</small>
+                                    <small>{{ formatDateTime(message.created_at) }}</small>
                                 </div>
                                 <p>{{ message.body }}</p>
                                 <div v-if="can_manage && !message.moderated_at" class="message-actions">

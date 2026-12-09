@@ -7,6 +7,7 @@ import AppButton from '@/components/AppButton.vue';
 import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
 import StatusBadge, { type StatusTone } from '@/components/StatusBadge.vue';
 import StateFeedback from '@/components/StateFeedback.vue';
+import { formatMoney } from '@/lib/format';
 
 interface BudgetRow {
     name: string;
@@ -56,8 +57,7 @@ const metrics = computed(() => ({
     closed: props.proposals.filter((p) => p.status === 'closed').length,
 }));
 
-const formatCurrency = (amount: number) =>
-    new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(amount);
+const formatCurrency = (amount: number) => formatMoney(amount);
 
 const toneForStatus = (status: string): StatusTone => {
     if (status === 'approved' || status === 'closed') return 'success';

@@ -198,7 +198,7 @@ const publicText = usePublicContentText();
 
                         <div class="agency-fields">
                             <FormField id="ext-agency" :label="publicText('copy.vue_services_externalletter', 'label_10001', 'Nama Instansi / Lembaga Pengirim')" required :error="form.errors.agency_name" v-slot="{ inputId, describedBy, invalid }">
-                                <input :id="inputId" v-model="form.agency_name" type="text" required :placeholder="publicText('copy.vue_services_externalletter', 'placeholder_042', 'Dinas Pendidikan / Kementerian Agama')" :aria-describedby="describedBy" :aria-invalid="invalid" />
+                                <input :id="inputId" v-model="form.agency_name" type="text" required :placeholder="publicText('copy.vue_services_externalletter', 'placeholder_042', 'Nama instansi atau lembaga pengirim')" :aria-describedby="describedBy" :aria-invalid="invalid" />
                             </FormField>
 
                             <FormField id="ext-contact-person" :label="publicText('copy.vue_services_externalletter', 'label_10002', 'Nama Narahubung')" required :error="form.errors.contact_person" v-slot="{ inputId, describedBy, invalid }">
@@ -206,7 +206,7 @@ const publicText = usePublicContentText();
                             </FormField>
 
                             <FormField id="ext-contact-pos" :label="publicText('copy.vue_services_externalletter', 'label_10003', 'Jabatan Narahubung')" required :error="form.errors.contact_position" v-slot="{ inputId, describedBy, invalid }">
-                                <input :id="inputId" v-model="form.contact_position" type="text" required :placeholder="publicText('copy.vue_services_externalletter', 'placeholder_044', 'Kasubbag Tata Usaha / Staf')" :aria-describedby="describedBy" :aria-invalid="invalid" />
+                                <input :id="inputId" v-model="form.contact_position" type="text" required :placeholder="publicText('copy.vue_services_externalletter', 'placeholder_044', 'Jabatan penanggung jawab')" :aria-describedby="describedBy" :aria-invalid="invalid" />
                             </FormField>
 
                             <FormField id="ext-contact-phone" :label="publicText('copy.vue_services_externalletter', 'label_10004', 'Nomor Telepon / WhatsApp Narahubung')" required :error="form.errors.contact_phone" v-slot="{ inputId, describedBy, invalid }">
@@ -233,7 +233,7 @@ const publicText = usePublicContentText();
                         <div class="form-grid">
                             <div class="full-span">
                                 <FormField id="ext-letter-number" :label="publicText('copy.vue_services_externalletter', 'label_10007', 'Nomor Surat Dinas')" required :error="form.errors.letter_number" v-slot="{ inputId, describedBy, invalid }">
-                                    <input :id="inputId" v-model="form.letter_number" type="text" required :placeholder="publicText('copy.vue_services_externalletter', 'placeholder_046', '421/104/DISDIK/2026')" :aria-describedby="describedBy" :aria-invalid="invalid" />
+                                    <input :id="inputId" v-model="form.letter_number" type="text" required :placeholder="publicText('copy.vue_services_externalletter', 'placeholder_046', 'Nomor surat resmi')" :aria-describedby="describedBy" :aria-invalid="invalid" />
                                 </FormField>
                             </div>
 
@@ -257,7 +257,7 @@ const publicText = usePublicContentText();
 
                             <div class="full-span">
                                 <FormField id="ext-subject" :label="publicText('copy.vue_services_externalletter', 'label_10013', 'Perihal Surat')" required :error="form.errors.subject" v-slot="{ inputId, describedBy, invalid }">
-                                    <input :id="inputId" v-model="form.subject" type="text" required :placeholder="publicText('copy.vue_services_externalletter', 'placeholder_048', 'Undangan Rapat Koordinasi / Permohonan Narasumber')" :aria-describedby="describedBy" :aria-invalid="invalid" />
+                                    <input :id="inputId" v-model="form.subject" type="text" required :placeholder="publicText('copy.vue_services_externalletter', 'placeholder_048', 'Tulis perihal surat secara singkat')" :aria-describedby="describedBy" :aria-invalid="invalid" />
                                 </FormField>
                             </div>
 

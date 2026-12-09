@@ -2,6 +2,7 @@
 import { requestActionInput, requestConfirmation } from '@/composables/useActionConfirmation';
 import AppButton from '@/components/AppButton.vue';
 import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
+import { formatDateTime } from '@/lib/format';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { Head, Link, router } from '@inertiajs/vue3';
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
@@ -33,7 +34,7 @@ const filteredStudents = computed(() => props.snapshot.students.filter((student)
 const progress = (student: SnapshotStudent) => student.total_questions ? Math.round((student.answered / student.total_questions) * 100) : 0;
 const statusLabel = (value: SnapshotStudent['status']) => ({ online: 'Online', offline: 'Offline', finished: 'Selesai', locked: 'Terkunci', cheated: 'Pelanggaran · nilai 0', not_started: 'Belum masuk' })[value];
 const statusHint = (student: SnapshotStudent) => student.status === 'online' && student.last_heartbeat_at ? `Aktif ${new Date(student.last_heartbeat_at).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })}` : student.status === 'finished' ? 'Jawaban sudah dikirim' : student.status === 'cheated' ? 'Ujian dihentikan otomatis' : 'Belum ada aktivitas terbaru';
-const formatDate = (value?: string | null) => value ? new Date(value).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }) : '—';
+const formatDate = (value?: string | null) => formatDateTime(value);
 const refresh = () => {
     refreshing.value = true;
     router.reload({ only: ['snapshot', 'server_now'], onFinish: () => { refreshing.value = false; } });

@@ -45,7 +45,7 @@ class DemoAdmissionsSeeder extends Seeder
         $now = now();
         $today = today();
         $period = AdmissionPeriod::query()->updateOrCreate(
-            ['school_id' => $school->id, 'name' => '[DEMO] SPMB '.$now->year.'/'.($now->year + 1)],
+            ['school_id' => $school->id, 'name' => 'SPMB '.$now->year.'/'.($now->year + 1)],
             [
                 'academic_year' => $now->year.'/'.($now->year + 1),
                 'level' => $school->level,
@@ -125,19 +125,19 @@ class DemoAdmissionsSeeder extends Seeder
             $number = $index + 1;
             $track = $tracks[$definition['track']];
             $applicant = AdmissionApplicant::query()->updateOrCreate(
-                ['school_id' => $school->id, 'registration_no' => sprintf('DEMO-SPMB-%d-%03d', $now->year, $number)],
+                ['school_id' => $school->id, 'registration_no' => sprintf('SPMB-%d-%03d', $now->year, $number)],
                 [
                     'period_id' => $period->id,
                     'track_id' => $track->id,
-                    'name' => '[DEMO] '.$definition['name'],
+                    'name' => $definition['name'],
                     'nisn' => null,
                     'gender' => $number % 2 === 0 ? 'L' : 'P',
                     'birth_date' => null,
-                    'parent_name' => '[DEMO] Orang Tua '.$definition['name'],
-                    'parent_phone' => '0000000000',
-                    'previous_school' => '[DEMO] SMP Contoh Nusantara',
+                    'parent_name' => 'Orang Tua '.$definition['name'],
+                    'parent_phone' => '081234560'.sprintf('%03d', $number),
+                    'previous_school' => 'SMP Negeri '.$number.' Nusantara',
                     'status' => $definition['status'],
-                    'notes' => 'Data contoh lokal untuk pratinjau alur SPMB.',
+                    'notes' => 'Pendaftar jalur '.$definition['track'].'.',
                     'created_by' => $admin->id,
                 ]
             );
@@ -157,7 +157,7 @@ class DemoAdmissionsSeeder extends Seeder
                     ['applicant_id' => $applicant->id, 'requirement_id' => $requirement->id],
                     [
                         'path' => $path,
-                        'original_name' => '[DEMO] '.$requirement->label.'.pdf',
+                        'original_name' => $requirement->label.'.pdf',
                         'mime_type' => 'application/pdf',
                         'size' => strlen($pdf),
                         'status' => $documentStatus,
@@ -172,7 +172,7 @@ class DemoAdmissionsSeeder extends Seeder
                 $score = max(55, 96 - ($number * 2) - ($criterionIndex * 4));
                 AdmissionApplicantScore::query()->updateOrCreate(
                     ['applicant_id' => $applicant->id, 'criterion_id' => $criterion->id],
-                    ['score' => $score, 'notes' => '[DEMO] Nilai contoh.', 'scored_by' => $teacher?->user_id ?? $admin->id]
+                    ['score' => $score, 'notes' => 'Hasil penilaian seleksi.', 'scored_by' => $teacher?->user_id ?? $admin->id]
                 );
             }
 
@@ -197,11 +197,11 @@ class DemoAdmissionsSeeder extends Seeder
             if ($definition['status'] === 'accepted') {
                 AdmissionReRegistration::query()->updateOrCreate(
                     ['applicant_id' => $applicant->id],
-                    ['status' => 'pending', 'student_id' => null, 'confirmed_by' => null, 'confirmed_at' => null, 'notes' => '[DEMO] Menunggu konfirmasi daftar ulang.']
+                    ['status' => 'pending', 'student_id' => null, 'confirmed_by' => null, 'confirmed_at' => null, 'notes' => 'Menunggu konfirmasi daftar ulang.']
                 );
             } elseif ($definition['status'] === 're_registered') {
                 $student = Student::query()->updateOrCreate(
-                    ['school_id' => $school->id, 'nis' => sprintf('DEMO-%d-%03d', $now->year, $number)],
+                    ['school_id' => $school->id, 'nis' => sprintf('%d%04d', $now->year, 100 + $number)],
                     [
                         'nisn' => null,
                         'name' => $applicant->name,
@@ -209,7 +209,7 @@ class DemoAdmissionsSeeder extends Seeder
                         'birth_place' => 'Nusantara',
                         'birth_date' => null,
                         'religion' => null,
-                        'address' => '[DEMO] Alamat calon siswa.',
+                        'address' => 'Jl. Pendidikan No. '.$number.', Nusantara',
                         'parent_name' => $applicant->parent_name,
                         'parent_phone' => $applicant->parent_phone,
                         'status' => 'active',
@@ -217,7 +217,7 @@ class DemoAdmissionsSeeder extends Seeder
                 );
                 AdmissionReRegistration::query()->updateOrCreate(
                     ['applicant_id' => $applicant->id],
-                    ['status' => 'confirmed', 'student_id' => $student->id, 'confirmed_by' => $admin->id, 'confirmed_at' => $now, 'notes' => '[DEMO] Daftar ulang selesai.']
+                    ['status' => 'confirmed', 'student_id' => $student->id, 'confirmed_by' => $admin->id, 'confirmed_at' => $now, 'notes' => 'Daftar ulang selesai.']
                 );
             }
         }

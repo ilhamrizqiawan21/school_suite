@@ -26,7 +26,9 @@ const studentPortal = computed(() => man4.value && new URLSearchParams(page.url.
 
 const showPassword = ref(false);
 const schoolName = computed(() => props.branding?.school_name || 'Portal Sekolah');
-const schoolInitial = computed(() => schoolName.value.trim().charAt(0).toUpperCase() || 'S');
+const appBasePath = document.querySelector<HTMLMetaElement>('meta[name="app-base-path"]')?.content?.replace(/\/+$/, '') ?? '';
+const fallbackLogoUrl = `${appBasePath}/madrasah-theme/images/logo-kemenag.png`;
+const logoSrc = computed(() => props.branding?.logo_url || fallbackLogoUrl);
 
 const isEmptyFieldError = (msg?: string) => Boolean(msg && /wajib diisi|required/i.test(msg));
 const credentialError = computed(() => {
@@ -84,8 +86,7 @@ const submit = () => {
         <section class="login-layout" aria-label="Login portal sekolah">
             <aside class="login-brand-panel">
                 <div class="school-brand">
-                    <img v-if="branding?.logo_url" :src="branding.logo_url" :alt="`Logo ${schoolName}`" />
-                    <span v-else class="brand-fallback" aria-hidden="true">{{ schoolInitial }}</span>
+                    <img :src="logoSrc" :alt="`Logo ${schoolName}`" />
                     <div class="brand-copy">
                         <strong>{{ schoolName }}</strong>
                         <span>School Suite</span>

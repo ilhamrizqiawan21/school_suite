@@ -46,9 +46,10 @@ class DemoReportSeeder extends Seeder
         $publisher = User::where('school_id', $school->id)->where('email', 'admin@pilot.sch.id')->value('id');
 
         DB::transaction(function () use ($school, $term, $class, $assignments, $activeScheme, $publisher): void {
+            $reportNames = ['Rizky Pratama', 'Nadia Putri', 'Bagas Saputra'];
             foreach (['draft', 'reviewed', 'published'] as $index => $status) {
-                $student = Student::firstOrCreate(['school_id' => $school->id, 'nis' => 'DEMO-RAPOR-'.($index + 1)], [
-                    'name' => '[DEMO] Siswa Rapor '.($index + 1), 'gender' => $index % 2 ? 'P' : 'L', 'status' => 'active',
+                $student = Student::firstOrCreate(['school_id' => $school->id, 'nis' => '202610'.($index + 1)], [
+                    'name' => $reportNames[$index], 'gender' => $index % 2 ? 'P' : 'L', 'status' => 'active',
                 ]);
                 $enrollment = Enrollment::firstOrCreate(['student_id' => $student->id, 'term_id' => $term->id], [
                     'class_group_id' => $class->id, 'status' => 'active',
@@ -56,19 +57,19 @@ class DemoReportSeeder extends Seeder
                 if (ReportSnapshot::where('enrollment_id', $enrollment->id)->where('term_id', $term->id)->exists()) {
                     continue;
                 }
-                $scheme = ['name' => $activeScheme?->name ?? 'Skema contoh rapor', 'code' => $activeScheme?->code ?? 'DEMO-RAPOR', 'version' => $activeScheme?->version ?? 1];
+                $scheme = ['name' => $activeScheme?->name ?? 'Skema Rapor Kurikulum', 'code' => $activeScheme?->code ?? 'RAPOR-01', 'version' => $activeScheme?->version ?? 1];
                 $grades = $assignments->map(function ($assignment, $subjectIndex) use ($index): array {
                     $score = $subjectIndex === 0 && $index === 0 ? 68 : 78 + (($subjectIndex * 3 + $index * 5) % 19);
 
-                    return ['subject_id' => $assignment->subject_id, 'subject_name' => $assignment->subject->name, 'subject_code' => $assignment->subject->code, 'teacher_name' => $assignment->teacher?->name ?? 'Guru mata pelajaran', 'passing_grade' => 75, 'competency_description' => '[DEMO] Menunjukkan pemahaman konsep dan mampu menyelesaikan latihan '.strtolower($assignment->subject->name).' secara mandiri.', 'final_score' => $score, 'predicate' => $score >= 90 ? 'A' : ($score >= 80 ? 'B' : ($score >= 75 ? 'C' : 'D')), 'is_passed' => $score >= 75];
+                    return ['subject_id' => $assignment->subject_id, 'subject_name' => $assignment->subject->name, 'subject_code' => $assignment->subject->code, 'teacher_name' => $assignment->teacher?->name ?? 'Guru mata pelajaran', 'passing_grade' => 75, 'competency_description' => 'Menunjukkan pemahaman konsep dan mampu menyelesaikan latihan '.strtolower($assignment->subject->name).' secara mandiri.', 'final_score' => $score, 'predicate' => $score >= 90 ? 'A' : ($score >= 80 ? 'B' : ($score >= 75 ? 'C' : 'D')), 'is_passed' => $score >= 75];
                 })->all();
                 $attendance = ['present' => 94 + $index, 'sick' => 2, 'permitted' => 1, 'absent' => $index === 0 ? 1 : 0];
-                $activities = [['name' => 'Pramuka', 'predicate' => 'Baik', 'description' => '[DEMO] Aktif bekerja sama dan mengikuti latihan rutin.'], ['name' => 'Olahraga', 'predicate' => 'Baik', 'description' => '[DEMO] Menunjukkan kedisiplinan dan sportivitas.']];
-                $notes = ['achievements' => [['title' => '[DEMO] Lomba literasi', 'level' => 'Sekolah', 'rank' => 'Juara 2']], 'homeroom_notes' => '[DEMO] Pertahankan keteraturan belajar dan keberanian bertanya. Latih kembali materi yang belum dikuasai.', 'attitudes' => ['spiritual' => ['predicate' => 'Baik', 'description' => 'Menunjukkan sikap syukur dan menghargai kegiatan keagamaan.'], 'social' => ['predicate' => 'Baik', 'description' => 'Bekerja sama dengan teman dan bertanggung jawab terhadap tugas kelas.']]];
+                $activities = [['name' => 'Pramuka', 'predicate' => 'Baik', 'description' => 'Aktif bekerja sama dan mengikuti latihan rutin.'], ['name' => 'Olahraga', 'predicate' => 'Baik', 'description' => 'Menunjukkan kedisiplinan dan sportivitas.']];
+                $notes = ['achievements' => [['title' => 'Lomba literasi', 'level' => 'Sekolah', 'rank' => 'Juara 2']], 'homeroom_notes' => 'Pertahankan keteraturan belajar dan keberanian bertanya. Latih kembali materi yang belum dikuasai.', 'attitudes' => ['spiritual' => ['predicate' => 'Baik', 'description' => 'Menunjukkan sikap syukur dan menghargai kegiatan keagamaan.'], 'social' => ['predicate' => 'Baik', 'description' => 'Bekerja sama dengan teman dan bertanggung jawab terhadap tugas kelas.']]];
                 $checksum = app(ReportPublishingService::class)->calculateChecksum($scheme, $grades, $attendance, $notes);
                 ReportSnapshot::create(['school_id' => $school->id, 'enrollment_id' => $enrollment->id, 'term_id' => $term->id, 'class_group_id' => $class->id, 'student_id' => $student->id, 'status' => $status, 'scheme_snapshot' => $scheme, 'grades_snapshot' => $grades, 'attendance_snapshot' => $attendance, 'notes_snapshot' => $notes, 'extracurricular_snapshot' => $activities, 'checksum' => $checksum, 'published_at' => $status === 'published' ? now() : null, 'published_by_user_id' => $status === 'published' ? $publisher : null]);
             }
         });
-        $this->command?->info('Contoh rapor demo tersedia untuk kelas '.$class->name.'.');
+        $this->command?->info('Data rapor tersedia untuk kelas '.$class->name.'.');
     }
 }

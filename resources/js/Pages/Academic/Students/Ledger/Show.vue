@@ -4,6 +4,7 @@ import { requestConfirmation } from '@/composables/useActionConfirmation';
 import AppButton from '@/components/AppButton.vue';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { Head, Link, router, useForm } from '@inertiajs/vue3';
+import { formatDate } from '@/lib/format';
 import { computed, ref, watch } from 'vue';
 
 interface StudentProfile {
@@ -184,8 +185,7 @@ const documentForm = useForm<{ document_type: string; file: File | null }>({ doc
 const photoForm = useForm<{ photo: File | null }>({ photo: null });
 
 function dateLabel(value: string | null | undefined) {
-    if (!value) return 'Belum diisi';
-    return new Intl.DateTimeFormat('id-ID', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${value}T00:00:00Z`));
+    return formatDate(value, { fallback: 'Belum diisi' });
 }
 
 function saveDetails(nextStudentId: number | null = null) {

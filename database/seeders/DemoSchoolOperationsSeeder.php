@@ -59,7 +59,7 @@ class DemoSchoolOperationsSeeder extends Seeder
                 'school_id' => $admin->school_id, 'teacher_id' => $teacher->id,
             ], [
                 'date' => today()->toDateString(),
-                'status' => 'present', 'notes' => '[DEMO] Contoh presensi guru.', 'recorded_by_user_id' => $admin->id,
+                'status' => 'present', 'notes' => 'Hadir sesuai jadwal mengajar.', 'recorded_by_user_id' => $admin->id,
             ]);
 
             if ($index >= 4) {
@@ -68,7 +68,7 @@ class DemoSchoolOperationsSeeder extends Seeder
 
             $type = array_keys(TeacherLeaveRequest::TYPES)[$index];
             $status = ['pending', 'approved', 'rejected', 'pending'][$index];
-            $reason = '[DEMO] '.['Keperluan keluarga', 'Pemulihan kesehatan', 'Rencana cuti pribadi', 'Pelatihan pembelajaran'][$index];
+            $reason = ['Keperluan keluarga', 'Pemulihan kesehatan', 'Rencana cuti pribadi', 'Pelatihan pembelajaran'][$index];
             // Use distinct future dates and skip existing pending/approved requests that overlap.
             $date = today()->addDays(7 + $index * 3);
             if ($date->isSunday()) {
@@ -92,8 +92,8 @@ class DemoSchoolOperationsSeeder extends Seeder
                 'reviewed_by_user_id' => $status === 'pending' ? null : $admin->id,
                 'reviewed_at' => $status === 'pending' ? null : now(),
                 'review_note' => match ($status) {
-                    'approved' => '[DEMO] Disetujui untuk contoh rekap izin dan presensi.',
-                    'rejected' => '[DEMO] Silakan ajukan kembali pada tanggal alternatif.',
+                    'approved' => 'Disetujui untuk rekap izin dan presensi.',
+                    'rejected' => 'Silakan ajukan kembali pada tanggal alternatif.',
                     default => null,
                 },
             ]);
@@ -103,7 +103,7 @@ class DemoSchoolOperationsSeeder extends Seeder
                 ], [
                     'date' => $date->toDateString(),
                     'status' => $type === 'sick' ? 'sick' : 'permitted',
-                    'notes' => '[DEMO] '.TeacherLeaveRequest::TYPES[$type].' (disetujui)', 'recorded_by_user_id' => $admin->id,
+                    'notes' => TeacherLeaveRequest::TYPES[$type].' (disetujui)', 'recorded_by_user_id' => $admin->id,
                 ]);
             }
         }
@@ -113,40 +113,41 @@ class DemoSchoolOperationsSeeder extends Seeder
     {
         foreach (['Proyektor ruang belajar', 'Laptop administrasi', 'Pengeras suara kegiatan'] as $index => $name) {
             $assetId = $this->insertExample('facility_assets', [
-                'school_id' => $admin->school_id, 'inventory_code' => 'DEMO-SAR-'.($index + 1),
+                'school_id' => $admin->school_id, 'inventory_code' => 'INV-SAR-00'.($index + 1),
             ], [
-                'created_by' => $admin->id, 'name' => '[DEMO] '.$name, 'category' => 'Elektronik',
+                'created_by' => $admin->id, 'name' => $name, 'category' => 'Elektronik',
                 'location' => 'Ruang sarana', 'condition' => 'good', 'status' => $index === 0 ? 'borrowed' : 'available',
-                'notes' => '[DEMO] Aset contoh, bukan inventaris resmi.',
+                'notes' => 'Inventaris unit sarana dan prasarana.',
             ]);
             if ($index === 0) {
-                $this->insertExample('facility_loans', ['school_id' => $admin->school_id, 'asset_id' => $assetId, 'notes' => '[DEMO] Peminjaman untuk kegiatan kelas.'], [
-                    'recorded_by' => $admin->id, 'borrower_name' => 'Panitia demo', 'borrower_reference' => 'DEMO',
+                $this->insertExample('facility_loans', ['school_id' => $admin->school_id, 'asset_id' => $assetId, 'notes' => 'Peminjaman untuk kegiatan kelas.'], [
+                    'recorded_by' => $admin->id, 'borrower_name' => 'Tim Akademik', 'borrower_reference' => 'AKD-01',
                     'borrowed_at' => today()->toDateString(), 'due_at' => today()->addDays(3)->toDateString(),
                 ]);
             }
         }
         foreach (['incoming', 'outgoing'] as $index => $type) {
-            $this->insertExample('correspondence_records', ['school_id' => $admin->school_id, 'agenda_number' => 'DEMO-SURAT-'.($index + 1)], [
-                'created_by' => $admin->id, 'letter_type' => $type, 'subject' => '[DEMO] Undangan koordinasi kegiatan sekolah',
-                'letter_number' => 'DEMO/001/'.($index + 1), 'letter_date' => today()->toDateString(),
+            $this->insertExample('correspondence_records', ['school_id' => $admin->school_id, 'agenda_number' => 'AGD-SURAT-00'.($index + 1)], [
+                'created_by' => $admin->id, 'letter_type' => $type, 'subject' => 'Undangan koordinasi kegiatan sekolah',
+                'letter_number' => '001/SRT/'.($index + 1), 'letter_date' => today()->toDateString(),
                 'received_at' => $type === 'incoming' ? today()->toDateString() : null,
-                'sender' => 'Panitia demo', 'recipient' => 'Sekolah percontohan', 'status' => $type === 'incoming' ? 'received' : 'draft',
-                'summary' => '[DEMO] Contoh surat tanpa dokumen lampiran.',
+                'sender' => 'Panitia Kegiatan', 'recipient' => 'Sekolah Mitra', 'status' => $type === 'incoming' ? 'received' : 'draft',
+                'summary' => 'Surat koordinasi kegiatan sekolah.',
             ]);
         }
         $this->insertExample('admission_committee_members', ['school_id' => $admin->school_id, 'user_id' => $admin->id], ['assigned_by' => $admin->id]);
+        $applicantNames = ['Raka Pratama', 'Salsa Azzahra', 'Ilham Maulana', 'Putri Nabila'];
         foreach (['registered', 'documents_verified', 'accepted', 'rejected'] as $index => $status) {
-            $this->insertExample('admission_applicants', ['school_id' => $admin->school_id, 'registration_no' => 'DEMO-PPDB-'.($index + 1)], [
-                'created_by' => $admin->id, 'name' => '[DEMO] Calon Siswa '.($index + 1), 'gender' => $index % 2 === 0 ? 'L' : 'P',
-                'previous_school' => 'SD Percontohan Demo', 'status' => $status, 'notes' => '[DEMO] Pendaftar fiktif tanpa identitas pribadi.',
+            $this->insertExample('admission_applicants', ['school_id' => $school->id ?? $admin->school_id, 'registration_no' => 'PPDB-2026-00'.($index + 1)], [
+                'created_by' => $admin->id, 'name' => $applicantNames[$index], 'gender' => $index % 2 === 0 ? 'L' : 'P',
+                'previous_school' => 'SD Negeri '.($index + 1).' Nusantara', 'status' => $status, 'notes' => 'Pendaftar jalur reguler.',
             ]);
         }
         foreach (['assigned', 'in_progress', 'completed'] as $index => $status) {
-            $this->insertExample('administration_staff_tasks', ['school_id' => $admin->school_id, 'title' => '[DEMO] '.['Pendataan perlengkapan kelas', 'Penyusunan arsip semester', 'Pemeriksaan ruang belajar'][$index]], [
+            $this->insertExample('administration_staff_tasks', ['school_id' => $admin->school_id, 'title' => ['Pendataan perlengkapan kelas', 'Penyusunan arsip semester', 'Pemeriksaan ruang belajar'][$index]], [
                 'created_by' => $admin->id, 'assignee_id' => $admin->id, 'category' => 'Administrasi', 'priority' => 'normal',
                 'status' => $status, 'progress' => [0, 50, 100][$index], 'due_at' => now()->addDays(7),
-                'completed_at' => $status === 'completed' ? now() : null, 'description' => '[DEMO] Tugas contoh untuk memeriksa alur penugasan.',
+                'completed_at' => $status === 'completed' ? now() : null, 'description' => 'Penugasan rutin administrasi sekolah.',
             ]);
         }
     }
@@ -163,28 +164,28 @@ class DemoSchoolOperationsSeeder extends Seeder
         foreach ($enrollments as $enrollment) {
             $identity = ['school_id' => $admin->school_id, 'term_id' => $term->id, 'student_id' => $enrollment->student_id];
             $this->insertExample('administration_student_ledger_details', ['school_id' => $admin->school_id, 'student_id' => $enrollment->student_id], [
-                'father_name' => '[DEMO] Orang tua laki-laki', 'mother_name' => '[DEMO] Orang tua perempuan', 'previous_school' => 'SD Percontohan Demo',
+                'father_name' => 'Ahmad Fauzi', 'mother_name' => 'Siti Rahma', 'previous_school' => 'SD Negeri 1 Nusantara',
             ]);
-            $this->insertExample('attendance_dispensations', $identity + ['title' => '[DEMO] Izin kegiatan siswa'], [
+            $this->insertExample('attendance_dispensations', $identity + ['title' => 'Izin kegiatan siswa'], [
                 'submitted_by_user_id' => $admin->id, 'start_date' => today()->addDays(7)->toDateString(), 'end_date' => today()->addDays(7)->toDateString(),
-                'type' => 'event', 'reason' => '[DEMO] Mengikuti kegiatan sekolah.', 'status' => 'pending',
+                'type' => 'event', 'reason' => 'Mengikuti kegiatan sekolah.', 'status' => 'pending',
             ]);
-            $this->insertExample('student_notes', $identity + ['title' => '[DEMO] Perkembangan kegiatan belajar'], [
+            $this->insertExample('student_notes', $identity + ['title' => 'Perkembangan kegiatan belajar'], [
                 'class_group_id' => $enrollment->class_group_id, 'author_id' => $admin->id,
-                'content' => '[DEMO] Siswa aktif berdiskusi dan perlu menjaga jadwal belajar.', 'category' => 'academic', 'access_level' => 'internal',
+                'content' => 'Siswa aktif berdiskusi dan perlu menjaga jadwal belajar.', 'category' => 'academic', 'access_level' => 'internal',
             ]);
-            $this->insertExample('student_incidents', $identity + ['title' => '[DEMO] Keterlambatan kegiatan'], [
+            $this->insertExample('student_incidents', $identity + ['title' => 'Keterlambatan kegiatan'], [
                 'class_group_id' => $enrollment->class_group_id, 'recorded_by_user_id' => $admin->id,
-                'incident_date' => today()->toDateString(), 'description' => '[DEMO] Kasus fiktif untuk memeriksa tindak lanjut.',
-                'category' => 'Kedisiplinan', 'penalty_points' => 0, 'status' => 'resolved', 'follow_up_action' => '[DEMO] Pembinaan selesai.',
+                'incident_date' => today()->toDateString(), 'description' => 'Catatan pembinaan kedisiplinan siswa.',
+                'category' => 'Kedisiplinan', 'penalty_points' => 0, 'status' => 'resolved', 'follow_up_action' => 'Pembinaan selesai.',
             ]);
-            $this->insertExample('student_achievements', $identity + ['title' => '[DEMO] Lomba literasi sekolah'], [
+            $this->insertExample('student_achievements', $identity + ['title' => 'Lomba literasi sekolah'], [
                 'achievement_type' => 'academic', 'level' => 'school', 'rank' => 'Juara 2', 'event_date' => today()->toDateString(),
-                'organizer' => 'Panitia demo', 'notes' => '[DEMO] Prestasi fiktif.',
+                'organizer' => 'Panitia Lomba Sekolah', 'notes' => 'Juara tingkat sekolah.',
             ]);
-            $this->insertExample('assistance_records', $identity + ['summary' => '[DEMO] Pendampingan pengaturan waktu belajar.'], [
+            $this->insertExample('assistance_records', $identity + ['summary' => 'Pendampingan pengaturan waktu belajar.'], [
                 'facilitator_id' => $admin->id, 'date' => today()->toDateString(), 'type' => 'counseling',
-                'access_level' => 'internal', 'status' => 'completed', 'agreed_solution' => '[DEMO] Menyusun jadwal belajar mingguan.',
+                'access_level' => 'internal', 'status' => 'completed', 'agreed_solution' => 'Menyusun jadwal belajar mingguan.',
             ]);
         }
     }
@@ -198,8 +199,8 @@ class DemoSchoolOperationsSeeder extends Seeder
             return;
         }
         foreach (['REMEDIAL', 'LIFECYCLE'] as $kind) {
-            $student = Student::query()->firstOrCreate(['school_id' => $admin->school_id, 'nis' => 'DEMO-'.$kind], [
-                'name' => '[DEMO] Siswa '.($kind === 'REMEDIAL' ? 'Remedial' : 'Riwayat Keluar'), 'gender' => 'L', 'status' => 'active',
+            $student = Student::query()->firstOrCreate(['school_id' => $admin->school_id, 'nis' => $kind === 'REMEDIAL' ? '2026201' : '2026202'], [
+                'name' => $kind === 'REMEDIAL' ? 'Fajar Ramadhan' : 'Dimas Aditya', 'gender' => 'L', 'status' => 'active',
             ]);
             $enrollment = Enrollment::query()->where('student_id', $student->id)->where('term_id', $assignment->term_id)->first();
             if (! $enrollment) {
@@ -209,31 +210,31 @@ class DemoSchoolOperationsSeeder extends Seeder
                 if (! StudentLifecycleEvent::query()->where('student_id', $student->id)->exists() && $student->wasRecentlyCreated) {
                     app(EnrollmentService::class)->processLifecycle([
                         'enrollment_id' => $enrollment->id, 'action' => 'withdrawn', 'effective_date' => today()->toDateString(),
-                        'notes' => '[DEMO] Riwayat keluar fiktif; tidak mengubah siswa lain.',
+                        'notes' => 'Pindah domisili keluarga.',
                     ], $admin);
                 }
 
                 continue;
             }
-            $component = AssessmentComponent::query()->firstOrCreate(['scheme_id' => $scheme->id, 'code' => 'DEMO-REMEDIAL'], [
-                'teaching_assignment_id' => $assignment->id, 'name' => '[DEMO] Latihan remedial', 'weight_percentage' => 0,
+            $component = AssessmentComponent::query()->firstOrCreate(['scheme_id' => $scheme->id, 'code' => 'REM-01'], [
+                'teaching_assignment_id' => $assignment->id, 'name' => 'Latihan remedial', 'weight_percentage' => 0,
                 'passing_grade' => 75, 'max_score' => 100, 'sequence' => 99,
             ]);
             if (! Score::query()->where('enrollment_id', $enrollment->id)->where('assessment_component_id', $component->id)->exists()) {
                 app(ScoreService::class)->saveBatchScores((int) $admin->school_id, (int) $component->id, [[
                     'enrollment_id' => $enrollment->id, 'raw_score' => 60, 'remedial_score' => 85,
-                    'notes' => '[DEMO] Nilai contoh khusus siswa fiktif remedial.',
+                    'notes' => 'Nilai perbaikan remedial.',
                 ]], $admin);
             }
         }
-        $this->insertExample('user_notifications', ['user_id' => $admin->id, 'title' => '[DEMO] Data operasional siap ditinjau'], [
-            'body' => '[DEMO] Tinjau izin guru, sarana, PPDB, dan contoh riwayat siswa melalui menu terkait.',
+        $this->insertExample('user_notifications', ['user_id' => $admin->id, 'title' => 'Data operasional siap ditinjau'], [
+            'body' => 'Tinjau izin guru, sarana, PPDB, dan riwayat siswa melalui menu terkait.',
             'action_url' => null,
         ]);
         $principal = User::query()->where('school_id', $admin->school_id)->where('email', 'kepsek@pilot.sch.id')->first();
         if ($principal) {
-            $this->insertExample('user_notifications', ['user_id' => $principal->id, 'title' => '[DEMO] Laporan semester & surat keluar menunggu tinjauan'], [
-                'body' => '[DEMO] Tinjau surat keluar yang memerlukan persetujuan pimpinan serta rekap kehadiran siswa.',
+            $this->insertExample('user_notifications', ['user_id' => $principal->id, 'title' => 'Laporan semester & surat keluar menunggu tinjauan'], [
+                'body' => 'Tinjau surat keluar yang memerlukan persetujuan pimpinan serta rekap kehadiran siswa.',
                 'action_url' => '/administrasi/persuratan/surat-keluar',
             ]);
         }
@@ -241,7 +242,7 @@ class DemoSchoolOperationsSeeder extends Seeder
 
     private function seedSubstitute(User $admin): void
     {
-        if (TeacherSubstituteAssignment::query()->where('school_id', $admin->school_id)->where('notes', '[DEMO] Riwayat pengganti guru yang dapat ditinjau.')->exists()) {
+        if (TeacherSubstituteAssignment::query()->where('school_id', $admin->school_id)->where('notes', 'Riwayat pengganti guru yang dapat ditinjau.')->exists()) {
             return;
         }
         $service = app(TeacherOperationsService::class);
@@ -256,19 +257,19 @@ class DemoSchoolOperationsSeeder extends Seeder
                 continue;
             }
             $attendance = TeacherAttendanceRecord::query()->where('school_id', $admin->school_id)->where('teacher_id', $schedule->teacher_id)->whereDate('date', $date)->first();
-            if ($attendance && ! str_starts_with((string) $attendance->notes, '[DEMO]')) {
+            if ($attendance && $attendance->notes !== 'Presensi untuk guru pengganti.') {
                 continue;
             }
             $attendance ??= TeacherAttendanceRecord::query()->create([
                 'school_id' => $admin->school_id, 'teacher_id' => $schedule->teacher_id, 'date' => $date->toDateString(),
-                'status' => 'sick', 'notes' => '[DEMO] Presensi untuk contoh guru pengganti.', 'recorded_by_user_id' => $admin->id,
+                'status' => 'sick', 'notes' => 'Presensi untuk guru pengganti.', 'recorded_by_user_id' => $admin->id,
             ]);
             if ($attendance->status === 'present') {
                 continue;
             }
             foreach ($service->availableSubstitutes($attendance, $schedule) as $teacher) {
                 try {
-                    $service->assignSubstitute($attendance, (int) $schedule->id, (int) $teacher->id, $admin, '[DEMO] Riwayat pengganti guru yang dapat ditinjau.');
+                    $service->assignSubstitute($attendance, (int) $schedule->id, (int) $teacher->id, $admin, 'Riwayat pengganti guru yang dapat ditinjau.');
 
                     return;
                 } catch (ValidationException) {

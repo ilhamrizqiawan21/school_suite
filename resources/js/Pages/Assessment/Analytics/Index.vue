@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import AppButton from '@/components/AppButton.vue';
+import { formatDate as formatDateShared } from '@/lib/format';
 import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
 import AppLayout from '@/layouts/AppLayout.vue';
 import QuickAnalysis from './QuickAnalysis.vue';
@@ -113,8 +114,7 @@ function labelExamStatus(status: string) {
 }
 
 function formatDate(value: string) {
-    const date = new Date(value);
-    return Number.isNaN(date.getTime()) ? 'Tanggal tidak tersedia' : new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium' }).format(date);
+    return formatDateShared(value, { fallback: 'Tanggal tidak tersedia' });
 }
 </script>
 

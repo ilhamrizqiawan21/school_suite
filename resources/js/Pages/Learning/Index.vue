@@ -4,6 +4,7 @@ import { requestConfirmation } from '@/composables/useActionConfirmation';
 import AppButton from '@/components/AppButton.vue';
 import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
 import StateFeedback from '@/components/StateFeedback.vue';
+import { formatDate as formatDateShared, formatDateTime } from '@/lib/format';
 import { Head, Link, router, useForm, usePage } from '@inertiajs/vue3';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import RowActionButton from '@/components/RowActionButton.vue';
@@ -241,9 +242,7 @@ const assignmentProgress = (assignment: Assignment) => {
     return Math.min(100, classSize > 0 ? Math.round((assignment.submissions.length / classSize) * 100) : 0);
 };
 
-const formatDate = (value?: string | null) => value
-    ? new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(value))
-    : 'Tanpa batas waktu';
+const formatDate = (value?: string | null) => formatDateTime(value, { fallback: 'Tanpa batas waktu' });
 
 const handleMaterialFile = (event: Event) => {
     materialForm.file = (event.target as HTMLInputElement).files?.[0] ?? null;
@@ -279,9 +278,7 @@ const toggleAllTaskClasses = () => {
         : props.teaching_assignments.map((item) => item.id);
 };
 
-const formatShortDate = (value?: string | null) => value
-    ? new Intl.DateTimeFormat('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }).format(new Date(value))
-    : 'Tanpa batas waktu';
+const formatShortDate = (value?: string | null) => formatDateShared(value, { fallback: 'Tanpa batas waktu' });
 
 const studentTaskStatus = (assignment: Assignment) => {
     const submission = assignment.submissions[0];
