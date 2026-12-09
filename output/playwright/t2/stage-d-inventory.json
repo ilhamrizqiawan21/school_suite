@@ -1,0 +1,354 @@
+[
+  {
+    "file": "resources/js/Pages/Academic/Alumni/Index.vue",
+    "requiredTable": true,
+    "tableCount": 1,
+    "allTablesStandard": true,
+    "requiredPagination": false,
+    "sharedPagers": 0,
+    "localPagers": 0,
+    "columns": [
+      {
+        "headers": 5,
+        "cells": 5
+      }
+    ]
+  },
+  {
+    "file": "resources/js/Pages/Academic/Attendance/Cards.vue",
+    "requiredTable": true,
+    "tableCount": 1,
+    "allTablesStandard": true,
+    "requiredPagination": false,
+    "sharedPagers": 0,
+    "localPagers": 0,
+    "columns": [
+      {
+        "headers": 7,
+        "cells": 7
+      }
+    ]
+  },
+  {
+    "file": "resources/js/Pages/Academic/Graduation/Index.vue",
+    "requiredTable": true,
+    "tableCount": 1,
+    "allTablesStandard": true,
+    "requiredPagination": false,
+    "sharedPagers": 0,
+    "localPagers": 0,
+    "columns": [
+      {
+        "headers": 6,
+        "cells": 6
+      }
+    ]
+  },
+  {
+    "file": "resources/js/Pages/Academic/Mutations/Index.vue",
+    "requiredTable": true,
+    "tableCount": 1,
+    "allTablesStandard": true,
+    "requiredPagination": false,
+    "sharedPagers": 0,
+    "localPagers": 0,
+    "columns": [
+      {
+        "headers": 6,
+        "cells": 6
+      }
+    ]
+  },
+  {
+    "file": "resources/js/Pages/Administration/Guestbook/Index.vue",
+    "requiredTable": true,
+    "tableCount": 1,
+    "allTablesStandard": true,
+    "requiredPagination": true,
+    "sharedPagers": 1,
+    "localPagers": 0,
+    "columns": [
+      {
+        "headers": 6,
+        "cells": 6
+      }
+    ]
+  },
+  {
+    "file": "resources/js/Pages/Administration/Legalization/Index.vue",
+    "requiredTable": true,
+    "tableCount": 1,
+    "allTablesStandard": true,
+    "requiredPagination": false,
+    "sharedPagers": 0,
+    "localPagers": 0,
+    "columns": [
+      {
+        "headers": 5,
+        "cells": 5
+      }
+    ]
+  },
+  {
+    "file": "resources/js/Pages/Administration/Ptsp/Index.vue",
+    "requiredTable": true,
+    "tableCount": 2,
+    "allTablesStandard": true,
+    "requiredPagination": true,
+    "sharedPagers": 1,
+    "localPagers": 0,
+    "columns": [
+      {
+        "headers": 7,
+        "cells": 7
+      },
+      {
+        "headers": 6,
+        "cells": 6
+      }
+    ]
+  },
+  {
+    "file": "resources/js/Pages/Core/Downloads/Index.vue",
+    "requiredTable": true,
+    "tableCount": 1,
+    "allTablesStandard": true,
+    "requiredPagination": false,
+    "sharedPagers": 0,
+    "localPagers": 0,
+    "columns": [
+      {
+        "headers": 6,
+        "cells": 6
+      }
+    ]
+  },
+  {
+    "file": "resources/js/Pages/Core/Integrity/Index.vue",
+    "requiredTable": true,
+    "tableCount": 1,
+    "allTablesStandard": true,
+    "requiredPagination": false,
+    "sharedPagers": 0,
+    "localPagers": 0,
+    "columns": [
+      {
+        "headers": 6,
+        "cells": 6
+      }
+    ]
+  },
+  {
+    "file": "resources/js/Pages/Core/PublicContent/PageEditor.vue",
+    "requiredTable": true,
+    "tableCount": 1,
+    "allTablesStandard": true,
+    "requiredPagination": false,
+    "sharedPagers": 0,
+    "localPagers": 0,
+    "columns": [
+      {
+        "headers": 3,
+        "cells": 3
+      }
+    ]
+  },
+  {
+    "file": "resources/js/Pages/Homeroom/Bk/Index.vue",
+    "requiredTable": true,
+    "tableCount": 1,
+    "allTablesStandard": true,
+    "requiredPagination": false,
+    "sharedPagers": 0,
+    "localPagers": 0,
+    "columns": [
+      {
+        "headers": 8,
+        "cells": 8
+      }
+    ]
+  },
+  {
+    "file": "resources/js/Pages/Homeroom/Complaints/Index.vue",
+    "requiredTable": true,
+    "tableCount": 1,
+    "allTablesStandard": true,
+    "requiredPagination": false,
+    "sharedPagers": 0,
+    "localPagers": 0,
+    "columns": [
+      {
+        "headers": 5,
+        "cells": 5
+      }
+    ]
+  },
+  {
+    "file": "resources/js/Pages/Homeroom/Permits/Index.vue",
+    "requiredTable": true,
+    "tableCount": 1,
+    "allTablesStandard": true,
+    "requiredPagination": false,
+    "sharedPagers": 0,
+    "localPagers": 0,
+    "columns": [
+      {
+        "headers": 6,
+        "cells": 6
+      }
+    ]
+  },
+  {
+    "file": "resources/js/Pages/Homeroom/Picket/Index.vue",
+    "requiredTable": true,
+    "tableCount": 1,
+    "allTablesStandard": true,
+    "requiredPagination": false,
+    "sharedPagers": 0,
+    "localPagers": 0,
+    "columns": [
+      {
+        "headers": 8,
+        "cells": 8
+      }
+    ]
+  },
+  {
+    "file": "resources/js/Pages/Homeroom/SecurityPost/Index.vue",
+    "requiredTable": true,
+    "tableCount": 1,
+    "allTablesStandard": true,
+    "requiredPagination": false,
+    "sharedPagers": 0,
+    "localPagers": 0,
+    "columns": [
+      {
+        "headers": 7,
+        "cells": 7
+      }
+    ]
+  },
+  {
+    "file": "resources/js/Pages/Library/Manage/Index.vue",
+    "requiredTable": true,
+    "tableCount": 1,
+    "allTablesStandard": true,
+    "requiredPagination": false,
+    "sharedPagers": 0,
+    "localPagers": 0,
+    "columns": [
+      {
+        "headers": 5,
+        "cells": 5
+      }
+    ]
+  },
+  {
+    "file": "resources/js/Pages/Academic/Journals/Index.vue",
+    "requiredTable": false,
+    "tableCount": 1,
+    "allTablesStandard": true,
+    "requiredPagination": true,
+    "sharedPagers": 1,
+    "localPagers": 0
+  },
+  {
+    "file": "resources/js/Pages/Academic/Students/Ledger/Index.vue",
+    "requiredTable": false,
+    "tableCount": 1,
+    "allTablesStandard": true,
+    "requiredPagination": true,
+    "sharedPagers": 1,
+    "localPagers": 0
+  },
+  {
+    "file": "resources/js/Pages/Academic/TeacherOperations/Leave.vue",
+    "requiredTable": false,
+    "tableCount": 0,
+    "allTablesStandard": true,
+    "requiredPagination": true,
+    "sharedPagers": 1,
+    "localPagers": 0
+  },
+  {
+    "file": "resources/js/Pages/Administration/Correspondence/Index.vue",
+    "requiredTable": false,
+    "tableCount": 1,
+    "allTablesStandard": true,
+    "requiredPagination": true,
+    "sharedPagers": 1,
+    "localPagers": 0
+  },
+  {
+    "file": "resources/js/Pages/Administration/StaffTasks/Index.vue",
+    "requiredTable": false,
+    "tableCount": 0,
+    "allTablesStandard": true,
+    "requiredPagination": true,
+    "sharedPagers": 1,
+    "localPagers": 0
+  },
+  {
+    "file": "resources/js/Pages/Admissions/Index.vue",
+    "requiredTable": false,
+    "tableCount": 6,
+    "allTablesStandard": false,
+    "requiredPagination": true,
+    "sharedPagers": 3,
+    "localPagers": 0
+  },
+  {
+    "file": "resources/js/Pages/Assessment/QuestionBank/Index.vue",
+    "requiredTable": false,
+    "tableCount": 0,
+    "allTablesStandard": true,
+    "requiredPagination": true,
+    "sharedPagers": 1,
+    "localPagers": 0
+  },
+  {
+    "file": "resources/js/Pages/Assessment/QuestionBank/ImportPreview.vue",
+    "requiredTable": false,
+    "tableCount": 0,
+    "allTablesStandard": true,
+    "requiredPagination": true,
+    "sharedPagers": 1,
+    "localPagers": 0
+  },
+  {
+    "file": "resources/js/Pages/Assessment/QuestionPacks/Index.vue",
+    "requiredTable": false,
+    "tableCount": 0,
+    "allTablesStandard": true,
+    "requiredPagination": true,
+    "sharedPagers": 1,
+    "localPagers": 0
+  },
+  {
+    "file": "resources/js/Pages/Assessment/QuestionShares/Index.vue",
+    "requiredTable": false,
+    "tableCount": 0,
+    "allTablesStandard": true,
+    "requiredPagination": true,
+    "sharedPagers": 2,
+    "localPagers": 0
+  },
+  {
+    "file": "resources/js/Pages/Core/Security/Index.vue",
+    "requiredTable": false,
+    "tableCount": 4,
+    "allTablesStandard": true,
+    "requiredPagination": true,
+    "sharedPagers": 1,
+    "localPagers": 0
+  },
+  {
+    "file": "resources/js/Pages/Learning/Progress.vue",
+    "requiredTable": false,
+    "tableCount": 1,
+    "allTablesStandard": true,
+    "requiredPagination": true,
+    "sharedPagers": 1,
+    "localPagers": 0
+  }
+]

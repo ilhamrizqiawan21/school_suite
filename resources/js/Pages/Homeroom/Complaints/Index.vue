@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import RowActionButton from '@/components/RowActionButton.vue';
 import AppButton from '@/components/AppButton.vue';
 import FormField from '@/components/FormField.vue';
 import StateFeedback from '@/components/StateFeedback.vue';
@@ -82,12 +83,6 @@ const submitHandle = () => {
     });
 };
 
-const statusTone = (status: string): 'neutral' | 'info' | 'warning' | 'success' | 'danger' => {
-    if (status === 'completed') return 'success';
-    if (status === 'needs_revision') return 'warning';
-    if (status === 'rejected') return 'danger';
-    return 'info';
-};
 </script>
 
 <template>
@@ -125,7 +120,7 @@ const statusTone = (status: string): 'neutral' | 'info' | 'warning' | 'success' 
                 />
 
                 <div v-else class="overflow-x-auto">
-                    <table class="min-w-full divide-y divide-slate-200 text-sm">
+                    <table class="app-table">
                         <thead class="bg-[var(--surface-subtle)] text-center text-xs font-semibold text-[var(--ink-faint)]">
                             <tr>
                                 <th class="px-3 py-2.5 text-center">Kode &amp; Pelapor</th>
@@ -135,18 +130,16 @@ const statusTone = (status: string): 'neutral' | 'info' | 'warning' | 'success' 
                                 <th class="px-3 py-2.5 text-center">Aksi</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-slate-100">
+                        <tbody>
                             <tr v-for="r in reports" :key="r.id">
                                 <td class="px-3 py-3">
-                                    <p class="font-mono text-xs font-bold">{{ r.report_code }}</p>
-                                    <p class="text-xs font-medium text-[var(--ink)]">{{ r.reporter_label }}</p>
-                                    <p class="text-xs text-[var(--ink-faint)]">{{ r.category_label }}</p>
+                                    <span class="cell-text" :title="`${r.report_code} · ${r.reporter_label} · ${r.category_label}`">{{ r.report_code }} · {{ r.reporter_label }} · {{ r.category_label }}</span>
                                 </td>
                                 <td class="px-3 py-3">
-                                    <p class="font-medium text-[var(--ink)]">{{ r.title }}</p>
-                                    <p class="text-xs text-[var(--ink-soft)] line-clamp-2">{{ r.description }}</p>
+                                    <span class="cell-text" :title="`${r.title} · ${r.description || '—'}`">{{ r.title }} · {{ r.description || '—' }}</span>
                                 </td>
-                                <td class="px-3 py-3 text-xs space-x-2">
+                                <td class="is-code">
+                                    <span v-if="!r.evidence_document_ids.length">—</span>
                                     <a
                                         v-for="(docId, idx) in r.evidence_document_ids"
                                         :key="docId"
@@ -158,11 +151,11 @@ const statusTone = (status: string): 'neutral' | 'info' | 'warning' | 'success' 
                                         Bukti #{{ idx + 1 }}
                                     </a>
                                 </td>
-                                <td class="px-3 py-3">
-                                    <StatusBadge :status="r.status" :tone="statusTone(r.status)" size="sm" />
+                                <td class="is-status">
+                                    <StatusBadge :status="r.status" size="sm" />
                                 </td>
-                                <td class="px-3 py-3 text-right">
-                                    <AppButton type="button" variant="secondary" @click="openHandleModal(r)">Tangani</AppButton>
+                                <td class="is-actions">
+                                    <RowActionButton action="edit" label="Tangani pengaduan" @click="openHandleModal(r)" />
                                 </td>
                             </tr>
                         </tbody>

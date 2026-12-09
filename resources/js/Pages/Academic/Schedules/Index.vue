@@ -5,6 +5,7 @@ import { Head, router, useForm, usePage } from '@inertiajs/vue3';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import type { SharedProps } from '../../../types';
 import RowActionButton from '@/components/RowActionButton.vue';
+import StatusBadge from '@/components/StatusBadge.vue';
 import AppLayout from '../../../layouts/AppLayout.vue';
 
 interface TermItem {
@@ -375,7 +376,7 @@ const deleteSchedule = async (id: number) => {
                 <div class="panel schedule-metric schedule-metric-published">
                     <div class="schedule-metric-head">
                         <p>Jadwal terbit</p>
-                        <span class="schedule-metric-badge is-published">Aktif</span>
+                                <StatusBadge status="active" size="sm" />
                     </div>
                     <strong>{{ publishedCount }}</strong>
                     <span>sesi siap digunakan presensi & jurnal</span>
@@ -383,7 +384,7 @@ const deleteSchedule = async (id: number) => {
                 <div v-if="can_manage" class="panel schedule-metric schedule-metric-drafts">
                     <div class="schedule-metric-head">
                         <p>Draf seluruh semester</p>
-                        <span class="schedule-metric-badge is-draft">{{ filteredDraftCount }} di tampilan ini</span>
+                                <StatusBadge status="draft" :label="`${filteredDraftCount} di tampilan ini`" size="sm" />
                     </div>
                     <strong>{{ draft_count }}</strong>
                     <span>{{ draft_count > 0 ? 'siap ditinjau & diterbitkan serentak' : 'seluruh jadwal telah diterbitkan' }}</span>
@@ -585,12 +586,7 @@ const deleteSchedule = async (id: number) => {
                                             </svg>
                                             {{ formatTime(s.start_time) }} – {{ formatTime(s.end_time) }}
                                         </span>
-                                        <span
-                                            class="schedule-status-badge"
-                                            :class="s.status === 'published' ? 'is-published' : 'is-draft'"
-                                        >
-                                            {{ s.status === 'published' ? 'Terbit' : 'Draf' }}
-                                        </span>
+                                        <StatusBadge :status="s.status" size="sm" />
                                     </div>
 
                                     <!-- Baris 2: Mata Pelajaran -->
@@ -695,12 +691,7 @@ const deleteSchedule = async (id: number) => {
                                         <span v-else class="text-meta text-[var(--ink-soft)]">—</span>
                                     </td>
                                     <td class="whitespace-nowrap">
-                                        <span
-                                            class="schedule-status-badge"
-                                            :class="s.status === 'published' ? 'is-published' : 'is-draft'"
-                                        >
-                                            {{ s.status === 'published' ? 'Terbit' : 'Draf' }}
-                                        </span>
+                                        <StatusBadge :status="s.status" size="sm" />
                                     </td>
                                     <td v-if="can_manage" class="text-right whitespace-nowrap">
                                         <div class="inline-flex items-center justify-end gap-1.5">
@@ -882,8 +873,6 @@ const deleteSchedule = async (id: number) => {
 .schedule-metric-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
 .schedule-metric p { margin: 0; color: var(--ink-soft); font-size: var(--type-meta); font-weight: var(--weight-bold); }
 .schedule-metric-badge { display: inline-flex; align-items: center; padding: .15rem .5rem; border-radius: 999px; background: var(--surface-subtle); border: 1px solid var(--line); color: var(--ink-soft); font-size: var(--type-meta); font-weight: var(--weight-semibold); white-space: nowrap; }
-.schedule-metric-badge.is-published { color: var(--green); background: var(--green-soft); border-color: transparent; }
-.schedule-metric-badge.is-draft { color: var(--gold); background: var(--gold-soft); border-color: transparent; }
 .schedule-metric strong { color: var(--ink); font-size: 1.5rem; font-weight: var(--weight-bold); line-height: 1.15; font-variant-numeric: tabular-nums; }
 .schedule-metric span { color: var(--ink-faint); font-size: var(--type-meta); line-height: 1.4; }
 .schedule-metric-slots { --metric-tone: var(--primary); }
@@ -945,9 +934,6 @@ const deleteSchedule = async (id: number) => {
 .schedule-session-top { display: flex; align-items: center; justify-content: space-between; gap: .4rem; flex-wrap: wrap; }
 .schedule-time-badge { display: inline-flex; align-items: center; gap: .3rem; padding: .2rem .5rem; border-radius: .4rem; background: var(--primary-soft); color: var(--primary-strong); font-size: var(--type-meta); font-weight: var(--weight-bold); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .schedule-time-badge svg { width: 12px; height: 12px; flex: 0 0 12px; }
-.schedule-status-badge { display: inline-flex; align-items: center; padding: .15rem .45rem; border-radius: .35rem; font-size: var(--type-meta); font-weight: var(--weight-bold); white-space: nowrap; }
-.schedule-status-badge.is-published { color: var(--green); background: var(--green-soft); }
-.schedule-status-badge.is-draft { color: var(--gold); background: var(--gold-soft); }
 
 .schedule-session-subject { display: flex; flex-direction: column; gap: .1rem; min-width: 0; margin-top: .1rem; }
 .schedule-subject-name { color: var(--ink); font-size: var(--type-sm); font-weight: var(--weight-bold); line-height: 1.3; overflow-wrap: anywhere; }

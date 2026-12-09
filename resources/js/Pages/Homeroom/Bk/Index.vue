@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import RowActionButton from '@/components/RowActionButton.vue';
+import DateText from '@/components/DateText.vue';
 import { useConfirmedDialogClose } from '@/composables/useUnsavedDialog';
 import AppButton from '@/components/AppButton.vue';
 import OperationsScanner from '@/components/OperationsScanner.vue';
@@ -162,12 +164,6 @@ const submitCase = () => {
 const categoryLabel = (value: string): string =>
     props.categories.find((c) => c.value === value)?.label ?? value;
 
-const statusTone = (status: string): 'neutral' | 'info' | 'warning' | 'success' => {
-    if (status === 'resolved') return 'success';
-    if (status === 'investigating') return 'warning';
-    if (status === 'reported') return 'info';
-    return 'neutral';
-};
 
 
 const showBkCaseEditor = ref(false);
@@ -332,10 +328,12 @@ watch(() => caseForm.wasSuccessful, (success) => { if (success) caseForm.default
                 />
 
                 <div v-else class="overflow-x-auto">
-                    <table class="min-w-full divide-y divide-slate-200 text-sm">
+                    <table class="app-table">
                         <thead class="bg-[var(--surface-subtle)] text-center text-xs font-semibold text-[var(--ink-faint)]">
                             <tr>
                                 <th class="px-3 py-2.5 text-center">Siswa</th>
+                                <th>NIS</th>
+                                <th>Kelas</th>
                                 <th class="px-3 py-2.5 text-center">Kategori & Kasus</th>
                                 <th class="px-3 py-2.5 text-center">Waktu & Lokasi</th>
                                 <th class="px-3 py-2.5 text-center">Eviden & Poin</th>
@@ -343,24 +341,22 @@ watch(() => caseForm.wasSuccessful, (success) => { if (success) caseForm.default
                                 <th class="px-3 py-2.5 text-center">Aksi</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-slate-100">
-                            <tr v-for="item in cases" :key="item.id" class="hover:bg-slate-50/70">
+                        <tbody>
+                            <tr v-for="item in cases" :key="item.id">
                                 <td class="px-3 py-3">
-                                    <p class="font-medium text-[var(--ink)]">{{ item.student_name }}</p>
-                                    <p class="text-xs text-[var(--ink-faint)]">{{ item.student_nis }} • {{ item.class_name }}</p>
+                                    <span class="cell-text" :title="item.student_name">{{ item.student_name }}</span>
                                 </td>
+                                <td class="is-code">{{ item.student_nis || '—' }}</td>
+                                <td class="is-code">{{ item.class_name || '—' }}</td>
                                 <td class="px-3 py-3">
-                                    <p class="text-xs font-semibold text-[var(--ink-faint)]">{{ categoryLabel(item.category) }}</p>
-                                    <p class="font-medium text-[var(--ink)]">{{ item.title }}</p>
-                                    <p class="text-xs text-[var(--ink-soft)] line-clamp-2">{{ item.description }}</p>
+                                    <span class="cell-text" :title="`${categoryLabel(item.category)} · ${item.title} · ${item.description || '—'}`">{{ categoryLabel(item.category) }} · {{ item.title }} · {{ item.description || '—' }}</span>
                                 </td>
-                                <td class="px-3 py-3 text-xs text-[var(--ink-soft)]">
-                                    <p>{{ item.incident_date }} {{ item.incident_time || '' }}</p>
-                                    <p v-if="item.location">{{ item.location }}</p>
+                                <td class="is-date">
+                                    <DateText :value="item.incident_date" /> {{ item.incident_time || '' }}<span v-if="item.location"> · {{ item.location }}</span>
                                 </td>
-                                <td class="px-3 py-3 text-xs">
-                                    <p class="font-semibold text-[var(--ink)]">{{ item.penalty_points }} poin</p>
-                                    <div v-if="item.evidence_document_ids.length" class="mt-1 flex flex-wrap gap-1.5">
+                                <td class="is-code">
+                                    {{ item.penalty_points }} poin
+                                    <span v-if="item.evidence_document_ids.length">
                                         <a
                                             v-for="(docId, idx) in item.evidence_document_ids"
                                             :key="docId"
@@ -371,19 +367,13 @@ watch(() => caseForm.wasSuccessful, (success) => { if (success) caseForm.default
                                         >
                                             Eviden #{{ idx + 1 }}
                                         </a>
-                                    </div>
+                                    </span>
                                 </td>
-                                <td class="px-3 py-3">
-                                    <StatusBadge :status="item.status" :tone="statusTone(item.status)" size="sm" />
+                                <td class="is-status">
+                                    <StatusBadge :status="item.status" size="sm" />
                                 </td>
-                                <td class="px-3 py-3 text-right">
-                                    <button
-                                        type="button"
-                                        class="rounded-md border border-[var(--line)] px-2.5 py-1 text-xs font-semibold text-[var(--ink-soft)] hover:bg-[var(--surface-subtle)]"
-                                        @click="startEdit(item)"
-                                    >
-                                        Perbarui
-                                    </button>
+                                <td class="is-actions">
+                                    <RowActionButton action="edit" label="Perbarui kasus BK" @click="startEdit(item)" />
                                 </td>
                             </tr>
                         </tbody>

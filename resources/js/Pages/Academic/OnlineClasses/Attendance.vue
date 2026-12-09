@@ -19,7 +19,7 @@ const submit = () => form.put(`/akademik/kelas-daring/${props.session.id}/presen
                 <section class="panel online-attendance-panel">
                     <div class="online-attendance-panel-heading"><h2>Daftar peserta</h2><span>{{ students.length }} siswa</span></div>
                     <div class="online-attendance-table table-scroll" tabindex="0" role="region" aria-label="Tabel presensi daring">
-                        <table class="app-table data-table"><thead><tr><th scope="col">Siswa</th><th scope="col">Status</th><th scope="col">Catatan</th></tr></thead><tbody>
+                        <table class="app-table"><thead><tr><th scope="col">Siswa</th><th scope="col">Status</th><th scope="col">Catatan</th></tr></thead><tbody>
                             <tr v-for="(student, index) in students" :key="student.enrollment_id"><td><strong>{{ student.name }}</strong><br><small>{{ student.nis }}</small></td><td><select v-model="form.records[index].status" :aria-label="`Status ${student.name}`"><option value="present">Hadir</option><option value="late">Terlambat</option><option value="excused">Izin</option><option value="absent">Tidak hadir</option></select></td><td><input v-model="form.records[index].notes" :aria-label="`Catatan ${student.name}`" placeholder="Opsional" /></td></tr>
                             <tr v-if="!students.length"><td colspan="3" class="empty-state">Tidak ada siswa aktif.</td></tr>
                         </tbody></table>
@@ -55,6 +55,6 @@ const submit = () => form.put(`/akademik/kelas-daring/${props.session.id}/presen
 .online-attendance-actions span { color: var(--green); font-size: var(--type-meta); }
 @media (max-width: 700px) { .online-attendance-heading { align-items: flex-start; flex-direction: column; }.online-attendance-table, .online-attendance-panel-heading { display: none; }.online-attendance-panel { background: transparent; border: 0; box-shadow: none; }.online-attendance-cards { display: grid; gap: 12px; }.online-attendance-cards article { display: grid; gap: .8rem; padding: 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }.online-attendance-cards strong, .online-attendance-cards small { display: block; }.online-attendance-cards strong { color: var(--ink); }.online-attendance-cards small { margin-top: .2rem; color: var(--ink-soft); font-size: var(--type-meta); }.online-attendance-cards label { display: grid; gap: .3rem; color: var(--ink-soft); font-size: var(--type-meta); font-weight: var(--weight-semibold); }.online-attendance-cards > p { color: var(--ink-soft); }.online-attendance-actions { padding: 1rem 0; border: 0; }.online-attendance-actions button { width: 100%; } }
 /* Center attendance status controls while leaving student names and notes left aligned. */
-.data-table th:nth-child(2), .data-table td:nth-child(2) { text-align: center; }
-.data-table td:nth-child(2) select { text-align: center; text-align-last: center; }
+.app-table th:nth-child(2), .app-table td:nth-child(2) { text-align: center; }
+.app-table td:nth-child(2) select { text-align: center; text-align-last: center; }
 </style>

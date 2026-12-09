@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import RowActionButton from '@/components/RowActionButton.vue';
+import StatusBadge from '@/components/StatusBadge.vue';
 import AppButton from '@/components/AppButton.vue';
 import StateFeedback from '@/components/StateFeedback.vue';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
@@ -150,7 +152,7 @@ const formatSize = (bytes: number) => `${Math.max(1, Math.round(bytes / 1024))} 
                 </div>
 
                 <div class="table-scroll">
-                    <table v-if="filteredDownloads.length" class="admin-table">
+                    <table v-if="filteredDownloads.length" class="app-table">
                         <thead>
                             <tr>
                                 <th class="text-center">Judul & Berkas</th>
@@ -164,48 +166,27 @@ const formatSize = (bytes: number) => `${Math.max(1, Math.round(bytes / 1024))} 
                         <tbody>
                             <tr v-for="doc in filteredDownloads" :key="doc.id">
                                 <td>
-                                    <strong>{{ doc.title }}</strong>
-                                    <small class="block text-xs text-[var(--ink-faint)]">{{ doc.original_name }}</small>
-                                    <p v-if="doc.description" class="text-xs text-[var(--ink-soft)] mt-0.5">{{ doc.description }}</p>
+                                    <span class="cell-text" :title="`${doc.title} · ${doc.original_name}${doc.description ? ` · ${doc.description}` : ''}`">{{ doc.title }} · {{ doc.original_name }}<template v-if="doc.description"> · {{ doc.description }}</template></span>
                                 </td>
-                                <td class="text-center">{{ doc.category_label }}</td>
+                                <td class="is-code">{{ doc.category_label }}</td>
                                 <td class="text-center">v{{ doc.version }} · {{ formatSize(doc.size_bytes) }}</td>
-                                <td class="text-center">{{ doc.download_count }}</td>
+                                <td class="is-numeric">{{ doc.download_count }}</td>
                                 <td class="text-center">
-                                    <span :class="['status-pill', doc.is_published ? 'published' : 'draft']">
-                                        {{ doc.is_published ? 'Terbit' : 'Draf' }}
-                                    </span>
+                                    <StatusBadge :status="doc.is_published ? 'published' : 'draft'" />
                                 </td>
-                                <td class="text-right">
+                                <td class="is-actions">
                                     <div class="row-actions">
-                                        <AppButton
-                                            variant="secondary"
-                                            size="sm"
-                                            icon-only
-                                            :icon="doc.is_published ? 'archive' : 'upload'"
-                                            type="button"
-                                            :aria-label="doc.is_published ? 'Sembunyikan dokumen' : 'Terbitkan dokumen'"
-                                            :title="doc.is_published ? 'Sembunyikan dokumen' : 'Terbitkan dokumen'"
+                                        <RowActionButton
+                                            :action="doc.is_published ? 'archive' : 'edit'"
+                                            :label="doc.is_published ? 'Sembunyikan dokumen' : 'Terbitkan dokumen'"
                                             @click="togglePublish(doc)"
                                         />
-                                        <AppButton
-                                            variant="secondary"
-                                            size="sm"
-                                            icon-only
-                                            icon="edit"
-                                            type="button"
-                                            aria-label="Edit dokumen"
-                                            title="Edit dokumen"
+                                        <RowActionButton
+                                            action="edit" label="Ubah dokumen"
                                             @click="openEdit(doc)"
                                         />
-                                        <AppButton
-                                            variant="danger"
-                                            size="sm"
-                                            icon-only
-                                            icon="delete"
-                                            type="button"
-                                            aria-label="Hapus dokumen"
-                                            title="Hapus dokumen"
+                                        <RowActionButton
+                                            action="delete" label="Hapus dokumen"
                                             @click="pendingDelete = doc"
                                         />
                                     </div>
@@ -300,13 +281,7 @@ const formatSize = (bytes: number) => `${Math.max(1, Math.round(bytes / 1024))} 
 .toolbar input, .toolbar select { min-height: 42px; padding: .55rem .8rem; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); color: var(--ink); font: inherit; }
 .toolbar input { flex: 1; min-width: 220px; }
 .table-scroll { overflow-x: auto; }
-.admin-table { width: 100%; border-collapse: collapse; font-size: var(--type-sm); }
-.admin-table th, .admin-table td { padding: .75rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
-.admin-table th { font-weight: 700; text-align: center; background: var(--surface-subtle); }
 .row-actions { display: inline-flex; align-items: center; justify-content: flex-end; gap: .4rem; }
-.status-pill { display: inline-block; padding: .2rem .55rem; border-radius: 999px; font-size: var(--type-meta); font-weight: 700; }
-.status-pill.published { background: var(--green-soft); color: var(--green); }
-.status-pill.draft { background: var(--gold-soft); color: var(--gold); }
 .empty-state { padding: 2.5rem 1rem; text-align: center; color: var(--ink-soft); }
 .modal-backdrop { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 1rem; background: rgb(15 23 42 / .56); backdrop-filter: blur(3px); }
 .modal-card { width: min(640px, 100%); max-height: 90dvh; overflow-y: auto; display: grid; gap: 1rem; padding: 1.35rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }

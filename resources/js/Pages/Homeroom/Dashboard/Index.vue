@@ -179,7 +179,7 @@ const changeClass = () => {
                                 <th scope="col" class="px-5 py-3.5">Status Peringatan</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-slate-100 text-[var(--ink-soft)]">
+                        <tbody class="divide-y divide-[var(--line)] text-[var(--ink-soft)]">
                             <tr v-for="s in summary?.students" :key="s.student_id" class="hover:bg-slate-50/80 transition-colors">
                                 <td class="px-5 py-3 font-mono text-meta text-[var(--ink-soft)]">
                                     {{ s.roll_number || '-' }}

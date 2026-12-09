@@ -1,0 +1,576 @@
+{
+  "before": {
+    "hex": 701,
+    "hexFallback": 119,
+    "tailwindPalette": 916,
+    "gradient": 27,
+    "uppercase": 0,
+    "heavyWeight": 0,
+    "radius": 89,
+    "arrowGlyph": 46,
+    "important": 299
+  },
+  "after": {
+    "hex": 693,
+    "hexFallback": 115,
+    "tailwindPalette": 860,
+    "gradient": 27,
+    "uppercase": 0,
+    "heavyWeight": 0,
+    "radius": 85,
+    "arrowGlyph": 46,
+    "important": 299
+  },
+  "delta": {
+    "hex": -8,
+    "hexFallback": -4,
+    "tailwindPalette": -56,
+    "gradient": 0,
+    "uppercase": 0,
+    "heavyWeight": 0,
+    "radius": -4,
+    "arrowGlyph": 0,
+    "important": 0
+  },
+  "officialBaselineDelta": {
+    "hex": -24,
+    "hexFallback": -4,
+    "tailwindPalette": -56,
+    "gradient": -1,
+    "uppercase": 0,
+    "heavyWeight": 0,
+    "radius": -6,
+    "arrowGlyph": -16,
+    "important": 0
+  },
+  "files": {
+    "resources/js/Pages/Academic/Alumni/Index.vue": {
+      "before": {
+        "hex": 0,
+        "hexFallback": 0,
+        "tailwindPalette": 3,
+        "gradient": 0,
+        "uppercase": 0,
+        "heavyWeight": 0,
+        "radius": 0,
+        "arrowGlyph": 0,
+        "important": 0
+      },
+      "after": {
+        "hex": 0,
+        "hexFallback": 0,
+        "tailwindPalette": 1,
+        "gradient": 0,
+        "uppercase": 0,
+        "heavyWeight": 0,
+        "radius": 0,
+        "arrowGlyph": 0,
+        "important": 0
+      }
+    },
+    "resources/js/Pages/Academic/Attendance/Cards.vue": {
+      "before": {
+        "hex": 0,
+        "hexFallback": 7,
+        "tailwindPalette": 0,
+        "gradient": 0,
+        "uppercase": 0,
+        "heavyWeight": 0,
+        "radius": 0,
+        "arrowGlyph": 0,
+        "important": 0
+      },
+      "after": {
+        "hex": 0,
+        "hexFallback": 6,
+        "tailwindPalette": 0,
+        "gradient": 0,
+        "uppercase": 0,
+        "heavyWeight": 0,
+        "radius": 0,
+        "arrowGlyph": 0,
+        "important": 0
+      }
+    },
+    "resources/js/Pages/Academic/Graduation/Index.vue": {
+      "before": {
+        "hex": 0,
+        "hexFallback": 0,
+        "tailwindPalette": 9,
+        "gradient": 0,
+        "uppercase": 0,
+        "heavyWeight": 0,
+        "radius": 0,
+        "arrowGlyph": 0,
+        "important": 0
+      },
+      "after": {
+        "hex": 0,
+        "hexFallback": 0,
+        "tailwindPalette": 5,
+        "gradient": 0,
+        "uppercase": 0,
+        "heavyWeight": 0,
+        "radius": 0,
+        "arrowGlyph": 0,
+        "important": 0
+      }
+    },
+    "resources/js/Pages/Academic/Journals/Index.vue": {
+      "before": {
+        "hex": 1,
+        "hexFallback": 0,
+        "tailwindPalette": 0,
+        "gradient": 0,
+        "uppercase": 0,
+        "heavyWeight": 0,
+        "radius": 0,
+        "arrowGlyph": 0,
+        "important": 0
+      },
+      "after": {
+        "hex": 0,
+        "hexFallback": 0,
+        "tailwindPalette": 0,
+        "gradient": 0,
+        "uppercase": 0,
+        "heavyWeight": 0,
+        "radius": 0,
+        "arrowGlyph": 0,
+        "important": 0
+      }
+    },
+    "resources/js/Pages/Academic/Mutations/Index.vue": {
+      "before": {
+        "hex": 0,
+        "hexFallback": 0,
+        "tailwindPalette": 6,
+        "gradient": 0,
+        "uppercase": 0,
+        "heavyWeight": 0,
+        "radius": 0,
+        "arrowGlyph": 0,
+        "important": 0
+      },
+      "after": {
+        "hex": 0,
+        "hexFallback": 0,
+        "tailwindPalette": 2,
+        "gradient": 0,
+        "uppercase": 0,
+        "heavyWeight": 0,
+        "radius": 0,
+        "arrowGlyph": 0,
+        "important": 0
+      }
+    },
+    "resources/js/Pages/Academic/Students/Ledger/Index.vue": {
+      "before": {
+        "hex": 0,
+        "hexFallback": 0,
+        "tailwindPalette": 23,
+        "gradient": 0,
+        "uppercase": 0,
+        "heavyWeight": 0,
+        "radius": 0,
+        "arrowGlyph": 0,
+        "important": 0
+      },
+      "after": {
+        "hex": 0,
+        "hexFallback": 0,
+        "tailwindPalette": 7,
+        "gradient": 0,
+        "uppercase": 0,
+        "heavyWeight": 0,
+        "radius": 0,
+        "arrowGlyph": 0,
+        "important": 0
+      }
+    },
+    "resources/js/Pages/Academic/TeacherOperations/Leave.vue": {
+      "before": {
+        "hex": 4,
+        "hexFallback": 0,
+        "tailwindPalette": 15,
+        "gradient": 0,
+        "uppercase": 0,
+        "heavyWeight": 0,
+        "radius": 0,
+        "arrowGlyph": 0,
+        "important": 0
+      },
+      "after": {
+        "hex": 4,
+        "hexFallback": 0,
+        "tailwindPalette": 9,
+        "gradient": 0,
+        "uppercase": 0,
+        "heavyWeight": 0,
+        "radius": 0,
+        "arrowGlyph": 0,
+        "important": 0
+      }
+    },
+    "resources/js/Pages/Administration/Guestbook/Index.vue": {
+      "before": {
+        "hex": 0,
+        "hexFallback": 8,
+        "tailwindPalette": 1,
+        "gradient": 0,
+        "uppercase": 0,
+        "heavyWeight": 0,
+        "radius": 0,
+        "arrowGlyph": 0,
+        "important": 0
+      },
+      "after": {
+        "hex": 0,
+        "hexFallback": 7,
+        "tailwindPalette": 0,
+        "gradient": 0,
+        "uppercase": 0,
+        "heavyWeight": 0,
+        "radius": 0,
+        "arrowGlyph": 0,
+        "important": 0
+      }
+    },
+    "resources/js/Pages/Administration/Legalization/Index.vue": {
+      "before": {
+        "hex": 0,
+        "hexFallback": 0,
+        "tailwindPalette": 4,
+        "gradient": 0,
+        "uppercase": 0,
+        "heavyWeight": 0,
+        "radius": 0,
+        "arrowGlyph": 0,
+        "important": 0
+      },
+      "after": {
+        "hex": 0,
+        "hexFallback": 0,
+        "tailwindPalette": 1,
+        "gradient": 0,
+        "uppercase": 0,
+        "heavyWeight": 0,
+        "radius": 0,
+        "arrowGlyph": 0,
+        "important": 0
+      }
+    },
+    "resources/js/Pages/Administration/Ptsp/Index.vue": {
+      "before": {
+        "hex": 1,
+        "hexFallback": 10,
+        "tailwindPalette": 0,
+        "gradient": 0,
+        "uppercase": 0,
+        "heavyWeight": 0,
+        "radius": 0,
+        "arrowGlyph": 0,
+        "important": 0
+      },
+      "after": {
+        "hex": 1,
+        "hexFallback": 9,
+        "tailwindPalette": 0,
+        "gradient": 0,
+        "uppercase": 0,
+        "heavyWeight": 0,
+        "radius": 0,
+        "arrowGlyph": 0,
+        "important": 0
+      }
+    },
+    "resources/js/Pages/Admissions/Index.vue": {
+      "before": {
+        "hex": 15,
+        "hexFallback": 0,
+        "tailwindPalette": 3,
+        "gradient": 0,
+        "uppercase": 0,
+        "heavyWeight": 0,
+        "radius": 4,
+        "arrowGlyph": 1,
+        "important": 0
+      },
+      "after": {
+        "hex": 15,
+        "hexFallback": 0,
+        "tailwindPalette": 2,
+        "gradient": 0,
+        "uppercase": 0,
+        "heavyWeight": 0,
+        "radius": 4,
+        "arrowGlyph": 1,
+        "important": 0
+      }
+    },
+    "resources/js/Pages/Assessment/QuestionBank/ImportPreview.vue": {
+      "before": {
+        "hex": 11,
+        "hexFallback": 0,
+        "tailwindPalette": 0,
+        "gradient": 0,
+        "uppercase": 0,
+        "heavyWeight": 0,
+        "radius": 1,
+        "arrowGlyph": 0,
+        "important": 0
+      },
+      "after": {
+        "hex": 8,
+        "hexFallback": 0,
+        "tailwindPalette": 0,
+        "gradient": 0,
+        "uppercase": 0,
+        "heavyWeight": 0,
+        "radius": 0,
+        "arrowGlyph": 0,
+        "important": 0
+      }
+    },
+    "resources/js/Pages/Assessment/QuestionBank/Index.vue": {
+      "before": {
+        "hex": 1,
+        "hexFallback": 0,
+        "tailwindPalette": 0,
+        "gradient": 0,
+        "uppercase": 0,
+        "heavyWeight": 0,
+        "radius": 0,
+        "arrowGlyph": 0,
+        "important": 0
+      },
+      "after": {
+        "hex": 0,
+        "hexFallback": 0,
+        "tailwindPalette": 0,
+        "gradient": 0,
+        "uppercase": 0,
+        "heavyWeight": 0,
+        "radius": 0,
+        "arrowGlyph": 0,
+        "important": 0
+      }
+    },
+    "resources/js/Pages/Assessment/QuestionPacks/Index.vue": {
+      "before": {
+        "hex": 2,
+        "hexFallback": 0,
+        "tailwindPalette": 0,
+        "gradient": 0,
+        "uppercase": 0,
+        "heavyWeight": 0,
+        "radius": 2,
+        "arrowGlyph": 0,
+        "important": 0
+      },
+      "after": {
+        "hex": 1,
+        "hexFallback": 0,
+        "tailwindPalette": 0,
+        "gradient": 0,
+        "uppercase": 0,
+        "heavyWeight": 0,
+        "radius": 1,
+        "arrowGlyph": 0,
+        "important": 0
+      }
+    },
+    "resources/js/Pages/Assessment/QuestionShares/Index.vue": {
+      "before": {
+        "hex": 13,
+        "hexFallback": 0,
+        "tailwindPalette": 0,
+        "gradient": 0,
+        "uppercase": 0,
+        "heavyWeight": 0,
+        "radius": 1,
+        "arrowGlyph": 2,
+        "important": 0
+      },
+      "after": {
+        "hex": 12,
+        "hexFallback": 0,
+        "tailwindPalette": 0,
+        "gradient": 0,
+        "uppercase": 0,
+        "heavyWeight": 0,
+        "radius": 0,
+        "arrowGlyph": 2,
+        "important": 0
+      }
+    },
+    "resources/js/Pages/Homeroom/Bk/Index.vue": {
+      "before": {
+        "hex": 0,
+        "hexFallback": 0,
+        "tailwindPalette": 5,
+        "gradient": 0,
+        "uppercase": 0,
+        "heavyWeight": 0,
+        "radius": 0,
+        "arrowGlyph": 0,
+        "important": 0
+      },
+      "after": {
+        "hex": 0,
+        "hexFallback": 0,
+        "tailwindPalette": 2,
+        "gradient": 0,
+        "uppercase": 0,
+        "heavyWeight": 0,
+        "radius": 0,
+        "arrowGlyph": 0,
+        "important": 0
+      }
+    },
+    "resources/js/Pages/Homeroom/Complaints/Index.vue": {
+      "before": {
+        "hex": 0,
+        "hexFallback": 0,
+        "tailwindPalette": 4,
+        "gradient": 0,
+        "uppercase": 0,
+        "heavyWeight": 0,
+        "radius": 0,
+        "arrowGlyph": 0,
+        "important": 0
+      },
+      "after": {
+        "hex": 0,
+        "hexFallback": 0,
+        "tailwindPalette": 2,
+        "gradient": 0,
+        "uppercase": 0,
+        "heavyWeight": 0,
+        "radius": 0,
+        "arrowGlyph": 0,
+        "important": 0
+      }
+    },
+    "resources/js/Pages/Homeroom/Permits/Index.vue": {
+      "before": {
+        "hex": 3,
+        "hexFallback": 8,
+        "tailwindPalette": 0,
+        "gradient": 0,
+        "uppercase": 0,
+        "heavyWeight": 0,
+        "radius": 0,
+        "arrowGlyph": 0,
+        "important": 0
+      },
+      "after": {
+        "hex": 3,
+        "hexFallback": 7,
+        "tailwindPalette": 0,
+        "gradient": 0,
+        "uppercase": 0,
+        "heavyWeight": 0,
+        "radius": 0,
+        "arrowGlyph": 0,
+        "important": 0
+      }
+    },
+    "resources/js/Pages/Homeroom/Picket/Index.vue": {
+      "before": {
+        "hex": 0,
+        "hexFallback": 0,
+        "tailwindPalette": 10,
+        "gradient": 0,
+        "uppercase": 0,
+        "heavyWeight": 0,
+        "radius": 0,
+        "arrowGlyph": 2,
+        "important": 0
+      },
+      "after": {
+        "hex": 0,
+        "hexFallback": 0,
+        "tailwindPalette": 2,
+        "gradient": 0,
+        "uppercase": 0,
+        "heavyWeight": 0,
+        "radius": 0,
+        "arrowGlyph": 2,
+        "important": 0
+      }
+    },
+    "resources/js/Pages/Homeroom/SecurityPost/Index.vue": {
+      "before": {
+        "hex": 0,
+        "hexFallback": 0,
+        "tailwindPalette": 25,
+        "gradient": 0,
+        "uppercase": 0,
+        "heavyWeight": 0,
+        "radius": 0,
+        "arrowGlyph": 0,
+        "important": 0
+      },
+      "after": {
+        "hex": 0,
+        "hexFallback": 0,
+        "tailwindPalette": 21,
+        "gradient": 0,
+        "uppercase": 0,
+        "heavyWeight": 0,
+        "radius": 0,
+        "arrowGlyph": 0,
+        "important": 0
+      }
+    },
+    "resources/js/Pages/Learning/Progress.vue": {
+      "before": {
+        "hex": 16,
+        "hexFallback": 0,
+        "tailwindPalette": 0,
+        "gradient": 0,
+        "uppercase": 0,
+        "heavyWeight": 0,
+        "radius": 3,
+        "arrowGlyph": 0,
+        "important": 0
+      },
+      "after": {
+        "hex": 15,
+        "hexFallback": 0,
+        "tailwindPalette": 0,
+        "gradient": 0,
+        "uppercase": 0,
+        "heavyWeight": 0,
+        "radius": 2,
+        "arrowGlyph": 0,
+        "important": 0
+      }
+    },
+    "resources/js/Pages/Library/Manage/Index.vue": {
+      "before": {
+        "hex": 0,
+        "hexFallback": 0,
+        "tailwindPalette": 2,
+        "gradient": 0,
+        "uppercase": 0,
+        "heavyWeight": 0,
+        "radius": 0,
+        "arrowGlyph": 0,
+        "important": 0
+      },
+      "after": {
+        "hex": 0,
+        "hexFallback": 0,
+        "tailwindPalette": 0,
+        "gradient": 0,
+        "uppercase": 0,
+        "heavyWeight": 0,
+        "radius": 0,
+        "arrowGlyph": 0,
+        "important": 0
+      }
+    }
+  }
+}

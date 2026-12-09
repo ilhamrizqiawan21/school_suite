@@ -1,11 +1,14 @@
 <script setup lang="ts">
+import DateText from '@/components/DateText.vue';
+import RowActionButton from '@/components/RowActionButton.vue';
+import ConfirmDialog from '@/components/ConfirmDialog.vue';
+import TablePagination from '@/components/TablePagination.vue';
 import { useConfirmedDialogClose } from '@/composables/useUnsavedDialog';
 import { usePage } from '@inertiajs/vue3';
 const validationPage = usePage();
 import AppButton from '@/components/AppButton.vue';
 import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
 import StateFeedback from '@/components/StateFeedback.vue';
-import { formatDate as formatDateShared } from '@/lib/format';
 import StatusBadge from '@/components/StatusBadge.vue';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { Head, Link, router, useForm } from '@inertiajs/vue3';
@@ -211,10 +214,10 @@ const filteredDocumentApplicants = computed(() => {
 const hasDocumentFilters = computed(() => Boolean(documentSearch.value || documentStatusFilter.value));
 const applicantDocumentSummary = (applicant: Applicant) => {
     const documents = applicant.documents;
-    if (!documents.length) return { label: 'Belum ada berkas', className: 'document-summary-empty' };
-    if (documents.some((document) => document.status === 'needs_revision')) return { label: 'Perlu perbaikan', className: 'document-summary-revision' };
-    if (documents.every((document) => document.status === 'valid')) return { label: 'Lengkap & valid', className: 'document-summary-valid' };
-    return { label: 'Menunggu verifikasi', className: 'document-summary-pending' };
+    if (!documents.length) return { label: 'Belum ada berkas', status: 'empty', className: 'document-summary-empty' };
+    if (documents.some((document) => document.status === 'needs_revision')) return { label: 'Perlu perbaikan', status: 'needs_revision', className: 'document-summary-revision' };
+    if (documents.every((document) => document.status === 'valid')) return { label: 'Lengkap & valid', status: 'complete', className: 'document-summary-valid' };
+    return { label: 'Menunggu verifikasi', status: 'pending', className: 'document-summary-pending' };
 };
 function resetDocumentFilters() {
     documentSearch.value = '';
@@ -330,13 +333,6 @@ const paginatedReRegistrationApplicants = computed(() => paginateList(filteredRe
 watch([selectionSearch, selectionTrackFilter, selectionDecisionFilter, decisionPageSize], () => { selectionPage.value = 1; });
 watch([announcementSearch, announcementTrackFilter, announcementDecisionFilter, decisionPageSize], () => { announcementPage.value = 1; });
 watch([reRegistrationSearch, reRegistrationStatusFilter, decisionPageSize], () => { reRegistrationPage.value = 1; });
-const formatDate = (value?: string | null) => value ? formatDateShared(value.slice(0, 10), { fallback: '' }) || null : null;
-const formatDateRange = (start?: string | null, end?: string | null) => {
-    const from = formatDate(start);
-    const to = formatDate(end);
-    if (from && to) return `${from} – ${to}`;
-    return from ?? to ?? 'Tanggal belum diatur';
-};
 const memberInitials = (name: string) => name.split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]).join('').toUpperCase();
 function periodHref(path: string) {
     return props.selected_period_id ? `${path}?period_id=${props.selected_period_id}` : path;
@@ -612,11 +608,11 @@ watch(() => committeeForm.wasSuccessful, (success) => { if (success) committeeFo
                                     </li>
                                 </ol>
                                 <dl class="period-date-list">
-                                    <div><dt>Pendaftaran</dt><dd>{{ formatDateRange(selectedPeriod.registration_start, selectedPeriod.registration_end) }}</dd></div>
-                                    <div><dt>Verifikasi</dt><dd>{{ formatDateRange(selectedPeriod.verification_start, selectedPeriod.verification_end) }}</dd></div>
-                                    <div><dt>Seleksi</dt><dd>{{ formatDateRange(selectedPeriod.selection_start, selectedPeriod.selection_end) }}</dd></div>
-                                    <div><dt>Pengumuman</dt><dd>{{ formatDate(selectedPeriod.announcement_at) ?? 'Tanggal belum diatur' }}</dd></div>
-                                    <div><dt>Daftar ulang</dt><dd>{{ formatDateRange(selectedPeriod.re_registration_start, selectedPeriod.re_registration_end) }}</dd></div>
+                                    <div><dt>Pendaftaran</dt><dd><DateText :value="selectedPeriod.registration_start" :end-value="selectedPeriod.registration_end" fallback="Tanggal belum diatur" /></dd></div>
+                                    <div><dt>Verifikasi</dt><dd><DateText :value="selectedPeriod.verification_start" :end-value="selectedPeriod.verification_end" fallback="Tanggal belum diatur" /></dd></div>
+                                    <div><dt>Seleksi</dt><dd><DateText :value="selectedPeriod.selection_start" :end-value="selectedPeriod.selection_end" fallback="Tanggal belum diatur" /></dd></div>
+                                    <div><dt>Pengumuman</dt><dd><DateText :value="selectedPeriod.announcement_at" fallback="Tanggal belum diatur" /></dd></div>
+                                    <div><dt>Daftar ulang</dt><dd><DateText :value="selectedPeriod.re_registration_start" :end-value="selectedPeriod.re_registration_end" fallback="Tanggal belum diatur" /></dd></div>
                                 </dl>
                             </section>
 
@@ -811,7 +807,7 @@ watch(() => committeeForm.wasSuccessful, (success) => { if (success) committeeFo
                                                 <small>{{ applicant.registration_no }}<template v-if="applicant.nisn"> · NISN {{ applicant.nisn }}</template><template v-if="applicant.previous_school"> · {{ applicant.previous_school }}</template></small>
                                             </div>
                                         </td>
-                                        <td class="col-date">{{ formatDate(applicant.created_at) || '—' }}</td>
+                                        <td class="col-date"><DateText :value="applicant.created_at" /></td>
                                         <td class="text-center whitespace-nowrap">{{ applicant.track?.name || '—' }}</td>
                                         <td class="is-status">
                                             <StatusBadge
@@ -822,30 +818,20 @@ watch(() => committeeForm.wasSuccessful, (success) => { if (success) committeeFo
                                         </td>
                                         <td class="col-actions is-actions">
                                             <div class="row-actions-group">
-                                                <AppButton
-                                                    variant="secondary"
-                                                    size="sm"
-                                                    icon="view"
-                                                    icon-only
-                                                    type="button"
-                                                    :title="`Lihat detail ${applicant.name}`"
-                                                    :aria-label="`Lihat detail ${applicant.name}`"
+                                                <RowActionButton action="view"
+                                                    :label="`Lihat detail ${applicant.name}`"
                                                     @click="openApplicantDrawer(applicant)"
                                                 />
                                                 <template v-if="can_manage_applicants">
-                                                    <AppButton variant="secondary" size="sm" icon-only icon="edit"
-                                                        type="button"
-                                                        class="icon-action-btn is-edit"
+                                                    <RowActionButton action="edit"
                                                         :title="`Edit data ${applicant.name}`"
-                                                        :aria-label="`Edit pendaftar ${applicant.name}`"
+                                                        :label="`Edit pendaftar ${applicant.name}`"
                                                         @click="openEditApplicantModal(applicant)"
                                                     />
-                                                    <AppButton variant="danger" size="sm" icon-only icon="delete"
-                                                        type="button"
-                                                        class="icon-action-btn is-delete"
+                                                    <RowActionButton action="delete"
                                                         :disabled="!canDeleteApplicant(applicant)"
                                                         :title="canDeleteApplicant(applicant) ? `Hapus ${applicant.name}` : 'Pendaftar sudah daftar ulang tidak dapat dihapus'"
-                                                        :aria-label="`Hapus pendaftar ${applicant.name}`"
+                                                        :label="`Hapus pendaftar ${applicant.name}`"
                                                         @click="deleteApplicant(applicant)"
                                                     />
                                                 </template>
@@ -909,38 +895,28 @@ watch(() => committeeForm.wasSuccessful, (success) => { if (success) committeeFo
                                                 <small>{{ applicant.registration_no }} · {{ applicant.track?.name || 'Belum memilih jalur' }}</small>
                                             </div>
                                         </td>
-                                        <td class="col-date">{{ formatDate(applicant.created_at) || '—' }}</td>
+                                        <td class="col-date"><DateText :value="applicant.created_at" /></td>
                                         <td>
                                             <div class="applicant-badge-cluster">
-                                                <span class="status-pill" :class="applicantDocumentSummary(applicant).className">{{ applicantDocumentSummary(applicant).label }}</span>
+                                                <StatusBadge :status="applicantDocumentSummary(applicant).status" :label="applicantDocumentSummary(applicant).label" />
                                                 <span class="meta-chip">{{ applicant.documents.filter((d) => d.status === 'valid').length }}/{{ applicant.documents.length }} berkas valid</span>
                                             </div>
                                         </td>
                                         <td class="col-actions">
                                             <div class="intake-action-group">
-                                                <AppButton variant="secondary" type="button" class="secondary-button btn-compact" @click="openApplicantDrawer(applicant)">
-                                                    Detail
-                                                </AppButton>
+                                                <RowActionButton action="view" label="Detail" @click="openApplicantDrawer(applicant)" />
                                                 <template v-if="can_manage_applicants">
-                                                    <AppButton variant="secondary" icon-only icon="edit"
-                                                        type="button"
-                                                        class="icon-action-btn is-edit"
+                                                    <RowActionButton action="edit"
                                                         :title="`Edit data ${applicant.name}`"
-                                                        :aria-label="`Edit pendaftar ${applicant.name}`"
+                                                        :label="`Edit pendaftar ${applicant.name}`"
                                                         @click="openEditApplicantModal(applicant)"
-                                                    >
-
-                                                    </AppButton>
-                                                    <AppButton variant="danger" icon-only icon="delete"
-                                                        type="button"
-                                                        class="icon-action-btn is-delete"
+                                                    />
+                                                    <RowActionButton action="delete"
                                                         :disabled="!canDeleteApplicant(applicant)"
                                                         :title="canDeleteApplicant(applicant) ? `Hapus ${applicant.name}` : 'Pendaftar sudah daftar ulang tidak dapat dihapus'"
-                                                        :aria-label="`Hapus pendaftar ${applicant.name}`"
+                                                        :label="`Hapus pendaftar ${applicant.name}`"
                                                         @click="deleteApplicant(applicant)"
-                                                    >
-
-                                                    </AppButton>
+                                                    />
                                                 </template>
                                             </div>
                                         </td>
@@ -1022,13 +998,11 @@ watch(() => committeeForm.wasSuccessful, (success) => { if (success) committeeFo
                                             </div>
                                         </td>
                                         <td>{{ applicant.track?.name || '—' }} <small v-if="applicant.track?.quota" class="table-muted">({{ applicant.track.quota }})</small></td>
-                                        <td><span class="status-pill" :class="applicantDocumentSummary(applicant).className">{{ applicantDocumentSummary(applicant).label }}</span></td>
+                                        <td><StatusBadge :status="applicantDocumentSummary(applicant).status" :label="applicantDocumentSummary(applicant).label" /></td>
                                         <td><strong>{{ Number(applicant.selection_result?.total_score || 0).toFixed(2) }}</strong></td>
-                                        <td><span class="status-pill" :class="selectionDecisionClass(applicant.selection_result?.decision)">{{ selectionDecisionLabel(applicant.selection_result?.decision) }}</span></td>
+                                        <td><StatusBadge :status="applicant.selection_result?.decision || 'pending'" :label="selectionDecisionLabel(applicant.selection_result?.decision)" /></td>
                                         <td class="col-actions">
-                                            <AppButton variant="secondary" type="button" class="secondary-button btn-compact" @click="openApplicantDrawer(applicant)">
-                                                {{ can_manage_applicants ? 'Nilai & Putuskan' : 'Detail' }}
-                                            </AppButton>
+                                            <RowActionButton action="view" :label="can_manage_applicants ? 'Nilai & Putuskan' : 'Detail'" @click="openApplicantDrawer(applicant)" />
                                         </td>
                                     </tr>
                                     <tr v-if="!filteredSelectionApplicants.length">
@@ -1037,9 +1011,7 @@ watch(() => committeeForm.wasSuccessful, (success) => { if (success) committeeFo
                                 </tbody>
                             </table>
                         </div>
-                        <div v-if="filteredSelectionApplicants.length" class="decision-pagination-bar">
-                            <span>Menampilkan {{ paginatedSelectionApplicants.length }} dari {{ filteredSelectionApplicants.length }} kandidat</span>
-                            <div class="decision-pagination-controls">
+                        <div class="decision-page-options">
                                 <label class="page-size-select">
                                     <span>Baris</span>
                                     <select v-model.number="decisionPageSize">
@@ -1048,10 +1020,7 @@ watch(() => committeeForm.wasSuccessful, (success) => { if (success) committeeFo
                                         <option :value="100">100</option>
                                     </select>
                                 </label>
-                                <AppButton variant="secondary" type="button" class="secondary-button btn-compact" :disabled="selectionPage <= 1" @click="selectionPage--">Sebelumnya</AppButton>
-                                <span>Hal {{ selectionPage }} / {{ totalPagesFor(filteredSelectionApplicants.length) }}</span>
-                                <AppButton variant="secondary" type="button" class="secondary-button btn-compact" :disabled="selectionPage >= totalPagesFor(filteredSelectionApplicants.length)" @click="selectionPage++">Berikutnya</AppButton>
-                            </div>
+                            <TablePagination v-model:page="selectionPage" :total="filteredSelectionApplicants.length" :per-page="decisionPageSize" />
                         </div>
                     </div>
                 </section>
@@ -1061,7 +1030,7 @@ watch(() => committeeForm.wasSuccessful, (success) => { if (success) committeeFo
                     <div class="decision-compact-head">
                         <div>
                             <h2>Pengumuman</h2>
-                            <p>Tanggal pengumuman: <strong>{{ selectedPeriod?.announcement_at ? formatDate(selectedPeriod.announcement_at) : 'Belum diatur' }}</strong></p>
+                            <p>Tanggal pengumuman: <strong><DateText :value="selectedPeriod?.announcement_at" fallback="Belum diatur" /></strong></p>
                         </div>
                         <div class="decision-stat-pills" aria-label="Ringkasan hasil seleksi">
                             <span class="decision-stat-pill is-green">Diterima <strong>{{ announcementSummary.accepted }}</strong></span>
@@ -1101,7 +1070,7 @@ watch(() => committeeForm.wasSuccessful, (success) => { if (success) committeeFo
                                         <td>{{ applicant.previous_school || '—' }}</td>
                                         <td>{{ applicant.track?.name || '—' }}</td>
                                         <td><strong>{{ Number(applicant.selection_result?.total_score || 0).toFixed(2) }}</strong></td>
-                                        <td><span class="status-pill" :class="selectionDecisionClass(applicant.selection_result?.decision)">{{ selectionDecisionLabel(applicant.selection_result?.decision) }}</span></td>
+                                        <td><StatusBadge :status="applicant.selection_result?.decision || 'pending'" :label="selectionDecisionLabel(applicant.selection_result?.decision)" /></td>
                                     </tr>
                                     <tr v-if="!filteredAnnouncementApplicants.length">
                                         <td colspan="6" class="table-empty-cell">{{ hasAnnouncementFilters ? 'Tidak ada hasil yang cocok dengan filter ini.' : 'Belum ada data pengumuman.' }}</td>
@@ -1109,9 +1078,7 @@ watch(() => committeeForm.wasSuccessful, (success) => { if (success) committeeFo
                                 </tbody>
                             </table>
                         </div>
-                        <div v-if="filteredAnnouncementApplicants.length" class="decision-pagination-bar">
-                            <span>Menampilkan {{ paginatedAnnouncementApplicants.length }} dari {{ filteredAnnouncementApplicants.length }} hasil</span>
-                            <div class="decision-pagination-controls">
+                        <div class="decision-page-options">
                                 <label class="page-size-select">
                                     <span>Baris</span>
                                     <select v-model.number="decisionPageSize">
@@ -1120,10 +1087,7 @@ watch(() => committeeForm.wasSuccessful, (success) => { if (success) committeeFo
                                         <option :value="100">100</option>
                                     </select>
                                 </label>
-                                <AppButton variant="secondary" type="button" class="secondary-button btn-compact" :disabled="announcementPage <= 1" @click="announcementPage--">Sebelumnya</AppButton>
-                                <span>Hal {{ announcementPage }} / {{ totalPagesFor(filteredAnnouncementApplicants.length) }}</span>
-                                <AppButton variant="secondary" type="button" class="secondary-button btn-compact" :disabled="announcementPage >= totalPagesFor(filteredAnnouncementApplicants.length)" @click="announcementPage++">Berikutnya</AppButton>
-                            </div>
+                            <TablePagination v-model:page="announcementPage" :total="filteredAnnouncementApplicants.length" :per-page="decisionPageSize" />
                         </div>
                     </div>
                 </section>
@@ -1133,7 +1097,7 @@ watch(() => committeeForm.wasSuccessful, (success) => { if (success) committeeFo
                     <div class="decision-compact-head">
                         <div>
                             <h2>Daftar ulang</h2>
-                            <p>Periode: <strong>{{ selectedPeriod ? formatDateRange(selectedPeriod.re_registration_start, selectedPeriod.re_registration_end) : 'Belum diatur' }}</strong></p>
+                            <p>Periode: <strong><DateText :value="selectedPeriod?.re_registration_start" :end-value="selectedPeriod?.re_registration_end" :fallback="selectedPeriod ? 'Tanggal belum diatur' : 'Belum diatur'" /></strong></p>
                         </div>
                         <div class="decision-stat-pills" aria-label="Ringkasan daftar ulang">
                             <span class="decision-stat-pill is-amber">Menunggu NIS <strong>{{ reRegistrationSummary.pending }}</strong></span>
@@ -1165,12 +1129,12 @@ watch(() => committeeForm.wasSuccessful, (success) => { if (success) committeeFo
                                             </div>
                                         </td>
                                         <td>{{ applicant.track?.name || '—' }}</td>
-                                        <td><span class="status-pill" :class="reRegistrationStatusKey(applicant) === 'completed' ? 're-registration-status-completed' : 're-registration-status-pending'">{{ reRegistrationStatusLabel(applicant) }}</span></td>
+                                        <td><StatusBadge :status="reRegistrationStatusKey(applicant)" :label="reRegistrationStatusLabel(applicant)" /></td>
                                         <td>
                                             <form v-if="can_manage_applicants && reRegistrationStatusKey(applicant) === 'pending'" class="inline-nis-form" @submit.prevent="confirmReRegistration(applicant)">
                                                 <input v-model="reRegistrationForm(applicant).nis" inputmode="numeric" placeholder="NIS siswa" :aria-label="`NIS untuk ${applicant.name}`" required />
-                                                <AppButton variant="secondary" type="button" class="secondary-button btn-compact" @click="suggestNis(applicant)">Saran NIS</AppButton>
-                                                <AppButton variant="primary" class="primary-button btn-compact" type="submit">Konfirmasi</AppButton>
+                                                <RowActionButton action="edit" label="Saran NIS" @click="suggestNis(applicant)" />
+                                                <RowActionButton action="edit" label="Konfirmasi" type="submit" />
                                             </form>
                                             <span v-else class="table-muted">Data siswa #{{ applicant.re_registration?.student_id || '—' }}</span>
                                         </td>
@@ -1181,9 +1145,7 @@ watch(() => committeeForm.wasSuccessful, (success) => { if (success) committeeFo
                                 </tbody>
                             </table>
                         </div>
-                        <div v-if="filteredReRegistrationApplicants.length" class="decision-pagination-bar">
-                            <span>Menampilkan {{ paginatedReRegistrationApplicants.length }} dari {{ filteredReRegistrationApplicants.length }} calon siswa</span>
-                            <div class="decision-pagination-controls">
+                        <div class="decision-page-options">
                                 <label class="page-size-select">
                                     <span>Baris</span>
                                     <select v-model.number="decisionPageSize">
@@ -1192,10 +1154,7 @@ watch(() => committeeForm.wasSuccessful, (success) => { if (success) committeeFo
                                         <option :value="100">100</option>
                                     </select>
                                 </label>
-                                <AppButton variant="secondary" type="button" class="secondary-button btn-compact" :disabled="reRegistrationPage <= 1" @click="reRegistrationPage--">Sebelumnya</AppButton>
-                                <span>Hal {{ reRegistrationPage }} / {{ totalPagesFor(filteredReRegistrationApplicants.length) }}</span>
-                                <AppButton variant="secondary" type="button" class="secondary-button btn-compact" :disabled="reRegistrationPage >= totalPagesFor(filteredReRegistrationApplicants.length)" @click="reRegistrationPage++">Berikutnya</AppButton>
-                            </div>
+                            <TablePagination v-model:page="reRegistrationPage" :total="filteredReRegistrationApplicants.length" :per-page="decisionPageSize" />
                         </div>
                     </div>
                 </section>
@@ -1211,7 +1170,7 @@ watch(() => committeeForm.wasSuccessful, (success) => { if (success) committeeFo
                             <p>Pastikan keempat komponen di bawah ini lengkap sebelum membuka pendaftaran periode.</p>
                         </div>
                         <div class="setup-checklist-actions">
-                            <span class="status-pill">{{ periodStatusLabels[selectedPeriod.status] ?? selectedPeriod.status }}</span>
+                            <StatusBadge :status="selectedPeriod.status" :label="periodStatusLabels[selectedPeriod.status] ?? selectedPeriod.status" />
                             <AppButton variant="primary" v-if="can_manage_committee && selectedPeriod.status === 'draft'" class="primary-button" type="button" @click="openPeriod(selectedPeriod)">
                                 Buka pendaftaran
                             </AppButton>
@@ -1267,7 +1226,7 @@ watch(() => committeeForm.wasSuccessful, (success) => { if (success) committeeFo
                         <div v-for="period in periods" :key="period.id" class="period-row">
                             <div><strong>{{ period.name }}</strong><span>{{ period.academic_year }} · {{ period.level || 'Semua jenjang' }} · {{ period.tracks.length }} jalur</span></div>
                             <AppButton variant="secondary" v-if="can_manage_committee && period.status === 'draft'" class="secondary-button" type="button" @click="openPeriod(period)">Buka pendaftaran</AppButton>
-                            <span class="status-pill">{{ periodStatusLabels[period.status] ?? period.status }}</span>
+                            <StatusBadge :status="period.status" :label="periodStatusLabels[period.status] ?? period.status" />
                         </div>
                     </div>
                 </section>
@@ -1424,9 +1383,9 @@ watch(() => committeeForm.wasSuccessful, (success) => { if (success) committeeFo
                                 </div>
                             </div>
                             <dl class="drawer-meta-grid">
-                                <div><dt>Tanggal Daftar</dt><dd>{{ formatDate(selectedApplicant.created_at) || '—' }}</dd></div>
+                                <div><dt>Tanggal Daftar</dt><dd><DateText :value="selectedApplicant.created_at" /></dd></div>
                                 <div><dt>Jenis Kelamin</dt><dd>{{ selectedApplicant.gender === 'L' ? 'Laki-laki' : 'Perempuan' }}</dd></div>
-                                <div><dt>Tanggal Lahir</dt><dd>{{ formatDate(selectedApplicant.birth_date) || '—' }}</dd></div>
+                                <div><dt>Tanggal Lahir</dt><dd><DateText :value="selectedApplicant.birth_date" /></dd></div>
                                 <div><dt>Asal Sekolah</dt><dd>{{ selectedApplicant.previous_school || '—' }}</dd></div>
                                 <div><dt>Orang Tua / Wali</dt><dd>{{ selectedApplicant.parent_name || '—' }} ({{ selectedApplicant.parent_phone || '—' }})</dd></div>
                             </dl>
@@ -1441,12 +1400,12 @@ watch(() => committeeForm.wasSuccessful, (success) => { if (success) committeeFo
                         <section class="drawer-section">
                             <div class="drawer-section-head">
                                 <h3>Kelengkapan & Verifikasi Berkas</h3>
-                                <span class="status-pill" :class="applicantDocumentSummary(selectedApplicant).className">{{ applicantDocumentSummary(selectedApplicant).label }}</span>
+                                <StatusBadge :status="applicantDocumentSummary(selectedApplicant).status" :label="applicantDocumentSummary(selectedApplicant).label" />
                             </div>
                             <div v-if="selectedApplicant.documents.length" class="document-list">
                                 <div v-for="document in selectedApplicant.documents" :key="document.id" class="document-row drawer-document-row">
                                     <div class="document-main"><span class="document-mark" aria-hidden="true">▤</span><div><strong>{{ document.requirement?.label || document.original_name }}</strong><small>{{ document.original_name }}</small></div></div>
-                                    <span class="status-pill document-status-pill" :class="`document-status-${document.status}`">{{ documentStatusLabel(document.status) }}</span>
+                                    <StatusBadge :status="document.status" :label="documentStatusLabel(document.status)" />
                                     <div class="drawer-doc-actions">
                                         <AppButton variant="secondary" as="a" :href="`/spmb/berkas/${document.id}/unduh`" class="secondary-button btn-compact">Unduh</AppButton>
                                         <template v-if="can_manage_applicants">
@@ -1472,9 +1431,7 @@ watch(() => committeeForm.wasSuccessful, (success) => { if (success) committeeFo
                         <section class="drawer-section">
                             <div class="drawer-section-head">
                                 <h3>Posisi Seleksi & Nilai</h3>
-                                <span class="status-pill" :class="selectionDecisionClass(selectedApplicant.selection_result?.decision)">
-                                    Peringkat #{{ selectedApplicant.selection_result?.rank || '—' }} · {{ selectionDecisionLabel(selectedApplicant.selection_result?.decision) }}
-                                </span>
+                                <StatusBadge :status="selectedApplicant.selection_result?.decision || 'pending'" :label="`Peringkat #${selectedApplicant.selection_result?.rank || '—'} · ${selectionDecisionLabel(selectedApplicant.selection_result?.decision)}`" />
                             </div>
                             <div v-if="can_manage_applicants && selectedApplicant.track?.criteria?.length" class="selection-criteria drawer-criteria">
                                 <div v-for="criterion in selectedApplicant.track.criteria" :key="criterion.id" class="selection-criterion">
@@ -1599,27 +1556,7 @@ watch(() => committeeForm.wasSuccessful, (success) => { if (success) committeeFo
                 </section>
             </div>
         </div>
-        <div
-            v-if="confirmDialog"
-            role="dialog"
-            aria-modal="true"
-            tabindex="-1"
-            class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4"
-            @click.self="confirmDialog = null"
-            @keydown.esc="confirmDialog = null"
-        >
-            <div class="w-full max-w-md rounded-lg bg-[var(--surface)] p-5 shadow-xl space-y-4">
-                <div class="flex items-center justify-between border-b border-[var(--line)] pb-3">
-                    <h3 class="text-base font-bold text-[var(--ink)]">{{ confirmDialog.title }}</h3>
-                    <button type="button" class="text-sm text-[var(--ink-faint)] hover:text-[var(--ink-soft)]" @click="confirmDialog = null">Tutup</button>
-                </div>
-                <p class="text-sm text-[var(--ink-soft)]">{{ confirmDialog.message }}</p>
-                <div class="flex justify-end gap-2 pt-2">
-                    <AppButton variant="secondary" type="button" class="secondary-button" @click="confirmDialog = null">Batal</AppButton>
-                    <AppButton variant="primary" type="button" class="primary-button" @click="confirmDialog.onConfirm">Ya, Lanjutkan</AppButton>
-                </div>
-            </div>
-        </div>
+        <ConfirmDialog :open="confirmDialog !== null" :title="confirmDialog?.title || ''" :message="confirmDialog?.message || ''" confirm-label="Ya, Lanjutkan" @cancel="confirmDialog = null" @confirm="confirmDialog?.onConfirm()" />
     </AppLayout>
     <div v-if="Object.keys(validationPage.props.errors || {}).length" role="alert" class="fixed bottom-4 right-4 z-[100] max-w-sm rounded-lg border border-red-300 bg-[var(--surface)] p-4 text-red-800">
         <strong>Periksa data yang diisi</strong>
@@ -1779,7 +1716,6 @@ watch(() => committeeForm.wasSuccessful, (success) => { if (success) committeeFo
 .selection-rank strong { color: var(--primary); font-size: 1.125rem; line-height: 1; }
 .selection-score-summary { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .55rem; margin-top: .9rem; padding: .7rem .8rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-subtle); color: var(--ink-soft); font-size: var(--type-control); text-align: center; }
 .selection-score-summary strong { color: var(--ink); font-size: 1rem; font-variant-numeric: tabular-nums; }
-.selection-score-summary .status-pill { margin-left: 0; }
 .selection-decision-accepted { color: var(--green); background: var(--green-soft); }
 .selection-decision-waitlisted { color: var(--gold); background: var(--gold-soft); }
 .selection-decision-rejected { color: var(--red); background: var(--red-soft); }
@@ -1798,7 +1734,7 @@ watch(() => committeeForm.wasSuccessful, (success) => { if (success) committeeFo
 .selection-decision-heading strong { color: var(--ink); font-size: var(--type-control); }
 .selection-decision-heading span:not(.selection-decision-state) { color: var(--ink-soft); font-size: var(--type-control); }
 .selection-decision-state { border-radius: 999px; padding: .3rem .55rem; font-size: var(--type-control); font-weight: var(--weight-bold); white-space: nowrap; }
-.selection-decision-state, .selection-score-summary .status-pill { text-align: center; justify-content: center; }
+.selection-decision-state { text-align: center; justify-content: center; }
 .selection-decision-fields { display: grid; grid-template-columns: minmax(11rem, .35fr) minmax(16rem, 1fr) auto; align-items: end; gap: .7rem; }
 .selection-decision-fields label { display: grid; gap: .35rem; color: var(--ink-soft); font-size: var(--type-control); font-weight: var(--weight-semibold); }
 .selection-decision-fields select, .selection-decision-fields input { width: 100%; min-height: 2.55rem; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); padding: .6rem .7rem; color: var(--ink); }
@@ -1924,7 +1860,6 @@ watch(() => committeeForm.wasSuccessful, (success) => { if (success) committeeFo
 .workflow-grid span, .period-row span, .track-card small, .committee-list li span, .score-line { color: var(--ink-soft); font-size: var(--type-sm); }
 .period-row, .track-card, .committee-list { margin-top: .65rem; }
 .period-row div, .track-card div, .committee-list li div { display: grid; gap: .15rem; }
-.status-pill { border-radius: 999px; background: var(--primary-soft); padding: .25rem .55rem; color: var(--primary); font-size: var(--type-meta); font-weight: var(--weight-semibold); white-space: nowrap; }
 .committee-list { display: grid; padding: 0; list-style: none; }
 .admissions-applicants { display: grid; gap: .85rem; }
 .admissions-applicant { border: 1px solid var(--line); border-radius: 8px; padding: 1rem; background: var(--surface); }
@@ -1960,8 +1895,8 @@ watch(() => committeeForm.wasSuccessful, (success) => { if (success) committeeFo
 @media (max-width: 820px) { .workflow-grid, .admissions-form, .compact-form { grid-template-columns: 1fr; } .admissions-form-wide, .form-section-intro { grid-column: auto; } .admissions-status-form, .decision-form, .upload-form, .score-row { display: grid; grid-template-columns: 1fr; align-items: stretch; } .document-applicant .upload-form { grid-template-columns: 1fr; }.admissions-applicant-heading { display: grid; }.spmb-overview-heading { align-items: start; flex-direction: column; }.overview-heading-actions { width: 100%; flex-wrap: wrap; }.overview-period-picker { align-items: stretch; flex-direction: column; gap: .45rem; }.overview-period-picker select { min-width: 0; }.overview-period-banner { align-items: start; flex-direction: column; }.track-overview-row { grid-template-columns: minmax(0, 1fr) auto; gap: .55rem .8rem; padding: .65rem 0; }.quota-progress { grid-column: 1 / -1; grid-row: 2; }.track-overview-quota { grid-column: 2; grid-row: 1; }.period-context { align-items: stretch; }.committee-heading { flex-direction: column; }.committee-count { align-self: flex-start; }.applicants-page-heading { align-items: stretch; flex-direction: column; }.applicants-page-heading .primary-button { width: 100%; }.applicant-filters { grid-template-columns: 1fr 1fr; }.applicant-search-field { grid-column: 1 / -1; }.document-filters { grid-template-columns: 1fr 1fr; }.document-search-field { grid-column: 1 / -1; }.document-row { grid-template-columns: minmax(0, 1fr) auto; }.document-status-pill { justify-self: end; }.document-row > a { grid-column: 1; }.document-actions { grid-column: 2; grid-row: 2; padding-left: 0; border-left: 0; } }
 @media (max-width: 560px) { .overview-metrics { gap: .55rem; }.overview-metric { min-height: 7.2rem; padding: .8rem; }.overview-metric strong { font-size: 1.5rem; }.overview-metric small { font-size: var(--type-meta); }.phase-track li { font-size: var(--type-meta); }.phase-track { margin-inline: -.2rem; }.period-date-list { grid-template-columns: 1fr; }.overview-panel { padding: 1rem; }.overview-period-link { width: 100%; }.overview-period-picker select { width: 100%; }.report-grid { grid-template-columns: 1fr; }.schedule-grid { grid-template-columns: 1fr; }.admissions-assign-form { align-items: stretch; flex-direction: column; }.admissions-assign-form .primary-button { width: 100%; }.committee-list li { align-items: start; flex-direction: column; }.committee-member-actions { justify-content: space-between; width: 100%; }.committee-list-heading { align-items: start; flex-direction: column; gap: .35rem; }.applicant-insights, .document-insights { grid-template-columns: 1fr 1fr; }.applicant-insight, .document-insight { min-height: 5.4rem; padding: .75rem; }.applicant-filters, .document-filters { grid-template-columns: 1fr; }.applicant-search-field, .document-search-field { grid-column: auto; }.filter-reset-button { justify-self: stretch; }.applicant-list-heading, .document-list-heading { align-items: start; flex-direction: column; gap: .4rem; }.document-row { grid-template-columns: 1fr; align-items: start; }.document-status-pill, .document-row > a, .document-actions { grid-column: auto; justify-self: start; }.document-row > a { width: 100%; }.document-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; padding-left: 0; border-left: 0; }.upload-form { gap: .6rem; } }
 @media (max-width: 980px) { .selection-insights { grid-template-columns: repeat(2, minmax(0, 1fr)); } .selection-filters { grid-template-columns: minmax(0, 1fr) minmax(10rem, 1fr); } .selection-filters .selection-search-field { grid-column: 1 / -1; } .selection-filters .filter-reset-button { justify-self: start; } }
-@media (max-width: 820px) { .selection-page-heading { align-items: stretch; flex-direction: column; }.selection-page-heading .primary-button { width: 100%; }.selection-applicant-heading { display: grid; }.selection-rank { justify-items: center; text-align: center; }.selection-score-summary .status-pill { margin-left: 0; }.selection-criteria { grid-template-columns: 1fr; }.selection-decision-fields { grid-template-columns: 1fr 1fr; }.selection-reason-field { grid-column: 1 / -1; }.selection-decision-fields .primary-button { width: 100%; } }
-@media (max-width: 560px) { .selection-insights { grid-template-columns: 1fr 1fr; }.selection-insight { min-height: 5.4rem; padding: .75rem; }.selection-list-heading { align-items: start; flex-direction: column; gap: .4rem; }.selection-filters { grid-template-columns: 1fr; }.selection-filters .selection-search-field { grid-column: auto; }.selection-filters .filter-reset-button { justify-self: stretch; }.selection-score-summary { align-items: start; flex-wrap: wrap; }.selection-score-summary .status-pill { margin-left: 0; }.selection-criterion { align-items: start; flex-direction: column; }.selection-score-action { width: 100%; }.selection-score-action input { flex: 1; width: auto; }.selection-score-action .secondary-button { flex: 0 0 auto; }.selection-decision-heading { align-items: start; flex-direction: column; }.selection-decision-fields { grid-template-columns: 1fr; }.selection-reason-field { grid-column: auto; } }
+@media (max-width: 820px) { .selection-page-heading { align-items: stretch; flex-direction: column; }.selection-page-heading .primary-button { width: 100%; }.selection-applicant-heading { display: grid; }.selection-rank { justify-items: center; text-align: center; }.selection-criteria { grid-template-columns: 1fr; }.selection-decision-fields { grid-template-columns: 1fr 1fr; }.selection-reason-field { grid-column: 1 / -1; }.selection-decision-fields .primary-button { width: 100%; } }
+@media (max-width: 560px) { .selection-insights { grid-template-columns: 1fr 1fr; }.selection-insight { min-height: 5.4rem; padding: .75rem; }.selection-list-heading { align-items: start; flex-direction: column; gap: .4rem; }.selection-filters { grid-template-columns: 1fr; }.selection-filters .selection-search-field { grid-column: auto; }.selection-filters .filter-reset-button { justify-self: stretch; }.selection-score-summary { align-items: start; flex-wrap: wrap; }.selection-criterion { align-items: start; flex-direction: column; }.selection-score-action { width: 100%; }.selection-score-action input { flex: 1; width: auto; }.selection-score-action .secondary-button { flex: 0 0 auto; }.selection-decision-heading { align-items: start; flex-direction: column; }.selection-decision-fields { grid-template-columns: 1fr; }.selection-reason-field { grid-column: auto; } }
 @media (max-width: 980px) { .announcement-insights { grid-template-columns: repeat(2, minmax(0, 1fr)); }.announcement-filters { grid-template-columns: minmax(0, 1fr) minmax(10rem, 1fr); }.announcement-filters .announcement-search-field { grid-column: 1 / -1; }.announcement-filters .filter-reset-button { justify-self: start; } }
 @media (max-width: 820px) { .announcement-page-heading { align-items: stretch; flex-direction: column; }.announcement-date { text-align: center; }.announcement-applicant-heading { display: grid; }.announcement-result { grid-template-columns: repeat(2, minmax(0, 1fr)); }.announcement-result div:first-child { grid-column: 1 / -1; } }
 @media (max-width: 560px) { .announcement-insights { grid-template-columns: 1fr 1fr; }.announcement-insight { min-height: 5.4rem; padding: .75rem; }.announcement-list-heading { align-items: start; flex-direction: column; gap: .4rem; }.announcement-filters { grid-template-columns: 1fr; }.announcement-filters .announcement-search-field { grid-column: auto; }.announcement-filters .filter-reset-button { justify-self: stretch; }.announcement-result { grid-template-columns: 1fr; }.announcement-result div:first-child { grid-column: auto; } }
@@ -2002,8 +1937,7 @@ watch(() => committeeForm.wasSuccessful, (success) => { if (success) committeeFo
 .table-empty-cell { padding: 1.5rem .75rem !important; text-align: center; color: var(--ink-soft); }
 .inline-nis-form { display: flex; align-items: center; gap: .35rem; flex-wrap: wrap; }
 .inline-nis-form input { width: 9rem; min-height: 2rem; padding: .3rem .55rem; border: 1px solid var(--line-strong); border-radius: .5rem; font-size: var(--type-sm); background: var(--surface); color: var(--ink); }
-.decision-pagination-bar { display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap; padding-top: .75rem; color: var(--ink-soft); font-size: var(--type-meta); }
-.decision-pagination-controls { display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; }
+.decision-page-options { display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap; }
 .page-size-select { display: inline-flex; align-items: center; gap: .35rem; }
 .page-size-select select { padding: .25rem .45rem; border: 1px solid var(--line-strong); border-radius: .45rem; background: var(--surface); color: var(--ink); font-size: var(--type-meta); }
 

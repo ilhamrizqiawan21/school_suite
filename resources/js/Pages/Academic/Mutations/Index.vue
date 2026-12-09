@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import RowActionButton from '@/components/RowActionButton.vue';
 import AppButton from '@/components/AppButton.vue';
 import FormField from '@/components/FormField.vue';
 import StateFeedback from '@/components/StateFeedback.vue';
@@ -77,12 +78,6 @@ const submitRevoke = () => {
     });
 };
 
-const statusTone = (status: string): 'neutral' | 'info' | 'warning' | 'success' | 'danger' => {
-    if (status === 'approved') return 'success';
-    if (status === 'needs_revision') return 'warning';
-    if (status === 'rejected' || status === 'cancelled') return 'danger';
-    return 'info';
-};
 </script>
 
 <template>
@@ -121,34 +116,33 @@ const statusTone = (status: string): 'neutral' | 'info' | 'warning' | 'success' 
                 />
 
                 <div v-else class="overflow-x-auto">
-                    <table class="min-w-full divide-y divide-slate-200 text-sm">
+                    <table class="app-table">
                         <thead class="bg-[var(--surface-subtle)] text-center text-xs font-semibold text-[var(--ink-faint)]">
                             <tr>
                                 <th class="px-3 py-2.5">Kode &amp; Jenis</th>
                                 <th class="px-3 py-2.5">Siswa</th>
+                                <th>NIS / NISN</th>
                                 <th class="px-3 py-2.5">Sekolah Asal/Tujuan</th>
                                 <th class="px-3 py-2.5">Status</th>
                                 <th class="px-3 py-2.5">Aksi</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-slate-100">
+                        <tbody>
                             <tr v-for="m in mutations" :key="m.id">
-                                <td class="px-3 py-3">
-                                    <p class="font-mono text-xs font-bold">{{ m.mutation_code }}</p>
-                                    <p class="text-xs text-[var(--ink-faint)]">{{ m.direction === 'incoming' ? 'Mutasi Masuk' : 'Mutasi Keluar' }}</p>
+                                <td class="is-code">
+                                    <span class="cell-text" :title="`${m.mutation_code} · ${m.direction === 'incoming' ? 'Mutasi Masuk' : 'Mutasi Keluar'}`"><code>{{ m.mutation_code }}</code> · {{ m.direction === 'incoming' ? 'Mutasi Masuk' : 'Mutasi Keluar' }}</span>
                                 </td>
                                 <td class="px-3 py-3">
-                                    <p class="font-medium text-[var(--ink)]">{{ m.student_name }}</p>
-                                    <p class="text-xs text-[var(--ink-faint)]">NIS: {{ m.nis || '-' }} • NISN: {{ m.nisn || '-' }}</p>
+                                    <span class="cell-text" :title="m.student_name">{{ m.student_name }}</span>
                                 </td>
+                                <td class="is-code">{{ m.nis || '—' }} / {{ m.nisn || '—' }}</td>
                                 <td class="px-3 py-3 text-xs text-[var(--ink-soft)]">
-                                    <p>{{ m.origin_school || m.destination_school || '-' }}</p>
-                                    <p class="text-[var(--ink-faint)]">{{ m.reason }}</p>
+                                    <span class="cell-text" :title="`${m.origin_school || m.destination_school || '—'} · ${m.reason || '—'}`">{{ m.origin_school || m.destination_school || '—' }} · {{ m.reason || '—' }}</span>
                                 </td>
-                                <td class="px-3 py-3">
-                                    <StatusBadge :status="m.status" :tone="statusTone(m.status)" size="sm" />
+                                <td class="is-status">
+                                    <StatusBadge :status="m.status" size="sm" />
                                 </td>
-                                <td class="px-3 py-3 text-right space-x-2">
+                                <td class="is-actions">
                                     <AppButton icon="pdf" as="a"
                                         v-if="m.has_official_letter"
                                         :href="`/layanan/mutasi/${m.id}/surat.pdf`"
@@ -158,22 +152,14 @@ const statusTone = (status: string): 'neutral' | 'info' | 'warning' | 'success' 
                                     >
                                         Surat PDF
                                     </AppButton>
-                                    <button
+                                    <RowActionButton action="edit" label="Proses permohonan mutasi"
                                         v-if="m.status === 'submitted' || m.status === 'needs_revision'"
-                                        type="button"
-                                        class="rounded-md border border-[var(--line)] px-2.5 py-1 text-xs font-semibold text-[var(--ink-soft)]"
                                         @click="openModal(m, 'decide')"
-                                    >
-                                        Proses
-                                    </button>
-                                    <button
+                                    />
+                                    <RowActionButton action="archive" label="Cabut persetujuan mutasi"
                                         v-if="canPublish && m.status === 'approved'"
-                                        type="button"
-                                        class="rounded-md border border-rose-300 px-2.5 py-1 text-xs font-semibold text-rose-700"
                                         @click="openModal(m, 'revoke')"
-                                    >
-                                        Cabut
-                                    </button>
+                                    />
                                 </td>
                             </tr>
                         </tbody>

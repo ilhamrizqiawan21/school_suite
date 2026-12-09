@@ -290,7 +290,7 @@ const submitDispensation = () => {
                             <th scope="col" class="px-4 py-3">Tindak Lanjut</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-slate-100">
+                    <tbody class="divide-y divide-[var(--line)]">
                         <tr v-if="incidents.data.length === 0">
                             <td colspan="6" class="px-4 py-8 text-center text-[var(--ink-soft)]">Belum ada rekam catatan insiden/pelanggaran.</td>
                         </tr>
@@ -328,7 +328,7 @@ const submitDispensation = () => {
                             <th scope="col" class="px-4 py-3">Capaian / Peringkat</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-slate-100">
+                    <tbody class="divide-y divide-[var(--line)]">
                         <tr v-if="achievements.data.length === 0">
                             <td colspan="6" class="px-4 py-8 text-center text-[var(--ink-soft)]">Belum ada rekam prestasi siswa tercatat.</td>
                         </tr>
@@ -363,7 +363,7 @@ const submitDispensation = () => {
                             <th scope="col" class="px-4 py-3">Fasilitator</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-slate-100">
+                    <tbody class="divide-y divide-[var(--line)]">
                         <tr v-if="assistances.data.length === 0">
                             <td colspan="6" class="px-4 py-8 text-center text-[var(--ink-soft)]">Belum ada catatan tindak lanjut / konseling.</td>
                         </tr>
@@ -394,7 +394,7 @@ const submitDispensation = () => {
                             <th scope="col" class="px-4 py-3">Dicatat Oleh</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-slate-100">
+                    <tbody class="divide-y divide-[var(--line)]">
                         <tr v-if="!dispensations || dispensations.data.length === 0">
                             <td colspan="6" class="px-4 py-8 text-center text-[var(--ink-soft)]">Belum ada data surat dispensasi / izin tercatat.</td>
                         </tr>

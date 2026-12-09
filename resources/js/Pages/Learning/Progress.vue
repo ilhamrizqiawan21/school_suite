@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import RowActionButton from '@/components/RowActionButton.vue';
+import StatusBadge from '@/components/StatusBadge.vue';
+import TablePagination from '@/components/TablePagination.vue';
 import AppButton from '@/components/AppButton.vue';
 import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
 import AppLayout from '@/layouts/AppLayout.vue';
@@ -97,32 +100,32 @@ const overallCompletion = (row: ProgressRow): number => {
     return total > 0 ? Math.min(100, Math.round((done / total) * 100)) : 100;
 };
 
-const rowStatusMeta = (row: ProgressRow): { label: string; tone: 'emerald' | 'amber' | 'rose' | 'slate' } => {
+const rowStatusMeta = (row: ProgressRow): { label: string; status: string } => {
     const totalActivities = row.materials_total + row.assignments_total;
     if (totalActivities === 0) {
-        return { label: 'Belum Ada Aktivitas', tone: 'slate' };
+        return { label: 'Belum Ada Aktivitas', status: 'inactive' };
     }
     if (row.revision_count > 0) {
-        return { label: `${row.revision_count} Perlu Revisi`, tone: 'rose' };
+        return { label: `${row.revision_count} Perlu Revisi`, status: 'needs_revision' };
     }
     if (row.late_count > 0) {
-        return { label: `${row.late_count} Terlambat`, tone: 'amber' };
+        return { label: `${row.late_count} Terlambat`, status: 'warning' };
     }
     const pct = overallCompletion(row);
     if (pct >= 100) {
-        return { label: 'Tuntas', tone: 'emerald' };
+        return { label: 'Tuntas', status: 'completed' };
     }
     if (pct < 50) {
-        return { label: 'Perlu Perhatian', tone: 'rose' };
+        return { label: 'Perlu Perhatian', status: 'warning' };
     }
-    return { label: 'Sedang Berjalan', tone: 'amber' };
+    return { label: 'Sedang Berjalan', status: 'in_progress' };
 };
 
-const scoreTone = (score: number | null): 'emerald' | 'amber' | 'rose' | 'slate' => {
-    if (score === null) return 'slate';
-    if (score >= 80) return 'emerald';
-    if (score >= 65) return 'amber';
-    return 'rose';
+const scoreStatus = (score: number | null): string => {
+    if (score === null) return 'inactive';
+    if (score >= 80) return 'completed';
+    if (score >= 65) return 'warning';
+    return 'failed';
 };
 
 const barTone = (pct: number): string => {
@@ -487,7 +490,7 @@ const studentGroupsList = computed<StudentProgressGroup[]>(() => props.student_g
                     <!-- MODE 1: TABEL ANALITIK -->
                     <template v-else-if="viewMode === 'table' || is_student">
                         <div class="table-wrap table-scroll progress-desktop-table" tabindex="0" role="region" aria-label="Rekap progres belajar">
-                            <table class="app-table data-table">
+                            <table class="app-table">
                                 <thead>
                                     <tr>
                                         <th scope="col">{{ is_student ? 'Mata Pelajaran' : 'Siswa' }}</th>
@@ -564,9 +567,7 @@ const studentGroupsList = computed<StudentProgressGroup[]>(() => props.student_g
                                         <!-- Kolom 5: Status & Indikator Terlambat/Revisi -->
                                         <td>
                                             <div class="status-badges-cell">
-                                                <span class="status-badge" :class="`status-badge--${rowStatusMeta(row).tone}`">
-                                                    {{ rowStatusMeta(row).label }}
-                                                </span>
+                                                <StatusBadge :status="rowStatusMeta(row).status" :label="rowStatusMeta(row).label" />
                                                 <div v-if="row.late_count > 0 || row.revision_count > 0" class="attention-subbadges">
                                                     <span v-if="row.late_count > 0" class="sub-chip sub-chip--amber" :class="{ 'progress-attention': row.late_count > 0 }">
                                                         {{ row.late_count }} terlambat
@@ -580,35 +581,27 @@ const studentGroupsList = computed<StudentProgressGroup[]>(() => props.student_g
 
                                         <!-- Kolom 6: Rerata Nilai -->
                                         <td class="td-score">
-                                            <span class="score-pill" :class="`score-pill--${scoreTone(row.average_score)}`">
-                                                {{ row.average_score === null ? '—' : `${row.average_score}%` }}
-                                            </span>
+                                            <StatusBadge :status="scoreStatus(row.average_score)" :label="row.average_score === null ? '—' : `${row.average_score}%`" />
                                             <small v-if="row.graded_count > 0" class="graded-note">{{ row.graded_count }} dinilai</small>
                                         </td>
 
                                         <!-- Kolom 7: Pintasan Kontrol / Aksi -->
                                         <td v-if="can_manage_lms ?? is_student" class="td-action">
                                             <div class="row-actions">
-                                                <Link
-                                                    class="row-action-link ui-button ui-button--secondary ui-button--sm"
+                                                <RowActionButton action="view" label="Buka materi pelajaran"
                                                     :href="
                                                         is_student
                                                             ? `/siswa/materi?subject=${row.subject_id}`
                                                             : `/pembelajaran/materi?class=${row.class_group_id ?? ''}&subject=${row.subject_id}`
                                                     "
-                                                >
-                                                    Materi
-                                                </Link>
-                                                <Link
-                                                    class="row-action-link row-action-link--primary ui-button ui-button--primary ui-button--sm"
+                                                />
+                                                <RowActionButton action="view" label="Buka tugas pelajaran"
                                                     :href="
                                                         is_student
                                                             ? `/siswa/tugas?subject=${row.subject_id}`
                                                             : `/pembelajaran/tugas?class=${row.class_group_id ?? ''}&subject=${row.subject_id}`
                                                     "
-                                                >
-                                                    Tugas
-                                                </Link>
+                                                />
                                             </div>
                                         </td>
                                     </tr>
@@ -629,9 +622,7 @@ const studentGroupsList = computed<StudentProgressGroup[]>(() => props.student_g
                                         <strong>{{ is_student ? row.subject_name : row.student_name }}</strong>
                                         <small>{{ is_student ? `Kelas ${row.class_name}` : `${row.nis} · Kelas ${row.class_name} · ${row.subject_name}` }}</small>
                                     </div>
-                                    <span class="score-pill" :class="`score-pill--${scoreTone(row.average_score)}`">
-                                        {{ row.average_score === null ? '—' : `${row.average_score}%` }}
-                                    </span>
+                                    <StatusBadge :status="scoreStatus(row.average_score)" :label="row.average_score === null ? '—' : `${row.average_score}%`" />
                                 </div>
 
                                 <div class="progress-row-metrics">
@@ -668,22 +659,14 @@ const studentGroupsList = computed<StudentProgressGroup[]>(() => props.student_g
                                 </div>
 
                                 <div v-if="can_manage_lms ?? is_student" class="progress-row-card__footer">
-                                    <span class="status-badge" :class="`status-badge--${rowStatusMeta(row).tone}`">
-                                        {{ rowStatusMeta(row).label }}
-                                    </span>
+                                    <StatusBadge :status="rowStatusMeta(row).status" :label="rowStatusMeta(row).label" />
                                     <div class="row-actions">
-                                        <Link
-                                            class="row-action-link ui-button ui-button--secondary ui-button--sm"
+                                        <RowActionButton action="view" label="Buka materi pelajaran"
                                             :href="is_student ? `/siswa/materi?subject=${row.subject_id}` : `/pembelajaran/materi?class=${row.class_group_id ?? ''}&subject=${row.subject_id}`"
-                                        >
-                                            Materi
-                                        </Link>
-                                        <Link
-                                            class="row-action-link row-action-link--primary ui-button ui-button--primary ui-button--sm"
+                                        />
+                                        <RowActionButton action="view" label="Buka tugas pelajaran"
                                             :href="is_student ? `/siswa/tugas?subject=${row.subject_id}` : `/pembelajaran/tugas?class=${row.class_group_id ?? ''}&subject=${row.subject_id}`"
-                                        >
-                                            Tugas
-                                        </Link>
+                                        />
                                     </div>
                                 </div>
                             </article>
@@ -707,9 +690,7 @@ const studentGroupsList = computed<StudentProgressGroup[]>(() => props.student_g
                                     <small>NIS {{ student.nis }} · {{ student.subjects_count }} mata pelajaran</small>
                                 </div>
                                 <div class="student-group-card__score">
-                                    <span class="score-pill" :class="`score-pill--${scoreTone(student.average_score)}`">
-                                        {{ student.average_score === null ? '—' : `${student.average_score}%` }}
-                                    </span>
+                                    <StatusBadge :status="scoreStatus(student.average_score)" :label="student.average_score === null ? '—' : `${student.average_score}%`" />
                                     <small>Rerata</small>
                                 </div>
                             </header>
@@ -765,16 +746,11 @@ const studentGroupsList = computed<StudentProgressGroup[]>(() => props.student_g
                                         </small>
                                     </div>
                                     <div class="student-subject-row__right">
-                                        <span class="score-pill score-pill--sm" :class="`score-pill--${scoreTone(sub.average_score)}`">
-                                            {{ sub.average_score === null ? '—' : `${sub.average_score}%` }}
-                                        </span>
-                                        <Link
+                                        <StatusBadge :status="scoreStatus(sub.average_score)" :label="sub.average_score === null ? '—' : `${sub.average_score}%`" />
+                                        <RowActionButton action="view" label="Buka tugas siswa"
                                             v-if="can_manage_lms"
-                                            class="row-action-link ui-button ui-button--secondary ui-button--sm"
                                             :href="`/pembelajaran/tugas?class=${sub.class_group_id ?? student.class_group_id}&subject=${sub.subject_id}`"
-                                        >
-                                            Buka
-                                        </Link>
+                                        />
                                     </div>
                                 </div>
 
@@ -796,16 +772,7 @@ const studentGroupsList = computed<StudentProgressGroup[]>(() => props.student_g
                 </template>
 
                 <!-- Pagination -->
-                <nav v-if="viewMode === 'table' && pagination.total > 15" class="progress-pagination" aria-label="Halaman progress belajar">
-                    <Link
-                        v-for="(link, index) in pagination.links"
-                        :key="index"
-                        :href="link.url ?? '#progress'"
-                        :class="{ current: link.active, disabled: !link.url }"
-                        preserve-scroll
-                        v-html="link.label"
-                    />
-                </nav>
+                <TablePagination v-if="viewMode === 'table'" :links="pagination.links" :total="pagination.total" />
             </section>
         </div>
     </AppLayout>
@@ -1154,12 +1121,12 @@ const studentGroupsList = computed<StudentProgressGroup[]>(() => props.student_g
     overflow-x: auto;
 }
 
-.progress-desktop-table .data-table {
+.progress-desktop-table .app-table {
     width: 100%;
     min-width: 860px;
 }
 
-.progress-desktop-table .data-table tr.row-needs-attention {
+.progress-desktop-table .app-table tr.row-needs-attention {
     background: color-mix(in srgb, #f43f5e 4%, var(--surface));
 }
 
@@ -1261,36 +1228,6 @@ const studentGroupsList = computed<StudentProgressGroup[]>(() => props.student_g
     justify-items: start;
 }
 
-.status-badge {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.22rem 0.58rem;
-    border-radius: 999px;
-    font-size: var(--type-meta);
-    font-weight: var(--weight-semibold);
-    white-space: nowrap;
-}
-
-.status-badge--emerald {
-    color: var(--green);
-    background: var(--green-soft);
-}
-
-.status-badge--amber {
-    color: var(--gold);
-    background: var(--gold-soft);
-}
-
-.status-badge--rose {
-    color: var(--red);
-    background: var(--red-soft);
-}
-
-.status-badge--slate {
-    color: var(--ink-soft);
-    background: color-mix(in srgb, var(--ink-faint) 15%, transparent);
-}
-
 .attention-subbadges {
     display: flex;
     gap: 0.3rem;
@@ -1322,43 +1259,6 @@ const studentGroupsList = computed<StudentProgressGroup[]>(() => props.student_g
 .th-score,
 .td-score {
     text-align: center;
-}
-
-.score-pill {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 3.1rem;
-    padding: 0.26rem 0.6rem;
-    border-radius: 999px;
-    font-size: var(--type-meta);
-    font-weight: var(--weight-bold);
-}
-
-.score-pill--sm {
-    min-width: 2.6rem;
-    padding: 0.18rem 0.48rem;
-    font-size: var(--type-meta);
-}
-
-.score-pill--emerald {
-    color: var(--green);
-    background: var(--green-soft);
-}
-
-.score-pill--amber {
-    color: var(--gold);
-    background: var(--gold-soft);
-}
-
-.score-pill--rose {
-    color: var(--red);
-    background: var(--red-soft);
-}
-
-.score-pill--slate {
-    color: var(--ink-soft);
-    background: color-mix(in srgb, var(--line-strong) 45%, transparent);
 }
 
 .graded-note {
@@ -1638,34 +1538,6 @@ const studentGroupsList = computed<StudentProgressGroup[]>(() => props.student_g
     margin-top: 0.75rem;
     padding-top: 0.65rem;
     border-top: 1px solid var(--line);
-}
-
-.progress-pagination {
-    display: flex;
-    justify-content: center;
-    gap: 0.35rem;
-    padding: 1rem;
-    border-top: 1px solid var(--line);
-}
-
-.progress-pagination :deep(a) {
-    padding: 0.4rem 0.65rem;
-    color: var(--ink);
-    border: 1px solid var(--line);
-    border-radius: 0.4rem;
-    font-size: var(--type-meta);
-    text-decoration: none;
-}
-
-.progress-pagination :deep(a.current) {
-    color: #fff;
-    background: var(--primary-action);
-    border-color: var(--primary-action);
-}
-
-.progress-pagination :deep(a.disabled) {
-    opacity: 0.45;
-    pointer-events: none;
 }
 
 @media (max-width: 960px) {

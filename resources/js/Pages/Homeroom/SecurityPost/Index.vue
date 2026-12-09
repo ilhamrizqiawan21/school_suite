@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import DateText from '@/components/DateText.vue';
 import { useConfirmedDialogClose } from '@/composables/useUnsavedDialog';
 import AppButton from '@/components/AppButton.vue';
 import QrScanPanel from '@/components/QrScanPanel.vue';
@@ -127,13 +128,6 @@ const submitScan = async () => {
     }
 };
 
-const statusTone = (status: string): 'neutral' | 'info' | 'warning' | 'success' | 'danger' => {
-    if (status === 'active') return 'warning';
-    if (status === 'out' || status === 'exited') return 'info';
-    if (status === 'returned') return 'success';
-    if (status === 'rejected' || status === 'cancelled' || status === 'expired') return 'danger';
-    return 'neutral';
-};
 
 const showGatePinEditor = ref(false);
 const requestGatePinEditorClose = useConfirmedDialogClose(configurePinForm, () => { showGatePinEditor.value = false; configurePinForm.reset(); configurePinForm.clearErrors(); });
@@ -311,7 +305,7 @@ watch(() => configurePinForm.wasSuccessful, (success) => { if (success) configur
                     >
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <p class="font-semibold">{{ scanFeedback.message }}</p>
-                            <StatusBadge :status="scanFeedback.status" :tone="statusTone(scanFeedback.status)" size="sm" />
+                            <StatusBadge :status="`exit_${scanFeedback.status}`" size="sm" />
                         </div>
                         <p v-if="scanFeedback.pass" class="mt-1 text-sm">
                             {{ scanFeedback.pass.student_name }} ({{ scanFeedback.pass.class_name }}) — {{ scanFeedback.pass.reason }}
@@ -330,34 +324,36 @@ watch(() => configurePinForm.wasSuccessful, (success) => { if (success) configur
                     />
 
                     <div v-else class="overflow-x-auto">
-                        <table class="min-w-full divide-y divide-slate-200 text-sm">
+                        <table class="app-table">
                             <thead class="bg-[var(--surface-subtle)] text-center text-xs font-semibold text-[var(--ink-faint)]">
                                 <tr>
                                     <th class="px-3 py-2.5">Kode Pass</th>
                                     <th class="px-3 py-2.5">Siswa</th>
+                                    <th>NIS</th>
+                                    <th>Kelas</th>
                                     <th class="px-3 py-2.5">Keperluan</th>
                                     <th class="px-3 py-2.5">Waktu</th>
                                     <th class="px-3 py-2.5">Status</th>
                                 </tr>
                             </thead>
-                            <tbody class="divide-y divide-slate-100">
-                                <tr v-for="pass in livePasses" :key="pass.id" class="hover:bg-slate-50/70">
+                            <tbody>
+                                <tr v-for="pass in livePasses" :key="pass.id">
                                     <td class="px-3 py-3 font-mono text-xs font-bold text-[var(--ink)]">{{ pass.pass_code }}</td>
                                     <td class="px-3 py-3">
-                                        <p class="font-medium text-[var(--ink)]">{{ pass.student_name }}</p>
-                                        <p class="text-xs text-[var(--ink-faint)]">{{ pass.student_nis }} • {{ pass.class_name }}</p>
+                                        <span class="cell-text" :title="pass.student_name">{{ pass.student_name }}</span>
                                     </td>
+                                    <td class="is-code">{{ pass.student_nis || '—' }}</td>
+                                    <td class="is-code">{{ pass.class_name || '—' }}</td>
                                     <td class="px-3 py-3">
-                                        <p class="text-[var(--ink)]">{{ pass.reason }}</p>
-                                        <p v-if="pass.handover_notes" class="text-xs text-[var(--ink-faint)]">Serah terima: {{ pass.handover_notes }}</p>
+                                        <span class="cell-text" :title="`${pass.reason}${pass.handover_notes ? ` · Serah terima: ${pass.handover_notes}` : ''}`">{{ pass.reason }}<template v-if="pass.handover_notes"> · Serah terima: {{ pass.handover_notes }}</template></span>
                                     </td>
-                                    <td class="px-3 py-3 text-xs text-[var(--ink-soft)]">
-                                        <p>Berlaku: {{ pass.valid_from }} — {{ pass.valid_until }}</p>
-                                        <p v-if="pass.exit_recorded_at">Keluar: {{ pass.exit_recorded_at }}</p>
-                                        <p v-if="pass.return_recorded_at" class="text-emerald-700">Kembali: {{ pass.return_recorded_at }}</p>
+                                    <td class="is-date">
+                                        Berlaku: <DateText :value="pass.valid_from" with-time /> — <DateText :value="pass.valid_until" with-time />
+                                        <span v-if="pass.exit_recorded_at"> · Keluar: <DateText :value="pass.exit_recorded_at" with-time /></span>
+                                        <span v-if="pass.return_recorded_at"> · Kembali: <DateText :value="pass.return_recorded_at" with-time /></span>
                                     </td>
-                                    <td class="px-3 py-3">
-                                        <StatusBadge :status="pass.status" :tone="statusTone(pass.status)" size="sm" />
+                                    <td class="is-status">
+                                        <StatusBadge :status="`exit_${pass.status}`" size="sm" />
                                     </td>
                                 </tr>
                             </tbody>

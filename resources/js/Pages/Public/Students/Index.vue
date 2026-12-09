@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { usePublicContentText } from '@/composables/usePublicContentText';
 import FormField from '@/components/FormField.vue';
+import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
+import PublicPageHeader from '@/components/PublicPageHeader.vue';
 import PublicHeader from '@/components/PublicHeader.vue';
 import { publicThemeStyle } from '@/composables/publicTheme';
 import { Link } from '@inertiajs/vue3';
@@ -81,40 +83,33 @@ const publicText = usePublicContentText();
 <template>
     <Head :title="`Data Siswa — ${school.name}`" />
 
-    <div class="students-page" data-madrasah-service="students" :style="themeStyle">
+    <div class="students-page public-inner-page" data-madrasah-service="students" :style="themeStyle">
         <PublicHeader :school="school" />
 
-        <section class="students-hero-banner">
-            <div class="students-container students-hero-inner">
-                <div class="students-hero-pill">
-                    <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
-                    <span>{{ publicText("copy.vue_students_index", "text_001", "Direktori Resmi Sekolah") }}</span>
-                </div>
-                <h1>{{ publicText("copy.vue_students_index", "text_002", "Database Siswa Aktif") }}</h1>
-                <p>
-                    {{ publicText("copy.vue_students_index", "text_9001", "Rekapitulasi peserta didik aktif Tahun Ajaran") }} {{ summary.academic_year }} — {{ school.name }}
-                </p>
-            </div>
-        </section>
+        <PublicPageHeader
+            :title="publicText('copy.vue_students_index', 'text_002', 'Data siswa')"
+            description="Rekapitulasi peserta didik aktif berdasarkan tahun ajaran dan rombongan belajar."
+            :breadcrumbs="[{ label: 'Beranda', href: '/' }, { label: 'Data siswa' }]"
+        />
 
         <main class="students-container students-main">
             <section class="students-stats-grid" :aria-label="publicText('copy.vue_students_index', 'aria_label_026', 'Ringkasan statistik peserta didik')">
-                <div><strong>{{ summary.active_students_count }}</strong><span>{{ publicText("copy.vue_students_index", "text_003", "Total Siswa Aktif") }}</span></div>
-                <div><strong>{{ summary.male_students_count }}</strong><span>{{ publicText("copy.vue_students_index", "text_004", "Laki-laki") }}</span></div>
-                <div><strong>{{ summary.female_students_count }}</strong><span>{{ publicText("copy.vue_students_index", "text_005", "Perempuan") }}</span></div>
-                <div><strong>{{ summary.active_classes_count }}</strong><span>{{ publicText("copy.vue_students_index", "text_006", "Rombel / Kelas") }}</span></div>
+                <MetricSummaryCard :label="publicText('copy.vue_students_index', 'text_003', 'Siswa aktif')" :value="summary.active_students_count" note="Peserta didik terdaftar" icon="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2m8-8a4 4 0 100-8 4 4 0 000 8zm6-3a4 4 0 013 6.7M22 21v-2a4 4 0 00-3-3.87" tone="blue" />
+                <MetricSummaryCard :label="publicText('copy.vue_students_index', 'text_004', 'Laki-laki')" :value="summary.male_students_count" note="Siswa aktif" icon="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2m8-8a4 4 0 100-8 4 4 0 000 8z" tone="green" />
+                <MetricSummaryCard :label="publicText('copy.vue_students_index', 'text_005', 'Perempuan')" :value="summary.female_students_count" note="Siswa aktif" icon="M18 20a6 6 0 00-12 0m6-8a4 4 0 100-8 4 4 0 000 8z" tone="amber" />
+                <MetricSummaryCard :label="publicText('copy.vue_students_index', 'text_006', 'Rombel aktif')" :value="summary.active_classes_count" note="Kelas berjalan" icon="M4 6h16M4 12h16M4 18h10" tone="violet" />
             </section>
 
             <section class="card-custom students-card mb-6" aria-labelledby="rekap-rombel-heading">
                 <div class="students-filters">
                     <FormField v-if="showDemoDirectory" id="student-class-filter" :label="publicText('copy.vue_students_index', 'label_10001', 'Filter Berdasarkan Kelas / Rombel')">
-                        <select id="student-class-filter" v-model="demoClass" class="w-full rounded-xl border border-slate-300 px-3 py-3">
+                        <select id="student-class-filter" v-model="demoClass" class="w-full">
                             <option value="">{{ publicText("copy.vue_students_index", "text_007", "Tampilkan Semua Kelas") }}</option>
                             <option v-for="className in demoClasses" :key="className">{{ className }}</option>
                         </select>
                     </FormField>
                     <FormField v-else id="student-grade-filter" :label="publicText('copy.vue_students_index', 'label_10002', 'Filter Berdasarkan Tingkat')">
-                        <select id="student-grade-filter" v-model="selectedGrade" class="w-full rounded-lg border border-slate-300 px-3 py-2">
+                        <select id="student-grade-filter" v-model="selectedGrade" class="w-full">
                             <option :value="null">{{ publicText("copy.vue_students_index", "text_008", "Semua tingkat") }}</option>
                             <option v-for="level in summary.grade_levels" :key="level.grade_level" :value="level.grade_level">
                                 {{ publicText("copy.vue_students_index", "text_024", "Tingkat") }} {{ level.grade_level }}
@@ -122,7 +117,7 @@ const publicText = usePublicContentText();
                         </select>
                     </FormField>
                     <FormField id="student-class-search" :label="showDemoDirectory ? 'Cari Nama / Data Cepat' : 'Cari Kelas / Rombel'">
-                        <input id="student-class-search" v-model="classQuery" type="search" :placeholder="showDemoDirectory ? 'Ketik nama siswa…' : 'Ketik nama kelas…'" class="w-full rounded-xl border border-slate-300 px-3 py-3" />
+                        <input id="student-class-search" v-model="classQuery" type="search" :placeholder="showDemoDirectory ? 'Ketik nama siswa…' : 'Ketik nama kelas…'" class="w-full" />
                     </FormField>
                     <div class="students-filter-actions">
                         <button type="button" @click="selectedGrade = null; demoClass = ''; classQuery = ''">{{ publicText("copy.vue_students_index", "text_009", "Reset") }}</button>
@@ -176,20 +171,20 @@ const publicText = usePublicContentText();
                 <p class="mb-5 text-xs text-slate-600">{{ publicText("copy.vue_students_index", "text_021", "Rekap jumlah siswa aktif per rombongan belajar.") }}</p>
                 <div class="overflow-x-auto">
                     <table v-if="visibleClasses.length" class="app-table w-full border-collapse text-sm">
-                        <thead class="bg-slate-100 text-slate-700">
+                        <thead>
                             <tr>
-                                <th scope="col" class="px-3 py-3 text-left">{{ publicText("copy.vue_students_index", "text_022", "No.") }}</th>
-                                <th scope="col" class="px-3 py-3 text-left">{{ publicText("copy.vue_students_index", "text_023", "Kelas") }}</th>
-                                <th scope="col" class="px-3 py-3 text-left">{{ publicText("copy.vue_students_index", "text_024", "Tingkat") }}</th>
-                                <th scope="col" class="px-3 py-3 text-right">{{ publicText("copy.vue_students_index", "text_025", "Siswa Aktif") }}</th>
+                                <th scope="col" class="is-status">{{ publicText("copy.vue_students_index", "text_022", "No.") }}</th>
+                                <th scope="col" class="is-status">{{ publicText("copy.vue_students_index", "text_023", "Kelas") }}</th>
+                                <th scope="col" class="is-status">{{ publicText("copy.vue_students_index", "text_024", "Tingkat") }}</th>
+                                <th scope="col" class="is-numeric">{{ publicText("copy.vue_students_index", "text_025", "Siswa Aktif") }}</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr v-for="(classGroup, index) in visibleClasses" :key="classGroup.id" class="border-b border-slate-200 even:bg-slate-50">
-                                <td class="px-3 py-3">{{ index + 1 }}</td>
-                                <th scope="row" class="px-3 py-3 text-left">{{ classGroup.name }}</th>
-                                <td class="px-3 py-3">{{ classGroup.grade }}</td>
-                                <td class="px-3 py-3 text-right">{{ classGroup.students_count }}</td>
+                            <tr v-for="(classGroup, index) in visibleClasses" :key="classGroup.id">
+                                <td class="is-status">{{ index + 1 }}</td>
+                                <th scope="row" class="is-status">{{ classGroup.name }}</th>
+                                <td class="is-status">{{ classGroup.grade }}</td>
+                                <td class="is-numeric">{{ classGroup.students_count }}</td>
                             </tr>
                         </tbody>
                     </table>
@@ -205,6 +200,22 @@ const publicText = usePublicContentText();
 
 <style scoped>
 .students-page {
+    --surface: var(--public-surface);
+    --surface-subtle: var(--public-surface-alt);
+    --ink: var(--public-ink);
+    --ink-soft: var(--public-muted);
+    --line: var(--public-line);
+    --line-strong: var(--public-line-strong);
+    --primary: var(--public-primary);
+    --radius-md: var(--public-radius-md);
+    --chart-1: var(--public-primary);
+    --chart-2: var(--green);
+    --chart-3: var(--gold);
+    --chart-4: var(--violet);
+    --tint-1: color-mix(in srgb, var(--public-primary) 12%, var(--public-surface));
+    --tint-2: var(--green-soft);
+    --tint-3: var(--gold-soft);
+    --tint-4: var(--violet-soft);
     background-color: var(--public-paper);
     color: var(--public-ink);
 }
@@ -217,7 +228,7 @@ const publicText = usePublicContentText();
 }
 
 .students-hero-banner {
-    background: linear-gradient(135deg, var(--public-deep), var(--public-primary));
+    background: var(--public-paper);
     color: var(--public-on-deep);
     padding: 45px 0 41px;
     border-radius: 0 0 var(--public-radius-md) var(--public-radius-md);
@@ -269,21 +280,16 @@ const publicText = usePublicContentText();
 
 .students-main {
     position: relative;
-    margin-top: -28px;
-    width: min(100%, calc(90% + 30px));
+    margin-top: 0;
+    width: min(100%, 1180px);
     padding-bottom: 48px;
 }
 
 .students-stats-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
     margin-bottom: 20px;
-    padding: 20px 10px;
-    background: var(--public-surface);
-    border: 1px solid var(--public-line);
-    border-radius: var(--public-radius-md);
-    box-shadow: var(--public-shadow);
-    text-align: center;
 }
 
 .card-custom {
@@ -293,13 +299,6 @@ const publicText = usePublicContentText();
     box-shadow: var(--public-shadow);
 }
 
-.students-stats-grid > div { padding: 6px 8px 10px; }
-.students-stats-grid > div + div { border-left: 1px solid var(--public-line); }
-.students-stats-grid strong { display: block; color: var(--public-primary); font-size: var(--type-2xl); font-weight: var(--weight-bold); }
-.students-stats-grid > div:nth-child(2) strong { color: var(--blue); }
-.students-stats-grid > div:nth-child(3) strong { color: var(--delete); }
-.students-stats-grid > div:nth-child(4) strong { color: var(--green); }
-.students-stats-grid span { color: var(--public-muted); font-size: var(--type-xs); font-weight: var(--weight-bold); }
 .students-filters { display: grid; grid-template-columns: 1.25fr 1fr auto; gap: 24px; align-items: end; }
 .students-filter-actions { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
 .students-filter-actions :is(button, a) { border: 1px solid var(--public-primary); border-radius: var(--public-radius-sm); padding: 8px 12px; color: var(--public-primary); font-size: var(--type-sm); font-weight: var(--weight-bold); }

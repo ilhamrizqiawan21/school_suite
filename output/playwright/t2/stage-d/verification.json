@@ -1,0 +1,66 @@
+{
+  "scope": "Synthetic shared components only; authenticated page QA remains Stage F",
+  "errors": [],
+  "checks": [
+    {
+      "width": 1440,
+      "mode": "light",
+      "overflow": false,
+      "font": true,
+      "rowHeight": 40,
+      "actionSize": 32,
+      "date": "9 Des 2026",
+      "headerBackground": "color(srgb 0.935373 0.947294 0.971451)",
+      "passed": true,
+      "keyboard": true,
+      "confirmation": true,
+      "clientPagination": true,
+      "inertiaWithoutReload": true
+    },
+    {
+      "width": 1440,
+      "mode": "dark",
+      "overflow": false,
+      "font": true,
+      "rowHeight": 40,
+      "actionSize": 32,
+      "date": "9 Des 2026",
+      "headerBackground": "color(srgb 0.164292 0.203037 0.280533)",
+      "passed": true,
+      "keyboard": true,
+      "confirmation": true,
+      "clientPagination": true,
+      "inertiaWithoutReload": true
+    },
+    {
+      "width": 390,
+      "mode": "light",
+      "overflow": false,
+      "font": true,
+      "rowHeight": 40,
+      "actionSize": 32,
+      "date": "9 Des 2026",
+      "headerBackground": "color(srgb 0.935373 0.947294 0.971451)",
+      "passed": true,
+      "keyboard": true,
+      "confirmation": true,
+      "clientPagination": true,
+      "inertiaWithoutReload": true
+    },
+    {
+      "width": 390,
+      "mode": "dark",
+      "overflow": false,
+      "font": true,
+      "rowHeight": 40,
+      "actionSize": 32,
+      "date": "9 Des 2026",
+      "headerBackground": "color(srgb 0.164292 0.203037 0.280533)",
+      "passed": true,
+      "keyboard": true,
+      "confirmation": true,
+      "clientPagination": true,
+      "inertiaWithoutReload": true
+    }
+  ]
+}

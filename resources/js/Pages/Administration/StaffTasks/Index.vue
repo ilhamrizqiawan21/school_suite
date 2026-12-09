@@ -1,9 +1,11 @@
 <script setup lang="ts">
+import StatusBadge from '@/components/StatusBadge.vue';
+import DateText from '@/components/DateText.vue';
+import TablePagination from '@/components/TablePagination.vue';
 import { useConfirmedDialogClose } from '@/composables/useUnsavedDialog';
 import { requestConfirmation } from '@/composables/useActionConfirmation';
 import { watchPostEffect, onUnmounted } from 'vue';
 import AppButton from '@/components/AppButton.vue';
-import { formatDateTime } from '@/lib/format';
 import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
 import { Head, router, useForm } from '@inertiajs/vue3';
 import { nextTick, reactive, ref } from 'vue';
@@ -75,9 +77,6 @@ const remove = async (task: StaffTask) => {
 };
 const statusLabel = (status: string) => ({ assigned: 'Ditugaskan', in_progress: 'Berjalan', completed: 'Selesai', cancelled: 'Dibatalkan' }[status] ?? status);
 const priorityLabel = (priority: string) => ({ low: 'Rendah', normal: 'Normal', high: 'Tinggi', urgent: 'Mendesak' }[priority] ?? priority);
-const statusClass = (status: string) => `task-status-${status}`;
-const priorityClass = (priority: string) => `task-priority-${priority}`;
-const dateLabel = (value?: string | null) => formatDateTime(value, { fallback: 'Tanpa tenggat' });
 
 let dialogTrigger: HTMLElement | null = null;
 let activeDialog: HTMLElement | null = null;
@@ -189,13 +188,13 @@ const requestTaskClose = useConfirmedDialogClose(form, () => { showForm.value = 
                 <div v-else class="task-list">
                     <article v-for="task in tasks" :key="task.id" class="task-item">
                         <div class="task-main">
-                            <div class="task-heading"><div class="task-title-block"><span class="task-category">{{ task.category || 'Umum' }}</span><h2>{{ task.title }}</h2></div><div class="task-badges"><span class="task-status-pill" :class="statusClass(task.status)">{{ statusLabel(task.status) }}</span><span v-if="task.priority !== 'normal'" class="task-priority-pill" :class="priorityClass(task.priority)">{{ priorityLabel(task.priority) }}</span></div></div>
+                            <div class="task-heading"><div class="task-title-block"><span class="task-category">{{ task.category || 'Umum' }}</span><h2>{{ task.title }}</h2></div><div class="task-badges"><StatusBadge :status="task.status" :label="statusLabel(task.status)" /><StatusBadge v-if="task.priority !== 'normal'" :status="task.priority" :label="priorityLabel(task.priority)" tone="warning" /></div></div>
                             <details class="task-details"><summary>Detail tugas</summary><p v-if="task.description" class="task-description">{{ task.description }}</p>
                             <a v-if="task.attachment_name" class="task-attachment-link block max-w-full break-all text-sm font-medium hover:underline" :href="`/administrasi/tugas/${task.id}/lampiran`">Unduh lampiran: {{ task.attachment_name }}</a>
                             <small class="task-creator">Dibuat oleh {{ task.creator?.name || 'staf' }}</small></details>
-                            <div class="task-meta"><span><b>Penanggung jawab</b>{{ task.assignee?.name || 'Belum ditentukan' }}</span><span><b>Tenggat</b>{{ dateLabel(task.due_at) }}</span></div>
+                            <div class="task-meta"><span><b>Penanggung jawab</b>{{ task.assignee?.name || 'Belum ditentukan' }}</span><span><b>Tenggat</b><DateText :value="task.due_at" with-time fallback="Tanpa tenggat" /></span></div>
                             <p v-if="overdue(task)" class="task-overdue">Melewati tenggat</p>
-                            <details v-if="task.activities?.length" class="task-history"><summary>Riwayat ({{ task.activities_count }}) · 5 terbaru</summary><ul><li v-for="activity in task.activities" :key="activity.id">{{ activity.actor?.name || 'Pengguna' }} · {{ ({ created: 'Tugas dibuat', updated: 'Tugas diubah', progress_updated: 'Progres diperbarui' } as Record<string, string>)[activity.action] ?? activity.action }} · {{ dateLabel(activity.created_at) }}</li></ul></details>
+                            <details v-if="task.activities?.length" class="task-history"><summary>Riwayat ({{ task.activities_count }}) · 5 terbaru</summary><ul><li v-for="activity in task.activities" :key="activity.id">{{ activity.actor?.name || 'Pengguna' }} · {{ ({ created: 'Tugas dibuat', updated: 'Tugas diubah', progress_updated: 'Progres diperbarui' } as Record<string, string>)[activity.action] ?? activity.action }} · <DateText :value="activity.created_at" with-time /></li></ul></details>
                         </div>
                         <div class="task-side">
                             <div v-if="can_manage || task.assignee?.id !== current_user_id || task.status === 'cancelled'" class="task-progress"><div class="task-progress-heading"><span>Progres</span><strong>{{ task.progress }}%</strong></div><progress max="100" :value="task.progress" :aria-label="`Progres tugas ${task.title}`" /></div>
@@ -206,10 +205,7 @@ const requestTaskClose = useConfirmedDialogClose(form, () => { showForm.value = 
                     </article>
                 </div>
             </section>
-            <nav v-if="pagination.total" class="flex flex-wrap items-center justify-between gap-3 text-sm text-[var(--ink-soft)]" aria-label="Halaman tugas">
-                <p>{{ pagination.from }}–{{ pagination.to }} dari {{ pagination.total }} tugas · Halaman {{ pagination.current_page }} / {{ pagination.last_page }}</p>
-                <div class="flex gap-2"><AppButton variant="secondary" type="button" class="secondary-button" :disabled="!pagination.prev_page_url" @click="pagination.prev_page_url && router.get(pagination.prev_page_url, {}, { preserveState: true, preserveScroll: true })">Sebelumnya</AppButton><AppButton variant="secondary" type="button" class="secondary-button" :disabled="!pagination.next_page_url" @click="pagination.next_page_url && router.get(pagination.next_page_url, {}, { preserveState: true, preserveScroll: true })">Berikutnya</AppButton></div>
-            </nav>
+            <TablePagination :pagination="{ current: pagination.current_page, last: pagination.last_page, total: pagination.total, previous: pagination.prev_page_url, next: pagination.next_page_url }" />
         </div>
     </AppLayout>
 </template>
@@ -250,14 +246,6 @@ const requestTaskClose = useConfirmedDialogClose(form, () => { showForm.value = 
 .task-category { display: block; margin-bottom: .25rem; color: var(--task-muted); font-size: var(--type-meta); font-weight: var(--weight-bold); }
 .task-title-block h2 { margin: 0; color: var(--task-ink); font-size: var(--type-md); line-height: 1.35; overflow-wrap: anywhere; }
 .task-badges { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: .4rem; flex: 0 0 auto; }
-.task-status-pill, .task-priority-pill { display: inline-flex; align-items: center; border-radius: 999px; padding: .3rem .6rem; font-size: var(--type-meta); font-weight: var(--weight-bold); white-space: nowrap; }
-.task-status-assigned { background: var(--primary-soft); color: var(--primary-strong); }
-.task-status-in_progress { background: var(--gold-soft); color: var(--gold); }
-.task-status-completed { background: var(--green-soft); color: var(--green); }
-.task-status-cancelled { background: var(--surface-strong); color: var(--ink-soft); }
-.task-priority-low, .task-priority-normal { background: var(--surface-strong); color: var(--ink-soft); }
-.task-priority-high { background: var(--gold-soft); color: var(--gold); }
-.task-priority-urgent { background: var(--red-soft); color: var(--red); }
 .task-description { margin: 0; color: var(--ink-soft); font-size: var(--type-sm); line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
 .task-meta { display: flex; flex-wrap: wrap; gap: .8rem 1.5rem; color: var(--task-muted); font-size: var(--type-meta); }
 .task-meta span { display: inline-flex; flex-wrap: wrap; gap: .3rem; min-width: 0; }

@@ -3,6 +3,7 @@ import { usePublicContentText } from '@/composables/usePublicContentText';
 import AppButton from '@/components/AppButton.vue';
 import FormField from '@/components/FormField.vue';
 import PublicHeader from '@/components/PublicHeader.vue';
+import PublicPageHeader from '@/components/PublicPageHeader.vue';
 import StatusBadge from '@/components/StatusBadge.vue';
 import { publicThemeStyle } from '@/composables/publicTheme';
 import { useForm } from '@inertiajs/vue3';
@@ -74,18 +75,16 @@ const publicText = usePublicContentText();
 <template>
     <Head :title="`Verifikasi Siswa &amp; Dokumen — ${school.name}`" />
 
-    <div class="min-h-screen bg-[var(--public-paper)]" :style="themeStyle">
+    <div class="public-inner-page min-h-screen bg-[var(--public-paper)]" :style="themeStyle">
         <PublicHeader :school="school" />
 
-        <main class="mx-auto max-w-4xl px-4 py-10 space-y-6">
-            <header class="madrasah-profile-hero">
-                <p class="eyebrow">{{ publicText("copy.vue_verification_index", "text_001", "Verifikasi Resmi Madrasah") }}</p>
-                <h1 class="text-2xl font-bold text-slate-900">{{ publicText("copy.vue_verification_index", "text_002", "Verifikasi Siswa & Keabsahan Dokumen") }}</h1>
-                <p class="mt-1 text-sm text-slate-600">
-                    {{ publicText("copy.vue_verification_index", "text_003", "Cek keabsahan kode/QR SKL, Ijazah Legalisir, Surat Kuasa, SPTJM, E-KTA Alumni, serta status keaktifan peserta didik tanpa menampilkan data pribadi sensitif.") }}
-                </p>
-            </header>
+        <PublicPageHeader
+            :title="publicText('copy.vue_verification_index', 'text_002', 'Verifikasi siswa dan dokumen')"
+            :description="publicText('copy.vue_verification_index', 'text_003', 'Cek keabsahan dokumen dan status keaktifan peserta didik tanpa menampilkan data pribadi sensitif.')"
+            :breadcrumbs="[{ label: 'Beranda', href: '/' }, { label: 'Verifikasi' }]"
+        />
 
+        <main class="mx-auto max-w-4xl px-4 py-10 space-y-6">
             <div class="flex flex-wrap gap-2">
                 <AppButton type="button" :variant="activeMode === 'document' ? 'primary' : 'secondary'" @click="activeMode = 'document'">
                     {{ publicText("copy.vue_verification_index", "text_004", "Verifikasi Dokumen / QR") }}

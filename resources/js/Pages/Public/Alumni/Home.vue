@@ -4,6 +4,10 @@ import { router } from '@inertiajs/vue3';
 import Head from '@/components/PublicHead.vue';
 import { computed, onMounted, onUnmounted, ref } from 'vue';
 import PublicHeader from '@/components/PublicHeader.vue';
+import PublicPageHeader from '@/components/PublicPageHeader.vue';
+import StatusBadge from '@/components/StatusBadge.vue';
+import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
+import StateFeedback from '@/components/StateFeedback.vue';
 import { publicThemeStyle } from '@/composables/publicTheme';
 const publicText = usePublicContentText();
 
@@ -106,11 +110,11 @@ onUnmounted(() => {
 });
 
 const portalTabs = computed(() => [
-    { id: 'directory', title: publicText("copy.vue_alumni_home", "text_12001", "Direktori Alumni"), icon: 'users', tone: 'text-blue-600' },
-    { id: 'tracer', title: publicText("copy.vue_alumni_home", "text_12002", "Tracer Study Mandiri"), icon: 'pen-to-square', tone: 'text-amber-500' },
-    { id: 'careers', title: `Bursa Karir (${props.opportunities.careers.length})`, icon: 'briefcase', tone: 'text-emerald-600' },
-    { id: 'scholarships', title: `Pusat Beasiswa (${props.opportunities.scholarships.length})`, icon: 'graduation-cap', tone: 'text-purple-600' },
-    { id: 'kta', title: publicText("copy.vue_alumni_home", "text_12003", "E-KTA Digital"), icon: 'id-card', tone: 'text-amber-500' },
+    { id: 'directory', title: publicText("copy.vue_alumni_home", "text_12001", "Direktori Alumni"), icon: 'users', tone: 'text-[var(--public-primary)]' },
+    { id: 'tracer', title: publicText("copy.vue_alumni_home", "text_12002", "Tracer Study Mandiri"), icon: 'pen-to-square', tone: 'text-[var(--gold)]' },
+    { id: 'careers', title: `Bursa Karir (${props.opportunities.careers.length})`, icon: 'briefcase', tone: 'text-[var(--green)]' },
+    { id: 'scholarships', title: `Pusat Beasiswa (${props.opportunities.scholarships.length})`, icon: 'graduation-cap', tone: 'text-[var(--violet)]' },
+    { id: 'kta', title: publicText("copy.vue_alumni_home", "text_12003", "E-KTA Digital"), icon: 'id-card', tone: 'text-[var(--gold)]' },
 ]);
 
 const services = computed(() => [
@@ -120,8 +124,8 @@ const services = computed(() => [
         href: '/alumni#direktori-alumni',
         tab: 'directory',
         icon: 'users',
-        iconBox: 'bg-blue-50 text-blue-600',
-        linkColor: 'text-blue-700 hover:text-blue-800',
+        iconBox: 'bg-[var(--primary-soft)] text-[var(--public-primary)]',
+        linkColor: 'text-[var(--public-primary)] hover:opacity-80',
         action: 'Jelajahi Direktori',
     },
     {
@@ -129,8 +133,8 @@ const services = computed(() => [
         description: publicText("copy.vue_alumni_home", "text_12007", "Pendataan resmi kelanjutan studi, karir instansi, dan wirausaha untuk peningkatan akreditasi madrasah serta evaluasi kurikulum."),
         href: '/layanan/tracer-alumni',
         icon: 'chart-line',
-        iconBox: 'bg-emerald-50 text-emerald-600',
-        linkColor: 'text-emerald-600 hover:text-emerald-700',
+        iconBox: 'bg-[var(--green-soft)] text-[var(--green)]',
+        linkColor: 'text-[var(--green)] hover:opacity-80',
         action: 'Isi Tracer Study',
     },
     {
@@ -139,8 +143,8 @@ const services = computed(() => [
         href: '/alumni?section=careers#ika-portal-tabs',
         tab: 'careers',
         icon: 'briefcase',
-        iconBox: 'bg-amber-50 text-amber-600',
-        linkColor: 'text-amber-600 hover:text-amber-700',
+        iconBox: 'bg-[var(--gold-soft)] text-[var(--gold)]',
+        linkColor: 'text-[var(--gold)] hover:opacity-80',
         action: `Lihat Lowongan (${props.opportunities.careers.length})`,
     },
     {
@@ -149,8 +153,8 @@ const services = computed(() => [
         href: '/alumni?section=scholarships#ika-portal-tabs',
         tab: 'scholarships',
         icon: 'graduation-cap',
-        iconBox: 'bg-purple-50 text-purple-600',
-        linkColor: 'text-purple-600 hover:text-purple-700',
+        iconBox: 'bg-[var(--violet-soft)] text-[var(--violet)]',
+        linkColor: 'text-[var(--violet)] hover:opacity-80',
         action: `Peluang Beasiswa (${props.opportunities.scholarships.length})`,
     },
     {
@@ -159,8 +163,8 @@ const services = computed(() => [
         href: '/layanan/tracer-alumni#alumni-kta',
         tab: 'kta',
         icon: 'id-card',
-        iconBox: 'bg-rose-50 text-rose-600',
-        linkColor: 'text-rose-600 hover:text-rose-700',
+        iconBox: 'bg-[var(--red-soft)] text-[var(--red)]',
+        linkColor: 'text-[var(--red)] hover:opacity-80',
         action: 'Cetak KTA',
     },
     {
@@ -168,20 +172,20 @@ const services = computed(() => [
         description: publicText("copy.vue_alumni_home", "text_12015", "Ruang kontribusi alumni untuk adik-adik kelas melalui webinar persiapan masuk PTN, pelatihan skill kerja, dan kegiatan sosial madrasah."),
         href: '/kontak',
         icon: 'handshake-angle',
-        iconBox: 'bg-teal-50 text-teal-600',
-        linkColor: 'text-teal-600 hover:text-teal-700',
+        iconBox: 'bg-[var(--info-soft)] text-[var(--blue)]',
+        linkColor: 'text-[var(--blue)] hover:opacity-80',
         action: 'Bangun Kolaborasi',
     },
 ]);
 
 const shortcuts = computed(() => [
-    { title: publicText("copy.vue_alumni_home", "text_12004", "Direktori Temu Alumni"), subtitle: publicText("copy.vue_alumni_home", "text_12016", "Pencarian Teman Seangkatan"), href: '/alumni#direktori-alumni', tab: 'directory', icon: 'users', tone: 'text-amber-400' },
-    { title: publicText("copy.vue_alumni_home", "text_12002", "Tracer Study Mandiri"), subtitle: publicText("copy.vue_alumni_home", "text_12017", "Pembaruan Status & Karir"), href: '/layanan/tracer-alumni', icon: 'pen-to-square', tone: 'text-amber-400' },
-    { title: publicText("copy.vue_alumni_home", "text_12018", "Bursa Karir & Magang"), subtitle: `${props.opportunities.careers.length} Lowongan Terverifikasi`, href: '/alumni?section=careers#ika-portal-tabs', tab: 'careers', icon: 'briefcase', tone: 'text-emerald-400' },
-    { title: publicText("copy.vue_alumni_home", "text_12019", "Pusat Beasiswa"), subtitle: `${props.opportunities.scholarships.length} Peluang Aktif`, href: '/alumni?section=scholarships#ika-portal-tabs', tab: 'scholarships', icon: 'graduation-cap', tone: 'text-purple-400' },
-    { title: publicText("copy.vue_alumni_home", "text_12020", "KTA Digital Resmi"), subtitle: publicText("copy.vue_alumni_home", "text_12021", "Kartu Anggota Ber-QR Code"), href: '/layanan/tracer-alumni#alumni-kta', tab: 'kta', icon: 'id-card', tone: 'text-amber-500' },
-    { title: publicText("copy.vue_alumni_home", "text_12022", "Legalisir Ijazah Online"), subtitle: publicText("copy.vue_alumni_home", "text_12023", "Layanan Legalisir Tanpa Antre"), href: '/layanan/legalisir', icon: 'certificate', tone: 'text-rose-400' },
-    { title: publicText("copy.vue_alumni_home", "text_12024", "Statistik & Capaian"), subtitle: publicText("copy.vue_alumni_home", "text_12025", "Sebaran Kampus & Karir"), href: '#statistik-alumni', modal: 'stats', icon: 'chart-pie', tone: 'text-sky-400' },
+    { title: publicText("copy.vue_alumni_home", "text_12004", "Direktori Temu Alumni"), subtitle: publicText("copy.vue_alumni_home", "text_12016", "Pencarian Teman Seangkatan"), href: '/alumni#direktori-alumni', tab: 'directory', icon: 'users', tone: 'text-[var(--gold)]' },
+    { title: publicText("copy.vue_alumni_home", "text_12002", "Tracer Study Mandiri"), subtitle: publicText("copy.vue_alumni_home", "text_12017", "Pembaruan Status & Karir"), href: '/layanan/tracer-alumni', icon: 'pen-to-square', tone: 'text-[var(--gold)]' },
+    { title: publicText("copy.vue_alumni_home", "text_12018", "Bursa Karir & Magang"), subtitle: `${props.opportunities.careers.length} Lowongan Terverifikasi`, href: '/alumni?section=careers#ika-portal-tabs', tab: 'careers', icon: 'briefcase', tone: 'text-[var(--green)]' },
+    { title: publicText("copy.vue_alumni_home", "text_12019", "Pusat Beasiswa"), subtitle: `${props.opportunities.scholarships.length} Peluang Aktif`, href: '/alumni?section=scholarships#ika-portal-tabs', tab: 'scholarships', icon: 'graduation-cap', tone: 'text-[var(--violet)]' },
+    { title: publicText("copy.vue_alumni_home", "text_12020", "KTA Digital Resmi"), subtitle: publicText("copy.vue_alumni_home", "text_12021", "Kartu Anggota Ber-QR Code"), href: '/layanan/tracer-alumni#alumni-kta', tab: 'kta', icon: 'id-card', tone: 'text-[var(--gold)]' },
+    { title: publicText("copy.vue_alumni_home", "text_12022", "Legalisir Ijazah Online"), subtitle: publicText("copy.vue_alumni_home", "text_12023", "Layanan Legalisir Tanpa Antre"), href: '/layanan/legalisir', icon: 'certificate', tone: 'text-[var(--red)]' },
+    { title: publicText("copy.vue_alumni_home", "text_12024", "Statistik & Capaian"), subtitle: publicText("copy.vue_alumni_home", "text_12025", "Sebaran Kampus & Karir"), href: '#statistik-alumni', modal: 'stats', icon: 'chart-pie', tone: 'text-[var(--blue)]' },
 ]);
 
 const groupedByYear = computed(() => {
@@ -221,33 +225,20 @@ const statusSegments = computed(() => {
         return segment;
     });
 });
+const summaryMetrics = computed(() => [
+    { label: 'Total alumni terdata', value: summaryValue(props.summary.total), icon: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0-0.01 0M17 11a4 4 0 1 0 0-0.01M22 21v-2a4 4 0 0 0-3-3.87', tone: 'blue' as const },
+    { label: 'Kuliah di kampus', value: summaryValue(props.summary.studying), icon: 'M22 10 12 5 2 10l10 5 10-5Zm-16 3.5V17l6 3 6-3v-3.5', tone: 'amber' as const },
+    { label: 'Karir dan instansi', value: summaryValue(props.summary.working), icon: 'M3 21h18M5 21V9h4v12M15 21V5h4v16M9 21v-8h6v8', tone: 'green' as const },
+    { label: 'Wirausaha dan bisnis', value: summaryValue(props.summary.entrepreneur), icon: 'M20 7h-4V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2Zm-10-2h4v2h-4V5Z', tone: 'violet' as const },
+]);
+function summaryValue(value: number) {
+    return value > 0 ? value : '—';
+}
 const campusScale = computed(() => Math.max(1, ...props.statistics.campuses.map((item) => item.total)));
 const campusTicks = computed(() => Array.from({ length: Math.min(4, campusScale.value) + 1 }, (_, index) => {
     const steps = Math.min(4, campusScale.value);
     return Math.round(index * campusScale.value / steps);
 }));
-
-function statusBadgeClass(entry: AlumniEntry): string {
-    const code = entry.current_status || '';
-    if (code === 'studying') return 'badge-status-kuliah';
-    if (code === 'working') return 'badge-status-bekerja';
-    if (code === 'civil_servant') return 'badge-status-asn';
-    if (code === 'entrepreneur') return 'badge-status-wirausaha';
-    if (code === 'freelance') return 'badge-status-freelance';
-    if (code === 'homemaker') return 'badge-status-irt';
-    if (code === 'training') return 'badge-status-pelatihan';
-    return 'badge-status-lainnya';
-}
-
-function statusIconClass(entry: AlumniEntry): string {
-    const code = entry.current_status || '';
-    if (code === 'studying') return 'fa-graduation-cap';
-    if (code === 'working') return 'fa-briefcase';
-    if (code === 'civil_servant') return 'fa-building-columns';
-    if (code === 'entrepreneur') return 'fa-rocket';
-    if (code === 'job_seeking') return 'fa-hourglass-half';
-    return 'fa-user';
-}
 
 function filterDirectory(page = 1) {
     searching.value = true;
@@ -362,8 +353,18 @@ const initials = (name: string) =>
 
 <template>
     <Head :title="`PORTAL ALUMNI (IKA) - ${school.name}`" />
-    <div class="ika-home-page" :style="themeStyle">
+    <div class="ika-home-page public-inner-page" :style="themeStyle">
         <PublicHeader :school="school" />
+
+        <PublicPageHeader
+            :title="heroBlock.title || 'Portal alumni'"
+            :description="heroBlock.description || `Wadah resmi penelusuran lulusan, jejaring karir, dan kontribusi alumni ${school.name}.`"
+            :breadcrumbs="[{ label: 'Beranda', href: '/' }, { label: 'Alumni' }]"
+        />
+
+        <section id="statistik-alumni" class="alumni-summary-strip" aria-label="Ringkasan alumni">
+            <MetricSummaryCard v-for="metric in summaryMetrics" :key="metric.label" v-bind="metric" />
+        </section>
 
         <!-- ================= 4. LUXURY HERO SECTION (12-KOLOM) ================= -->
         <section v-if="contentBlocks?.['alumni.hero']?.visible !== false" class="ika-home-hero" aria-labelledby="ika-home-title">
@@ -375,7 +376,7 @@ const initials = (name: string) =>
                 <div class="ika-hero-left">
                     <p class="ika-home-badge">
                         <span class="animate-pulse"></span>
-                        <span>{{ heroBlock.badge || 'OFFICIAL ALUMNI NETWORK & CAREER HUB' }}</span>
+                        <span>{{ heroBlock.badge || 'Official alumni network dan career hub' }}</span>
                     </p>
 
                     <h1 id="ika-home-title">
@@ -411,7 +412,7 @@ const initials = (name: string) =>
 
                     <div class="ika-home-actions">
                         <a :href="publicText('copy.vue_alumni_home', 'href_106', '#direktori-alumni')" @click="selectTab('directory')">
-                            <i class="fa-solid fa-users text-blue-700" aria-hidden="true"></i>
+                            <i class="fa-solid fa-users text-[var(--public-primary)]" aria-hidden="true"></i>
                             <span>{{ publicText("copy.vue_alumni_home", "text_011", "Jelajahi Direktori Alumni") }}</span>
                         </a>
                         <a :href="publicText('copy.vue_alumni_home', 'href_107', '/layanan/tracer-alumni#tracer-form')">
@@ -419,29 +420,11 @@ const initials = (name: string) =>
                             <span>{{ publicText("copy.vue_alumni_home", "text_012", "Isi Tracer Study") }}</span>
                         </a>
                         <a :href="publicText('copy.vue_alumni_home', 'href_108', '/alumni?section=careers#ika-portal-tabs')" @click.prevent="selectTab('careers')">
-                            <i class="fa-solid fa-briefcase text-amber-400" aria-hidden="true"></i>
+                            <i class="fa-solid fa-briefcase text-[var(--gold)]" aria-hidden="true"></i>
                             <span>{{ publicText("copy.vue_alumni_home", "text_9002", "Bursa Karir (") }}{{ opportunities.careers.length }})</span>
                         </a>
                     </div>
 
-                    <div id="statistik-alumni" class="ika-home-stats">
-                        <div role="button" tabindex="0" @click="selectTab('directory'); resetDirectory()">
-                            <strong>{{ summary.total }}</strong>
-                            <span>{{ publicText("copy.vue_alumni_home", "text_013", "Total Alumni Terdata") }}</span>
-                        </div>
-                        <div role="button" tabindex="0" @click="applyQuickStatus('studying')">
-                            <strong>{{ summary.studying }}</strong>
-                            <span>{{ publicText("copy.vue_alumni_home", "text_014", "Kuliah Kampus") }}</span>
-                        </div>
-                        <div role="button" tabindex="0" @click="applyQuickStatus('working')">
-                            <strong>{{ summary.working }}</strong>
-                            <span>{{ publicText("copy.vue_alumni_home", "text_015", "Karir & Instansi") }}</span>
-                        </div>
-                        <div role="button" tabindex="0" @click="applyQuickStatus('entrepreneur')">
-                            <strong>{{ summary.entrepreneur }}</strong>
-                            <span>{{ publicText("copy.vue_alumni_home", "text_016", "Wirausaha / Bisnis") }}</span>
-                        </div>
-                    </div>
                 </div>
 
                 <!-- Right 5 Columns: Frame Gambar & Floating Badges -->
@@ -456,7 +439,7 @@ const initials = (name: string) =>
                                 <i class="fa-solid fa-medal" aria-hidden="true"></i>
                             </div>
                             <div>
-                                <span class="ika-badge-eyebrow text-amber-400">{{ publicText("copy.vue_alumni_home", "text_017", "JEJARING KUAT") }}</span>
+                                <span class="ika-badge-eyebrow text-[var(--gold)]">{{ publicText("copy.vue_alumni_home", "text_017", "Jejaring kuat") }}</span>
                                 <strong class="ika-badge-title">{{ publicText("copy.vue_alumni_home", "text_018", "Lintas Angkatan Nusantara") }}</strong>
                             </div>
                         </div>
@@ -467,7 +450,7 @@ const initials = (name: string) =>
                                 <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
                             </div>
                             <div>
-                                <span class="ika-badge-eyebrow text-emerald-300">{{ publicText("copy.vue_alumni_home", "text_019", "TRACER STUDY TERINTEGRASI") }}</span>
+                                <span class="ika-badge-eyebrow text-[var(--green)]">{{ publicText("copy.vue_alumni_home", "text_019", "Tracer study terintegrasi") }}</span>
                                 <strong class="ika-badge-title">{{ publicText("copy.vue_alumni_home", "text_020", "Akreditasi & Validasi Resmi") }}</strong>
                             </div>
                         </div>
@@ -554,10 +537,10 @@ const initials = (name: string) =>
                 <!-- TAB 1: DIREKTORI ALUMNI -->
                 <template v-if="activeSection === 'directory'">
                     <!-- HALL OF FAME -->
-                    <section class="ika-spotlight ika-panel">
+                    <section class="alumni-hall-of-fame-card ika-panel">
                         <div class="ika-section-heading">
                             <div>
-                                <span class="ika-eyebrow"><i class="fa-solid fa-star text-amber-500 mr-1" aria-hidden="true"></i> {{ publicText("copy.vue_alumni_home", "text_025", "HALL OF FAME") }}</span>
+                                <span class="ika-eyebrow"><i class="fa-solid fa-star text-[var(--gold)] mr-1" aria-hidden="true"></i> {{ publicText("copy.vue_alumni_home", "text_025", "Hall of fame") }}</span>
                                 <h2>{{ publicText("copy.vue_alumni_home", "text_026", "Sorotan Tokoh & Kisah Alumni Pilihan") }}</h2>
                                 <p>{{ publicText("copy.vue_alumni_home", "text_027", "Inspirasi karir, dedikasi profesional, dan jejak prestasi alumni kebanggaan madrasah.") }}</p>
                             </div>
@@ -589,7 +572,14 @@ const initials = (name: string) =>
                                 </div>
                             </article>
                         </div>
-                        <p v-else class="ika-empty">{{ publicText("copy.vue_alumni_home", "text_029", "Sorotan alumni akan tampil setelah profil alumni disetujui untuk publikasi.") }}</p>
+                        <StateFeedback
+                            v-else
+                            state="empty"
+                            :title="publicText('copy.vue_alumni_home', 'text_029', 'Belum ada alumni pilihan')"
+                            :description="publicText('copy.vue_alumni_home', 'text_029_desc', 'Sorotan tampil setelah profil alumni disetujui untuk publikasi.')"
+                            action-label="Lihat direktori"
+                            @action="resetDirectory"
+                        />
                     </section>
 
                     <!-- DIREKTORI TEMU ALUMNI -->
@@ -609,7 +599,7 @@ const initials = (name: string) =>
 
                         <div class="ika-toolbar-row">
                             <div class="ika-year-chips">
-                                <strong><i class="fa-solid fa-graduation-cap text-blue-700 mr-1" aria-hidden="true"></i> {{ publicText("copy.vue_alumni_home", "text_033", "Pilih Angkatan:") }}</strong>
+                                <strong><i class="fa-solid fa-graduation-cap text-[var(--public-primary)] mr-1" aria-hidden="true"></i> {{ publicText("copy.vue_alumni_home", "text_033", "Pilih angkatan:") }}</strong>
                                 <button type="button" :class="{ selected: !year }" @click="year = ''; filterDirectory()">
                                     {{ publicText("copy.vue_alumni_home", "text_9004", "Semua Angkatan (") }}{{ summary.total }})
                                 </button>
@@ -655,7 +645,7 @@ const initials = (name: string) =>
 
                         <form class="ika-directory-filters" @submit.prevent="filterDirectory()">
                             <label class="ika-filter-col-3">
-                                <span><i class="fa-solid fa-calendar-check text-blue-700 mr-1" aria-hidden="true"></i> {{ publicText("copy.vue_alumni_home", "text_039", "Tahun Kelulusan:") }}</span>
+                                <span><i class="fa-solid fa-calendar-check text-[var(--public-primary)] mr-1" aria-hidden="true"></i> {{ publicText("copy.vue_alumni_home", "text_039", "Tahun kelulusan:") }}</span>
                                 <select v-model="year" @change="filterDirectory()">
                                     <option value="">{{ publicText("copy.vue_alumni_home", "text_040", "🎓 Semua Angkatan") }}</option>
                                     <option v-for="item in directory.years" :key="item.graduation_year" :value="String(item.graduation_year)">
@@ -664,21 +654,21 @@ const initials = (name: string) =>
                                 </select>
                             </label>
                             <label class="ika-filter-col-3">
-                                <span><i class="fa-solid fa-briefcase text-emerald-600 mr-1" aria-hidden="true"></i> {{ publicText("copy.vue_alumni_home", "text_041", "Status Aktivitas:") }}</span>
+                                <span><i class="fa-solid fa-briefcase text-[var(--green)] mr-1" aria-hidden="true"></i> {{ publicText("copy.vue_alumni_home", "text_041", "Status aktivitas:") }}</span>
                                 <select v-model="status" @change="filterDirectory()">
                                     <option value="">{{ publicText("copy.vue_alumni_home", "text_042", "🌟 Semua Status") }}</option>
                                     <option v-for="option in statusOptions" :key="option.value" :value="option.value">{{ option.label }}</option>
                                 </select>
                             </label>
                             <label class="ika-filter-col-2">
-                                <span><i class="fa-solid fa-graduation-cap text-amber-500 mr-1" aria-hidden="true"></i> {{ publicText("copy.vue_alumni_home", "text_043", "Jurusan:") }}</span>
+                                <span><i class="fa-solid fa-graduation-cap text-[var(--gold)] mr-1" aria-hidden="true"></i> {{ publicText("copy.vue_alumni_home", "text_043", "Jurusan:") }}</span>
                                 <select v-model="major" @change="filterDirectory()">
                                     <option value="">{{ publicText("copy.vue_alumni_home", "text_044", "📚 Semua Jurusan") }}</option>
                                     <option v-for="item in directory.majors" :key="item" :value="item">{{ item }}</option>
                                 </select>
                             </label>
                             <label class="ika-filter-col-4">
-                                <span><i class="fa-solid fa-magnifying-glass text-blue-600 mr-1" aria-hidden="true"></i> {{ publicText("copy.vue_alumni_home", "text_045", "Cari Alumni / Kampus / Kantor:") }}</span>
+                                <span><i class="fa-solid fa-magnifying-glass text-[var(--public-primary)] mr-1" aria-hidden="true"></i> {{ publicText("copy.vue_alumni_home", "text_045", "Cari alumni / kampus / kantor:") }}</span>
                                 <div class="ika-filter-search">
                                     <input v-model="query" type="search" :placeholder="publicText('copy.vue_alumni_home', 'placeholder_114', 'Nama, kampus, tempat kerja...')" maxlength="150" />
                                     <button type="submit" :disabled="searching">{{ publicText("copy.vue_alumni_home", "text_046", "Cari") }}</button>
@@ -689,12 +679,12 @@ const initials = (name: string) =>
                         <!-- Summary Bar -->
                         <div class="ika-summary-bar">
                             <p class="ika-result-count">
-                                <i class="fa-solid fa-circle-check text-emerald-600 mr-1" aria-hidden="true"></i>
+                                <i class="fa-solid fa-circle-check text-[var(--green)] mr-1" aria-hidden="true"></i>
                                 {{ publicText("copy.vue_alumni_home", "text_047", "Menampilkan") }} <strong>{{ directory.total }} {{ publicText("copy.vue_alumni_home", "text_9006", "alumni ditemukan") }}</strong>
                                 <template v-if="groupedByYear.length"> ({{ groupedByYear.length }} {{ publicText("copy.vue_alumni_home", "text_9007", "Angkatan)") }}</template>
                             </p>
                             <p class="ika-summary-hint">
-                                <i class="fa-solid fa-hand-pointer text-blue-600 mr-1" aria-hidden="true"></i>
+                                <i class="fa-solid fa-hand-pointer text-[var(--public-primary)] mr-1" aria-hidden="true"></i>
                                 {{ publicText("copy.vue_alumni_home", "text_048", "Sentuh/Arahkan kursor untuk jeda, klik kartu untuk melihat profil lengkap") }}
                             </p>
                         </div>
@@ -716,17 +706,14 @@ const initials = (name: string) =>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr v-for="alumnus in directory.data" :key="alumnus.id" class="cursor-pointer hover:bg-slate-50" @click="selectedAlumnus = alumnus">
+                                    <tr v-for="alumnus in directory.data" :key="alumnus.id" class="cursor-pointer alumni-row" @click="selectedAlumnus = alumnus">
                                         <td>
                                             <span class="alumni-table-thumb">{{ initials(alumnus.full_name) }}</span>
                                         </td>
-                                        <td class="font-bold text-slate-900">{{ alumnus.full_name }}</td>
+                                        <td class="font-bold text-[var(--public-ink)]">{{ alumnus.full_name }}</td>
                                         <td>{{ alumnus.graduation_year }} / {{ alumnus.major_or_class || 'Madrasah Aliyah' }}</td>
                                         <td>
-                                            <span :class="`alumni-status-pill ${statusBadgeClass(alumnus)}`">
-                                                <i :class="`fa-solid ${statusIconClass(alumnus)}`" aria-hidden="true"></i>
-                                                <span>{{ alumnus.status_label }}</span>
-                                            </span>
+                                            <StatusBadge :status="alumnus.current_status || 'inactive'" :label="alumnus.status_label" size="sm" />
                                         </td>
                                         <td>{{ alumnus.institution_or_company || '—' }}</td>
                                     </tr>
@@ -760,10 +747,7 @@ const initials = (name: string) =>
                                     </div>
                                 </div>
                                 <div>
-                                    <span :class="`alumni-status-pill ${statusBadgeClass(alumnus)}`">
-                                        <i :class="`fa-solid ${statusIconClass(alumnus)}`" aria-hidden="true"></i>
-                                        <span>{{ alumnus.status_label }}</span>
-                                    </span>
+                                    <StatusBadge :status="alumnus.current_status || 'inactive'" :label="alumnus.status_label" size="sm" />
                                     <button type="button" class="btn-profile-card">{{ publicText("copy.vue_alumni_home", "text_055", "Lihat Profil") }}</button>
                                 </div>
                             </article>
@@ -807,10 +791,7 @@ const initials = (name: string) =>
                                                 <h3 class="alumni-card-name" :title="alumnus.full_name">{{ alumnus.full_name }}</h3>
                                                 <p class="alumni-card-jurusan">{{ alumnus.major_or_class || 'Madrasah Aliyah' }}</p>
                                             </div>
-                                            <span :class="`alumni-status-pill ${statusBadgeClass(alumnus)}`">
-                                                <i :class="`fa-solid ${statusIconClass(alumnus)}`" aria-hidden="true"></i>
-                                                <span>{{ alumnus.status_label }}</span>
-                                            </span>
+                                            <StatusBadge :status="alumnus.current_status || 'inactive'" :label="alumnus.status_label" size="sm" />
                                         </article>
                                     </div>
                                 </div>
@@ -839,13 +820,13 @@ const initials = (name: string) =>
                         <div class="flex flex-wrap items-center justify-between gap-4">
                             <div>
                                 <span class="ika-tracer-badge">
-                                    <i class="fa-solid fa-shield-halved" aria-hidden="true"></i> {{ publicText("copy.vue_alumni_home", "text_058", "FORMULIR RESMI MANDIRI") }}
+                                    <i class="fa-solid fa-shield-halved" aria-hidden="true"></i> {{ publicText("copy.vue_alumni_home", "text_058", "Formulir resmi mandiri") }}
                                 </span>
                                 <h2>{{ publicText("copy.vue_alumni_home", "text_059", "Pendaftaran & Pembaruan Status Alumni") }}</h2>
                                 <p>{{ publicText("copy.vue_alumni_home", "text_060", "Alumni angkatan lama maupun baru dapat memperbarui aktivitas perkuliahan atau karir secara mandiri.") }}</p>
                             </div>
                             <span class="ika-tracer-db-pill">
-                                <i class="fa-solid fa-circle-check text-emerald-400" aria-hidden="true"></i>
+                                <i class="fa-solid fa-circle-check text-[var(--green)]" aria-hidden="true"></i>
                                 {{ publicText("copy.vue_alumni_home", "text_061", "Terintegrasi Database Madrasah") }}
                             </span>
                         </div>
@@ -859,13 +840,13 @@ const initials = (name: string) =>
 
                     <div class="ika-tracer-body">
                         <div class="ika-tracer-step1-box">
-                            <div class="flex items-center gap-2.5 text-amber-950 font-black text-sm sm:text-base mb-1.5">
-                                <span class="w-7 h-7 rounded-lg bg-amber-500 text-white flex items-center justify-center text-xs shrink-0">
+                            <div class="flex items-center gap-2.5 text-[var(--gold)] font-black text-sm sm:text-base mb-1.5">
+                                <span class="w-7 h-7 rounded-lg bg-[var(--gold)] text-[var(--public-on-deep)] flex items-center justify-center text-xs shrink-0">
                                     <i class="fa-solid fa-bolt" aria-hidden="true"></i>
                                 </span>
                                 <span>{{ publicText("copy.vue_alumni_home", "text_065", "Langkah 1: Pembaruan Profil & Tracer Study Terverifikasi") }}</span>
                             </div>
-                            <p class="text-xs sm:text-sm text-amber-900/80 mb-4">
+                            <p class="text-xs sm:text-sm text-[var(--gold)] mb-4">
                                 {{ publicText("copy.vue_alumni_home", "text_066", "Demi keamanan data pribadi dan kontrol persetujuan publikasi direktori (") }}<em>{{ publicText("copy.vue_alumni_home", "text_067", "opt-in") }}</em>{{ publicText("copy.vue_alumni_home", "text_068", "), pengisian serta pembaruan data tracer study dilakukan melalui Portal Tracer Alumni terautentikasi.") }}
                             </p>
                             <div class="flex flex-wrap items-center gap-3">
@@ -889,7 +870,7 @@ const initials = (name: string) =>
                             <h2 class="flex items-center gap-2.5">
                                 <span
                                     class="w-9 h-9 rounded-xl flex items-center justify-center text-base shrink-0"
-                                    :class="activeSection === 'careers' ? 'bg-emerald-100 text-emerald-700' : 'bg-purple-100 text-purple-700'"
+                                    :class="activeSection === 'careers' ? 'bg-[var(--green-soft)] text-[var(--green)]' : 'bg-[var(--violet-soft)] text-[var(--violet)]'"
                                 >
                                     <i :class="`fa-solid ${activeSection === 'careers' ? 'fa-briefcase' : 'fa-graduation-cap'}`" aria-hidden="true"></i>
                                 </span>
@@ -909,14 +890,14 @@ const initials = (name: string) =>
                                 v-model="careerSearch"
                                 type="search"
                                 :placeholder="publicText('copy.vue_alumni_home', 'placeholder_120', 'Cari posisi, instansi, kota...')"
-                                class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs sm:text-sm"
+                                class="w-full rounded-2xl border border-[var(--public-line)] bg-[var(--public-surface-alt)] px-3.5 py-2 text-xs sm:text-sm"
                             />
                             <input
                                 v-else
                                 v-model="scholarshipSearch"
                                 type="search"
                                 :placeholder="publicText('copy.vue_alumni_home', 'placeholder_121', 'Cari nama beasiswa, kampus...')"
-                                class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs sm:text-sm"
+                                class="w-full rounded-2xl border border-[var(--public-line)] bg-[var(--public-surface-alt)] px-3.5 py-2 text-xs sm:text-sm"
                             />
                         </div>
                     </div>
@@ -933,7 +914,7 @@ const initials = (name: string) =>
 
                 <!-- TAB 5: CETAK E-KTA DIGITAL -->
                 <section v-else class="ika-panel ika-ekartu-box">
-                    <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center text-2xl mx-auto mb-4">
+                    <div class="w-14 h-14 rounded-2xl bg-[var(--gold-soft)] text-[var(--gold)] flex items-center justify-center text-2xl mx-auto mb-4">
                         <i class="fa-solid fa-id-card" aria-hidden="true"></i>
                     </div>
                     <h2>{{ publicText("copy.vue_alumni_home", "text_073", "Cetak Kartu Tanda Anggota (E-KTA) Digital") }}</h2>
@@ -946,7 +927,7 @@ const initials = (name: string) =>
                             v-model="ekartuQuery"
                             type="search"
                             :placeholder="publicText('copy.vue_alumni_home', 'placeholder_122', 'Masukkan Nama Alumni...')"
-                            class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm"
+                            class="w-full bg-[var(--public-surface-alt)] border border-[var(--public-line-strong)] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm"
                         />
                         <button type="submit" class="ika-primary-link shrink-0 flex items-center gap-1.5">
                             <i class="fa-solid fa-qrcode" aria-hidden="true"></i>
@@ -972,7 +953,7 @@ const initials = (name: string) =>
             <!-- ================= PILAR PROGRAM & LAYANAN UNGGULAN ================= -->
             <section id="program-ika" class="ika-program">
                 <div class="ika-program-header">
-                    <span class="ika-program-badge">{{ publicText("copy.vue_alumni_home", "text_079", "PROGRAM & LAYANAN UNGGULAN") }}</span>
+                    <span class="ika-program-badge">{{ publicText("copy.vue_alumni_home", "text_079", "Program dan layanan unggulan") }}</span>
                     <h2>{{ publicText("copy.vue_alumni_home", "text_080", "Membangun Jejaring, Memberdayakan Alumni") }}</h2>
                     <p>{{ publicText("copy.vue_alumni_home", "text_081", "Ekosistem terintegrasi yang dirancang untuk mendukung perjalanan karir, silaturahmi, dan kontribusi nyata bagi almamater madrasah tercinta.") }}</p>
                 </div>
@@ -995,8 +976,8 @@ const initials = (name: string) =>
                                 {{ service.action }} <i v-if="service.icon !== 'id-card'" class="fa-solid fa-arrow-right ml-1" aria-hidden="true"></i>
                             </a>
                             <template v-if="service.icon === 'id-card'">
-                                <span class="text-slate-300">•</span>
-                                <a :href="publicText('copy.vue_alumni_home', 'href_124', '/layanan/legalisir')" class="text-rose-600 hover:text-rose-700">{{ publicText("copy.vue_alumni_home", "text_082", "Legalisir ↗") }}</a>
+                                <span class="text-[var(--ink-faint)]">•</span>
+                                <a :href="publicText('copy.vue_alumni_home', 'href_124', '/layanan/legalisir')" class="text-[var(--red)] hover:opacity-80">{{ publicText("copy.vue_alumni_home", "text_082", "Legalisir ↗") }}</a>
                             </template>
                         </div>
                     </article>
@@ -1027,37 +1008,34 @@ const initials = (name: string) =>
             role="dialog"
             aria-modal="true"
             :aria-label="publicText('copy.vue_alumni_home', 'aria_label_125', 'Detail profil alumni')"
-            class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm"
+            class="fixed inset-0 z-50 flex items-center justify-center bg-[color-mix(in_srgb,var(--public-deep)_60%,transparent)] p-4 backdrop-blur-sm"
             @click.self="selectedAlumnus = null"
         >
             <div class="relative w-full max-w-lg rounded-3xl bg-white p-6 shadow-2xl">
                 <button
                     type="button"
                     :aria-label="publicText('copy.vue_alumni_home', 'aria_label_126', 'Tutup detail alumni')"
-                    class="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200"
+                    class="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full bg-[var(--public-surface-alt)] text-[var(--public-muted)] hover:opacity-80"
                     @click="selectedAlumnus = null"
                 >
                     <i class="fa-solid fa-xmark" aria-hidden="true"></i>
                 </button>
 
                 <div class="flex flex-col sm:flex-row items-center sm:items-start gap-4">
-                    <div class="w-24 h-32 rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 shrink-0">
+                    <div class="w-24 h-32 rounded-2xl overflow-hidden bg-[var(--public-surface-alt)] border border-[var(--public-line)] shrink-0">
                         <img :src="publicText('copy.vue_alumni_home', 'src_116', '/madrasah-theme/images/kiosk/avatar-1.png')" :alt="selectedAlumnus.full_name" class="w-full h-full object-cover" />
                     </div>
                     <div class="space-y-2 text-center sm:text-left">
-                        <span class="inline-block rounded-full bg-blue-50 px-3 py-0.5 text-xs font-extrabold text-blue-700">
+                        <span class="inline-block rounded-full bg-[var(--primary-soft)] px-3 py-0.5 text-xs font-extrabold text-[var(--public-primary)]">
                             {{ publicText("copy.vue_alumni_home", "text_9003", "Angkatan") }} {{ selectedAlumnus.graduation_year }}
                         </span>
-                        <h3 class="text-lg font-extrabold text-slate-900">{{ selectedAlumnus.full_name }}</h3>
-                        <p class="text-xs font-semibold text-slate-500">{{ selectedAlumnus.major_or_class || 'Madrasah Aliyah' }}</p>
-                        <span :class="`alumni-status-pill ${statusBadgeClass(selectedAlumnus)}`">
-                            <i :class="`fa-solid ${statusIconClass(selectedAlumnus)}`" aria-hidden="true"></i>
-                            <span>{{ selectedAlumnus.status_label }}</span>
-                        </span>
+                        <h3 class="text-lg font-extrabold text-[var(--public-ink)]">{{ selectedAlumnus.full_name }}</h3>
+                        <p class="text-xs font-semibold text-[var(--public-muted)]">{{ selectedAlumnus.major_or_class || 'Madrasah Aliyah' }}</p>
+                        <StatusBadge :status="selectedAlumnus.current_status || 'inactive'" :label="selectedAlumnus.status_label" size="sm" />
                     </div>
                 </div>
 
-                <div class="mt-5 space-y-2.5 border-t border-slate-100 pt-4 text-xs text-slate-700">
+                <div class="mt-5 space-y-2.5 border-t border-[var(--public-line)] pt-4 text-xs text-[var(--public-ink-soft)]">
                     <p v-if="selectedAlumnus.institution_or_company">
                         <strong>{{ publicText("copy.vue_alumni_home", "text_090", "Kampus / Instansi:") }}</strong> {{ selectedAlumnus.institution_or_company }}
                     </p>
@@ -1067,7 +1045,7 @@ const initials = (name: string) =>
                     <p v-if="selectedAlumnus.scholarship_info">
                         <strong>{{ publicText("copy.vue_alumni_home", "text_092", "Beasiswa / Prestasi:") }}</strong> {{ selectedAlumnus.scholarship_info }}
                     </p>
-                    <blockquote v-if="selectedAlumnus.testimonial" class="rounded-xl bg-slate-50 p-3 italic text-slate-600">
+                    <blockquote v-if="selectedAlumnus.testimonial" class="rounded-xl bg-[var(--public-surface-alt)] p-3 italic text-[var(--public-muted)]">
                         “{{ selectedAlumnus.testimonial }}”
                     </blockquote>
                     <p v-if="selectedAlumnus.contact_email">
@@ -1083,21 +1061,21 @@ const initials = (name: string) =>
             role="dialog"
             aria-modal="true"
             :aria-label="publicText('copy.vue_alumni_home', 'aria_label_127', 'Statistik Sebaran Alumni')"
-            class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm"
+            class="fixed inset-0 z-50 flex items-center justify-center bg-[color-mix(in_srgb,var(--public-deep)_60%,transparent)] p-4 backdrop-blur-sm"
             @click.self="showStatsModal = false"
         >
             <div class="ika-statistics-modal relative w-full rounded-3xl bg-white p-6 sm:p-8 shadow-2xl">
                 <button
                     type="button"
                     :aria-label="publicText('copy.vue_alumni_home', 'aria_label_128', 'Tutup statistik')"
-                    class="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200"
+                    class="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full bg-[var(--public-surface-alt)] text-[var(--public-muted)] hover:opacity-80"
                     @click="showStatsModal = false"
                 >
                     <i class="fa-solid fa-xmark" aria-hidden="true"></i>
                 </button>
                 <div class="text-center mb-6">
-                    <span class="inline-block bg-blue-100 text-blue-900 text-xs font-bold px-3 py-1 rounded-full">{{ publicText("copy.vue_alumni_home", "text_094", "Data realtime") }}</span>
-                    <h3 class="text-xl font-bold text-slate-900 mt-1">{{ publicText("copy.vue_alumni_home", "text_095", "Statistik Sebaran Alumni & Tracer Study") }}</h3>
+                    <span class="inline-block bg-[var(--primary-soft)] text-[var(--public-primary)] text-xs font-bold px-3 py-1 rounded-full">{{ publicText("copy.vue_alumni_home", "text_094", "Data realtime") }}</span>
+                    <h3 class="text-xl font-bold text-[var(--public-ink)] mt-1">{{ publicText("copy.vue_alumni_home", "text_095", "Statistik sebaran alumni & tracer study") }}</h3>
                 </div>
                 <div class="ika-statistics-charts">
                     <section class="ika-statistics-chart">
@@ -1156,9 +1134,35 @@ const initials = (name: string) =>
     position: relative;
     overflow: hidden;
     color: var(--public-on-deep);
-    background: linear-gradient(135deg, var(--public-deep) 0%, var(--public-primary) 100%);
+    background: var(--public-paper);
     padding: 56px 32px 64px;
 }
+.public-inner-page .ika-home-hero {
+    color: var(--public-ink);
+    background: var(--public-paper);
+    padding: 0 32px 32px;
+}
+.public-inner-page .ika-home-hero .ika-home-badge,
+.public-inner-page .ika-home-hero h1,
+.public-inner-page .ika-home-hero .ika-home-description { display: none; }
+.public-inner-page .ika-home-hero .ika-home-search {
+    max-width: 100%;
+    border-color: var(--public-line-strong);
+    background: var(--public-surface);
+}
+.public-inner-page .ika-home-hero .ika-home-search input { color: var(--public-ink); }
+.public-inner-page .ika-home-hero .ika-home-search input::placeholder { color: var(--public-muted); }
+.public-inner-page .ika-home-hero .ika-home-search button { color: var(--public-on-deep); background: var(--public-primary); }
+.public-inner-page .ika-home-hero .ika-hero-glow,
+.public-inner-page .ika-home-hero .ika-visual-overlay { display: none; }
+.public-inner-page .ika-home-hero .ika-home-container { width: min(1180px, 100%); }
+.public-inner-page .ika-home-hero .ika-home-filters,
+.public-inner-page .ika-home-hero .ika-home-actions,
+.public-inner-page .ika-home-hero .ika-home-stats { color: var(--public-ink); }
+.public-inner-page .ika-home-hero .ika-home-filters a,
+.public-inner-page .ika-home-hero .ika-home-actions a { color: var(--public-primary); }
+.public-inner-page .ika-home-hero .ika-home-stats > div { background: var(--public-surface); border-color: var(--public-line); }
+.public-inner-page .ika-home-hero .ika-home-stats strong { color: var(--public-primary); }
 .ika-hero-glow {
     display: none;
 }
@@ -1366,7 +1370,7 @@ const initials = (name: string) =>
 .ika-visual-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, var(--mix-deep) 0%, color-mix(in srgb, var(--mix-deep) 25%, transparent) 55%, transparent 100%);
+    background: var(--public-deep);
 }
 .ika-floating-badge {
     position: absolute;
@@ -1996,60 +2000,6 @@ const initials = (name: string) =>
     text-overflow: ellipsis;
     margin-bottom: 6px;
 }
-.alumni-status-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    font-size: var(--type-xs);
-    font-weight: var(--weight-bold);
-    padding: 2.5px 8.5px;
-    border-radius: 999px;
-    white-space: nowrap;
-    max-width: 100%;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-.badge-status-kuliah {
-    background: var(--green-soft);
-    color: var(--green);
-    border: 1px solid var(--green);
-}
-.badge-status-bekerja {
-    background: var(--blue-soft);
-    color: var(--blue);
-    border: 1px solid var(--blue);
-}
-.badge-status-asn {
-    background: var(--violet-soft);
-    color: var(--violet);
-    border: 1px solid var(--violet);
-}
-.badge-status-wirausaha {
-    background: var(--gold-soft);
-    color: var(--gold);
-    border: 1px solid var(--gold);
-}
-.badge-status-freelance {
-    background: var(--primary-soft);
-    color: var(--public-primary);
-    border: 1px solid var(--public-primary);
-}
-.badge-status-irt {
-    background: var(--red-soft);
-    color: var(--red);
-    border: 1px solid var(--red);
-}
-.badge-status-pelatihan {
-    background: var(--pink-soft);
-    color: var(--pink);
-    border: 1px solid var(--pink);
-}
-.badge-status-lainnya {
-    background: var(--public-surface-alt);
-    color: var(--public-muted);
-    border: 1px solid var(--public-line);
-}
-
 /* Grid 6 Kolom */
 .alumni-grid-wrapper {
     display: grid;
@@ -2135,7 +2085,7 @@ const initials = (name: string) =>
     box-shadow: var(--public-shadow);
 }
 .ika-tracer-banner {
-    background: linear-gradient(90deg, var(--public-deep), var(--public-primary));
+    background: var(--public-deep);
     padding: 28px 32px;
     color: var(--public-on-deep);
 }
@@ -2399,4 +2349,67 @@ const initials = (name: string) =>
         justify-content: center;
     }
 }
+    .alumni-summary-strip {
+        width: min(1180px, calc(100% - 64px));
+        margin: 0 auto 24px;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .public-inner-page .ika-quick-strip {
+        background: var(--public-paper);
+        border-block: 1px solid var(--public-line);
+        padding: 12px 0;
+    }
+
+    .public-inner-page .ika-quick-track {
+        display: block;
+        animation: none;
+    }
+
+    .public-inner-page .ika-shortcuts {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .public-inner-page .ika-shortcuts[aria-hidden="true"] { display: none; }
+
+    .public-inner-page .ika-shortcuts a {
+        min-width: 0;
+        color: var(--public-ink);
+        background: var(--public-surface);
+        border: 1px solid var(--public-line);
+        border-radius: var(--public-radius-sm, 8px);
+        box-shadow: none;
+    }
+
+    .public-inner-page .ika-shortcuts a:hover,
+    .public-inner-page .ika-shortcuts a:focus-visible {
+        border-color: var(--public-primary);
+        background: var(--public-surface-alt);
+    }
+
+    .alumni-hall-of-fame-card {
+        background: var(--public-surface);
+        border: 1px solid var(--public-line);
+        border-top: 3px solid var(--public-accent);
+        border-radius: var(--public-radius-sm, 8px);
+    }
+
+    .alumni-hall-of-fame-card .ss-state-feedback {
+        background: var(--public-surface);
+        border-color: var(--public-line);
+    }
+
+    @media (max-width: 900px) {
+        .alumni-summary-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .public-inner-page .ika-shortcuts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 600px) {
+        .alumni-summary-strip { width: calc(100% - 32px); grid-template-columns: 1fr 1fr; }
+        .public-inner-page .ika-shortcuts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
 </style>

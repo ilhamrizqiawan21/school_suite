@@ -3,6 +3,7 @@ import { usePublicContentText } from '@/composables/usePublicContentText';
 import AppButton from '@/components/AppButton.vue';
 import FormField from '@/components/FormField.vue';
 import PublicHeader from '@/components/PublicHeader.vue';
+import PublicPageHeader from '@/components/PublicPageHeader.vue';
 import { publicThemeStyle } from '@/composables/publicTheme';
 import { formatDateTime } from '@/lib/format';
 import { useForm } from '@inertiajs/vue3';
@@ -69,18 +70,17 @@ const countdownParts = computed(() => remaining.value ?? ['Hari', 'Jam', 'Menit'
 <template>
     <Head :title="`Kelulusan &amp; SKL — ${school.name}`" />
 
-    <div class="min-h-screen bg-[var(--public-paper)]" data-madrasah-service="graduation" :style="themeStyle">
+    <div class="public-inner-page min-h-screen bg-[var(--public-paper)]" data-madrasah-service="graduation" :style="themeStyle">
         <PublicHeader :school="school" />
 
+        <PublicPageHeader
+            v-if="contentBlocks?.['graduation.hero']?.visible !== false"
+            :title="contentBlocks?.['graduation.hero']?.badge ?? 'Cek kelulusan'"
+            :description="contentBlocks?.['graduation.hero']?.description ?? 'Periksa status kelulusan dan unduh Surat Keterangan Lulus secara daring.'"
+            :breadcrumbs="[{ label: 'Beranda', href: '/' }, { label: 'Layanan', href: '/e-layanan' }, { label: 'Cek kelulusan' }]"
+        />
+
         <main class="mx-auto max-w-3xl px-4 py-10 space-y-6">
-            <div v-if="contentBlocks?.['graduation.hero']?.visible !== false" class="madrasah-service-hero">
-                <p class="madrasah-service-label"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> {{ contentBlocks?.['graduation.hero']?.badge ?? 'Pengumuman Kelulusan Resmi' }}</p>
-                <h1 class="text-2xl font-bold text-slate-900">{{ school.name }}</h1>
-                <p class="graduation-year">{{ publicText("copy.vue_services_graduation", "text_9001", "Tahun Pelajaran") }} {{ schedule?.academic_year || (contentBlocks?.['graduation.hero']?.academic_year_label ?? '2026/2027') }}</p>
-                <p class="mt-1 text-sm text-slate-600">
-                    {{ contentBlocks?.['graduation.hero']?.description ?? 'Layanan resmi pengecekan status kelulusan peserta didik dan pengunduhan Surat Keterangan Lulus (SKL) digital mandiri secara online.' }}
-                </p>
-            </div>
 
             <div class="parity-graduation-tabs" role="tablist" :aria-label="publicText('copy.vue_services_graduation', 'aria_label_021', 'Portal kelulusan')">
                 <button id="graduation-tab-check" role="tab" :aria-selected="activeTab === 'check'" aria-controls="graduation-panel-check" @click="activeTab = 'check'">{{ publicText("copy.vue_services_graduation", "text_001", "Cek Kelulusan Siswa") }}</button>

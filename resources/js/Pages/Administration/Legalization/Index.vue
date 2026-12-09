@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import RowActionButton from '@/components/RowActionButton.vue';
+import DateText from '@/components/DateText.vue';
 import AppButton from '@/components/AppButton.vue';
 import StateFeedback from '@/components/StateFeedback.vue';
 import StatusBadge from '@/components/StatusBadge.vue';
@@ -80,12 +82,6 @@ const approve = (id: number) => {
     router.post(`/administrasi/legalisir/${id}/sahkan`, {}, { preserveScroll: true });
 };
 
-const statusTone = (status: string): 'neutral' | 'info' | 'warning' | 'success' | 'danger' => {
-    if (status === 'completed' || status === 'approved') return 'success';
-    if (status === 'verified_original') return 'warning';
-    if (status === 'rejected') return 'danger';
-    return 'info';
-};
 </script>
 
 <template>
@@ -117,7 +113,7 @@ const statusTone = (status: string): 'neutral' | 'info' | 'warning' | 'success' 
                 />
 
                 <div v-else class="overflow-x-auto">
-                    <table class="min-w-full divide-y divide-slate-200 text-sm">
+                    <table class="app-table">
                         <thead class="bg-[var(--surface-subtle)] text-center text-xs font-semibold text-[var(--ink-faint)]">
                             <tr>
                                 <th class="px-3 py-2.5 text-center">Kode &amp; Alumni</th>
@@ -127,36 +123,26 @@ const statusTone = (status: string): 'neutral' | 'info' | 'warning' | 'success' 
                                 <th class="px-3 py-2.5 text-center">Aksi</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-slate-100">
+                        <tbody>
                             <tr v-for="r in requests" :key="r.id">
                                 <td class="px-3 py-3">
-                                    <p class="font-mono text-xs font-bold">{{ r.legalization_code }}</p>
-                                    <p class="font-medium">{{ r.applicant_name }} ({{ r.graduation_year }})</p>
+                                    <span class="cell-text" :title="`${r.legalization_code} · ${r.applicant_name} (${r.graduation_year})`">{{ r.legalization_code }} · {{ r.applicant_name }} ({{ r.graduation_year }})</span>
                                 </td>
                                 <td class="px-3 py-3 text-xs">
-                                    <p class="font-semibold ">{{ r.document_type }} — {{ r.copy_count }} lbr</p>
-                                    <p class="text-[var(--ink-soft)]">No. {{ r.certificate_number }}</p>
+                                    <span class="cell-text" :title="`${r.document_type} · ${r.copy_count} lbr · No. ${r.certificate_number}`">{{ r.document_type }} · {{ r.copy_count }} lbr · No. {{ r.certificate_number }}</span>
                                 </td>
-                                <td class="px-3 py-3 text-xs">
-                                    <p>{{ r.delivery_method === 'pickup_proxy' ? `Kuasa: ${r.proxy_name || '-'}` : 'Ambil Langsung' }}</p>
-                                    <p v-if="r.picked_up_at" class="text-emerald-700">Diambil: {{ r.picked_up_by_name }} ({{ r.picked_up_at }})</p>
+                                <td class="is-date">
+                                    {{ r.delivery_method === 'pickup_proxy' ? `Kuasa: ${r.proxy_name || '—'}` : 'Ambil Langsung' }}
+                                    <span v-if="r.picked_up_at"> · Diambil: {{ r.picked_up_by_name }} (<DateText :value="r.picked_up_at" with-time />)</span>
                                 </td>
-                                <td class="px-3 py-3">
-                                    <StatusBadge :status="r.status" :tone="statusTone(r.status)" size="sm" />
+                                <td class="is-status">
+                                    <StatusBadge :status="r.status" size="sm" />
                                 </td>
-                                <td class="px-3 py-3 text-right space-x-2">
-                                    <AppButton v-if="canProcess && !r.original_verified_at && r.status !== 'rejected'" type="button" variant="secondary" @click="verifyOriginal(r.id)">
-                                        Cek Asli
-                                    </AppButton>
-                                    <AppButton v-if="canPublish && r.status === 'verified_original'" type="button" @click="approve(r.id)">
-                                        Sahkan
-                                    </AppButton>
-                                    <AppButton v-if="canProcess && r.status === 'approved'" type="button" @click="openPickupModal(r)">
-                                        Catat Ambil
-                                    </AppButton>
-                                    <AppButton v-if="canProcess && ['submitted', 'verified_original'].includes(r.status)" type="button" variant="secondary" @click="openDecideModal(r)">
-                                        Revisi / Tolak
-                                    </AppButton>
+                                <td class="is-actions">
+                                    <RowActionButton action="view" label="Verifikasi dokumen asli" v-if="canProcess && !r.original_verified_at && r.status !== 'rejected'" @click="verifyOriginal(r.id)" />
+                                    <RowActionButton action="edit" label="Sahkan legalisir" v-if="canPublish && r.status === 'verified_original'" @click="approve(r.id)" />
+                                    <RowActionButton action="edit" label="Catat pengambilan legalisir" v-if="canProcess && r.status === 'approved'" @click="openPickupModal(r)" />
+                                    <RowActionButton action="edit" label="Revisi atau tolak permohonan" v-if="canProcess && ['submitted', 'verified_original'].includes(r.status)" @click="openDecideModal(r)" />
                                 </td>
                             </tr>
                         </tbody>

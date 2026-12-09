@@ -1,0 +1,102 @@
+{
+  "stage": "F",
+  "base": "http://127.0.0.1:8000",
+  "runs": [
+    {
+      "role": "admin",
+      "route": "/administrasi/ptsp",
+      "name": "ptsp-admin",
+      "skipped": true,
+      "reason": "Sesi tidak tersedia."
+    },
+    {
+      "role": "admin",
+      "route": "/administrasi/ptsp",
+      "name": "ptsp-admin",
+      "skipped": true,
+      "reason": "Sesi tidak tersedia."
+    },
+    {
+      "role": "admin",
+      "route": "/perpustakaan/kelola",
+      "name": "perpustakaan-admin",
+      "skipped": true,
+      "reason": "Sesi tidak tersedia."
+    },
+    {
+      "role": "admin",
+      "route": "/perpustakaan/kelola",
+      "name": "perpustakaan-admin",
+      "skipped": true,
+      "reason": "Sesi tidak tersedia."
+    },
+    {
+      "role": "admin",
+      "route": "/spmb/seleksi",
+      "name": "spmb",
+      "skipped": true,
+      "reason": "Sesi tidak tersedia."
+    },
+    {
+      "role": "admin",
+      "route": "/spmb/seleksi",
+      "name": "spmb",
+      "skipped": true,
+      "reason": "Sesi tidak tersedia."
+    },
+    {
+      "role": "admin",
+      "route": "/akademik/siswa",
+      "name": "data-siswa",
+      "skipped": true,
+      "reason": "Sesi tidak tersedia."
+    },
+    {
+      "role": "admin",
+      "route": "/akademik/siswa",
+      "name": "data-siswa",
+      "skipped": true,
+      "reason": "Sesi tidak tersedia."
+    },
+    {
+      "role": "teacher",
+      "route": "/akademik/jurnal",
+      "name": "jurnal",
+      "skipped": true,
+      "reason": "Sesi tidak tersedia."
+    },
+    {
+      "role": "teacher",
+      "route": "/akademik/jurnal",
+      "name": "jurnal",
+      "skipped": true,
+      "reason": "Sesi tidak tersedia."
+    }
+  ],
+  "errors": [],
+  "blockedRoles": [
+    {
+      "role": "admin",
+      "reason": "Login tidak berhasil; kredensial pilot tidak valid atau layanan autentikasi belum siap."
+    },
+    {
+      "role": "teacher",
+      "reason": "Login tidak berhasil; kredensial pilot tidak valid atau layanan autentikasi belum siap."
+    },
+    {
+      "role": "principal",
+      "reason": "Login tidak berhasil; kredensial pilot tidak valid atau layanan autentikasi belum siap."
+    },
+    {
+      "role": "student",
+      "reason": "Login tidak berhasil; kredensial pilot tidak valid atau layanan autentikasi belum siap."
+    }
+  ],
+  "pager": {
+    "route": "/spmb/seleksi",
+    "found": false,
+    "reason": "Sesi admin tidak tersedia."
+  },
+  "dashboardChecks": [],
+  "restorationEvidence": null
+}

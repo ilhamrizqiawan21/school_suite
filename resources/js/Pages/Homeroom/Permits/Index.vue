@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import RowActionButton from '@/components/RowActionButton.vue';
+import DateText from '@/components/DateText.vue';
 import { useConfirmedDialogClose } from '@/composables/useUnsavedDialog';
 import AppButton from '@/components/AppButton.vue';
 import FormField from '@/components/FormField.vue';
@@ -103,7 +105,7 @@ watch(() => tokenForm.wasSuccessful, (success) => { if (success) tokenForm.defau
             <div v-if="issuedToken" class="token-banner" role="status">
                 <strong>Token Izin Sekali Pakai Diterbitkan:</strong>
                 <span class="token-code">{{ issuedToken.token }}</span>
-                <small>Berlaku hingga {{ issuedToken.expires_at }}</small>
+                <small>Berlaku hingga <DateText :value="issuedToken.expires_at" with-time /></small>
             </div>
 
             <section class="panel-card">
@@ -135,11 +137,12 @@ watch(() => tokenForm.wasSuccessful, (success) => { if (success) tokenForm.defau
                 </div>
 
                 <div v-if="permits.length" class="table-wrap">
-                    <table class="data-table">
+                    <table class="app-table">
                         <thead>
                             <tr>
                                 <th>Siswa &amp; Rombel</th>
-                                <th>Izin &amp; Rentang</th>
+                                <th>Izin</th>
+                                <th>Rentang</th>
                                 <th>Alasan</th>
                                 <th>Status</th>
                                 <th>Aksi</th>
@@ -148,24 +151,21 @@ watch(() => tokenForm.wasSuccessful, (success) => { if (success) tokenForm.defau
                         <tbody>
                             <tr v-for="row in permits" :key="row.id">
                                 <td>
-                                    <strong>{{ row.student_name }}</strong>
-                                    <div class="sub-text">{{ row.class_name }} · {{ row.ticket_code || '-' }}</div>
+                                    <span class="cell-text" :title="`${row.student_name} · ${row.class_name} · ${row.ticket_code || '—'}`">{{ row.student_name }} · {{ row.class_name }} · {{ row.ticket_code || '—' }}</span>
                                 </td>
                                 <td>
-                                    <strong>{{ row.title }}</strong>
-                                    <div class="sub-text">{{ row.type_label }} · {{ row.start_date }} s.d. {{ row.end_date }}</div>
+                                    <span class="cell-text" :title="`${row.title} · ${row.type_label}`">{{ row.title }} · {{ row.type_label }}</span>
                                 </td>
+                                <td class="is-date"><DateText :value="row.start_date" /> s.d. <DateText :value="row.end_date" /></td>
                                 <td>
-                                    <span>{{ row.reason }}</span>
-                                    <div v-if="row.attachment_document_id" class="sub-text">
-                                        <a :href="`/layanan/izin-siswa/${row.id}/lampiran`" target="_blank" rel="noopener">Lihat Lampiran</a>
-                                    </div>
+                                    <span class="cell-text" :title="row.reason">{{ row.reason || '—' }}</span>
                                 </td>
-                                <td><StatusBadge :status="row.status" :label="row.status_label" size="sm" /></td>
-                                <td>
+                                <td class="is-status"><StatusBadge :status="row.status" :label="row.status_label" size="sm" /></td>
+                                <td class="is-actions">
                                     <div class="row-actions">
-                                        <AppButton v-if="row.status === 'pending' || row.status === 'needs_revision'" size="sm" @click="openModal(row, 'decide')">Putuskan</AppButton>
-                                        <AppButton v-else size="sm" variant="secondary" @click="openModal(row, 'correct')">Koreksi</AppButton>
+                                        <RowActionButton action="edit" label="Putuskan permohonan izin" v-if="row.status === 'pending' || row.status === 'needs_revision'" @click="openModal(row, 'decide')" />
+                                        <RowActionButton action="edit" label="Koreksi keputusan izin" v-else @click="openModal(row, 'correct')" />
+                                        <AppButton v-if="row.attachment_document_id" as="a" icon="view" size="sm" :href="`/layanan/izin-siswa/${row.id}/lampiran`" target="_blank" rel="noopener" title="Lihat Lampiran" aria-label="Lihat Lampiran" />
                                     </div>
                                 </td>
                             </tr>
@@ -231,9 +231,6 @@ watch(() => tokenForm.wasSuccessful, (success) => { if (success) tokenForm.defau
 .inline-form, .filter-bar { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
 .inline-form select, .inline-form input, .filter-bar select { min-height: 40px; padding: .4rem .75rem; border: 1px solid var(--line-strong, #c8d1df); border-radius: 8px; font: inherit; background: var(--surface, #fff); }
 .table-wrap { overflow-x: auto; }
-.data-table { width: 100%; border-collapse: collapse; font-size: .875rem; }
-.data-table th, .data-table td { padding: .7rem .65rem; border-bottom: 1px solid var(--line, #dee4ee); text-align: left; vertical-align: top; }
-.data-table th { text-align: center; }
 .sub-text { font-size: .75rem; color: var(--ink-soft, #536174); margin-top: .15rem; }
 .row-actions { display: flex; gap: .4rem; }
 .modal-backdrop { position: fixed; inset: 0; background: rgb(15 23 42 / 55%); display: grid; place-items: center; padding: 1rem; z-index: 60; }

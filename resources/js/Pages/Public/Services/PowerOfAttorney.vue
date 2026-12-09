@@ -3,6 +3,7 @@ import { usePublicContentText } from '@/composables/usePublicContentText';
 import AppButton from '@/components/AppButton.vue';
 import FormField from '@/components/FormField.vue';
 import PublicHeader from '@/components/PublicHeader.vue';
+import PublicPageHeader from '@/components/PublicPageHeader.vue';
 import { publicThemeStyle } from '@/composables/publicTheme';
 import { useForm } from '@inertiajs/vue3';
 import Head from '@/components/PublicHead.vue';
@@ -48,14 +49,15 @@ const publicText = usePublicContentText();
 <template>
     <Head :title="`Surat Kuasa &amp; SPTJM — ${school.name}`" />
 
-    <div class="min-h-screen bg-[var(--public-paper)]" :style="themeStyle">
+    <div class="public-inner-page min-h-screen bg-[var(--public-paper)]" :style="themeStyle">
         <PublicHeader :school="school" />
 
         <main class="mx-auto max-w-4xl px-4 py-10 space-y-6">
-            <div>
-                <h1 class="text-2xl font-bold text-slate-900">{{ publicText("copy.vue_services_powerofattorney", "text_001", "Generator Resmi Surat Kuasa & SPTJM") }}</h1>
-                <p class="mt-1 text-sm text-slate-600">{{ publicText("copy.vue_services_powerofattorney", "text_002", "Terbitkan PDF resmi versi sekolah yang terhubung langsung ke permohonan legalisir.") }}</p>
-            </div>
+            <PublicPageHeader
+                :title="publicText('copy.vue_services_powerofattorney', 'text_001', 'Generator surat kuasa dan SPTJM')"
+                :description="publicText('copy.vue_services_powerofattorney', 'text_002', 'Terbitkan PDF resmi versi sekolah yang terhubung langsung ke permohonan legalisir.')"
+                :breadcrumbs="[{ label: 'Beranda', href: '/' }, { label: 'Layanan', href: '/e-layanan' }, { label: 'Surat kuasa' }]"
+            />
 
             <div v-if="generatedDocument" class="rounded-[var(--public-radius-md)] border border-[color-mix(in_srgb,var(--green)_35%,var(--public-line))] bg-[var(--green-soft)] p-4 text-sm text-[var(--public-ink)] space-y-2">
                 <p class="font-bold">{{ publicText("copy.vue_services_powerofattorney", "text_003", "Dokumen Resmi Diterbitkan!") }}</p>

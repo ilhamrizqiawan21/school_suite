@@ -36,7 +36,8 @@ withDefaults(defineProps<{
 /* Kartu informasi berciri pembeda (standar-ui-project rule 11): garis aksen atas 3 px,
  * tile ikon bertint kategori, isi rata kiri, angka berwarna foreground. */
 .ss-metric-card {
-    --metric-accent: #2563eb;
+    --metric-accent: var(--chart-1);
+    --metric-tint: var(--tint-1);
     position: relative;
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
@@ -54,7 +55,7 @@ withDefaults(defineProps<{
     background: var(--surface);
     border: 1px solid var(--line);
     border-top: 3px solid var(--metric-accent);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
 }
 
 .ss-metric-card--link {
@@ -76,12 +77,12 @@ withDefaults(defineProps<{
     outline-offset: 2px;
 }
 
-.ss-metric-card--blue { --metric-accent: #2563eb; }
-.ss-metric-card--green { --metric-accent: #16a34a; }
-.ss-metric-card--amber { --metric-accent: #d97706; }
-.ss-metric-card--violet { --metric-accent: #7c3aed; }
-.ss-metric-card--rose { --metric-accent: #e11d48; }
-.ss-metric-card--slate { --metric-accent: #475569; }
+.ss-metric-card--blue { --metric-accent: var(--chart-1); --metric-tint: var(--tint-1); }
+.ss-metric-card--green { --metric-accent: var(--chart-2); --metric-tint: var(--tint-2); }
+.ss-metric-card--amber { --metric-accent: var(--chart-3); --metric-tint: var(--tint-3); }
+.ss-metric-card--violet { --metric-accent: var(--chart-4); --metric-tint: var(--tint-4); }
+.ss-metric-card--rose { --metric-accent: var(--chart-5); --metric-tint: var(--tint-5); }
+.ss-metric-card--slate { --metric-accent: var(--chart-6); --metric-tint: var(--tint-6); }
 
 .ss-metric-head { display: contents; }
 
@@ -92,8 +93,8 @@ withDefaults(defineProps<{
     width: 40px;
     height: 40px;
     color: var(--metric-accent);
-    background: color-mix(in srgb, var(--metric-accent) 12%, var(--surface));
-    border-radius: 8px;
+    background: var(--metric-tint);
+    border-radius: var(--radius-md);
 }
 
 .ss-metric-icon svg {

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { usePublicContentText } from '@/composables/usePublicContentText';
 import PublicHeader from '@/components/PublicHeader.vue';
+import PublicPageHeader from '@/components/PublicPageHeader.vue';
 import StateFeedback from '@/components/StateFeedback.vue';
 import StatusBadge from '@/components/StatusBadge.vue';
 import { publicThemeStyle } from '@/composables/publicTheme';
@@ -24,19 +25,22 @@ const publicText = usePublicContentText();
 <template>
     <Head :title="`Transparansi Pengaduan — ${school.name}`" />
 
-    <div class="min-h-screen bg-[var(--public-paper)]" :style="themeStyle">
+    <div class="public-inner-page min-h-screen bg-[var(--public-paper)]" :style="themeStyle">
         <PublicHeader :school="school" />
 
-        <main class="mx-auto max-w-5xl px-4 py-10 space-y-6">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-                <div>
-                    <h1 class="text-2xl font-bold text-slate-900">{{ publicText("copy.vue_services_complainttransparency", "text_001", "Transparansi Penanganan Aduan Satgas") }}</h1>
-                    <p class="mt-1 text-sm text-slate-600">{{ publicText("copy.vue_services_complainttransparency", "text_002", "Statistik agregat dan ringkasan tindak lanjut termoderasi tanpa menampilkan identitas pelapor maupun bukti sensitif.") }}</p>
-                </div>
-                <Link href="/layanan/lapor" class="rounded-lg bg-slate-900 px-3 py-2 text-xs font-semibold text-white">
-                    {{ publicText("copy.vue_services_complainttransparency", "text_003", "Buat Laporan Baru") }}
+        <PublicPageHeader
+            :title="publicText('copy.vue_services_complainttransparency', 'text_001', 'Transparansi penanganan aduan')"
+            :description="publicText('copy.vue_services_complainttransparency', 'text_002', 'Statistik agregat dan ringkasan tindak lanjut termoderasi tanpa menampilkan identitas pelapor maupun bukti sensitif.')"
+            :breadcrumbs="[{ label: 'Beranda', href: '/' }, { label: 'Pengaduan', href: '/layanan/lapor' }, { label: 'Transparansi' }]"
+        >
+            <template #actions>
+                <Link href="/layanan/lapor" class="ui-button ui-button--primary ui-button--md">
+                    {{ publicText("copy.vue_services_complainttransparency", "text_003", "Buat laporan baru") }}
                 </Link>
-            </div>
+            </template>
+        </PublicPageHeader>
+
+        <main class="mx-auto max-w-5xl px-4 py-10 space-y-6">
 
             <div class="grid gap-4 md:grid-cols-3">
                 <div class="rounded-xl border border-slate-200 bg-white p-5">

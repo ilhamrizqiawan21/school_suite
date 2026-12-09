@@ -74,7 +74,7 @@ const url = (type: string) => classId.value ? `/laporan/${type}?class_group_id=$
                     <h2>Aktivitas operasional guru</h2>
                     <p>Bukan ranking kinerja; angka digunakan untuk mendeteksi data yang belum lengkap.</p>
                 </div>
-                <table class="app-table data-table">
+                <table class="app-table">
                     <thead>
                         <tr>
                             <th scope="col">Guru</th>
@@ -125,8 +125,8 @@ const url = (type: string) => classId.value ? `/laporan/${type}?class_group_id=$
 .table-wrap { overflow: auto; }
 .table-title { padding: 1rem 1.25rem; }
 .table-title p { color: var(--ink-soft); font-size: var(--type-meta); }
-.data-table { min-width: 780px; }
-.data-table .num-col { text-align: center; font-variant-numeric: tabular-nums; }
+.app-table { min-width: 780px; }
+.app-table .num-col { text-align: center; font-variant-numeric: tabular-nums; }
 .empty-row { text-align: center; padding: 2rem 1rem; color: var(--ink-soft); }
 @media (max-width: 760px) {
     .reporting-hero select { width: 100%; }

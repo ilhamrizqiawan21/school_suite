@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import RowActionButton from '@/components/RowActionButton.vue';
+import StatusBadge from '@/components/StatusBadge.vue';
 import AppButton from '@/components/AppButton.vue';
 import { formatDateTimeInput } from '@/lib/format';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
@@ -190,7 +192,7 @@ const confirmDelete = () => {
             <section class="panel integrity-panel">
                 <h2>Antrean moderasi survei kepuasan masyarakat (IKM)</h2>
                 <div class="table-scroll">
-                    <table v-if="surveys.length" class="admin-table">
+                    <table v-if="surveys.length" class="app-table">
                         <thead>
                             <tr>
                                 <th class="text-center">Responden</th>
@@ -204,37 +206,23 @@ const confirmDelete = () => {
                         <tbody>
                             <tr v-for="item in surveys" :key="item.id">
                                 <td>
-                                    <strong>{{ item.respondent_name }}</strong>
-                                    <small class="block text-xs text-[var(--ink-faint)]">{{ item.respondent_role }}</small>
+                                    <span class="cell-text" :title="`${item.respondent_name} · ${item.respondent_role}`">{{ item.respondent_name }} · {{ item.respondent_role }}</span>
                                 </td>
-                                <td class="text-center">{{ item.service_name }}</td>
-                                <td class="text-center"><strong>{{ item.rating }} / 5</strong></td>
-                                <td>{{ item.comment || '—' }}</td>
+                                <td class="text-center"><span class="cell-text" :title="item.service_name">{{ item.service_name }}</span></td>
+                                <td class="is-numeric"><strong>{{ item.rating }} / 5</strong></td>
+                                <td><span class="cell-text" :title="item.comment || undefined">{{ item.comment || '—' }}</span></td>
                                 <td class="text-center">
-                                    <span :class="['status-pill', item.is_approved ? 'approved' : 'pending']">
-                                        {{ item.is_approved ? 'Disetujui' : 'Menunggu' }}
-                                    </span>
+                                    <StatusBadge :status="item.is_approved ? 'approved' : 'pending'" />
                                 </td>
-                                <td class="text-right">
+                                <td class="is-actions">
                                     <div class="row-actions">
-                                        <AppButton
-                                            variant="secondary"
-                                            size="sm"
-                                            icon-only
-                                            :icon="item.is_approved ? 'close' : 'view'"
-                                            type="button"
-                                            :aria-label="item.is_approved ? 'Tarik persetujuan IKM' : 'Setujui tanggapan IKM'"
-                                            :title="item.is_approved ? 'Tarik persetujuan IKM' : 'Setujui tanggapan IKM'"
+                                        <RowActionButton
+                                            :action="item.is_approved ? 'archive' : 'edit'"
+                                            :label="item.is_approved ? 'Tarik persetujuan IKM' : 'Setujui tanggapan IKM'"
                                             @click="moderate(item, !item.is_approved)"
                                         />
-                                        <AppButton
-                                            variant="danger"
-                                            size="sm"
-                                            icon-only
-                                            icon="delete"
-                                            type="button"
-                                            aria-label="Hapus tanggapan IKM"
-                                            title="Hapus tanggapan IKM"
+                                        <RowActionButton
+                                            action="delete" label="Hapus tanggapan IKM"
                                             @click="pendingDelete = item"
                                         />
                                     </div>
@@ -280,13 +268,7 @@ const confirmDelete = () => {
 .form-grid label.wide { grid-column: 1 / -1; }
 .form-grid select, .form-grid textarea { padding: .6rem .75rem; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); color: var(--ink); font: inherit; }
 .table-scroll { overflow-x: auto; margin-top: .85rem; }
-.admin-table { width: 100%; border-collapse: collapse; font-size: var(--type-sm); }
-.admin-table th, .admin-table td { padding: .75rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
-.admin-table th { font-weight: 700; text-align: center; background: var(--surface-subtle); }
 .row-actions { display: inline-flex; align-items: center; justify-content: flex-end; gap: .4rem; }
-.status-pill { display: inline-block; padding: .2rem .55rem; border-radius: 999px; font-size: var(--type-meta); font-weight: 700; }
-.status-pill.approved { background: var(--green-soft); color: var(--green); }
-.status-pill.pending { background: var(--gold-soft); color: var(--gold); }
 .empty-state { padding: 2.5rem 1rem; text-align: center; color: var(--ink-soft); }
 .notice.success { padding: .85rem 1rem; border-radius: 8px; background: var(--green-soft); color: var(--green); border: 1px solid var(--line); }
 

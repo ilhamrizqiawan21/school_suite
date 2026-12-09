@@ -3,6 +3,7 @@ import { usePublicContentText } from '@/composables/usePublicContentText';
 import AppButton from '@/components/AppButton.vue';
 import FormField from '@/components/FormField.vue';
 import PublicHeader from '@/components/PublicHeader.vue';
+import PublicPageHeader from '@/components/PublicPageHeader.vue';
 import StateFeedback from '@/components/StateFeedback.vue';
 import { publicThemeStyle } from '@/composables/publicTheme';
 import { router, useForm, usePage } from '@inertiajs/vue3';
@@ -105,8 +106,14 @@ const publicText = usePublicContentText();
 <template>
     <Head :title="`Perpustakaan — ${school.name}`" />
 
-    <div class="min-h-screen bg-[var(--public-paper)]" data-madrasah-service="library" :style="themeStyle">
+    <div class="public-inner-page min-h-screen bg-[var(--public-paper)]" data-madrasah-service="library" :style="themeStyle">
         <PublicHeader :school="school" />
+
+        <PublicPageHeader
+            :title="publicText('copy.vue_library_index', 'text_002', 'Perpustakaan digital')"
+            :description="sourceStatus.message"
+            :breadcrumbs="[{ label: 'Beranda', href: '/' }, { label: 'Perpustakaan' }]"
+        />
 
         <main class="mx-auto max-w-6xl px-4 py-10 space-y-6">
             <div class="madrasah-service-hero grid gap-5 lg:grid-cols-12 items-center">

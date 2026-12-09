@@ -339,7 +339,6 @@ html[data-theme='dark'] .dashboard-view .intro-row h1,
 html[data-theme='dark'] .dashboard-view .section-heading h2,
 html[data-theme='dark'] .dashboard-view .metric-head > span:first-child,
 html[data-theme='dark'] .dashboard-view .workflow-copy strong { color: var(--ink) !important; }
-html[data-theme='dark'] .dashboard-view .date-stamp,
 html[data-theme='dark'] .dashboard-view .insight-panel { color: var(--ink); background: var(--surface-subtle) !important; border-color: var(--line) !important; }
 html[data-theme='dark'] .dashboard-view .insight-heading h2,
 html[data-theme='dark'] .dashboard-view .signal-line strong,

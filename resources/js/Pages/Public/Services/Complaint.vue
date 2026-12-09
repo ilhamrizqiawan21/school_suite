@@ -3,6 +3,7 @@ import { usePublicContentText } from '@/composables/usePublicContentText';
 import AppButton from '@/components/AppButton.vue';
 import FormField from '@/components/FormField.vue';
 import PublicHeader from '@/components/PublicHeader.vue';
+import PublicPageHeader from '@/components/PublicPageHeader.vue';
 import { publicThemeStyle } from '@/composables/publicTheme';
 import { useForm } from '@inertiajs/vue3';
 import Head from '@/components/PublicHead.vue';
@@ -155,8 +156,14 @@ const publicText = usePublicContentText();
 <template>
     <Head :title="`Siap Lapor — ${school.name}`" />
 
-    <div class="parity-lapor-page min-h-screen" data-madrasah-service="complaint" :style="themeStyle">
+    <div class="parity-lapor-page public-inner-page min-h-screen" data-madrasah-service="complaint" :style="themeStyle">
         <PublicHeader :school="school" />
+
+        <PublicPageHeader
+            :title="heroBlock.headline || 'Layanan pengaduan madrasah'"
+            :description="heroBlock.lead || `Saluran pengaduan resmi ${school.name} dengan opsi pengiriman anonim.`"
+            :breadcrumbs="[{ label: 'Beranda', href: '/' }, { label: 'Layanan', href: '/layanan' }, { label: 'Pengaduan' }]"
+        />
 
         <main class="parity-lapor-main">
             <section v-if="contentBlocks?.['complaint.hero']?.visible !== false" class="parity-lapor-hero-mesh">

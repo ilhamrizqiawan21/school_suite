@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import AppButton from '@/components/AppButton.vue';
+import ButtonIcon from '@/components/ButtonIcon.vue';
 import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
 import AppLayout from '../layouts/AppLayout.vue';
 import { formatDate, formatDateTime as formatDateTimeShared } from '@/lib/format';
@@ -405,7 +406,7 @@ const principalAttendanceDataSummary = computed(() => principalTrend.value.filte
                         <li v-for="item in principalAttention" :key="item.key" :class="`alert-${item.level}`">
                             <span class="principal-alert-dot" aria-hidden="true" />
                             <div><strong>{{ item.title }}</strong><p>{{ item.detail }}</p></div>
-                            <Link :href="item.href" :aria-label="`Lihat ${item.title}`">↗</Link>
+                            <Link :href="item.href" :aria-label="`Lihat ${item.title}`"><ButtonIcon name="arrow-up-right" /></Link>
                         </li>
                     </ul>
                     <p v-else class="principal-attention-empty">Belum ada hal yang perlu ditindaklanjuti dari data periode ini.</p>
@@ -416,7 +417,7 @@ const principalAttendanceDataSummary = computed(() => principalTrend.value.filte
                     <h2>Seberapa konsisten siswa hadir?</h2>
                     <p v-if="principalSummary?.attendance_total">{{ principalSummary.attendance_present }} hadir dari {{ principalSummary.attendance_total }} catatan presensi pada rentang terpilih.</p>
                     <p v-else>Belum ada catatan presensi pada rentang terpilih.</p>
-                    <Link href="/kepsek/laporan/rekap-absensi" class="principal-lead-link">Buka rekap presensi <span aria-hidden="true">↗</span></Link>
+                    <Link href="/kepsek/laporan/rekap-absensi" class="ui-button ui-button--primary ui-button--md principal-lead-link">Buka rekap presensi <ButtonIcon name="arrow-up-right" /></Link>
                 </article>
 
             </div>
@@ -452,15 +453,15 @@ const principalAttendanceDataSummary = computed(() => principalTrend.value.filte
 
             <section v-if="isTeacher && teacherOverview" class="teacher-overview" aria-label="Kegiatan mengajar hari ini">
                 <div v-if="!teacherOverview.has_teacher_profile || !teacherOverview.has_active_term" class="teacher-notice">{{ !teacherOverview.has_teacher_profile ? 'Akun Anda belum terhubung dengan data guru. Hubungi operator sekolah untuk menghubungkannya.' : 'Belum ada semester aktif. Hubungi operator sekolah untuk menetapkan periode mengajar.' }}</div>
-                <aside class="teacher-attention"><h2>Perlu ditindaklanjuti</h2><Link href="/akademik/jurnal?journal_status=pending"><strong>{{ teacherOverview.pending_journals }}</strong><span>Sesi belum berjurnal<small>Pertemuan tercatat sampai hari ini pada semester aktif.</small></span><b aria-hidden="true">↗</b></Link><Link href="/pembelajaran/tugas"><strong>{{ teacherOverview.pending_reviews }}</strong><span>Kiriman tugas menunggu penilaian<small>Tugas siswa dari kelas dan mapel yang Anda ampu.</small></span><b aria-hidden="true">↗</b></Link></aside>
+                <aside class="teacher-attention"><h2>Perlu ditindaklanjuti</h2><Link href="/akademik/jurnal?journal_status=pending"><strong>{{ teacherOverview.pending_journals }}</strong><span>Sesi belum berjurnal<small>Pertemuan tercatat sampai hari ini pada semester aktif.</small></span><b aria-hidden="true"><ButtonIcon name="arrow-up-right" /></b></Link><Link href="/pembelajaran/tugas"><strong>{{ teacherOverview.pending_reviews }}</strong><span>Kiriman tugas menunggu penilaian<small>Tugas siswa dari kelas dan mapel yang Anda ampu.</small></span><b aria-hidden="true"><ButtonIcon name="arrow-up-right" /></b></Link></aside>
                 <article class="teacher-day">
-                    <header><div><span class="eyebrow">{{ teacherDate }}</span><h2>Jadwal mengajar hari ini</h2></div><Link href="/akademik/jadwal">Semua jadwal ↗</Link></header>
+                    <header><div><span class="eyebrow">{{ teacherDate }}</span><h2>Jadwal mengajar hari ini</h2></div><Link href="/akademik/jadwal">Semua jadwal <ButtonIcon name="arrow-up-right" /></Link></header>
                     <p class="teacher-context">Jadwal terbit pada {{ activePeriod }} · {{ teacherOverview.today_total }} pertemuan.</p>
                     <div class="teacher-attendance-action" aria-live="polite">
                         <div><span class="eyebrow">Absensi Anda hari ini</span><strong>{{ teacherAttendanceStatusLabel }}</strong><small v-if="teacherOverview.attendance_recorded_at">Tercatat {{ formatDateTime(teacherOverview.attendance_recorded_at) }}</small><small v-else-if="teacherOverview.has_teacher_profile">Belum tercatat. Tandai hadir dengan satu klik.</small><small v-else>Hubungi operator untuk menghubungkan akun ke data guru.</small></div>
                         <AppButton variant="primary" v-if="!teacherOverview.attendance_status && teacherOverview.has_teacher_profile" type="button" class="teacher-attendance-button" :disabled="recordingTeacherAttendance" @click="markTeacherPresent">{{ recordingTeacherAttendance ? 'Menyimpan…' : 'Hadir hari ini' }}</AppButton>
                         <span v-else-if="teacherOverview.attendance_status === 'present'" class="teacher-attendance-saved">Sudah dicatat</span>
-                        <Link href="/akademik/absensi-guru" class="teacher-attendance-link">Buka menu absensi ↗</Link>
+                        <Link href="/akademik/absensi-guru" class="teacher-attendance-link">Buka menu absensi <ButtonIcon name="arrow-up-right" /></Link>
                     </div>
                     <ol v-if="teacherOverview.today_schedule.length" class="teacher-schedule"><li v-for="lesson in teacherOverview.today_schedule" :key="lesson.id"><strong class="teacher-time">{{ lesson.start_time }}–{{ lesson.end_time }}</strong><div><strong>{{ lesson.subject_name || 'Mata pelajaran' }}</strong><span>{{ lesson.class_name || 'Kelas' }} · {{ lesson.room || 'Ruang belum ditentukan' }}</span></div></li></ol>
                     <p v-else class="teacher-empty">Belum ada jadwal terbit untuk Anda hari ini pada semester aktif.</p>
@@ -496,7 +497,7 @@ const principalAttendanceDataSummary = computed(() => principalTrend.value.filte
                 <div class="section-heading student-section-heading"><div><h2 id="student-overview-title">Ringkasan belajar</h2></div></div>
                 <div class="student-overview-grid">
                     <article class="student-overview-card assignment-card">
-                        <header><span class="student-card-kicker">Tugas</span><Link href="/siswa/tugas">Buka tugas saya ↗</Link></header>
+                        <header><span class="student-card-kicker">Tugas</span><Link href="/siswa/tugas">Buka tugas saya <ButtonIcon name="arrow-up-right" /></Link></header>
                         <div class="assignment-counts">
                             <div><strong>{{ roleMetrics.assignments_submitted ?? 0 }}</strong><span>Sudah dikumpulkan</span></div>
                             <div><strong>{{ roleMetrics.assignments_pending ?? 0 }}</strong><span>Belum dikumpulkan</span></div>
@@ -505,7 +506,7 @@ const principalAttendanceDataSummary = computed(() => principalTrend.value.filte
                     </article>
 
                     <article class="student-overview-card attendance-card">
-                        <header><span class="student-card-kicker">Kehadiran</span><Link href="/siswa/progress">Lihat progres ↗</Link></header>
+                        <header><span class="student-card-kicker">Kehadiran</span><Link href="/siswa/progress">Lihat progres <ButtonIcon name="arrow-up-right" /></Link></header>
                         <div class="attendance-rate"><strong>{{ roleMetrics.attendance_total ? `${studentAttendancePercent}%` : '—' }}</strong><span>{{ roleMetrics.attendance_total ? 'hadir' : 'belum ada data' }}</span></div>
                         <div v-if="roleMetrics.attendance_total" class="attendance-meter" role="progressbar" :aria-valuenow="studentAttendancePercent" aria-valuemin="0" aria-valuemax="100" :aria-label="`Kehadiran ${studentAttendancePercent}%`"><span :style="{ width: `${studentAttendancePercent}%` }" /></div>
                         <p>{{ roleMetrics.attendance_present ?? 0 }} dari {{ roleMetrics.attendance_total ?? 0 }} catatan presensi berstatus hadir.</p>
@@ -514,7 +515,7 @@ const principalAttendanceDataSummary = computed(() => principalTrend.value.filte
 
 
                     <article class="student-overview-card student-announcements-card">
-                        <header><span class="student-card-kicker">Pengumuman</span><Link href="/komunikasi">Lihat semua ↗</Link></header>
+                        <header><span class="student-card-kicker">Pengumuman</span><Link href="/komunikasi">Lihat semua <ButtonIcon name="arrow-up-right" /></Link></header>
                         <ol v-if="latestAnnouncements.length" class="student-announcement-list">
                             <li v-for="item in latestAnnouncements" :key="item.id"><strong>{{ item.title }}</strong><span>{{ item.author_name ?? 'Sekolah' }} · {{ formatDateTime(item.published_at) }}</span></li>
                         </ol>
@@ -553,7 +554,7 @@ const principalAttendanceDataSummary = computed(() => principalTrend.value.filte
                             <strong>{{ action.title }}</strong>
                             <small>{{ action.description }}</small>
                         </span>
-                        <span class="student-shortcut-arrow" aria-hidden="true">↗</span>
+                        <span class="student-shortcut-arrow" aria-hidden="true"><ButtonIcon name="arrow-up-right" /></span>
                     </Link>
                 </div>
             </section>
@@ -561,7 +562,7 @@ const principalAttendanceDataSummary = computed(() => principalTrend.value.filte
             <section v-if="isPrincipal" class="principal-overview" aria-label="Ikhtisar sekolah">
                 <div class="principal-charts">
                     <section class="principal-chart-panel" aria-labelledby="principal-attendance-title">
-                        <div class="principal-panel-heading"><div><span>Tren sekolah</span><h2 id="principal-attendance-title">Kehadiran siswa</h2><p>Persentase siswa hadir dari catatan presensi tiap rentang waktu.</p></div><Link href="/kepsek/laporan/rekap-absensi">Lihat rekap ↗</Link></div>
+                        <div class="principal-panel-heading"><div><span>Tren sekolah</span><h2 id="principal-attendance-title">Kehadiran siswa</h2><p>Persentase siswa hadir dari catatan presensi tiap rentang waktu.</p></div><Link href="/kepsek/laporan/rekap-absensi">Lihat rekap <ButtonIcon name="arrow-up-right" /></Link></div>
                         <div v-if="principalAttendanceChart.hasData" class="principal-chart-wrap">
                             <svg class="principal-chart" :viewBox="`0 0 ${principalAttendanceChart.width} ${principalAttendanceChart.height}`" role="img" aria-labelledby="principal-chart-label" aria-describedby="principal-attendance-data">
                                 <title id="principal-chart-label">Tren kehadiran sekolah: {{ principalTrend.filter((point) => point.total > 0).map((point) => `${point.label} ${percentLabel(point.rate)}`).join(', ') }}</title>
@@ -577,7 +578,7 @@ const principalAttendanceDataSummary = computed(() => principalTrend.value.filte
                         <div v-else class="principal-empty">Belum ada data kehadiran untuk dibuat grafik.</div>
                     </section>
                     <section class="principal-grade-panel" aria-labelledby="principal-learning-title">
-                        <div class="principal-panel-heading"><div><span>Progres belajar</span><h2 id="principal-learning-title">Tugas per jenjang</h2><p>Bagian tugas yang sudah dikumpulkan siswa.</p></div><Link href="/pembelajaran/progress">Lihat progres ↗</Link></div>
+                        <div class="principal-panel-heading"><div><span>Progres belajar</span><h2 id="principal-learning-title">Tugas per jenjang</h2><p>Bagian tugas yang sudah dikumpulkan siswa.</p></div><Link href="/pembelajaran/progress">Lihat progres <ButtonIcon name="arrow-up-right" /></Link></div>
                         <div v-if="principalGrades.length" class="principal-grade-list">
                             <div v-for="grade in principalGrades" :key="grade.grade" class="principal-grade-row">
                                 <div class="principal-grade-meta"><strong>{{ grade.label }}</strong><span>{{ grade.submitted }}/{{ grade.total }} tugas</span><b>{{ percentLabel(grade.rate) }}</b></div>
@@ -595,14 +596,14 @@ const principalAttendanceDataSummary = computed(() => principalTrend.value.filte
                         <Link v-for="item in principalActivity" :key="item.role" :href="item.href" class="principal-activity-item">
                             <span>{{ item.role }}</span><strong>{{ percentLabel(item.rate) }}</strong><h3>{{ item.title }}</h3><p>{{ item.detail }}</p>
                             <div v-if="item.total" class="principal-activity-track" aria-hidden="true"><i :style="{ width: `${item.rate ?? 0}%` }" /></div>
-                            <small>Lihat rincian ↗</small>
+                            <small>Lihat rincian <ButtonIcon name="arrow-up-right" /></small>
                         </Link>
                         <p v-if="!principalActivity.length" class="principal-empty">Belum ada aktivitas untuk ditampilkan.</p>
                     </div>
                 </section>
 
                 <section class="principal-news" aria-labelledby="principal-news-title">
-                    <div class="principal-section-heading"><div><span>Komunikasi sekolah</span><h2 id="principal-news-title">Pengumuman terbaru</h2></div><Link href="/kepsek/pengumuman">Lihat semua ↗</Link></div>
+                    <div class="principal-section-heading"><div><span>Komunikasi sekolah</span><h2 id="principal-news-title">Pengumuman terbaru</h2></div><Link href="/kepsek/pengumuman">Lihat semua <ButtonIcon name="arrow-up-right" /></Link></div>
                     <ol v-if="latestAnnouncements.length"><li v-for="item in latestAnnouncements" :key="item.id"><strong>{{ item.title }}</strong><span>{{ item.author_name ?? 'Sekolah' }}</span><time>{{ formatDateTime(item.published_at) }}</time></li></ol>
                     <p v-else class="principal-empty">Belum ada pengumuman terbit.</p>
                 </section>
@@ -612,13 +613,13 @@ const principalAttendanceDataSummary = computed(() => principalTrend.value.filte
                 <div v-if="isAdmin" class="section-heading"><div><span class="eyebrow">Aktivitas terbaru</span><h2>Keamanan akun</h2></div></div>
                 <div v-if="isAdmin" class="admin-overview-grid">
                     <section class="admin-overview-card login-card">
-                        <header class="admin-card-header"><div class="admin-card-title"><span class="admin-card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11c1.657 0 3-1.343 3-3V5a3 3 0 00-6 0v3c0 1.657 1.343 3 3 3zm0 0v2m-7 8h14a2 2 0 002-2v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2z" /></svg></span><span class="admin-card-copy"><strong>Log login</strong><span>10 aktivitas login terakhir</span></span></div><Link href="/pengaturan/keamanan" class="admin-card-link">Lihat semua ↗</Link></header>
+                        <header class="admin-card-header"><div class="admin-card-title"><span class="admin-card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11c1.657 0 3-1.343 3-3V5a3 3 0 00-6 0v3c0 1.657 1.343 3 3 3zm0 0v2m-7 8h14a2 2 0 002-2v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2z" /></svg></span><span class="admin-card-copy"><strong>Log login</strong><span>10 aktivitas login terakhir</span></span></div><Link href="/pengaturan/keamanan" class="admin-card-link">Lihat semua <ButtonIcon name="arrow-up-right" /></Link></header>
                         <ol class="admin-list"><li v-for="item in latestLoginLogs" :key="item.id"><span><strong>{{ item.user_name }}</strong><small>{{ item.ip_address ?? 'IP tidak tersedia' }}</small></span><time :class="item.status === 'success' ? 'login-success' : 'login-failed'">{{ item.status === 'success' ? 'Berhasil' : 'Gagal' }} · {{ formatDateTime(item.created_at) }}</time></li><li v-if="!latestLoginLogs.length" class="admin-empty">Belum ada log login.</li></ol>
                     </section>
                 </div>
             </section>
 
-            <section v-if="isTeacher" class="teacher-shortcuts" aria-label="Akses cepat mengajar"><h2>Akses cepat mengajar</h2><div><Link v-for="action in teacherActions.filter(item => ['/pembelajaran', '/penilaian/skor', '/penilaian/bank-soal', '/ujian'].includes(item.href))" :key="action.href" :href="action.href"><strong>{{ action.title }} ↗</strong><span>{{ action.description }}</span></Link></div></section>
+            <section v-if="isTeacher" class="teacher-shortcuts" aria-label="Akses cepat mengajar"><h2>Akses cepat mengajar</h2><div><Link v-for="action in teacherActions.filter(item => ['/pembelajaran', '/penilaian/skor', '/penilaian/bank-soal', '/ujian'].includes(item.href))" :key="action.href" :href="action.href"><strong>{{ action.title }} <ButtonIcon name="arrow-up-right" /></strong><span>{{ action.description }}</span></Link></div></section>
 
             <section v-if="isTeacher || isHomeroom" class="attendance-trend-section" aria-labelledby="attendance-trend-title">
                 <div class="section-heading">
@@ -657,6 +658,7 @@ const principalAttendanceDataSummary = computed(() => principalTrend.value.filte
 </template>
 
 <style scoped>
+.dashboard-view .ui-button-icon { width: 16px; height: 16px; flex: 0 0 16px; vertical-align: middle; }
 .teacher-shortcuts{margin-top:1.5rem}.teacher-shortcuts h2{font-size:1.125rem;font-weight: var(--weight-bold);margin-bottom:.8rem}.teacher-shortcuts>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}.teacher-shortcuts a{display:grid;gap:.5rem;min-width:0;padding:1rem;border:1px solid var(--line);border-radius:8px;background: var(--surface);text-decoration:none}.teacher-shortcuts strong{font-size:var(--type-md);color:var(--blue)}.teacher-shortcuts span{font-size:var(--type-meta);color:var(--ink-soft);line-height:1.6}@media(max-width:600px){.teacher-shortcuts>div{grid-template-columns:1fr}}
 .teacher-overview{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:1rem}.teacher-day,.teacher-attention{min-width:0;padding:1.3rem;border:1px solid var(--line);border-radius:8px;background:var(--surface)}.teacher-day header{display:flex;align-items:start;justify-content:space-between;gap:1rem;flex-wrap:wrap}.teacher-day h2,.teacher-attention h2{font-size:1.125rem;font-weight: var(--weight-bold);margin:.4rem 0}.teacher-day header a,.teacher-links a{color:var(--blue);font-size:var(--type-sm);font-weight: var(--weight-semibold)}.teacher-context,.teacher-empty{color:var(--ink-soft);font-size:var(--type-sm);line-height:1.6;margin:.7rem 0}.teacher-empty{padding:1.3rem 0}.teacher-schedule{padding:0;list-style:none;margin:1rem 0}.teacher-schedule li{display:flex;align-items:start;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--line)}.teacher-time{flex:0 0 auto;font-size:var(--type-sm);color:var(--blue)}.teacher-schedule li>div{min-width:0;display:grid;gap:.35rem;font-size:var(--type-md);overflow-wrap:anywhere}.teacher-schedule span{font-size:var(--type-meta);color:var(--ink-soft)}.teacher-links{display:flex;flex-wrap:wrap;gap:.75rem 1rem;margin-top:1rem}.teacher-attendance-action{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1rem;margin:1rem 0;padding:.9rem 1rem;border:1px solid color-mix(in srgb,var(--blue) 22%,var(--line));border-radius:8px;background:color-mix(in srgb,var(--blue) 6%,var(--surface))}.teacher-attendance-action>div{display:grid;gap:.2rem;flex:1;min-width:10rem}.teacher-attendance-action .eyebrow{margin:0}.teacher-attendance-action strong{font-size:var(--type-md);color:var(--ink)}.teacher-attendance-action small{color:var(--ink-soft);font-size:var(--type-meta);line-height:1.4}.teacher-attendance-saved{padding:.5rem .7rem;border-radius:999px;background:var(--green-soft);color:var(--green);font-size:var(--type-meta);font-weight: var(--weight-bold)}.teacher-attendance-link{color:var(--blue);font-size:var(--type-meta);font-weight:var(--weight-bold);text-decoration:none}.teacher-attendance-link:hover{text-decoration:underline}.teacher-attention>a{display:flex;gap:.8rem;align-items:start;padding:1.2rem 0;color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}.teacher-attention>a>strong{font-size:1.875rem;line-height:1;color:var(--blue)}.teacher-attention>a>span{flex:1;min-width:0;font-size:var(--type-md);font-weight: var(--weight-semibold)}.teacher-attention small{display:block;margin-top:.4rem;color:var(--ink-soft);font-size:var(--type-meta);font-weight:var(--weight-regular);line-height:1.5}.teacher-notice{grid-column:1/-1;padding:1rem;background:var(--gold-soft);border-radius:8px;font-size:var(--type-sm);line-height:1.6}@media(max-width:950px){.teacher-overview{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){.teacher-schedule li{flex-direction:column;gap:.4rem}.teacher-day,.teacher-attention{padding:1rem}.teacher-attendance-action{align-items:stretch}.teacher-attendance-button{width:100%;text-align:center}.teacher-attendance-link{width:100%;text-align:center}}
 .dashboard-view { width: 100%; max-width: none; margin: 0; color: var(--ink); }
@@ -666,7 +668,7 @@ const principalAttendanceDataSummary = computed(() => principalTrend.value.filte
 .intro-row { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-top: 18px; }.intro-row h1 { margin: 0; color: var(--ink); font-size: var(--type-2xl); font-weight: var(--weight-semibold); letter-spacing: -.045em; line-height: 1.03; }.intro-row p { max-width: 540px; margin: 12px 0 0; color: var(--ink-soft); font-size: var(--type-sm); line-height: 1.7; }
 .date-stamp { display: flex; max-width: 190px; align-items: center; padding: 7px 9px; color: var(--ink); border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }.date-stamp span { color: var(--ink-soft); font-size: var(--type-meta); font-weight: var(--weight-bold); line-height: 1.35; text-align: center; text-transform: capitalize; }.orbit-one { width: 390px; height: 390px; right: -145px; bottom: -190px; }.orbit-two { width: 290px; height: 290px; right: -95px; bottom: -140px; }
 .metrics-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
-.workflow-section { margin-top: 34px; }.section-heading { display: flex; align-items: end; justify-content: space-between; gap: 15px; margin-bottom: 12px; }.section-heading h2 { margin: 6px 0 0; color: var(--ink); font-size: var(--type-xl); letter-spacing: -.035em; }.workflow-count { color: var(--ink-faint); font-size: var(--type-meta); }.dashboard-footer { display: flex; align-items: center; gap: 8px; margin-top: 38px; color: var(--ink-faint); font-size: var(--type-caption); }.footer-mark { display: grid; place-items: center; width: 20px; height: 20px; color: #1b304d; background: #edc36c; border-radius: 6px 6px 6px 2px; font: var(--weight-bold) var(--type-caption) var(--font-ui); }.footer-line { width: 30px; height: 1px; margin-left: 5px; background: var(--line); }
+.workflow-section { margin-top: 34px; }.section-heading { display: flex; align-items: end; justify-content: space-between; gap: 15px; margin-bottom: 12px; }.section-heading h2 { margin: 6px 0 0; color: var(--ink); font-size: var(--type-xl); letter-spacing: -.035em; }.workflow-count { color: var(--ink-faint); font-size: var(--type-meta); }.dashboard-footer { display: flex; align-items: center; gap: 8px; margin-top: 38px; color: var(--ink-faint); font-size: var(--type-caption); }.footer-mark { display: grid; place-items: center; width: 20px; height: 20px; color: var(--primary-strong); background: var(--primary-soft); border-radius: var(--radius-sm); font: var(--weight-bold) var(--type-caption) var(--font-ui); }.footer-line { width: 30px; height: 1px; margin-left: 5px; background: var(--line); }
 .attendance-trend-section { margin-top: 34px; }.attendance-chart-card { padding: 20px 22px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px 8px 8px 5px; box-shadow: var(--shadow-sm); }.attendance-chart-meta { display: flex; align-items: start; justify-content: space-between; gap: 16px; }.attendance-chart-meta strong { display: block; color: var(--ink); font-size: var(--type-md); }.attendance-chart-meta span:not(.chart-legend) { display: block; margin-top: 5px; color: var(--ink-soft); font-size: var(--type-caption); line-height: 1.5; }.chart-legend { display: inline-flex; align-items: center; gap: 7px; color: var(--ink-soft); font-size: var(--type-caption); white-space: nowrap; }.chart-legend i { width: 9px; height: 9px; background: var(--blue); border-radius: 50%; }.attendance-chart-wrap { width: 100%; margin-top: 14px; overflow-x: auto; }.attendance-chart { display: block; width: 100%; min-width: 540px; height: auto; max-height: 220px; overflow: visible; }.chart-data-summary { margin: 10px 0 0; color: var(--ink-soft); font-size: var(--type-caption); line-height: 1.5; }.chart-grid line { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 5; }.chart-grid text { fill: var(--ink-faint); stroke: none; font-size: .75rem; font-weight: var(--weight-medium); }.chart-area { fill: color-mix(in srgb, var(--blue) 12%, transparent); stroke: none; }.chart-line { fill: none; stroke: var(--blue); stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.5; }.chart-point circle { fill: var(--surface); stroke: var(--blue); stroke-width: 2.5; }.chart-point text { fill: var(--ink-soft); stroke: none; font-size: .75rem; font-weight: var(--weight-medium); }.attendance-empty { display: grid; min-height: 180px; place-items: center; color: var(--ink-faint); font-size: var(--type-meta); text-align: center; }
 .admin-overview-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
 .admin-actions-section { margin-top: 18px; }
@@ -720,7 +722,7 @@ const principalAttendanceDataSummary = computed(() => principalTrend.value.filte
 .admin-overview-card { min-height: 0; padding: 18px; color: inherit; border: 1px solid var(--line); border-radius: 8px 8px 8px 5px; }
 .announcement-card { background: var(--gold-soft); border-color: var(--line); }.login-card { background: var(--blue-soft); border-color: var(--line); }
 .admin-card-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }.admin-card-title { display: flex; align-items: center; gap: 12px; min-width: 0; }.admin-card-icon { display: grid; place-items: center; width: 42px; height: 42px; flex: 0 0 auto; border-radius: 8px 8px 8px 4px; }.announcement-card .admin-card-icon { color: var(--gold); background: color-mix(in srgb, var(--gold) 18%, var(--surface)); }.login-card .admin-card-icon { color: var(--blue); background: color-mix(in srgb, var(--blue) 18%, var(--surface)); }
-.admin-card-icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }.admin-card-copy { display: grid; gap: 4px; min-width: 0; }.admin-card-copy strong { color: var(--ink); font-size: var(--type-md); }.admin-card-copy span { color: var(--ink-soft); font-size: var(--type-meta); line-height: 1.45; }.admin-card-link { color: var(--blue); font-size: var(--type-meta); font-weight: var(--weight-bold); text-decoration: none; white-space: nowrap; }.admin-card-link:hover { text-decoration: underline; }
+.admin-card-icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }.admin-card-copy { display: grid; gap: 4px; min-width: 0; }.admin-card-copy strong { color: var(--ink); font-size: var(--type-md); }.admin-card-copy span { color: var(--ink-soft); font-size: var(--type-meta); line-height: 1.45; }.admin-card-link { display: inline-flex; align-items: center; gap: 4px; color: var(--blue); font-size: var(--type-meta); font-weight: var(--weight-bold); text-decoration: none; white-space: nowrap; }.admin-card-link:hover { text-decoration: underline; }
 .admin-list { display: grid; gap: 0; margin: 16px 0 0; padding: 0 4px 0 0; list-style: none; border-top: 1px solid var(--line); }.admin-list li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); }.admin-list li > span { display: grid; gap: 3px; min-width: 0; }.admin-list strong { overflow: hidden; color: var(--ink); font-size: var(--type-meta); text-overflow: ellipsis; white-space: nowrap; }.admin-list small, .admin-list time { color: var(--ink-faint); font-size: var(--type-meta); }.admin-list time { flex: 0 0 auto; text-align: right; }.login-success { color: var(--green) !important; }.login-failed { color: var(--red) !important; }.admin-empty { color: var(--ink-faint); font-size: var(--type-meta); }
 .eyebrow { color: var(--primary); font-size: var(--type-meta); font-weight: var(--weight-bold); }
 .principal-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 0 0 15px; color: var(--ink-soft); font-size: var(--type-meta); }
@@ -729,14 +731,12 @@ const principalAttendanceDataSummary = computed(() => principalTrend.value.filte
 .principal-periods a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; color: var(--ink-soft); border-radius: 7px; font-size: var(--type-meta); font-weight: var(--weight-bold); text-decoration: none; }
 .principal-periods a.active { color: var(--primary-strong); background: var(--primary-soft); }
 .principal-command { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, .9fr); gap: 16px; }
-.principal-lead { position: relative; min-height: 316px; padding: 28px 30px; overflow: hidden; color: #fff; background: #3d3158; border-radius: var(--radius-lg); }
-.principal-lead::after { position: absolute; right: -120px; bottom: -210px; width: 360px; height: 360px; content: ''; border: 1px solid rgba(255,255,255,.19); border-radius: 50%; box-shadow: 0 0 0 45px rgba(255,255,255,.045), 0 0 0 100px rgba(255,255,255,.035); pointer-events: none; }
-.principal-lead-top { display: flex; justify-content: space-between; gap: 15px; color: #e9e0f4; font-size: var(--type-meta); font-weight: var(--weight-bold); }
-.principal-lead-number { position: relative; z-index: 1; margin-top: 26px; color: #f4ca74; font: 700 clamp(56px, 6vw, 76px)/.95 var(--font-ui); letter-spacing: -.055em; }
+.principal-lead { position: relative; min-height: 316px; padding: 28px 30px; overflow: hidden; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); }
+.principal-lead-top { display: flex; justify-content: space-between; gap: 15px; color: var(--ink-soft); font-size: var(--type-meta); font-weight: var(--weight-bold); }
+.principal-lead-number { position: relative; z-index: 1; margin-top: 26px; color: var(--ink); font: 700 clamp(56px, 6vw, 76px)/.95 var(--font-ui); letter-spacing: -.055em; }
 .principal-lead h2 { position: relative; z-index: 1; margin: 18px 0 6px; font-size: clamp(21px, 2.4vw, 28px); line-height: 1.15; letter-spacing: -.035em; }
-.principal-lead p { position: relative; z-index: 1; max-width: 460px; margin: 0; color: #e3dceb; font-size: var(--type-sm); line-height: 1.6; }
-.principal-lead-link { position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 42px; margin-top: 21px; padding: 0 15px; color: #302347; background: #f4ca74; border-radius: 8px; font-size: var(--type-meta); font-weight: var(--weight-bold); text-decoration: none; }
-.principal-lead-link:hover { background: #ffda91; }
+.principal-lead p { position: relative; z-index: 1; max-width: 460px; margin: 0; color: var(--ink-soft); font-size: var(--type-sm); line-height: 1.6; }
+.principal-lead-link { position: relative; margin-top: 21px; }
 .principal-attention { display: flex; min-width: 0; min-height: 316px; flex-direction: column; padding: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
 .principal-attention-title { display: flex; align-items: start; justify-content: space-between; gap: 14px; }
 .principal-attention-title span, .principal-panel-heading > div > span, .principal-section-heading > div > span { color: var(--ink-soft); font-size: var(--type-meta); font-weight: var(--weight-bold); }
@@ -806,19 +806,6 @@ const principalAttendanceDataSummary = computed(() => principalTrend.value.filte
 
 /* Admin command center: a denser, calmer workspace that makes the daily
  * operating rhythm visible before the user opens a module. */
-.is-admin-dashboard .dashboard-intro {
-    position: relative;
-    min-height: 190px;
-    margin: 0 0 18px;
-    padding: 25px 30px 27px;
-    overflow: hidden;
-    color: #f5fbff;
-    background:
-        linear-gradient(118deg, color-mix(in srgb, var(--primary) 88%, #0c2734), color-mix(in srgb, var(--primary) 62%, #113d42));
-    border: 1px solid color-mix(in srgb, var(--primary) 72%, transparent);
-    border-radius: 8px 8px 8px 7px;
-    box-shadow: 0 18px 38px color-mix(in srgb, var(--primary) 18%, transparent);
-}
 
 .is-admin-dashboard .dashboard-intro::before,
 .is-admin-dashboard .dashboard-intro::after {
@@ -857,7 +844,7 @@ const principalAttendanceDataSummary = computed(() => principalTrend.value.filte
 }
 
 .is-admin-dashboard .live-pip {
-    background: #8ee0b0;
+    background: var(--success);
     box-shadow: 0 0 0 4px rgba(142, 224, 176, .14);
 }
 
@@ -872,16 +859,9 @@ const principalAttendanceDataSummary = computed(() => principalTrend.value.filte
 
 .is-admin-dashboard .intro-row h1 {
     max-width: 760px;
-    color: #fff;
+    color: var(--ink);
     font-size: var(--type-2xl);
     letter-spacing: -.055em;
-}
-
-.is-admin-dashboard .date-stamp {
-    color: #fff;
-    background: rgba(255, 255, 255, .1);
-    border-color: rgba(255, 255, 255, .18);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12);
 }
 
 .is-admin-dashboard .date-stamp span {

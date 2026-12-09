@@ -6,7 +6,9 @@
         "build": "vite build",
         "dev": "vite",
         "typecheck": "vue-tsc --noEmit",
-        "test:e2e": "playwright test"
+        "test:e2e": "playwright test",
+        "ui:audit": "node scripts/ui-audit.mjs",
+        "test:ui": "node --test tests/ui/table-pagination.test.mjs tests/ui/ui-audit.test.mjs tests/ui/row-action-button.test.mjs"
     },
     "devDependencies": {
         "@inertiajs/vue3": "^3.9.1",

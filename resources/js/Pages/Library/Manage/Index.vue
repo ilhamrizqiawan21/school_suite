@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import RowActionButton from '@/components/RowActionButton.vue';
+import DateText from '@/components/DateText.vue';
 import { useConfirmedDialogClose } from '@/composables/useUnsavedDialog';
 import { ref, watch } from 'vue';
 import AppButton from '@/components/AppButton.vue';
@@ -179,7 +181,7 @@ watch(() => loanForm.wasSuccessful, (success) => { if (success) loanForm.default
                 <h2 class="text-base font-semibold text-[var(--ink)]">Daftar Sirkulasi Peminjaman</h2>
                 <StateFeedback v-if="loans.length === 0" state="empty" title="Belum ada peminjaman" description="Transaksi peminjaman koleksi perpustakaan akan muncul di sini." />
                 <div v-else class="overflow-x-auto">
-                    <table class="min-w-full divide-y divide-slate-200 text-sm">
+                    <table class="app-table">
                         <thead class="bg-[var(--surface-subtle)] text-center text-xs font-semibold text-[var(--ink-faint)]">
                             <tr>
                                 <th class="px-3 py-2 text-center">Kode &amp; Koleksi</th>
@@ -189,18 +191,17 @@ watch(() => loanForm.wasSuccessful, (success) => { if (success) loanForm.default
                                 <th class="px-3 py-2 text-center">Aksi</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-slate-100">
+                        <tbody>
                             <tr v-for="l in loans" :key="l.id">
                                 <td class="px-3 py-2.5">
-                                    <p class="font-mono text-xs font-bold">{{ l.loan_code }}</p>
-                                    <p class="text-xs text-[var(--ink-soft)]">{{ l.collection_title }}</p>
+                                    <span class="cell-text" :title="`${l.loan_code} · ${l.collection_title}`"><code>{{ l.loan_code }}</code> · {{ l.collection_title }}</span>
                                 </td>
-                                <td class="px-3 py-2.5 text-xs font-medium">{{ l.borrower_name }}</td>
-                                <td class="px-3 py-2.5 text-xs">{{ l.due_at }}</td>
-                                <td class="px-3 py-2.5"><StatusBadge :status="l.status" :tone="l.status === 'returned' ? 'success' : 'warning'" size="sm" /></td>
-                                <td class="px-3 py-2.5 text-right">
-                                    <AppButton v-if="l.status === 'reserved'" type="button" @click="confirmReservation(l.id)">Serahkan Buku</AppButton>
-                                    <AppButton v-if="l.status !== 'returned'" type="button" variant="secondary" @click="returnLoan(l.id)">{{ l.status === 'reserved' ? 'Batalkan Reservasi' : 'Kembalikan' }}</AppButton>
+                                <td><span class="cell-text" :title="l.borrower_name">{{ l.borrower_name || '—' }}</span></td>
+                                <td class="text-center"><DateText :value="l.due_at" with-time /></td>
+                                <td class="is-status"><StatusBadge :status="l.status" size="sm" /></td>
+                                <td class="is-actions">
+                                    <RowActionButton action="edit" label="Serahkan buku" v-if="l.status === 'reserved'" @click="confirmReservation(l.id)" />
+                                    <RowActionButton :action="l.status === 'reserved' ? 'archive' : 'edit'" :label="l.status === 'reserved' ? 'Batalkan reservasi' : 'Kembalikan buku'" v-if="l.status !== 'returned'" @click="returnLoan(l.id)" />
                                 </td>
                             </tr>
                         </tbody>
@@ -218,9 +219,9 @@ watch(() => loanForm.wasSuccessful, (success) => { if (success) loanForm.default
                             <p class="text-xs text-[var(--ink-faint)]">{{ p.reason }}</p>
                         </div>
                         <div class="flex items-center gap-2">
-                            <StatusBadge :status="p.status" :tone="p.status === 'approved' || p.status === 'acquired' ? 'success' : 'info'" size="sm" />
-                            <AppButton v-if="p.status === 'submitted'" type="button" @click="decideProcurement(p.id, 'approved')">Setujui</AppButton>
-                            <AppButton v-if="p.status === 'submitted'" type="button" variant="secondary" @click="decideProcurement(p.id, 'rejected')">Tolak</AppButton>
+                            <StatusBadge :status="p.status" size="sm" />
+                            <RowActionButton action="edit" label="Setujui usulan pengadaan" v-if="p.status === 'submitted'" @click="decideProcurement(p.id, 'approved')" />
+                            <RowActionButton action="archive" label="Tolak usulan pengadaan" v-if="p.status === 'submitted'" @click="decideProcurement(p.id, 'rejected')" />
                         </div>
                     </div>
                 </div>

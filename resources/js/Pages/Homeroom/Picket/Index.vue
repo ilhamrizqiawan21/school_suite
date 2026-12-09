@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import RowActionButton from '@/components/RowActionButton.vue';
+import DateText from '@/components/DateText.vue';
 import { useConfirmedDialogClose } from '@/composables/useUnsavedDialog';
 import AppButton from '@/components/AppButton.vue';
 import OperationsScanner from '@/components/OperationsScanner.vue';
@@ -120,13 +122,6 @@ const submitCancel = () => {
     });
 };
 
-const statusTone = (status: string): 'neutral' | 'info' | 'warning' | 'success' | 'danger' => {
-    if (status === 'active') return 'warning';
-    if (status === 'out') return 'info';
-    if (status === 'returned') return 'success';
-    if (status === 'cancelled' || status === 'expired') return 'danger';
-    return 'neutral';
-};
 
 const exitTypeLabel = (type: string): string => {
     if (type === 'early_home') return 'Pulang Lebih Awal';
@@ -268,48 +263,44 @@ watch(() => issueForm.wasSuccessful, (success) => { if (success) issueForm.defau
                 />
 
                 <div v-else class="overflow-x-auto">
-                    <table class="min-w-full divide-y divide-slate-200 text-sm">
+                    <table class="app-table">
                         <thead class="bg-[var(--surface-subtle)] text-center text-xs font-semibold text-[var(--ink-faint)]">
                             <tr>
                                 <th class="px-3 py-2.5">Kode Pass</th>
                                 <th class="px-3 py-2.5">Siswa</th>
+                                <th>NIS</th>
+                                <th>Kelas</th>
                                 <th class="px-3 py-2.5">Jenis & Alasan</th>
                                 <th class="px-3 py-2.5">Masa Berlaku</th>
                                 <th class="px-3 py-2.5">Status</th>
                                 <th class="px-3 py-2.5">Aksi</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-slate-100">
-                            <tr v-for="pass in passes" :key="pass.id" class="hover:bg-slate-50/70">
+                        <tbody>
+                            <tr v-for="pass in passes" :key="pass.id">
                                 <td class="px-3 py-3 font-mono text-xs font-bold text-[var(--ink)]">{{ pass.pass_code }}</td>
                                 <td class="px-3 py-3">
-                                    <p class="font-medium text-[var(--ink)]">{{ pass.student_name }}</p>
-                                    <p class="text-xs text-[var(--ink-faint)]">{{ pass.student_nis }} • {{ pass.class_name }}</p>
+                                    <span class="cell-text" :title="pass.student_name">{{ pass.student_name }}</span>
                                 </td>
+                                <td class="is-code">{{ pass.student_nis || '—' }}</td>
+                                <td class="is-code">{{ pass.class_name || '—' }}</td>
                                 <td class="px-3 py-3">
-                                    <p class="font-medium text-[var(--ink)]">{{ exitTypeLabel(pass.exit_type) }}</p>
-                                    <p class="text-xs text-[var(--ink-soft)]">{{ pass.reason }}</p>
-                                    <p v-if="pass.destination" class="text-xs text-[var(--ink-faint)]">Tujuan: {{ pass.destination }}</p>
+                                    <span class="cell-text" :title="`${exitTypeLabel(pass.exit_type)} · ${pass.reason}${pass.destination ? ` · Tujuan: ${pass.destination}` : ''}`">{{ exitTypeLabel(pass.exit_type) }} · {{ pass.reason }}<template v-if="pass.destination"> · Tujuan: {{ pass.destination }}</template></span>
                                 </td>
-                                <td class="px-3 py-3 text-xs text-[var(--ink-soft)]">
-                                    <p>{{ pass.valid_from }} — {{ pass.valid_until }}</p>
-                                    <p v-if="pass.exit_recorded_at" class="text-[var(--ink-faint)]">Keluar: {{ pass.exit_recorded_at }}</p>
-                                    <p v-if="pass.return_recorded_at" class="text-emerald-700">Kembali: {{ pass.return_recorded_at }}</p>
+                                <td class="is-date">
+                                    <DateText :value="pass.valid_from" with-time /> — <DateText :value="pass.valid_until" with-time />
+                                    <span v-if="pass.exit_recorded_at"> · Keluar: <DateText :value="pass.exit_recorded_at" with-time /></span>
+                                    <span v-if="pass.return_recorded_at"> · Kembali: <DateText :value="pass.return_recorded_at" with-time /></span>
                                 </td>
-                                <td class="px-3 py-3">
-                                    <StatusBadge :status="pass.status" :tone="statusTone(pass.status)" size="sm" />
-                                    <p v-if="pass.cancellation_reason" class="mt-1 text-xs text-rose-700">{{ pass.cancellation_reason }}</p>
+                                <td class="is-status">
+                                    <StatusBadge :status="`exit_${pass.status}`" :title="pass.cancellation_reason || undefined" size="sm" />
                                 </td>
-                                <td class="px-3 py-3 text-right">
-                                    <button
+                                <td class="is-actions">
+                                    <RowActionButton action="archive" label="Batalkan izin keluar"
                                         v-if="pass.status === 'active' || pass.status === 'out'"
-                                        type="button"
-                                        class="rounded-md border border-rose-300 px-2.5 py-1 text-xs font-semibold text-rose-700 hover:bg-rose-50"
                                         @click="openCancelModal(pass)"
-                                    >
-                                        Batalkan
-                                    </button>
-                                    <span v-else class="text-xs text-[var(--ink-faint)]">-</span>
+                                    />
+                                    <span v-else class="text-xs text-[var(--ink-faint)]">—</span>
                                 </td>
                             </tr>
                         </tbody>

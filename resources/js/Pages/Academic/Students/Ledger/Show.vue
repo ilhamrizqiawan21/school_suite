@@ -338,7 +338,7 @@ watch(() => documentForm.wasSuccessful, (success) => { if (success) documentForm
                         <h2 class="text-base font-bold text-[var(--ink)]">Orang tua / wali &amp; asal sekolah</h2>
                         <p class="mt-1 text-sm text-[var(--ink-soft)]">Informasi keluarga dan riwayat penerimaan siswa.</p>
                     </header>
-                    <dl class="divide-y divide-slate-100">
+                    <dl class="divide-y divide-[var(--line)]">
                         <div class="px-5 py-3.5">
                             <dt class="text-meta font-medium text-[var(--ink-soft)]">Nama ayah / pekerjaan</dt>
                             <dd class="mt-1 text-sm font-semibold text-[var(--ink)]">{{ detail?.father_name || 'Belum diisi' }} · {{ detail?.father_occupation || '—' }}</dd>
@@ -536,7 +536,7 @@ watch(() => documentForm.wasSuccessful, (success) => { if (success) documentForm
                     <AppButton variant="primary" class="primary-button" type="submit" :disabled="documentForm.processing || !documentForm.file">{{ documentForm.processing ? 'Mengunggah…' : 'Unggah dokumen' }}</AppButton>
                 </form>
 </div></div></Teleport>
-                <ul class="divide-y divide-slate-100">
+                <ul class="divide-y divide-[var(--line)]">
                     <li v-for="document in documents" :key="document.id" class="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
                         <div class="min-w-0"><p class="font-semibold text-[var(--ink)]">{{ document.document_type }}</p><p class="mt-1 truncate text-sm text-[var(--ink-soft)]">{{ document.original_name }} · {{ sizeLabel(document.size_bytes) }}</p></div>
                         <div class="flex shrink-0 gap-2"><AppButton variant="secondary" as="a" class="secondary-button" :href="`/akademik/buku-induk/${student.id}/dokumen/${document.id}`">Unduh</AppButton><AppButton variant="danger" size="sm" icon="delete" class="danger-button" type="button" @click="deleteDocument(document)">Hapus</AppButton></div>
@@ -555,7 +555,7 @@ watch(() => documentForm.wasSuccessful, (success) => { if (success) documentForm
                         <thead class="bg-[var(--surface-subtle)] text-meta text-[var(--ink-soft)]">
                             <tr><th scope="col" class="px-5 py-3">Tahun ajaran</th><th scope="col" class="px-5 py-3">Semester</th><th scope="col" class="px-5 py-3">Kelas</th><th scope="col" class="px-5 py-3">No. absen</th><th scope="col" class="px-5 py-3">Status penempatan</th></tr>
                         </thead>
-                        <tbody class="divide-y divide-slate-100">
+                        <tbody class="divide-y divide-[var(--line)]">
                             <tr v-for="item in class_history" :key="item.id">
                                 <td class="px-5 py-3.5 text-[var(--ink-soft)]">{{ item.academic_year || '—' }}</td>
                                 <td class="px-5 py-3.5 text-[var(--ink-soft)]">{{ item.term || '—' }}</td>
@@ -584,7 +584,7 @@ watch(() => documentForm.wasSuccessful, (success) => { if (success) documentForm
                         </select>
                     </div>
                 </header>
-                <div class="divide-y divide-slate-200 p-5 space-y-4">
+                <div class="divide-y divide-[var(--line)] p-5 space-y-4">
                     <div v-for="rep in visibleReports" :key="rep.id" class="pt-4 first:pt-0">
                         <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
                             <div>
@@ -642,7 +642,7 @@ watch(() => documentForm.wasSuccessful, (success) => { if (success) documentForm
                                         <th class="px-3 py-2">Predikat</th>
                                     </tr>
                                 </thead>
-                                <tbody class="divide-y divide-slate-100">
+                                <tbody class="divide-y divide-[var(--line)]">
                                     <tr v-for="(grade, gIdx) in rep.grades" :key="gIdx">
                                         <td class="px-3 py-2 text-[var(--ink)]">{{ grade.subject_name || '—' }}</td>
                                         <td class="px-3 py-2 text-[var(--ink-soft)]">{{ grade.passing_grade ?? '—' }}</td>

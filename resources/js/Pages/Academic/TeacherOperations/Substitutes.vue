@@ -35,7 +35,7 @@ function assign(slot: Slot) {
             <p v-if="errors.schedule_id || errors.substitute_teacher_id" class="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-800" role="alert">{{ errors.schedule_id || errors.substitute_teacher_id }}</p>
             <section class="panel overflow-hidden">
                 <div v-if="!slots.length" class="px-6 py-14 text-center"><strong class="font-semibold text-[var(--ink)]">Tidak ada sesi terjadwal</strong><p class="mt-1 text-sm text-[var(--ink-soft)]">Tidak ada jadwal terbit untuk guru ini pada tanggal tersebut.</p></div>
-                <div v-else class="divide-y divide-slate-100">
+                <div v-else class="divide-y divide-[var(--line)]">
                     <article v-for="slot in slots" :key="slot.id" class="grid gap-4 p-5 lg:grid-cols-[minmax(0,1fr)_minmax(260px,380px)]">
                         <div><span class="text-meta font-semibold text-blue-700">{{ slot.start_time }}–{{ slot.end_time }}</span><h2 class="mt-1 font-semibold text-[var(--ink)]">{{ slot.subject || 'Mata pelajaran' }}</h2><p class="mt-1 text-sm text-[var(--ink-soft)]">Kelas {{ slot.class_name || '—' }}</p><p v-if="slot.substitute" class="mt-3 inline-flex rounded-full bg-emerald-50 px-3 py-1 text-sm font-semibold text-emerald-800">Pengganti: {{ slot.substitute.name }}</p></div>
                         <form v-if="!slot.substitute" class="flex flex-col justify-center gap-2" @submit.prevent="assign(slot)">

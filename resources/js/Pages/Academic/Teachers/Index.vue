@@ -295,7 +295,7 @@ const submitImport = () => {
                                 <th scope="col" v-if="can_manage" class="teacher-actions-heading is-actions px-5 py-3.5">Aksi</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-slate-100 text-[var(--ink-soft)]">
+                        <tbody class="divide-y divide-[var(--line)] text-[var(--ink-soft)]">
                             <tr v-for="t in teachers.data" :key="t.id" class="teacher-data-row">
                                 <td class="font-medium text-[var(--ink)]">
                                     <div>{{ t.name }}</div>

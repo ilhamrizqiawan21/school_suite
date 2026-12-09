@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import RowActionButton from '@/components/RowActionButton.vue';
+import DateText from '@/components/DateText.vue';
 import { useConfirmedDialogClose } from '@/composables/useUnsavedDialog';
 import AppButton from '@/components/AppButton.vue';
 import FormField from '@/components/FormField.vue';
@@ -188,7 +190,7 @@ watch(() => studentForm.wasSuccessful, (success) => { if (success) studentForm.d
                 <div class="flex flex-wrap items-center justify-between gap-3">
                     <div>
                         <h3 class="text-base font-bold text-[var(--ink)]">{{ batch.title }}</h3>
-                        <p class="text-xs text-[var(--ink-soft)]">Rilis: {{ batch.release_at || 'Langsung saat disahkan' }} · Pengesah: {{ batch.signatory_name || '-' }}</p>
+                        <p class="text-xs text-[var(--ink-soft)]">Rilis: <DateText :value="batch.release_at" with-time fallback="Langsung saat disahkan" /> · Pengesah: {{ batch.signatory_name || '—' }}</p>
                     </div>
                     <div class="flex items-center gap-2">
                         <StatusBadge :status="batch.is_released_now ? 'Rilis Publik' : (batch.is_published ? 'Terjadwal' : 'Draf')" :tone="batch.is_released_now ? 'success' : 'warning'" size="sm" />
@@ -200,35 +202,35 @@ watch(() => studentForm.wasSuccessful, (success) => { if (success) studentForm.d
                 </div>
 
                 <div v-if="batch.records.length" class="overflow-x-auto">
-                    <table class="min-w-full divide-y divide-slate-200 text-sm">
+                    <table class="app-table">
                         <thead class="bg-[var(--surface-subtle)] text-center text-xs font-semibold text-[var(--ink-faint)]">
                             <tr>
                                 <th class="px-3 py-2">Siswa</th>
+                                <th>NIS / NISN</th>
                                 <th class="px-3 py-2">No. SKL &amp; Token</th>
                                 <th class="px-3 py-2">Nilai</th>
                                 <th class="px-3 py-2">Pengambilan Asli</th>
                                 <th class="px-3 py-2">Aksi</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-slate-100">
+                        <tbody>
                             <tr v-for="rec in batch.records" :key="rec.id">
                                 <td class="px-3 py-2.5">
-                                    <p class="font-medium">{{ rec.student_name }}</p>
-                                    <p class="text-xs text-[var(--ink-faint)]">{{ rec.student_nis }} / {{ rec.student_nisn || '-' }}</p>
+                                    <span class="cell-text" :title="rec.student_name">{{ rec.student_name }}</span>
                                 </td>
-                                <td class="px-3 py-2.5 font-mono text-xs">
-                                    <p>{{ rec.skl_number }}</p>
-                                    <p v-if="rec.skl_verification_token" class="text-[var(--ink-faint)]">{{ rec.skl_verification_token }}</p>
+                                <td class="is-code">{{ rec.student_nis || '—' }} / {{ rec.student_nisn || '—' }}</td>
+                                <td class="is-code">
+                                    <code class="cell-text" :title="`${rec.skl_number} / ${rec.skl_verification_token || '—'}`">{{ rec.skl_number }} / {{ rec.skl_verification_token || '—' }}</code>
                                 </td>
-                                <td class="px-3 py-2.5 text-right">{{ rec.average_score ?? '-' }}</td>
-                                <td class="px-3 py-2.5 text-xs">
-                                    <span v-if="rec.original_collected_at">{{ rec.original_collected_by }} ({{ rec.original_collected_at }})</span>
+                                <td class="is-numeric">{{ rec.average_score ?? '—' }}</td>
+                                <td class="is-date">
+                                    <span v-if="rec.original_collected_at">{{ rec.original_collected_by }} (<DateText :value="rec.original_collected_at" with-time />)</span>
                                     <span v-else class="text-[var(--ink-faint)]">Belum diambil</span>
                                 </td>
-                                <td class="px-3 py-2.5 text-center space-x-2">
+                                <td class="is-actions">
                                     <AppButton icon="pdf" as="a" v-if="rec.skl_verification_token" :href="`/layanan/kelulusan/${rec.id}/skl.pdf`" target="_blank" rel="noopener noreferrer" class="text-xs text-indigo-700 underline">SKL PDF</AppButton>
-                                    <button type="button" class="text-xs font-semibold text-amber-700" v-if="canPublish" @click="openRecordModal(rec, 'reissue')">Terbitkan Ulang</button>
-                                    <button v-if="canManageRecords && !rec.original_collected_at" type="button" class="text-xs font-semibold text-emerald-700" @click="openRecordModal(rec, 'collect')">Catat Ambil</button>
+                                    <RowActionButton action="edit" label="Terbitkan ulang SKL" v-if="canPublish" @click="openRecordModal(rec, 'reissue')" />
+                                    <RowActionButton action="edit" label="Catat pengambilan SKL" v-if="canManageRecords && !rec.original_collected_at" @click="openRecordModal(rec, 'collect')" />
                                 </td>
                             </tr>
                         </tbody>

@@ -155,7 +155,7 @@ const filteredStudentSessions = computed(() => {
             <section v-else class="panel online-table-wrap">
                 <div class="online-list-heading"><h2>Daftar pertemuan</h2><span>{{ sessions.length }} sesi</span></div>
                 <div class="table-scroll" tabindex="0" role="region" aria-label="Tabel data">
-                    <table class="app-table data-table">
+                    <table class="app-table">
                         <thead><tr><th scope="col">Pertemuan</th><th scope="col">Kelas</th><th scope="col">Waktu</th><th scope="col">Status</th><th scope="col">Presensi</th><th scope="col">Aksi</th></tr></thead>
                         <tbody>
                             <tr v-for="item in sessions" :key="item.id">
@@ -233,7 +233,7 @@ const filteredStudentSessions = computed(() => {
 .form-error { color: var(--red); font-size: var(--type-meta); }
 @media (max-width: 760px) { .online-session-grid { grid-template-columns: 1fr; }.form-grid { grid-template-columns: 1fr; }.span-2 { grid-column: auto; }.online-session-card { min-height: 0; }.modal-backdrop { padding: .75rem; }.modal-card { max-height: 92dvh; border-radius: 8px; } }
 /* Center schedule metadata, status, attendance, and actions in the session table. */
-.data-table th:nth-child(n+2), .data-table td:nth-child(n+2) { text-align: center; }
+.app-table th:nth-child(n+2), .app-table td:nth-child(n+2) { text-align: center; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .grade-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .summary-card { display: grid; gap: 4px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }

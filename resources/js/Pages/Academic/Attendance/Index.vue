@@ -252,7 +252,7 @@ onBeforeUnmount(() => { window.removeEventListener('beforeunload', warnBeforeUnl
                         <div class="attendance-table-wrap overflow-x-auto table-scroll" tabindex="0" role="region" aria-label="Tabel data">
                             <table class="app-table w-full min-w-[720px] border-collapse text-left text-sm">
                                 <thead class="bg-[var(--surface-subtle)] text-meta text-[var(--ink-soft)]"><tr class="text-center"><th scope="col" class="w-24 px-4 py-3 text-center">NIS</th><th scope="col" class="min-w-44 px-4 py-3 text-center">Nama siswa</th><th scope="col" class="w-16 px-3 py-3 text-center">L/P</th><th scope="col" class="min-w-64 px-4 py-3 text-center">Status</th><th scope="col" class="min-w-40 px-4 py-3 text-center">Catatan</th></tr></thead>
-                                <tbody class="divide-y divide-slate-100 text-[var(--ink-soft)]">
+                                <tbody class="divide-y divide-[var(--line)] text-[var(--ink-soft)]">
                                     <tr v-for="student in studentList" :key="student.enrollment_id" class="hover:bg-[var(--surface-subtle)]">
                                         <td class="whitespace-nowrap px-4 py-3 text-meta font-medium text-[var(--ink-soft)]">{{ student.nis }}</td>
                                         <td class="px-4 py-3 font-semibold text-[var(--ink)]">{{ student.name }}</td>
@@ -294,7 +294,7 @@ onBeforeUnmount(() => { window.removeEventListener('beforeunload', warnBeforeUnl
 
                 <aside class="h-fit overflow-hidden rounded-lg border border-[var(--line)] bg-[var(--surface)] shadow-xs">
                     <div class="border-b border-[var(--line)] px-4 py-3"><h3 class="font-bold text-[var(--ink)]">Riwayat pertemuan</h3><p class="mt-0.5 text-meta text-[var(--ink-soft)]">Pilih sesi untuk melihat atau memperbarui presensi.</p></div>
-                    <div v-if="sessions.length" class="max-h-[70vh] divide-y divide-slate-100 overflow-y-auto">
+                    <div v-if="sessions.length" class="max-h-[70vh] divide-y divide-[var(--line)] overflow-y-auto">
                         <AppButton variant="secondary" v-for="session in sessions" :key="session.id" type="button" class="block w-full text-left transition" :class="String(session.id) === selectedSessionId ? 'bg-indigo-50' : 'bg-white'" @click="selectSession(session)">
                             <div class="flex items-start justify-between gap-2"><span class="font-semibold text-[var(--ink)]">{{ formatDate(session.date) }}</span><span class="shrink-0 rounded-full px-2 py-0.5 text-meta font-bold" :class="sessionProgress(session) === 100 ? 'bg-emerald-100 text-emerald-800' : session.attendance_count ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-600'">{{ session.attendance_count }}/{{ session.student_count }}</span></div>
                             <p class="mt-1 text-meta text-[var(--ink-soft)]">Pertemuan {{ session.meeting_number }} · {{ session.start_time }}–{{ session.end_time }}</p>

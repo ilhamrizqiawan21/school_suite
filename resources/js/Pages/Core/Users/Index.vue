@@ -297,7 +297,7 @@ const confirmDeleteUser = () => {
                                         :title="(filters.search || filters.role || filters.status) ? 'Pengguna tidak ditemukan' : 'Belum ada pengguna'"
                                         :description="(filters.search || filters.role || filters.status) ? 'Tidak ada pengguna yang sesuai dengan filter atau pencarian saat ini.' : 'Belum ada akun pengguna terdaftar di sekolah ini.'"
                                         :action-label="(filters.search || filters.role || filters.status) ? 'Reset filter' : (can_create ? 'Tambah pengguna' : undefined)"
-                                        @action="(filters.search || filters.role || filters.status) ? resetFilters() : openCreate()"
+                                        @action="(filters.search || filters.role || filters.status) ? resetFilters() : showCreate = true"
                                     />
                                 </td>
                             </tr>

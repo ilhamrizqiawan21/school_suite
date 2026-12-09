@@ -1,0 +1,200 @@
+{
+  "phase": "sesudah",
+  "base": "http://127.0.0.1:8000",
+  "runs": [
+    {
+      "route": "/",
+      "name": "beranda",
+      "viewport": 1440,
+      "status": 500,
+      "overflow": false,
+      "fontLoaded": true,
+      "gradients": 0,
+      "sopGradient": 0,
+      "title": "Illuminate\\Database\\QueryException"
+    },
+    {
+      "route": "/",
+      "name": "beranda",
+      "viewport": 390,
+      "status": 500,
+      "overflow": false,
+      "fontLoaded": true,
+      "gradients": 0,
+      "sopGradient": 0,
+      "title": "Illuminate\\Database\\QueryException"
+    },
+    {
+      "route": "/layanan/ptsp",
+      "name": "ptsp",
+      "viewport": 1440,
+      "status": 500,
+      "overflow": false,
+      "fontLoaded": true,
+      "gradients": 0,
+      "sopGradient": 0,
+      "title": "Illuminate\\Database\\QueryException"
+    },
+    {
+      "route": "/layanan/ptsp",
+      "name": "ptsp",
+      "viewport": 390,
+      "status": 500,
+      "overflow": false,
+      "fontLoaded": true,
+      "gradients": 0,
+      "sopGradient": 0,
+      "title": "Illuminate\\Database\\QueryException"
+    },
+    {
+      "route": "/perpustakaan",
+      "name": "perpustakaan",
+      "viewport": 1440,
+      "status": 500,
+      "overflow": false,
+      "fontLoaded": true,
+      "gradients": 0,
+      "sopGradient": 0,
+      "title": "Illuminate\\Database\\QueryException"
+    },
+    {
+      "route": "/perpustakaan",
+      "name": "perpustakaan",
+      "viewport": 390,
+      "status": 500,
+      "overflow": false,
+      "fontLoaded": true,
+      "gradients": 0,
+      "sopGradient": 0,
+      "title": "Illuminate\\Database\\QueryException"
+    },
+    {
+      "route": "/alumni",
+      "name": "data-alumni",
+      "viewport": 1440,
+      "status": 500,
+      "overflow": false,
+      "fontLoaded": true,
+      "gradients": 0,
+      "sopGradient": 0,
+      "title": "Illuminate\\Database\\QueryException"
+    },
+    {
+      "route": "/alumni",
+      "name": "data-alumni",
+      "viewport": 390,
+      "status": 500,
+      "overflow": false,
+      "fontLoaded": true,
+      "gradients": 0,
+      "sopGradient": 0,
+      "title": "Illuminate\\Database\\QueryException"
+    },
+    {
+      "route": "/layanan/legalisir",
+      "name": "legalisir",
+      "viewport": 1440,
+      "status": 500,
+      "overflow": false,
+      "fontLoaded": true,
+      "gradients": 0,
+      "sopGradient": 0,
+      "title": "Illuminate\\Database\\QueryException"
+    },
+    {
+      "route": "/layanan/legalisir",
+      "name": "legalisir",
+      "viewport": 390,
+      "status": 500,
+      "overflow": false,
+      "fontLoaded": true,
+      "gradients": 0,
+      "sopGradient": 0,
+      "title": "Illuminate\\Database\\QueryException"
+    },
+    {
+      "route": "/layanan/mutasi",
+      "name": "mutasi",
+      "viewport": 1440,
+      "status": 500,
+      "overflow": false,
+      "fontLoaded": true,
+      "gradients": 0,
+      "sopGradient": 0,
+      "title": "Illuminate\\Database\\QueryException"
+    },
+    {
+      "route": "/layanan/mutasi",
+      "name": "mutasi",
+      "viewport": 390,
+      "status": 500,
+      "overflow": false,
+      "fontLoaded": true,
+      "gradients": 0,
+      "sopGradient": 0,
+      "title": "Illuminate\\Database\\QueryException"
+    }
+  ],
+  "errors": [
+    {
+      "route": "/",
+      "type": "console",
+      "message": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+    },
+    {
+      "route": "/",
+      "type": "console",
+      "message": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+    },
+    {
+      "route": "/layanan/ptsp",
+      "type": "console",
+      "message": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+    },
+    {
+      "route": "/layanan/ptsp",
+      "type": "console",
+      "message": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+    },
+    {
+      "route": "/perpustakaan",
+      "type": "console",
+      "message": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+    },
+    {
+      "route": "/perpustakaan",
+      "type": "console",
+      "message": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+    },
+    {
+      "route": "/alumni",
+      "type": "console",
+      "message": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+    },
+    {
+      "route": "/alumni",
+      "type": "console",
+      "message": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+    },
+    {
+      "route": "/layanan/legalisir",
+      "type": "console",
+      "message": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+    },
+    {
+      "route": "/layanan/legalisir",
+      "type": "console",
+      "message": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+    },
+    {
+      "route": "/layanan/mutasi",
+      "type": "console",
+      "message": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+    },
+    {
+      "route": "/layanan/mutasi",
+      "type": "console",
+      "message": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+    }
+  ]
+}

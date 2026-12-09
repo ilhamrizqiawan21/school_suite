@@ -4,6 +4,7 @@ import AppButton from '@/components/AppButton.vue';
 import MutationProcedure from '@/components/MutationProcedure.vue';
 import FormField from '@/components/FormField.vue';
 import PublicHeader from '@/components/PublicHeader.vue';
+import PublicPageHeader from '@/components/PublicPageHeader.vue';
 import StatusBadge from '@/components/StatusBadge.vue';
 import { publicThemeStyle } from '@/composables/publicTheme';
 import { Link, useForm } from '@inertiajs/vue3';
@@ -101,28 +102,19 @@ const publicText = usePublicContentText();
 <template>
     <Head :title="`Mutasi Siswa — ${school.name}`" />
 
-    <div class="mutasi-page" data-madrasah-service="mutation" :style="themeStyle">
+    <div class="mutasi-page public-inner-page" data-madrasah-service="mutation" :style="themeStyle">
         <PublicHeader :school="school" />
 
-        <section v-if="contentBlocks?.['mutation.hero']?.visible !== false" class="mutasi-hero-banner">
-            <div class="mutasi-container mutasi-hero-inner">
-                <div class="mutasi-hero-pill">
-                    <i class="fa-solid fa-right-left" aria-hidden="true"></i>
-                    <span>{{ contentBlocks?.['mutation.hero']?.badge ?? 'Layanan Mutasi Siswa Online' }}</span>
-                </div>
-                <h1>{{ school.name.toUpperCase() }}</h1>
-                <h4>{{ contentBlocks?.['mutation.hero']?.academic_year_label ?? 'Tahun Pelajaran 2026/2027' }}</h4>
-                <p>
-                    {{ contentBlocks?.['mutation.hero']?.description ?? 'Informasi alur prosedur & formulir permohonan mutasi masuk dan mutasi keluar siswa secara online.' }}
-                </p>
-                <div class="mutasi-hero-badge-wrap">
-                    <span class="mutasi-badge-status" :class="periodAvailable ? 'is-open' : 'is-closed'">
-                        <i :class="periodAvailable ? 'fa-solid fa-circle-check' : 'fa-solid fa-ban'" aria-hidden="true"></i>
-                        <span>{{ periodAvailable ? `Semester aktif: ${activeTermName}` : 'Pendaftaran Mutasi Masuk Ditutup' }}</span>
-                    </span>
-                </div>
-            </div>
-        </section>
+        <PublicPageHeader
+            v-if="contentBlocks?.['mutation.hero']?.visible !== false"
+            :title="contentBlocks?.['mutation.hero']?.badge ?? 'Mutasi siswa'"
+            :description="contentBlocks?.['mutation.hero']?.description ?? 'Ajukan mutasi masuk atau keluar siswa secara daring.'"
+            :breadcrumbs="[{ label: 'Beranda', href: '/' }, { label: 'Layanan', href: '/e-layanan' }, { label: 'Mutasi siswa' }]"
+        >
+            <template #actions>
+                <StatusBadge :status="periodAvailable ? 'active' : 'inactive'" :label="periodAvailable ? 'Semester aktif' : 'Pendaftaran ditutup'" />
+            </template>
+        </PublicPageHeader>
 
         <div class="mutasi-container mutasi-tabs-wrap">
             <nav class="mutasi-tabs" :aria-label="publicText('copy.vue_services_mutation', 'aria_label_023', 'Navigasi layanan')">
@@ -312,7 +304,7 @@ const publicText = usePublicContentText();
 }
 
 .mutasi-hero-banner {
-    background: linear-gradient(135deg, var(--public-deep) 0%, var(--public-primary) 100%);
+    background: var(--public-paper);
     color: var(--public-on-deep);
     padding: 40px 0;
     margin-bottom: 30px;
@@ -401,15 +393,16 @@ const publicText = usePublicContentText();
 .btn-mutasi-tab {
     color: var(--public-muted);
     background-color: var(--public-surface-alt);
-    border-radius: var(--public-radius-md);
+    border-radius: 6px;
     font-weight: var(--weight-semibold);
-    padding: 12px 24px;
+    min-height: 36px;
+    padding: 6px 12px;
     margin: 0 8px 10px 8px;
     border: 1px solid var(--public-line-strong);
     cursor: pointer;
     outline: none;
     transition: all 0.2s ease-in-out;
-    font-size: var(--type-md);
+    font-size: var(--type-sm);
     display: inline-flex;
     align-items: center;
     gap: 8px;

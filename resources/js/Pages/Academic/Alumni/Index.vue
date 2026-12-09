@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import RowActionButton from '@/components/RowActionButton.vue';
 import AppButton from '@/components/AppButton.vue';
 import StateFeedback from '@/components/StateFeedback.vue';
 import StatusBadge from '@/components/StatusBadge.vue';
@@ -75,7 +76,7 @@ const submitReject = () => {
                 />
 
                 <div v-else class="overflow-x-auto">
-                    <table class="min-w-full divide-y divide-slate-200 text-sm">
+                    <table class="app-table">
                         <thead class="bg-[var(--surface-subtle)] text-center text-xs font-semibold text-[var(--ink-faint)]">
                             <tr>
                                 <th class="px-3 py-2.5 text-center">Alumni</th>
@@ -85,25 +86,23 @@ const submitReject = () => {
                                 <th class="px-3 py-2.5 text-center">Aksi</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-slate-100">
+                        <tbody>
                             <tr v-for="p in profiles" :key="p.id">
                                 <td class="px-3 py-3">
-                                    <p class="font-medium">{{ p.full_name }}</p>
-                                    <p class="text-xs text-[var(--ink-faint)]">Angkatan {{ p.graduation_year }} • E-KTA: {{ p.ekta_number || '-' }}</p>
+                                    <span class="cell-text" :title="`${p.full_name} · Angkatan ${p.graduation_year} · E-KTA: ${p.ekta_number || '—'}`">{{ p.full_name }} · Angkatan {{ p.graduation_year }} · E-KTA: {{ p.ekta_number || '—' }}</span>
                                 </td>
                                 <td class="px-3 py-3 text-xs">
-                                    <p>{{ statusLabels[p.current_status] || p.current_status }}</p>
-                                    <p class="text-[var(--ink-faint)]">{{ p.institution_or_company || '-' }}</p>
+                                    <span class="cell-text" :title="`${statusLabels[p.current_status] || p.current_status} · ${p.institution_or_company || '—'}`">{{ statusLabels[p.current_status] || p.current_status }} · {{ p.institution_or_company || '—' }}</span>
                                 </td>
-                                <td class="px-3 py-3 text-xs">
+                                <td class="is-code">
                                     {{ p.opt_in_directory ? 'Opt-In Publikasi' : 'Privat' }}
                                 </td>
-                                <td class="px-3 py-3">
-                                    <StatusBadge :status="p.moderation_status" :tone="p.moderation_status === 'approved' ? 'success' : (p.moderation_status === 'rejected' ? 'danger' : 'warning')" size="sm" />
+                                <td class="is-status">
+                                    <StatusBadge :status="p.moderation_status" size="sm" />
                                 </td>
-                                <td class="px-3 py-3 text-right space-x-2">
-                                    <AppButton type="button" @click="moderate(p.id, 'approved')">Setujui &amp; Terbit E-KTA</AppButton>
-                                    <AppButton type="button" variant="secondary" @click="moderate(p.id, 'rejected')">Tolak</AppButton>
+                                <td class="is-actions">
+                                    <RowActionButton action="edit" label="Setujui dan terbitkan E-KTA" @click="moderate(p.id, 'approved')" />
+                                    <RowActionButton action="archive" label="Tolak moderasi alumni" @click="moderate(p.id, 'rejected')" />
                                 </td>
                             </tr>
                         </tbody>

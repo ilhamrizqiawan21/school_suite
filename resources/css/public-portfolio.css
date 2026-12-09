@@ -78,21 +78,20 @@
     font-weight: var(--weight-bold);
 }
 
+/* Legacy public CTA aliases share the AppButton large control tokens. */
 .public-site .header-action,
 .public-site .login-link {
-    min-height: 44px;
+    min-height: var(--button-height-lg);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: .7rem 1.05rem;
+    padding: 8px 16px;
     color: var(--public-on-deep);
     background: var(--public-deep);
     border: 1px solid var(--public-deep);
-    border-radius: var(--public-radius-sm);
-    font-size: var(--type-md);
-    font-weight: var(--weight-bold);
-    line-height: 1;
-    box-shadow: var(--public-shadow);
+    border-radius: var(--button-radius);
+    font: var(--weight-semibold) var(--type-sm)/var(--leading-snug) var(--font-ui);
+    box-shadow: none;
 }
 
 .public-site .header-action:hover,

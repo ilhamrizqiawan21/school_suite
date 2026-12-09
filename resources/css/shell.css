@@ -26,8 +26,8 @@
   --weight-heavy: 700;
   --canvas: #f9fafc;
   --surface: #ffffff;
-  --surface-subtle: #f4f7f6;
-  --surface-strong: #eaf0ee;
+  --surface-subtle: #f8fafc;
+  --surface-strong: #f1f5f9;
   --ink: #0f172a;
   --ink-soft: #475569;
   --ink-faint: #64748b;
@@ -57,11 +57,31 @@
   --green-soft: #e1f2e8;
   --red: #b13f38;
   --red-soft: #fbe9e7;
+  --success: var(--green);
+  --success-soft: var(--green-soft);
+  --warning: var(--gold);
+  --warning-soft: var(--gold-soft);
+  --destructive: var(--red);
+  --destructive-soft: var(--red-soft);
+  --info: var(--blue);
+  --info-soft: var(--blue-soft);
+  --chart-1: var(--blue);
+  --tint-1: var(--blue-soft);
+  --chart-2: var(--green);
+  --tint-2: var(--green-soft);
+  --chart-3: var(--gold);
+  --tint-3: var(--gold-soft);
+  --chart-4: var(--violet);
+  --tint-4: var(--violet-soft);
+  --chart-5: var(--pink);
+  --tint-5: var(--pink-soft);
+  --chart-6: var(--ink-faint);
+  --tint-6: var(--surface-strong);
   --delete: #a82f43;
   --delete-soft: #fff0f2;
   --delete-line: #f4c6cd;
-  --edit: #68bf84;
-  --edit-soft: #eaf8ee;
+  --edit: var(--ink-soft);
+  --edit-soft: var(--surface-strong);
   --excel: #217346;
   --excel-soft: #edf8f0;
   --excel-line: #b8dfc5;
@@ -120,11 +140,31 @@
   --green-soft: #193b2b;
   --red: #f28b83;
   --red-soft: #422421;
+  --success: var(--green);
+  --success-soft: var(--green-soft);
+  --warning: var(--gold);
+  --warning-soft: var(--gold-soft);
+  --destructive: var(--red);
+  --destructive-soft: var(--red-soft);
+  --info: var(--blue);
+  --info-soft: var(--blue-soft);
+  --chart-1: var(--blue);
+  --tint-1: var(--blue-soft);
+  --chart-2: var(--green);
+  --tint-2: var(--green-soft);
+  --chart-3: var(--gold);
+  --tint-3: var(--gold-soft);
+  --chart-4: var(--violet);
+  --tint-4: var(--violet-soft);
+  --chart-5: var(--pink);
+  --tint-5: var(--pink-soft);
+  --chart-6: var(--ink-faint);
+  --tint-6: var(--surface-strong);
   --delete: #f39aa4;
   --delete-soft: #4b262f;
   --delete-line: #6d3540;
-  --edit: #8bd8a3;
-  --edit-soft: #244632;
+  --edit: var(--ink-soft);
+  --edit-soft: var(--surface-strong);
   --excel: #79c694;
   --excel-soft: #1d3a28;
   --excel-line: #316844;
@@ -323,20 +363,20 @@ main { max-width: 1440px; margin: 0 auto; padding: 20px 24px 32px; }
 
 .metric-grid { display: grid; grid-template-columns: 1.3fr repeat(3, 1fr); gap: 14px; margin-bottom: 16px; }
 .metric-card { min-height: 138px; position: relative; display: flex; gap: 13px; align-items: flex-start; padding: var(--card-padding-compact); overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: var(--card-radius); box-shadow: var(--card-shadow); }
-.metric-primary { color: white; background: linear-gradient(135deg, #3b63ad, #244580); border-color: transparent; }
+.metric-primary { color: var(--surface); background: var(--primary); border-color: transparent; box-shadow: none; }
 .metric-icon { width: 36px; height: 36px; display: grid; place-items: center; flex: 0 0 auto; color: var(--blue); background: var(--blue-soft); border-radius: 8px; }
-.metric-primary .metric-icon { color: #effbf8; background: rgba(255,255,255,.14); }
+.metric-primary .metric-icon { color: inherit; background: color-mix(in srgb, currentColor 14%, transparent); }
 .metric-icon.amber { color: var(--gold); background: var(--gold-soft); }
 .metric-icon.green { color: var(--green); background: var(--green-soft); }
 .metric-icon.violet { color: var(--violet); background: var(--violet-soft); }
 .metric-icon svg { width: 18px; height: 18px; }
 .metric-card span { color: var(--ink-soft); font-size: var(--type-meta); font-weight: var(--weight-bold); }
-.metric-primary span { color: #cfdbf3; }
+.metric-primary span { color: inherit; }
 .metric-card strong { display: block; margin: 4px 0 2px; font-size: 1.875rem; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
 .metric-card strong small { font-size: var(--type-meta); font-weight: var(--weight-semibold); letter-spacing: 0; }
 .metric-card p { margin: 8px 0 0; color: var(--ink-faint); font-size: var(--type-meta); }
 .metric-card p b { color: var(--green); }
-.metric-primary p { color: #c7d4ed; }
+.metric-primary p { color: inherit; }
 .metric-spark { position: absolute; right: 17px; bottom: 17px; height: 42px; display: flex; align-items: flex-end; gap: 4px; opacity: .6; }
 .metric-spark i { width: 5px; background: #8bd4c9; border-radius: 4px 4px 1px 1px; }
 
@@ -411,10 +451,18 @@ button[aria-busy='true'] { cursor: wait; }
 .app-table { width: 100%; border-collapse: collapse; font-size: var(--type-sm); }
 .app-table th { position: sticky; top: 0; z-index: 2; height: 40px; padding: 8px 12px; color: var(--ink); background: color-mix(in srgb, var(--primary) 8%, var(--surface)); border-bottom: 1px solid var(--line); text-align: center; font-size: var(--type-sm); font-weight: var(--weight-semibold); line-height: var(--leading-tight); vertical-align: middle; white-space: nowrap; }
 html[data-theme='dark'] .app-table th { background: color-mix(in srgb, var(--primary) 16%, var(--surface)); }
+.app-table tbody th[scope='row'] { position: static; height: 40px; padding: 8px 12px; color: var(--ink); background: transparent; border-bottom: 1px solid var(--line); text-align: left; font-weight: var(--weight-semibold); white-space: normal; }
+.app-table tbody th[scope='row'].is-status { text-align: center; }
+.app-table tbody tr:last-child th[scope='row'] { border-bottom: 0; }
 .app-table td { height: 40px; padding: 8px 12px; border-bottom: 1px solid var(--line); color: var(--ink-soft); text-align: left; white-space: normal; font-size: var(--type-sm); line-height: var(--leading-normal); font-variant-numeric: tabular-nums; vertical-align: middle; }
-.app-table td.is-numeric, .app-table th.is-numeric { text-align: right; font-variant-numeric: tabular-nums; }
-.app-table td.is-status, .app-table td.is-actions, .app-table th.is-status, .app-table th.is-actions { text-align: center; }
-.app-table td.is-actions .row-actions-group { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.app-table td.is-numeric, .app-table th.is-numeric, .app-table td.text-right { text-align: right; font-variant-numeric: tabular-nums; }
+.app-table td.is-status, .app-table td.is-actions, .app-table th.is-status, .app-table th.is-actions, .app-table td.is-code, .app-table td.is-date, .app-table td.text-center { text-align: center; }
+.app-table .cell-text { display: block; max-width: 32ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.app-table td.is-code, .app-table td.is-date, .app-table td.is-actions { white-space: nowrap; }
+.app-table code { font-size: var(--type-xs); }
+.app-table td.is-actions .row-actions-group { display: inline-flex; flex-wrap: nowrap; align-items: center; justify-content: center; gap: 6px; }
+.app-table td.is-actions > .row-actions { display: inline-flex; flex-wrap: nowrap; align-items: center; justify-content: center; gap: 6px; }
+.app-table td.is-actions { padding-block: 3px; }
 .app-table td.is-actions .ui-button--icon-only, .app-table td.is-actions .row-action-button { width: 32px; height: 32px; min-width: 32px; min-height: 32px; padding: 0; }
 .app-table tbody tr { transition: background .14s; }
 .app-table tbody tr:hover { background: color-mix(in srgb, var(--primary) 5%, transparent); }

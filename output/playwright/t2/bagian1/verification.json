@@ -1,0 +1,85 @@
+{
+  "results": [
+    {
+      "hex": "#3157a4",
+      "label": "dashboard-light",
+      "url": "/dashboard",
+      "mode": "light",
+      "primary": "#3157a4",
+      "overflow": false,
+      "fontLoaded": true,
+      "tables": 0
+    },
+    {
+      "hex": "#3157a4",
+      "label": "dashboard-dark",
+      "url": "/dashboard",
+      "mode": "dark",
+      "primary": "#3157a4",
+      "overflow": false,
+      "fontLoaded": true,
+      "tables": 0
+    },
+    {
+      "hex": "#3157a4",
+      "label": "siswa",
+      "url": "/akademik/siswa",
+      "mode": "light",
+      "primary": "#3157a4",
+      "overflow": false,
+      "fontLoaded": true,
+      "tables": 1
+    },
+    {
+      "hex": "#3157a4",
+      "label": "tabel-publik",
+      "url": "/data-siswa",
+      "mode": "light",
+      "primary": "#3157a4",
+      "overflow": false,
+      "fontLoaded": true,
+      "tables": 1
+    },
+    {
+      "hex": "#047857",
+      "label": "dashboard-light",
+      "url": "/dashboard",
+      "mode": "light",
+      "primary": "#047857",
+      "overflow": false,
+      "fontLoaded": true,
+      "tables": 0
+    },
+    {
+      "hex": "#047857",
+      "label": "dashboard-dark",
+      "url": "/dashboard",
+      "mode": "dark",
+      "primary": "#047857",
+      "overflow": false,
+      "fontLoaded": true,
+      "tables": 0
+    },
+    {
+      "hex": "#047857",
+      "label": "siswa",
+      "url": "/akademik/siswa",
+      "mode": "light",
+      "primary": "#047857",
+      "overflow": false,
+      "fontLoaded": true,
+      "tables": 1
+    },
+    {
+      "hex": "#047857",
+      "label": "tabel-publik",
+      "url": "/data-siswa",
+      "mode": "light",
+      "primary": "#047857",
+      "overflow": false,
+      "fontLoaded": true,
+      "tables": 1
+    }
+  ],
+  "errors": []
+}

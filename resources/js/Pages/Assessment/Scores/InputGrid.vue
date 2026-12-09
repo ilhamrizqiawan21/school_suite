@@ -466,7 +466,7 @@ const printScores = () => window.print();
                                 <th scope="col" v-if="components.length === 0" class="score-component-heading">Nilai</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-slate-100 font-normal">
+                        <tbody class="divide-y divide-[var(--line)] font-normal">
                             <tr
                                 v-for="(row, idx) in filteredRows"
                                 :key="row.enrollment_id"

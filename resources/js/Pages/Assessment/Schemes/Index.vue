@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import AppButton from '@/components/AppButton.vue';
+import StatusBadge from '@/components/StatusBadge.vue';
 import { formatNumber } from '@/lib/format';
 import { Head, useForm } from '@inertiajs/vue3';
 import { onBeforeUnmount, onMounted, ref } from 'vue';
@@ -174,13 +175,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', closeActiveDialog));
                                 <span class="scheme-version-pill">
                                     Versi {{ scheme.version }}
                                 </span>
-                                <span
-                                    v-if="scheme.is_active"
-                                    class="scheme-status-pill is-active"
-                                >
-                                    Aktif
-                                </span>
-                                <span v-else class="scheme-status-pill is-inactive">Versi lama</span>
+                                <StatusBadge :status="scheme.is_active ? 'active' : 'inactive'" :label="scheme.is_active ? 'Aktif' : 'Versi lama'" size="sm" />
                             </div>
                             <p class="text-meta text-[var(--ink-soft)] font-mono">Kode: {{ scheme.code }} | {{ roundingLabel(scheme.rounding_rule) }} ({{ scheme.decimal_places }} desimal) | KKTP default: {{ scheme.passing_grade_default }}</p>
                         </div>
@@ -223,7 +218,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', closeActiveDialog));
                                         <th scope="col" class="py-2.5 px-3 text-center w-32">KKTP / Batas</th>
                                     </tr>
                                 </thead>
-                                <tbody class="divide-y divide-slate-100">
+                                <tbody class="divide-y divide-[var(--line)]">
                                     <tr v-for="comp in scheme.components" :key="comp.id" class="hover:bg-[var(--surface-subtle)]">
                                         <td class="py-2.5 px-3 text-center text-meta text-[var(--ink-soft)]">{{ comp.sequence }}</td>
                                         <td class="py-2.5 px-3 font-mono text-meta text-[var(--ink-soft)] font-semibold">{{ comp.code }}</td>
@@ -507,9 +502,6 @@ onBeforeUnmount(() => window.removeEventListener('keydown', closeActiveDialog));
 .schemes-page .text-slate-900,.schemes-page .text-slate-800,.schemes-page .text-slate-700{color:var(--ink)}
 .schemes-page .text-slate-600,.schemes-page .text-slate-500,.schemes-page .text-slate-400{color:var(--ink-soft)}
 .scheme-version-pill{display:inline-flex;align-items:center;padding:.2rem .65rem;border-radius:999px;font-size:var(--type-meta);font-weight:var(--weight-semibold);background:var(--primary-soft);color:var(--primary-strong);border:1px solid color-mix(in srgb,var(--primary) 22%,var(--line))}
-.scheme-status-pill{display:inline-flex;align-items:center;padding:.2rem .55rem;border-radius:.45rem;font-size:var(--type-meta);font-weight:var(--weight-semibold)}
-.scheme-status-pill.is-active{background:var(--green-soft);color:var(--green);border:1px solid color-mix(in srgb,var(--green) 24%,var(--line))}
-.scheme-status-pill.is-inactive{background:var(--surface-strong);color:var(--ink-soft);border:1px solid var(--line)}
 .schemes-page .text-indigo-600{color:var(--primary)}
 .schemes-page .text-emerald-600,.schemes-page .text-emerald-700{color:var(--green)}
 .schemes-page .text-amber-800{color:var(--gold)}

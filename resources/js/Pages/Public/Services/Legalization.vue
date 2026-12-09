@@ -3,6 +3,7 @@ import { usePublicContentText } from '@/composables/usePublicContentText';
 import FormField from '@/components/FormField.vue';
 import LegalizationProcedure from '@/components/LegalizationProcedure.vue';
 import PublicHeader from '@/components/PublicHeader.vue';
+import PublicPageHeader from '@/components/PublicPageHeader.vue';
 import StatusBadge from '@/components/StatusBadge.vue';
 import { publicThemeStyle } from '@/composables/publicTheme';
 import { Link, useForm } from '@inertiajs/vue3';
@@ -152,22 +153,15 @@ const publicText = usePublicContentText();
 <template>
     <Head :title="`LEGALISIR IJAZAH | ${school.name}`" />
 
-    <div class="legalisir-page" data-madrasah-service="legalization" :style="themeStyle">
+    <div class="legalisir-page public-inner-page" data-madrasah-service="legalization" :style="themeStyle">
         <PublicHeader :school="school" />
 
-        <section v-if="contentBlocks?.['legalization.hero']?.visible !== false" class="legalisir-hero-banner">
-            <div class="legalisir-container legalisir-hero-inner">
-                <div class="legalisir-hero-pill">
-                    <i class="fa-solid fa-certificate" aria-hidden="true"></i>
-                    <span>{{ heroBlock.badge || 'Layanan Legalisir Ijazah Online' }}</span>
-                </div>
-                <h1>{{ school.name.toUpperCase() }}</h1>
-                <h4>{{ heroBlock.academic_year_label || 'Tahun Pelajaran 2026/2027' }}</h4>
-                <p>
-                    {{ heroBlock.description || 'Formulir Permohonan Legalisir, Pembuatan Surat Kuasa & SPTJM dengan Tanda Tangan Digital Langsung secara online.' }}
-                </p>
-            </div>
-        </section>
+        <PublicPageHeader
+            v-if="contentBlocks?.['legalization.hero']?.visible !== false"
+            :title="heroBlock.badge || 'Legalisir ijazah'"
+            :description="heroBlock.description || 'Ajukan legalisir ijazah, surat kuasa, dan SPTJM secara daring.'"
+            :breadcrumbs="[{ label: 'Beranda', href: '/' }, { label: 'Layanan', href: '/e-layanan' }, { label: 'Legalisir ijazah' }]"
+        />
 
         <div class="legalisir-container legalisir-tabs-wrap">
             <nav class="legalisir-tabs" :aria-label="publicText('copy.vue_services_legalization', 'aria_label_053', 'Navigasi layanan')">
@@ -461,7 +455,7 @@ const publicText = usePublicContentText();
 }
 
 .legalisir-hero-banner {
-    background: linear-gradient(135deg, var(--public-deep) 0%, var(--public-primary) 100%);
+    background: var(--public-paper);
     color: var(--public-on-deep);
     padding: 40px 0 30px;
     margin-bottom: 25px;
@@ -528,7 +522,8 @@ const publicText = usePublicContentText();
     background-color: var(--public-surface-alt);
     border-radius: var(--public-radius-sm);
     font-weight: var(--weight-semibold);
-    padding: 11px 20px;
+    min-height: 36px;
+    padding: 6px 12px;
     margin: 0 5px 10px 5px;
     border: 1px solid var(--public-line-strong);
     cursor: pointer;

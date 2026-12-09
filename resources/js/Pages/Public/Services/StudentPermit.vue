@@ -5,6 +5,7 @@ import Head from '@/components/PublicHead.vue';
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import FormField from '@/components/FormField.vue';
 import PublicHeader from '@/components/PublicHeader.vue';
+import PublicPageHeader from '@/components/PublicPageHeader.vue';
 import StatusBadge from '@/components/StatusBadge.vue';
 import { publicThemeStyle } from '@/composables/publicTheme';
 const publicText = usePublicContentText();
@@ -277,8 +278,14 @@ const submitRevision = () => {
 
 <template>
     <Head :title="`SURAT IZIN SISWA | ${school.name.toUpperCase()}`" />
-    <main class="public-portal-page" :style="themeStyle">
+    <main class="public-portal-page public-inner-page" :style="themeStyle">
         <PublicHeader :school="school" />
+
+        <PublicPageHeader
+            :title="contentBlocks?.['student_permit.hero']?.title ?? 'Surat izin siswa online'"
+            :description="contentBlocks?.['student_permit.hero']?.description ?? 'Layanan resmi pengajuan izin tidak masuk sekolah secara online.'"
+            :breadcrumbs="[{ label: 'Beranda', href: '/' }, { label: 'Layanan', href: '/layanan' }, { label: 'Surat izin siswa' }]"
+        />
 
         <header v-if="contentBlocks?.['student_permit.hero']?.visible !== false" class="portal-hero">
             <div class="permit-hero-inner">
@@ -627,6 +634,28 @@ const submitRevision = () => {
 .permit-table-scroll { overflow-x: auto; }
 .permit-table-scroll table { width: 100%; border-collapse: collapse; font-size: var(--type-xs); }
 .permit-table-scroll th, .permit-table-scroll td { padding: 8px; border: 1px solid var(--public-line); text-align: left; }
+.public-inner-page .portal-hero {
+    padding: 0 0 1.25rem;
+    color: var(--public-ink);
+    background: var(--public-paper);
+    border-radius: 0;
+    box-shadow: none;
+}
+.public-inner-page .portal-hero .permit-hero-inner {
+    width: min(1180px, calc(100% - 3rem));
+    margin: 0 auto;
+    padding: 1rem 1.25rem;
+    color: var(--public-ink);
+    background: var(--public-surface);
+    border: 1px solid var(--public-line);
+    border-radius: var(--public-radius-md);
+}
+.public-inner-page .portal-hero h1,
+.public-inner-page .portal-hero p { color: var(--public-ink); }
+.public-inner-page .portal-hero .permit-badge { color: var(--public-primary); background: transparent; border: 0; padding-inline: 0; border-radius: 0; }
+.public-inner-page .portal-hero .permit-steps-heading span,
+.public-inner-page .portal-hero .permit-steps-footer { color: var(--public-muted); }
+.public-inner-page .permit-hero-tags span { color: var(--public-primary); background: var(--public-surface-alt); border: 1px solid var(--public-line); border-radius: var(--public-radius-sm); }
 @media (max-width: 1199.98px) {
     .permit-hero-inner, .portal-container { max-width: 960px; }
 }

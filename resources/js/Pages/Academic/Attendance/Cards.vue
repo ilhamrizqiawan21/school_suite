@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import RowActionButton from '@/components/RowActionButton.vue';
 import { useConfirmedDialogClose } from '@/composables/useUnsavedDialog';
 import { requestConfirmation } from '@/composables/useActionConfirmation';
 import AppButton from '@/components/AppButton.vue';
@@ -149,10 +150,12 @@ const requestRevokeClose = useConfirmedDialogClose(revokeForm, () => { revokingC
                 </form>
 
                 <div v-if="cards.length" class="table-wrap">
-                    <table class="data-table">
+                    <table class="app-table">
                         <thead>
                             <tr>
-                                <th>Siswa &amp; Rombel</th>
+                                <th>Siswa</th>
+                                <th>NIS</th>
+                                <th>Rombel</th>
                                 <th>UID RFID</th>
                                 <th>Token QR</th>
                                 <th>Status</th>
@@ -162,17 +165,17 @@ const requestRevokeClose = useConfirmedDialogClose(revokeForm, () => { revokingC
                         <tbody>
                             <tr v-for="c in cards" :key="c.id">
                                 <td>
-                                    <strong>{{ c.student_name }}</strong>
-                                    <div class="sub-text">{{ c.student_nis }} · {{ c.class_name }}</div>
+                                    <strong class="cell-text" :title="c.student_name">{{ c.student_name }}</strong>
                                 </td>
-                                <td><code>{{ c.card_uid || '-' }}</code></td>
-                                <td><code>{{ c.qr_token }}</code></td>
-                                <td>
-                                    <StatusBadge :status="c.status === 'active' ? 'active' : 'cancelled'" :label="c.status === 'active' ? 'Aktif' : 'Dicabut'" size="sm" />
-                                    <div v-if="c.revocation_reason" class="sub-text">{{ c.revocation_reason }}</div>
+                                <td class="is-code">{{ c.student_nis || '—' }}</td>
+                                <td class="is-code">{{ c.class_name || '—' }}</td>
+                                <td class="text-center"><code>{{ c.card_uid || '—' }}</code></td>
+                                <td class="is-code"><code class="cell-text" :title="c.qr_token">{{ c.qr_token }}</code></td>
+                                <td class="is-status">
+                                    <StatusBadge :status="c.status === 'active' ? 'active' : 'cancelled'" :label="c.status === 'active' ? 'Aktif' : 'Dicabut'" :title="c.revocation_reason || undefined" size="sm" />
                                 </td>
-                                <td>
-                                    <AppButton v-if="c.status === 'active'" size="sm" variant="danger" @click="revokingCardId = c.id">Cabut</AppButton>
+                                <td class="is-actions">
+                                    <RowActionButton action="archive" label="Cabut kartu siswa" v-if="c.status === 'active'" @click="revokingCardId = c.id" />
                                 </td>
                             </tr>
                         </tbody>
@@ -215,8 +218,6 @@ const requestRevokeClose = useConfirmedDialogClose(revokeForm, () => { revokingC
 .filter-bar { display: flex; flex-wrap: wrap; gap: .6rem; }
 .filter-bar input { flex: 1 1 260px; min-height: 40px; padding: .4rem .75rem; border: 1px solid var(--line-strong, #c8d1df); border-radius: 8px; }
 .table-wrap { overflow-x: auto; }
-.data-table { width: 100%; border-collapse: collapse; font-size: .875rem; }
-.data-table th, .data-table td { padding: .7rem .65rem; border-bottom: 1px solid var(--line, #dee4ee); text-align: left; }
 .sub-text { font-size: .75rem; color: var(--ink-soft, #536174); margin-top: .15rem; }
 .modal-backdrop { position: fixed; inset: 0; background: rgb(15 23 42 / 55%); display: grid; place-items: center; padding: 1rem; z-index: 60; }
 .modal-card { width: min(460px, 100%); background: var(--surface, #fff); border-radius: 8px; padding: 1.35rem; display: grid; gap: 1rem; }

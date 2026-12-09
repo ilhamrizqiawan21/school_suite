@@ -2,6 +2,7 @@
 import { useConfirmedDialogClose } from '@/composables/useUnsavedDialog';
 import { requestConfirmation } from '@/composables/useActionConfirmation';
 import AppButton from '@/components/AppButton.vue';
+import StatusBadge from '@/components/StatusBadge.vue';
 import { formatDateTime } from '@/lib/format';
 import { Head, Link, useForm } from '@inertiajs/vue3';
 import { computed, ref, watch } from 'vue';
@@ -35,11 +36,11 @@ const props = defineProps<{
 const form = useForm({ content: props.submission?.content ?? '', files: [] as File[] });
 const fileInputKey = ref(0);
 const taskStatus = computed(() => {
-    if (props.submission?.review_status === 'needs_revision') return { label: 'Perlu diperbaiki', tone: 'danger' };
-    if (props.submission?.review_status === 'approved' || props.submission?.status === 'graded') return { label: 'Dinilai', tone: 'success' };
-    if (props.submission) return { label: 'Sudah dikumpulkan', tone: 'success' };
-    if (props.assignment.due_at && new Date(props.assignment.due_at).getTime() < Date.now()) return { label: 'Terlambat', tone: 'danger' };
-    return { label: 'Belum dikumpulkan', tone: 'warning' };
+    if (props.submission?.review_status === 'needs_revision') return { status: 'needs_revision', label: 'Perlu diperbaiki' };
+    if (props.submission?.review_status === 'approved' || props.submission?.status === 'graded') return { status: 'completed', label: 'Dinilai' };
+    if (props.submission) return { status: 'submitted', label: 'Sudah dikumpulkan' };
+    if (props.assignment.due_at && new Date(props.assignment.due_at).getTime() < Date.now()) return { status: 'overdue', label: 'Terlambat' };
+    return { status: 'pending', label: 'Belum dikumpulkan' };
 });
 
 const handleFiles = (event: Event) => {
@@ -82,7 +83,7 @@ watch(() => form.wasSuccessful, (success) => { if (success) form.defaults(); });
                 <div class="task-meta-grid">
                     <div><span>Tenggat</span><strong>{{ formatDate(assignment.due_at) }}</strong></div>
                     <div><span>Nilai maksimal</span><strong>{{ assignment.max_score }}</strong></div>
-                    <div><span>Status pengumpulan</span><strong class="task-status-pill" :class="`is-${taskStatus.tone}`">{{ taskStatus.label }}</strong></div>
+                    <div><span>Status pengumpulan</span><StatusBadge :status="taskStatus.status" :label="taskStatus.label" /></div>
                 </div>
                 <div class="task-instructions">
                     <span>Instruksi</span>
@@ -91,7 +92,7 @@ watch(() => form.wasSuccessful, (success) => { if (success) form.defaults(); });
             </section>
 
             <section v-if="submission" class="panel">
-                <div class="section-heading"><div><p class="eyebrow">Riwayat pengumpulan</p><h2>Status jawaban</h2></div><strong class="status-pill" :class="`is-${taskStatus.tone}`">{{ taskStatus.label }}</strong></div>
+                <div class="section-heading"><div><p class="eyebrow">Riwayat pengumpulan</p><h2>Status jawaban</h2></div><StatusBadge :status="taskStatus.status" :label="taskStatus.label" /></div>
                 <p v-if="submission.submitted_at" class="submission-date">Dikirim {{ formatDate(submission.submitted_at) }}</p>
                 <p v-if="submission.content" class="submission-content">{{ submission.content }}</p>
                 <div v-if="submission.files.length" class="file-list"><a v-for="file in submission.files" :key="file.id" :href="file.url">{{ file.name }}</a></div>
@@ -132,11 +133,6 @@ watch(() => form.wasSuccessful, (success) => { if (success) form.defaults(); });
 .task-instructions p, .submission-content { margin: .45rem 0 0; white-space: pre-wrap; color: var(--ink-soft); line-height: 1.6; }
 .section-heading { padding: 1.2rem 1.25rem 0; }
 .section-heading h2 { margin: .2rem 0; color: var(--ink); font-size: 1.125rem; }
-.status-pill, .task-status-pill { display: inline-flex; width: fit-content; padding: .35rem .65rem; border-radius: 999px; background: var(--blue-soft); color: var(--blue); font-size: var(--type-meta); font-weight: var(--weight-bold); }
-.status-pill { margin-right: 1.25rem; }
-.status-pill.is-success, .task-status-pill.is-success { color: var(--green); background: var(--green-soft); }
-.status-pill.is-warning, .task-status-pill.is-warning { color: var(--gold); background: var(--gold-soft); }
-.status-pill.is-danger, .task-status-pill.is-danger { color: var(--red); background: var(--red-soft); }
 .submission-date { margin: .9rem 1.25rem 0; color: var(--ink-faint); font-size: var(--type-meta); }
 .submission-content, .file-list, .feedback-box { margin: 1rem 1.25rem 0; }
 .file-list { display: flex; flex-wrap: wrap; gap: .5rem; }
@@ -148,5 +144,5 @@ watch(() => form.wasSuccessful, (success) => { if (success) form.defaults(); });
 .form-hint { margin: -.5rem 0 0; color: var(--ink-faint); font-size: var(--type-meta); }
 .form-error { color: var(--red); font-size: var(--type-meta); }
 .empty-state { padding: 2rem; color: var(--ink-soft); text-align: center; }
-@media (max-width: 700px) { .page-heading, .section-heading { align-items: flex-start; flex-direction: column; } .page-heading > div:first-child { flex-basis: auto; } .task-meta-grid { grid-template-columns: 1fr; } .status-pill { margin-right: 0; } }
+@media (max-width: 700px) { .page-heading, .section-heading { align-items: flex-start; flex-direction: column; } .page-heading > div:first-child { flex-basis: auto; } .task-meta-grid { grid-template-columns: 1fr; } }
 </style>

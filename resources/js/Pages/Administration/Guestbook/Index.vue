@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import RowActionButton from '@/components/RowActionButton.vue';
+import DateText from '@/components/DateText.vue';
+import TablePagination from '@/components/TablePagination.vue';
 import AppButton from '@/components/AppButton.vue';
-import { formatDateTime } from '@/lib/format';
 import FormField from '@/components/FormField.vue';
 import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
 import StateFeedback from '@/components/StateFeedback.vue';
@@ -76,7 +78,6 @@ const checkOut = (visit: VisitRow) => {
     router.post(`/administrasi/buku-tamu/${visit.id}/pulang`, {}, { preserveScroll: true });
 };
 
-const formatDate = (iso?: string | null) => formatDateTime(iso);
 </script>
 
 <template>
@@ -121,7 +122,7 @@ const formatDate = (iso?: string | null) => formatDateTime(iso);
                 </form>
 
                 <div v-if="visits.length" class="table-wrap">
-                    <table class="data-table">
+                    <table class="app-table">
                         <thead>
                             <tr>
                                 <th>Kode &amp; Pengunjung</th>
@@ -135,30 +136,24 @@ const formatDate = (iso?: string | null) => formatDateTime(iso);
                         <tbody>
                             <tr v-for="v in visits" :key="v.id">
                                 <td>
-                                    <strong>{{ v.visitor_name }}</strong>
-                                    <a v-if="v.photo_url" :href="v.photo_url" target="_blank" rel="noopener noreferrer" class="block text-xs text-emerald-700 underline">Lihat foto kunjungan</a>
-                                    <div class="sub-text">{{ v.visit_code }} · {{ v.visitor_organization || 'Perorangan' }}</div>
+                                    <span class="cell-text" :title="`${v.visitor_name} · ${v.visit_code} · ${v.visitor_organization || 'Perorangan'}`">{{ v.visitor_name }} · {{ v.visit_code }} · {{ v.visitor_organization || 'Perorangan' }}</span>
                                 </td>
                                 <td>
-                                    <span>{{ v.category_label }}</span>
-                                    <div class="sub-text">{{ v.visitor_phone || '-' }}</div>
+                                    <span class="cell-text" :title="`${v.category_label} · ${v.visitor_phone || '—'}`">{{ v.category_label }} · {{ v.visitor_phone || '—' }}</span>
                                 </td>
                                 <td>
-                                    <strong>{{ v.host_name }}</strong>
-                                    <div class="sub-text">{{ v.purpose }}</div>
+                                    <span class="cell-text" :title="`${v.host_name || '—'} · ${v.purpose || '—'}`">{{ v.host_name || '—' }} · {{ v.purpose || '—' }}</span>
                                 </td>
-                                <td>
-                                    <div>Masuk: {{ formatDate(v.checked_in_at) }}</div>
-                                    <div v-if="v.checked_out_at" class="sub-text">Pulang: {{ formatDate(v.checked_out_at) }}</div>
+                                <td class="is-date">
+                                    Masuk: <DateText :value="v.checked_in_at" with-time /> · Pulang: <DateText :value="v.checked_out_at" with-time />
                                 </td>
-                                <td>
+                                <td class="is-status">
                                     <StatusBadge :status="v.status === 'checked_out' ? 'completed' : 'in_review'" :label="v.status === 'checked_out' ? 'Pulang' : 'Berkunjung'" size="sm" />
                                 </td>
-                                <td>
-                                    <AppButton v-if="v.status === 'checked_in'" size="sm" variant="secondary" @click="checkOut(v)">
-                                        Catat Pulang
-                                    </AppButton>
+                                <td class="is-actions">
+                                    <RowActionButton action="edit" label="Catat tamu pulang" v-if="v.status === 'checked_in'" @click="checkOut(v)" />
                                     <span v-else class="sub-text">Selesai</span>
+                                    <AppButton v-if="v.photo_url" as="a" icon="view" size="sm" :href="v.photo_url" target="_blank" rel="noopener noreferrer" title="Lihat foto kunjungan" aria-label="Lihat foto kunjungan" />
                                 </td>
                             </tr>
                         </tbody>
@@ -167,13 +162,7 @@ const formatDate = (iso?: string | null) => formatDateTime(iso);
 
                 <StateFeedback v-else state="empty" title="Belum ada catatan tamu" description="Catatan kunjungan buku tamu yang sesuai filter akan tampil di sini." />
 
-                <div v-if="pagination.last > 1" class="pager">
-                    <span>Halaman {{ pagination.current }} dari {{ pagination.last }}</span>
-                    <div class="pager-links">
-                        <Link v-if="pagination.previous" :href="pagination.previous" class="ui-button ui-button--secondary ui-button--sm">Sebelumnya</Link>
-                        <Link v-if="pagination.next" :href="pagination.next" class="ui-button ui-button--secondary ui-button--sm">Berikutnya</Link>
-                    </div>
-                </div>
+                <TablePagination :pagination="pagination" />
             </section>
 
             <div v-if="showCreateModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="gb-modal-title" @click.self="showCreateModal = false" @keydown.esc="showCreateModal = false">
@@ -233,12 +222,7 @@ const formatDate = (iso?: string | null) => formatDateTime(iso);
 .filter-bar { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
 .filter-bar input, .filter-bar select { min-height: 40px; padding: .4rem .75rem; border: 1px solid var(--line-strong, #c8d1df); border-radius: 8px; font: inherit; background: var(--surface, #fff); }
 .table-wrap { overflow-x: auto; }
-.data-table { width: 100%; border-collapse: collapse; font-size: .875rem; }
-.data-table th, .data-table td { padding: .7rem .65rem; border-bottom: 1px solid var(--line, #dee4ee); text-align: left; vertical-align: top; }
-.data-table th { text-align: center; }
 .sub-text { font-size: .75rem; color: var(--ink-soft, #536174); margin-top: .15rem; }
-.pager { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem; font-size: .875rem; }
-.pager-links { display: flex; gap: .5rem; }
 .modal-backdrop { position: fixed; inset: 0; background: rgb(15 23 42 / 55%); display: grid; place-items: center; padding: 1rem; z-index: 60; }
 .modal-card { width: min(620px, 100%); max-height: min(90dvh, 800px); overflow-y: auto; background: var(--surface, #fff); border-radius: 8px; padding: 1.35rem; display: grid; gap: 1rem; }
 .modal-head { display: flex; justify-content: space-between; align-items: center; }

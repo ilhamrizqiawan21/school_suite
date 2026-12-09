@@ -1,9 +1,13 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 
-export type ButtonIconName = 'plus' | 'view' | 'edit' | 'delete' | 'archive' | 'close' | 'download' | 'upload' | 'pdf' | 'excel' | 'word';
+export type ButtonIconName = 'plus' | 'view' | 'edit' | 'delete' | 'archive' | 'close' | 'download' | 'upload' | 'pdf' | 'excel' | 'word' | 'chevron-right' | 'chevron-up' | 'chevron-down' | 'arrow-up-right';
 const props = defineProps<{ name: ButtonIconName }>();
 const paths = computed(() => ({
+    'chevron-right': ['m9 6 6 6-6 6'],
+    'chevron-up': ['m6 15 6-6 6 6'],
+    'chevron-down': ['m6 9 6 6 6-6'],
+    'arrow-up-right': ['M7 17 17 7M7 7h10v10'],
     plus: ['M12 5v14M5 12h14'],
     view: ['M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z', 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z'],
     edit: ['M12 20h9', 'M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z'],

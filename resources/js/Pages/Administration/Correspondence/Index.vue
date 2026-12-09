@@ -1,4 +1,8 @@
 <script setup lang="ts">
+import StatusBadge from '@/components/StatusBadge.vue';
+import DateText from '@/components/DateText.vue';
+import RowActionButton from '@/components/RowActionButton.vue';
+import TablePagination from '@/components/TablePagination.vue';
 import { requestConfirmation } from '@/composables/useActionConfirmation';
 import { watchPostEffect, onUnmounted } from 'vue';
 import AppButton from '@/components/AppButton.vue';
@@ -671,8 +675,8 @@ onUnmounted(() => document.removeEventListener('keydown', trapDialogFocus));
                             <td data-label="Nomor & tanggal" class="col-number">
                                 <strong class="doc-number">{{ record.letter_number || record.agenda_number || 'Belum bernomor' }}</strong>
                                 <small v-if="record.letter_number && record.agenda_number" class="doc-agenda">Agenda: {{ record.agenda_number }}</small>
-                                <small class="doc-date">{{ record.letter_date || record.received_at || 'Tanggal belum diisi' }}</small>
-                                <small v-if="props.filter === 'archived'" class="doc-archived-at">Diarsipkan {{ record.archived_at?.slice(0, 16) || '—' }}</small>
+                                <small class="doc-date"><DateText :value="record.letter_date || record.received_at" fallback="Tanggal belum diisi" /></small>
+                                <small v-if="props.filter === 'archived'" class="doc-archived-at">Diarsipkan <DateText :value="record.archived_at" with-time /></small>
                             </td>
                             <td data-label="Jenis & pihak terkait" class="col-party">
                                 <div class="party-cell-content">
@@ -688,8 +692,8 @@ onUnmounted(() => document.removeEventListener('keydown', trapDialogFocus));
                                 <p v-if="record.disposition" class="subject-disposition"><span>Disposisi:</span> {{ record.disposition }}</p>
                             </td>
                             <td data-label="Status" class="col-status">
-                                <span class="status-chip" :class="`status-${record.status}`">{{ labelForStatus(record) }}</span>
-                                <small v-if="record.signature_verified" class="signature-verified-note">TTE terverifikasi<span v-if="record.signature_signed_at"> · {{ record.signature_signed_at }}</span></small>
+                                <StatusBadge :status="record.status" :label="labelForStatus(record)" />
+                                <small v-if="record.signature_verified" class="signature-verified-note">TTE terverifikasi<span v-if="record.signature_signed_at"> · <DateText :value="record.signature_signed_at" with-time /></span></small>
                                 <small v-else-if="record.signature_method === 'bsre' && ['pending', 'processing'].includes(record.signature_status || '')" class="signature-pending-note">Diproses BSrE…</small>
                                 <small v-if="record.signature_error_message" class="signature-error-note">{{ record.signature_error_message }}</small>
                             </td>
@@ -705,10 +709,10 @@ onUnmounted(() => document.removeEventListener('keydown', trapDialogFocus));
                                         required
                                     />
                                     <div class="action-bar">
-                                        <AppButton v-if="!expandedActions[record.id] && record.letter_type === 'incoming' && (targets[record.id] || nextStatuses(record)[0]?.value) === 'disposition'" variant="primary" size="sm" type="button" :aria-expanded="false" @click="expandedActions[record.id] = true">Disposisi</AppButton>
-                                        <AppButton v-else variant="primary" size="sm" type="submit">{{ nextActionLabel(record) }}</AppButton>
+                                        <RowActionButton action="edit" label="Isi arahan disposisi" v-if="!expandedActions[record.id] && record.letter_type === 'incoming' && (targets[record.id] || nextStatuses(record)[0]?.value) === 'disposition'" :aria-expanded="false" @click="expandedActions[record.id] = true" />
+                                        <RowActionButton v-else action="edit" :label="nextActionLabel(record)" type="submit" />
                                         <div class="utility-icon-group">
-                                            <AppButton variant="secondary" size="sm" icon="edit" v-if="record.letter_type === 'incoming' && ['received', 'disposition'].includes(record.status)" type="button" title="Koreksi data surat" @click="editIncoming(record)">Koreksi data</AppButton>
+                                            <RowActionButton action="edit" label="Koreksi data surat" v-if="record.letter_type === 'incoming' && ['received', 'disposition'].includes(record.status)" @click="editIncoming(record)" />
                                             <AppButton variant="secondary" size="sm" icon="pdf" as="a" v-if="record.has_document" :href="`/administrasi/persuratan/surat/${record.id}/pdf`" target="_blank" rel="noopener" :title="record.status === 'draft' ? 'Lihat PDF draf' : 'Buka PDF surat'">{{ record.status === 'draft' ? 'Lihat PDF draf' : 'Buka PDF surat' }}</AppButton>
                                             <a v-if="record.has_attachment" :href="`/administrasi/persuratan/surat/${record.id}/lampiran`" class="ui-button ui-button--sm ui-button--secondary ui-button--icon-only" title="Unduh lampiran" aria-label="Unduh lampiran">
                                                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/></svg>
@@ -720,23 +724,23 @@ onUnmounted(() => document.removeEventListener('keydown', trapDialogFocus));
                                 <div v-else class="action-stack">
                                     <div class="action-bar">
                                         <div class="primary-action-group">
-                                            <AppButton variant="primary" size="sm" v-if="can_manage && record.status === 'draft' && record.approval_required && ['pending', 'rejected'].includes(record.approval_status)" type="button" :disabled="actionBusy[record.id]" @click="submitApproval(record)">{{ record.approval_status === 'rejected' ? 'Ajukan ulang' : 'Ajukan persetujuan' }}</AppButton>
-                                            <AppButton variant="primary" size="sm" v-if="can_manage && record.signature_method === 'manual' && ['draft', 'approved'].includes(record.status) && (!record.approval_required || record.approval_status === 'approved')" type="button" :disabled="actionBusy[record.id]" @click="signatureAction(record, 'manual-prepare')">Siapkan TTD</AppButton>
+                                            <RowActionButton action="edit" :label="record.approval_status === 'rejected' ? 'Ajukan ulang' : 'Ajukan persetujuan'" v-if="can_manage && record.status === 'draft' && record.approval_required && ['pending', 'rejected'].includes(record.approval_status)" :disabled="actionBusy[record.id]" @click="submitApproval(record)" />
+                                            <RowActionButton action="edit" label="Siapkan tanda tangan manual" v-if="can_manage && record.signature_method === 'manual' && ['draft', 'approved'].includes(record.status) && (!record.approval_required || record.approval_status === 'approved')" :disabled="actionBusy[record.id]" @click="signatureAction(record, 'manual-prepare')" />
                                             <label v-if="can_manage && record.signature_method === 'manual' && record.status === 'awaiting_signature'" class="ui-button ui-button--sm ui-button--primary upload-action" :class="{ disabled: actionBusy[record.id] }">Unggah TTD<input class="sr-only" type="file" accept="application/pdf,.pdf" :disabled="actionBusy[record.id]" @change="uploadManualSignature(record, $event)" /></label>
-                                            <AppButton variant="primary" size="sm" v-if="can_manage && record.signature_method === 'bsre' && ['draft', 'approved'].includes(record.status) && (!record.approval_required || record.approval_status === 'approved')" type="button" :disabled="actionBusy[record.id] || !tteConfigured" :title="tteConfigured ? 'Kirim ke antrean TTE BSrE' : 'TTE BSrE belum dikonfigurasi'" @click="signatureAction(record, 'bsre')">{{ tteConfigured ? 'Kirim TTE' : 'TTE belum siap' }}</AppButton>
-                                            <AppButton variant="primary" size="sm" v-if="can_manage && record.signature_method === 'bsre' && record.status === 'signature_failed' && record.signature_request_id" type="button" :disabled="actionBusy[record.id]" @click="signatureAction(record, 'bsre-retry')">Ulangi TTE</AppButton>
+                                            <RowActionButton action="edit" :label="tteConfigured ? 'Kirim ke antrean TTE BSrE' : 'TTE BSrE belum dikonfigurasi'" v-if="can_manage && record.signature_method === 'bsre' && ['draft', 'approved'].includes(record.status) && (!record.approval_required || record.approval_status === 'approved')" :disabled="actionBusy[record.id] || !tteConfigured" @click="signatureAction(record, 'bsre')" />
+                                            <RowActionButton action="edit" label="Ulangi TTE" v-if="can_manage && record.signature_method === 'bsre' && record.status === 'signature_failed' && record.signature_request_id" :disabled="actionBusy[record.id]" @click="signatureAction(record, 'bsre-retry')" />
                                             <details v-if="!can_manage && record.approval_required && record.status === 'pending_approval' && record.approval_status === 'pending'" class="approval-details">
                                                 <summary>Tinjau</summary>
                                                 <textarea v-model="approvalNotes[record.id]" class="approval-note-input" rows="2" placeholder="Catatan keputusan (opsional)" aria-label="Catatan keputusan" />
                                                 <div class="approval-btn-pair">
-                                                    <AppButton variant="primary" size="sm" type="button" :disabled="actionBusy[record.id]" @click="approveRecord(record, 'approve')">Setujui</AppButton>
-                                                    <AppButton variant="secondary" size="sm" type="button" :disabled="actionBusy[record.id]" @click="approveRecord(record, 'reject')">Tolak</AppButton>
+                                                    <RowActionButton action="edit" label="Setujui surat" :disabled="actionBusy[record.id]" @click="approveRecord(record, 'approve')" />
+                                                    <RowActionButton action="archive" label="Tolak surat" :disabled="actionBusy[record.id]" @click="approveRecord(record, 'reject')" />
                                                 </div>
                                             </details>
                                         </div>
                                         <div class="utility-icon-group">
-                                            <AppButton variant="secondary" size="sm" icon="edit" v-if="can_manage && record.letter_type === 'incoming' && ['received', 'disposition'].includes(record.status)" type="button" title="Koreksi data surat" @click="editIncoming(record)">Koreksi data</AppButton>
-                                            <AppButton variant="secondary" size="sm" icon="edit" v-if="can_manage && record.letter_type === 'outgoing' && record.status === 'draft' && record.has_document" type="button" title="Ubah draf surat" @click="editDraft(record)">Ubah draf</AppButton>
+                                            <RowActionButton action="edit" label="Koreksi data surat" v-if="can_manage && record.letter_type === 'incoming' && ['received', 'disposition'].includes(record.status)" @click="editIncoming(record)" />
+                                            <RowActionButton action="edit" label="Ubah draf surat" v-if="can_manage && record.letter_type === 'outgoing' && record.status === 'draft' && record.has_document" @click="editDraft(record)" />
                                             <AppButton variant="secondary" size="sm" icon="pdf" as="a" v-if="record.has_document" :href="`/administrasi/persuratan/surat/${record.id}/pdf`" target="_blank" rel="noopener" :title="record.status === 'draft' ? 'Lihat PDF draf' : 'Buka PDF surat'">{{ record.status === 'draft' ? 'Lihat PDF draf' : 'Buka PDF surat' }}</AppButton>
                                             <a v-if="record.has_attachment" :href="`/administrasi/persuratan/surat/${record.id}/lampiran`" class="ui-button ui-button--sm ui-button--secondary ui-button--icon-only" title="Unduh lampiran" aria-label="Unduh lampiran">
                                                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/></svg>
@@ -758,14 +762,7 @@ onUnmounted(() => document.removeEventListener('keydown', trapDialogFocus));
                     :action-label="search ? 'Reset filter' : undefined"
                     @action="search = ''"
                 />
-                <div v-if="filteredRecords.length" class="table-footer">
-                    <span class="table-count">Menampilkan {{ visibleRecords.length }} dari {{ filteredRecords.length }} surat</span>
-                    <div v-if="pageCount > 1" class="pagination">
-                        <AppButton variant="secondary" size="sm" type="button" :disabled="currentPage === 1" @click="currentPage--">Sebelumnya</AppButton>
-                        <span>Halaman {{ currentPage }} / {{ pageCount }}</span>
-                        <AppButton variant="secondary" size="sm" type="button" :disabled="currentPage === pageCount" @click="currentPage++">Berikutnya</AppButton>
-                    </div>
-                </div>
+                <TablePagination v-model:page="currentPage" :total="filteredRecords.length" :per-page="10" />
             </section>
         </div>
     </AppLayout>
@@ -1147,7 +1144,7 @@ onUnmounted(() => document.removeEventListener('keydown', trapDialogFocus));
 .correspondence-form input[type=file] { padding: .4rem; }
 .correspondence-wide { grid-column: 1 / -1; }
 .correspondence-actions { display: flex; justify-content: end; gap: .5rem; flex-wrap: wrap; }
-.workflow-actions, .pagination { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; }
+.workflow-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; }
 .workflow-help, .form-note { margin: .8rem 0 0; color: var(--ink-soft); font-size: var(--type-sm); line-height: 1.55; }
 .form-note { margin: 0; padding: .75rem; background: var(--primary-soft); border-radius: 8px; }
 .dashboard-filter-bar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; margin-top: .25rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-subtle); padding: .9rem 1rem; }
@@ -1155,7 +1152,6 @@ onUnmounted(() => document.removeEventListener('keydown', trapDialogFocus));
 .dashboard-filter-bar input, .dashboard-filter-bar select { width: 100%; min-height: 2.5rem; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); padding: .5rem .65rem; color: var(--ink); font: inherit; font-size: var(--type-control); }
 .search-label { flex: 1 1 18rem; max-width: 22rem; margin: 0; }
 .search-label input { width: 100%; min-height: 40px; border: 1px solid var(--line-strong); border-radius: 999px; padding: .5rem 1rem; background: var(--surface); color: var(--ink); font-size: var(--type-sm); }
-.pagination { justify-content: end; margin-top: 1rem; color: var(--ink-soft); font-size: var(--type-sm); }
 .correspondence-card, .correspondence-card-heading > div { min-width: 0; overflow-wrap: anywhere; }
 .required-mark, .field-error { color: var(--red); }
 .field-hint, .approval-option small { color: var(--ink-soft); font-size: var(--type-meta); font-weight: var(--weight-medium); line-height: 1.4; }
@@ -1203,25 +1199,16 @@ onUnmounted(() => document.removeEventListener('keydown', trapDialogFocus));
 .approval-note-input { width: 100%; min-height: 2.5rem; border: 1px solid var(--line-strong); border-radius: 8px; padding: .45rem .65rem; color: var(--ink); font: inherit; font-size: var(--type-meta); }
 .table-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; padding-top: .75rem; border-top: 1px solid var(--line); }
 .table-count { color: var(--ink-soft); font-size: var(--type-meta); font-weight: var(--weight-semibold); }
-.pagination { display: flex; align-items: center; gap: .5rem; margin: 0; color: var(--ink-soft); font-size: var(--type-sm); }
 .correspondence-list { display: grid; gap: .85rem; padding-top: 1rem; }
 .correspondence-card { border: 1px solid var(--line); border-radius: 8px; padding: 1rem; }
 .correspondence-card-heading { display: flex; align-items: start; justify-content: space-between; gap: 1rem; }
 .correspondence-card h3 { margin: .3rem 0 .2rem; color: var(--ink); font-size: 1rem; font-weight: var(--weight-bold); }
 .correspondence-card-heading p, .muted-note, .archived-note { margin: 0; color: var(--ink-soft); font-size: var(--type-sm); }
-.correspondence-kind, .status-chip { display: inline-flex; border-radius: 999px; padding: .2rem .55rem; font-size: var(--type-meta); font-weight: var(--weight-semibold); }
+.correspondence-kind { display: inline-flex; border-radius: 999px; padding: .2rem .55rem; font-size: var(--type-meta); font-weight: var(--weight-semibold); }
 .kind-incoming { background: var(--primary-soft); color: var(--primary-strong); }
 .kind-outgoing { background: var(--surface-strong); color: var(--ink-soft); }
-.status-chip { background: var(--green-soft); color: var(--green); white-space: nowrap; }
-.status-chip.status-received { background: var(--primary-soft); color: var(--primary-strong); }
-.status-chip.status-disposition { background: var(--gold-soft); color: var(--gold); }
-.status-chip.status-done, .status-chip.status-archived { background: var(--green-soft); color: var(--green); }
-.status-chip.status-draft, .status-chip.status-approved { background: var(--primary-soft); color: var(--primary-strong); }
-.status-chip.status-pending_approval, .status-chip.status-awaiting_signature, .status-chip.status-signature_pending { background: var(--gold-soft); color: var(--gold); }
-.status-chip.status-signature_failed { background: var(--red-soft); color: var(--red); }
 .signature-verified-note { color: var(--green) !important; font-weight: var(--weight-bold); }
 .signature-error-note { color: var(--red) !important; }
-.status-chip.status-issued, .status-chip.status-sent { background: var(--green-soft); color: var(--green); }
 .correspondence-meta { display: flex; flex-wrap: wrap; gap: .65rem 1.5rem; margin: .9rem 0; }
 .correspondence-meta div { display: grid; gap: .1rem; }
 .correspondence-meta dt { color: var(--ink-soft); font-size: var(--type-meta); }

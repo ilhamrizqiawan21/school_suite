@@ -5,6 +5,8 @@ import { formatDate, formatDateTime, type DateInput } from '@/lib/format';
 
 const props = withDefaults(defineProps<{
     value: DateInput;
+    endValue?: DateInput;
+    weekday?: 'short' | 'long';
     withTime?: boolean;
     fallback?: string;
     timeZone?: string;
@@ -16,11 +18,16 @@ const props = withDefaults(defineProps<{
 
 const page = usePage();
 const zone = computed(() => props.timeZone || (page.props.schoolTimezone as string | undefined) || 'Asia/Jakarta');
-const formatted = computed(() =>
+const formatValue = (value: DateInput, fallback: string) =>
     props.withTime
-        ? formatDateTime(props.value, { timeZone: zone.value, fallback: props.fallback })
-        : formatDate(props.value, { timeZone: zone.value, fallback: props.fallback }),
-);
+        ? formatDateTime(value, { timeZone: zone.value, fallback })
+        : formatDate(value, { timeZone: zone.value, fallback, weekday: props.weekday });
+const formatted = computed(() => {
+    if (props.endValue === undefined) return formatValue(props.value, props.fallback);
+    const from = formatValue(props.value, '');
+    const to = formatValue(props.endValue, '');
+    return from && to ? `${from} – ${to}` : from || to || props.fallback;
+});
 </script>
 
 <template>

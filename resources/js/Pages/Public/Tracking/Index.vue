@@ -4,6 +4,7 @@ import { Link, useForm } from '@inertiajs/vue3';
 import Head from '@/components/PublicHead.vue';
 import { computed } from 'vue';
 import PublicHeader from '@/components/PublicHeader.vue';
+import PublicPageHeader from '@/components/PublicPageHeader.vue';
 import StateFeedback from '@/components/StateFeedback.vue';
 import StatusBadge from '@/components/StatusBadge.vue';
 import { publicThemeStyle } from '@/composables/publicTheme';
@@ -74,17 +75,16 @@ const categoryIcon = (value: string): string => {
 
 <template>
     <Head :title="`Lacak Berkas Terpadu — ${school.name}`" />
-    <main class="public-site public-portal-page" data-madrasah-service="tracking" :style="themeStyle">
+    <main class="public-site public-portal-page public-inner-page" data-madrasah-service="tracking" :style="themeStyle">
         <PublicHeader :school="school" />
 
         <section class="portal-container">
-            <header v-if="contentBlocks?.['tracking.hero']?.visible !== false" class="portal-hero madrasah-service-hero text-center">
-                <p class="madrasah-service-label mx-auto"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> {{ heroBlock.label || 'PUSAT LAYANAN INFORMASI & PELACAKAN RESMI' }}</p>
-                <h1>{{ heroBlock.title || 'Pusat Lacak Status Layanan Terpadu' }}</h1>
-                <p class="font-semibold text-[var(--public-on-deep-muted)]">{{ school.name }}</p>
-                <p class="mx-auto">{{ heroBlock.subtitle || 'Lacak progres seluruh permohonan online Anda secara transparan dan realtime dengan memasukkan Nomor Tiket atau Kode Registrasi Pengajuan beserta PIN Verifikasi.' }}</p>
-                <div class="tracking-wave" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0,45 C320,110 440,15 720,65 C1000,115 1140,25 1440,55 L1440,120 L0,120 Z" fill="var(--public-paper)" /></svg></div>
-            </header>
+            <PublicPageHeader
+                v-if="contentBlocks?.['tracking.hero']?.visible !== false"
+                :title="heroBlock.title || 'Lacak status layanan'"
+                :description="heroBlock.subtitle || 'Pantau progres permohonan online dengan nomor tiket atau kode registrasi.'"
+                :breadcrumbs="[{ label: 'Beranda', href: '/' }, { label: 'Lacak status' }]"
+            />
 
             <section class="portal-card parity-tracking-card">
                 <div class="flex flex-wrap items-center justify-between gap-2 text-xs">

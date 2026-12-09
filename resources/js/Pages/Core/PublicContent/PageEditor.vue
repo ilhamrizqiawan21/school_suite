@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import RowActionButton from '@/components/RowActionButton.vue';
+import StatusBadge from '@/components/StatusBadge.vue';
 import AppButton from '@/components/AppButton.vue';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import DraftStatusBar from '@/components/public-content/DraftStatusBar.vue';
@@ -242,7 +244,7 @@ const submitSeo = () => {
                                     <strong>Daftar item ({{ section.items.length }})</strong>
                                     <AppButton type="button" variant="primary" size="sm" icon="plus" @click="openCreateItem(section)">Tambah item</AppButton>
                                 </div>
-                                <table v-if="section.items.length" class="admin-table">
+                                <table v-if="section.items.length" class="app-table">
                                     <thead>
                                         <tr>
                                             <th class="text-center">Judul</th>
@@ -253,16 +255,15 @@ const submitSeo = () => {
                                     <tbody>
                                         <tr v-for="(item, itemIdx) in section.items" :key="item.uuid">
                                             <td class="text-left">
-                                                <strong>{{ item.title || '(Tanpa judul)' }}</strong>
-                                                <div v-if="item.subtitle" class="text-xs text-[var(--ink-soft)]">{{ item.subtitle }}</div>
+                                                <span class="cell-text" :title="`${item.title || '(Tanpa judul)'}${item.subtitle ? ` · ${item.subtitle}` : ''}`">{{ item.title || '(Tanpa judul)' }}<template v-if="item.subtitle"> · {{ item.subtitle }}</template></span>
                                             </td>
-                                            <td class="text-center">{{ item.visible ? 'Tampil' : 'Tersembunyi' }}</td>
-                                            <td class="text-center">
+                                            <td class="text-center"><StatusBadge :status="item.visible ? 'published' : 'draft'" :label="item.visible ? 'Tampil' : 'Tersembunyi'" /></td>
+                                            <td class="is-actions">
                                                 <div class="inline-flex items-center gap-1">
-                                                    <button type="button" class="icon-btn" :disabled="itemIdx === 0" title="Naikkan item" aria-label="Naikkan item" @click="moveItem(section, itemIdx, -1)">↑</button>
-                                                    <button type="button" class="icon-btn" :disabled="itemIdx === section.items.length - 1" title="Turunkan item" aria-label="Turunkan item" @click="moveItem(section, itemIdx, 1)">↓</button>
-                                                    <AppButton type="button" variant="secondary" size="sm" icon="edit" icon-only title="Ubah item" aria-label="Ubah item" @click="openEditItem(section, item)" />
-                                                    <AppButton type="button" variant="danger" size="sm" icon="delete" icon-only title="Hapus item" aria-label="Hapus item" @click="pendingDeleteItem = { section, item }" />
+                                                    <RowActionButton action="edit" icon="chevron-up" label="Naikkan item" :disabled="itemIdx === 0" @click="moveItem(section, itemIdx, -1)" />
+                                                    <RowActionButton action="edit" icon="chevron-down" label="Turunkan item" :disabled="itemIdx === section.items.length - 1" @click="moveItem(section, itemIdx, 1)" />
+                                                    <RowActionButton action="edit" label="Ubah item" @click="openEditItem(section, item)" />
+                                                    <RowActionButton action="delete" label="Hapus item" @click="pendingDeleteItem = { section, item }" />
                                                 </div>
                                             </td>
                                         </tr>

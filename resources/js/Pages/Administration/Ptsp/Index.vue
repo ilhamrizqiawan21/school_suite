@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import RowActionButton from '@/components/RowActionButton.vue';
+import DateText from '@/components/DateText.vue';
+import TablePagination from '@/components/TablePagination.vue';
 import AppButton from '@/components/AppButton.vue';
-import { formatDateTime } from '@/lib/format';
 import FormField from '@/components/FormField.vue';
 import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
 import StateFeedback from '@/components/StateFeedback.vue';
@@ -225,7 +227,6 @@ const toggleServiceActive = (svc: PtspCatalogItem) => {
     }, { preserveScroll: true });
 };
 
-const formatDate = (iso?: string | null) => formatDateTime(iso);
 const catalogCounts = computed(() => ({
     total: props.catalog.length,
     active: props.catalog.filter((c) => c.is_active).length,
@@ -274,10 +275,11 @@ const catalogCounts = computed(() => ({
                 </form>
 
                 <div v-if="requests.length" class="table-wrap">
-                    <table class="data-table">
+                    <table class="app-table">
                         <thead>
                             <tr>
-                                <th>Tiket &amp; Tanggal</th>
+                                <th>Tiket</th>
+                                <th>Tanggal</th>
                                 <th>Layanan</th>
                                 <th>Pemohon</th>
                                 <th>Keperluan</th>
@@ -287,24 +289,22 @@ const catalogCounts = computed(() => ({
                         </thead>
                         <tbody>
                             <tr v-for="row in requests" :key="row.id">
-                                <td>
+                                <td class="is-code">
                                     <strong>{{ row.ticket_code }}</strong>
-                                    <div class="sub-text">{{ formatDate(row.submitted_at) }}</div>
+                                </td>
+                                <td class="is-date"><DateText :value="row.submitted_at" with-time /></td>
+                                <td>
+                                    <span class="cell-text" :title="`${row.service_snapshot.name}${row.disposition_to ? ` · Disposisi: ${row.disposition_to}` : ''}`">{{ row.service_snapshot.name }}<template v-if="row.disposition_to"> · Disposisi: {{ row.disposition_to }}</template></span>
                                 </td>
                                 <td>
-                                    <span>{{ row.service_snapshot.name }}</span>
-                                    <div v-if="row.disposition_to" class="sub-text">Disposisi: {{ row.disposition_to }}</div>
+                                    <span class="cell-text" :title="`${row.applicant_name} · ${row.applicant_organization || row.applicant_phone || '—'}`">{{ row.applicant_name }} · {{ row.applicant_organization || row.applicant_phone || '—' }}</span>
                                 </td>
-                                <td>
-                                    <strong>{{ row.applicant_name }}</strong>
-                                    <div class="sub-text">{{ row.applicant_organization || row.applicant_phone || '-' }}</div>
-                                </td>
-                                <td>{{ row.purpose }}</td>
-                                <td><StatusBadge :status="row.status" size="sm" /></td>
-                                <td>
+                                <td><span class="cell-text" :title="row.purpose">{{ row.purpose || '—' }}</span></td>
+                                <td class="is-status"><StatusBadge :status="row.status" size="sm" /></td>
+                                <td class="is-actions">
                                     <div class="row-actions">
-                                        <AppButton v-if="canProcess && row.status === 'submitted'" size="sm" variant="secondary" @click="startReview(row)">Proses</AppButton>
-                                        <AppButton size="sm" variant="primary" @click="openRequestDetail(row)">Detail &amp; Aksi</AppButton>
+                                        <RowActionButton action="edit" label="Proses permohonan PTSP" v-if="canProcess && row.status === 'submitted'" @click="startReview(row)" />
+                                        <RowActionButton action="view" label="Detail dan aksi permohonan PTSP" @click="openRequestDetail(row)" />
                                     </div>
                                 </td>
                             </tr>
@@ -314,18 +314,12 @@ const catalogCounts = computed(() => ({
 
                 <StateFeedback v-else state="empty" title="Belum ada permohonan PTSP" description="Tidak ada permohonan yang cocok dengan filter saat ini." />
 
-                <div v-if="pagination.last > 1" class="pager">
-                    <span>Halaman {{ pagination.current }} dari {{ pagination.last }} ({{ pagination.total }} data)</span>
-                    <div class="pager-links">
-                        <Link v-if="pagination.previous" :href="pagination.previous" class="ui-button ui-button--secondary ui-button--sm">Sebelumnya</Link>
-                        <Link v-if="pagination.next" :href="pagination.next" class="ui-button ui-button--secondary ui-button--sm">Berikutnya</Link>
-                    </div>
-                </div>
+                <TablePagination :pagination="pagination" />
             </section>
 
             <section v-else class="panel-card">
                 <div class="table-wrap">
-                    <table class="data-table">
+                    <table class="app-table">
                         <thead>
                             <tr>
                                 <th>Kode</th>
@@ -338,20 +332,17 @@ const catalogCounts = computed(() => ({
                         </thead>
                         <tbody>
                             <tr v-for="svc in catalog" :key="svc.id">
-                                <td><strong>{{ svc.code }}</strong></td>
+                                <td class="is-code"><strong>{{ svc.code }}</strong></td>
                                 <td>
-                                    <strong>{{ svc.name }}</strong>
-                                    <div class="sub-text">{{ svc.required_documents?.length || 0 }} syarat dokumen</div>
+                                    <span class="cell-text" :title="`${svc.name} · ${svc.required_documents?.length || 0} syarat dokumen`">{{ svc.name }} · {{ svc.required_documents?.length || 0 }} syarat dokumen</span>
                                 </td>
-                                <td>{{ svc.category }}</td>
-                                <td>{{ svc.estimated_duration }}</td>
-                                <td><StatusBadge :status="svc.is_active ? 'active' : 'inactive'" :label="svc.is_active ? 'Aktif' : 'Tutup'" size="sm" /></td>
-                                <td>
+                                <td class="is-code">{{ svc.category || '—' }}</td>
+                                <td><span class="cell-text" :title="svc.estimated_duration">{{ svc.estimated_duration || '—' }}</span></td>
+                                <td class="is-status"><StatusBadge :status="svc.is_active ? 'active' : 'inactive'" :label="svc.is_active ? 'Aktif' : 'Tutup'" size="sm" /></td>
+                                <td class="is-actions">
                                     <div class="row-actions">
-                                        <AppButton size="sm" icon="edit" variant="secondary" v-if="canProcess" @click="openEditCatalog(svc)">Ubah</AppButton>
-                                        <AppButton size="sm" variant="secondary" v-if="canProcess" @click="toggleServiceActive(svc)">
-                                            {{ svc.is_active ? 'Tutup' : 'Aktifkan' }}
-                                        </AppButton>
+                                        <RowActionButton action="edit" label="Ubah layanan PTSP" v-if="canProcess" @click="openEditCatalog(svc)" />
+                                        <RowActionButton :action="svc.is_active ? 'archive' : 'edit'" :label="svc.is_active ? 'Tutup layanan' : 'Aktifkan layanan'" v-if="canProcess" @click="toggleServiceActive(svc)" />
                                     </div>
                                 </td>
                             </tr>
@@ -376,7 +367,7 @@ const catalogCounts = computed(() => ({
                             <p><strong>Keperluan:</strong> {{ selectedRequest.purpose }}</p>
                             <p v-if="selectedRequest.notes"><strong>Catatan:</strong> {{ selectedRequest.notes }}</p>
                             <p v-if="selectedRequest.disposition_to"><strong>Disposisi:</strong> {{ selectedRequest.disposition_to }} <span v-if="selectedRequest.disposition_note">({{ selectedRequest.disposition_note }})</span></p>
-                            <p v-if="selectedRequest.physical_pickup_name"><strong>Pengambilan Fisik:</strong> {{ selectedRequest.physical_pickup_name }} ({{ formatDate(selectedRequest.physical_pickup_at) }})</p>
+                            <p v-if="selectedRequest.physical_pickup_name"><strong>Pengambilan Fisik:</strong> {{ selectedRequest.physical_pickup_name }} (<DateText :value="selectedRequest.physical_pickup_at" with-time />)</p>
                         </div>
 
                         <div v-if="selectedRequest.documents.length" class="doc-section">
@@ -464,7 +455,7 @@ const catalogCounts = computed(() => ({
                             <ul>
                                 <li v-for="tr in selectedRequest.transitions" :key="tr.id">
                                     <StatusBadge :status="tr.public_status" size="sm" />
-                                    <span>{{ formatDate(tr.created_at) }}</span>
+                                    <span><DateText :value="tr.created_at" with-time /></span>
                                     <span v-if="tr.actor_role">({{ tr.actor_role }})</span>
                                     <span v-if="tr.reason"> — {{ tr.reason }}</span>
                                 </li>
@@ -548,13 +539,8 @@ const catalogCounts = computed(() => ({
 .filter-bar { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
 .filter-bar input, .filter-bar select { min-height: 40px; padding: .4rem .75rem; border: 1px solid var(--line-strong, #c8d1df); border-radius: 8px; font: inherit; background: var(--surface, #fff); }
 .table-wrap { overflow-x: auto; }
-.data-table { width: 100%; border-collapse: collapse; font-size: .875rem; }
-.data-table th, .data-table td { padding: .7rem .65rem; border-bottom: 1px solid var(--line, #dee4ee); text-align: left; vertical-align: top; }
-.data-table th { text-align: center; }
 .sub-text { font-size: .75rem; color: var(--ink-soft, #536174); margin-top: .15rem; }
 .row-actions { display: flex; flex-wrap: wrap; gap: .4rem; }
-.pager { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem; font-size: .875rem; }
-.pager-links { display: flex; gap: .5rem; }
 .modal-backdrop { position: fixed; inset: 0; background: rgb(15 23 42 / 55%); display: grid; place-items: center; padding: 1rem; z-index: 60; }
 .modal-card { width: min(740px, 100%); max-height: min(90dvh, 840px); overflow-y: auto; background: var(--surface, #fff); border-radius: 8px; padding: 1.35rem; display: grid; gap: 1rem; }
 .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }

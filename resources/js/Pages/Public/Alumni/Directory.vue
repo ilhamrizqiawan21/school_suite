@@ -2,7 +2,9 @@
 import { usePublicContentText } from '@/composables/usePublicContentText';
 import AppButton from '@/components/AppButton.vue';
 import PublicHeader from '@/components/PublicHeader.vue';
+import PublicPageHeader from '@/components/PublicPageHeader.vue';
 import StateFeedback from '@/components/StateFeedback.vue';
+import StatusBadge from '@/components/StatusBadge.vue';
 import { publicThemeStyle } from '@/composables/publicTheme';
 import { router } from '@inertiajs/vue3';
 import Head from '@/components/PublicHead.vue';
@@ -46,25 +48,26 @@ const publicText = usePublicContentText();
 <template>
     <Head :title="`Direktori Alumni — ${school.name}`" />
 
-    <div class="min-h-screen bg-[var(--public-paper)]" data-madrasah-service="alumni" :style="themeStyle">
+    <div class="public-inner-page min-h-screen bg-[var(--public-paper)]" data-madrasah-service="alumni" :style="themeStyle">
         <PublicHeader :school="school" />
 
-        <main class="mx-auto max-w-5xl px-4 py-10 space-y-6">
-            <div class="madrasah-service-hero flex flex-wrap items-center justify-between gap-3">
-                <div>
-                    <p class="madrasah-service-label"><i class="fa-solid fa-users" aria-hidden="true"></i> {{ publicText("copy.vue_alumni_directory", "text_001", "Ikatan Keluarga Alumni") }}</p>
-                    <h1 class="text-2xl font-bold text-slate-900">{{ publicText("copy.vue_alumni_directory", "text_002", "Direktori Temu Alumni & Jejaring Almamater") }}</h1>
-                    <p class="mt-1 text-sm text-slate-600">{{ publicText("copy.vue_alumni_directory", "text_003", "Hanya menampilkan alumni yang telah dimoderasi dan menyetujui publikasi atribut profil.") }}</p>
-                </div>
-                <a :href="publicText('copy.vue_alumni_directory', 'href_007', '/layanan/tracer-alumni')" class="rounded-lg bg-slate-900 px-3 py-2 text-xs font-semibold text-white">
-                    {{ publicText("copy.vue_alumni_directory", "text_004", "Perbarui Data Tracer / E-KTA") }}
-                </a>
-            </div>
+        <PublicPageHeader
+            :title="publicText('copy.vue_alumni_directory', 'text_002', 'Direktori alumni')"
+            :description="publicText('copy.vue_alumni_directory', 'text_003', 'Hanya menampilkan alumni yang telah dimoderasi dan menyetujui publikasi atribut profil.')"
+            :breadcrumbs="[{ label: 'Beranda', href: '/' }, { label: 'Data alumni' }]"
+        >
+            <template #actions>
+                <AppButton as="a" :href="publicText('copy.vue_alumni_directory', 'href_007', '/layanan/tracer-alumni')" variant="primary">
+                    {{ publicText("copy.vue_alumni_directory", "text_004", "Perbarui data tracer / E-KTA") }}
+                </AppButton>
+            </template>
+        </PublicPageHeader>
 
-            <div class="grid gap-3 rounded-2xl border border-slate-200 bg-white p-4 md:grid-cols-4">
-                <input v-model="search" type="text" :placeholder="publicText('copy.vue_alumni_directory', 'placeholder_008', 'Cari nama, kampus, perusahaan...')" class="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
-                <input v-model="graduationYear" type="number" :placeholder="publicText('copy.vue_alumni_directory', 'placeholder_009', 'Angkatan (tahun lulus)')" class="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
-                <select v-model="currentStatus" class="rounded-lg border border-slate-300 px-3 py-2 text-sm">
+        <main class="space-y-6">
+            <div class="public-filter-panel md:grid-cols-4">
+                <input v-model="search" type="text" :placeholder="publicText('copy.vue_alumni_directory', 'placeholder_008', 'Cari nama, kampus, perusahaan...')" />
+                <input v-model="graduationYear" type="number" :placeholder="publicText('copy.vue_alumni_directory', 'placeholder_009', 'Angkatan (tahun lulus)')" />
+                <select v-model="currentStatus">
                     <option value="">{{ publicText("copy.vue_alumni_directory", "text_005", "Semua Status") }}</option>
                     <option v-for="s in statusOptions" :key="s.value" :value="s.value">{{ s.label }}</option>
                 </select>
@@ -74,13 +77,13 @@ const publicText = usePublicContentText();
             <StateFeedback v-if="alumni.length === 0" state="empty" :title="publicText('copy.vue_alumni_directory', 'title_010', 'Belum ada alumni terpublikasi')" :description="publicText('copy.vue_alumni_directory', 'description_011', 'Alumni akan muncul setelah profil dimoderasi dan disetujui untuk publikasi.')" />
 
             <div v-else class="grid gap-4 md:grid-cols-2">
-                <article v-for="entry in alumni" :key="entry.id" class="rounded-xl border border-slate-200 bg-white p-5 space-y-2 text-sm">
+                <article v-for="entry in alumni" :key="entry.id" class="public-content-card space-y-2 text-sm">
                     <div class="flex items-start justify-between gap-2">
                         <div>
                             <h2 class="font-bold text-slate-900">{{ entry.full_name }}</h2>
                             <p class="text-xs text-slate-500">{{ publicText("copy.vue_alumni_directory", "text_9001", "Angkatan") }} {{ entry.graduation_year }} {{ entry.major_or_class ? `• ${entry.major_or_class}` : '' }}</p>
                         </div>
-                        <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-700">{{ entry.status_label }}</span>
+                        <StatusBadge status="active" :label="entry.status_label" size="sm" />
                     </div>
                     <p v-if="entry.institution_or_company" class="text-xs text-slate-700">
                         {{ entry.position_or_program ? `${entry.position_or_program} di ` : '' }}<strong>{{ entry.institution_or_company }}</strong>

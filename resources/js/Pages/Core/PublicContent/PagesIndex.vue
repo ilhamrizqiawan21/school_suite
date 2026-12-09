@@ -143,7 +143,7 @@ const formatDate = (iso: string | null) => {
                     title="Tidak ada halaman yang cocok"
                     description="Ubah kata kunci pencarian atau pilih filter lain untuk melihat halaman."
                     action-label="Reset filter"
-                    @action="search = ''; statusFilter = 'all'"
+                        @action="search = ''; filterMode = 'all'"
                 />
             </section>
         </main>

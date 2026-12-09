@@ -1,8 +1,11 @@
 <script setup lang="ts">
+import StatusBadge from '@/components/StatusBadge.vue';
+import RowActionButton from '@/components/RowActionButton.vue';
+import DateText from '@/components/DateText.vue';
+import TablePagination from '@/components/TablePagination.vue';
 import { requestConfirmation } from '@/composables/useActionConfirmation';
 import AppButton from '@/components/AppButton.vue';
 import StateFeedback from '@/components/StateFeedback.vue';
-import { formatDate as formatDateShared } from '@/lib/format';
 import { Head, Link, router, useForm } from '@inertiajs/vue3';
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue';
 import AppLayout from '@/layouts/AppLayout.vue';
@@ -231,10 +234,6 @@ const toDateInputValue = (date: Date) => [
     String(date.getMonth() + 1).padStart(2, '0'),
     String(date.getDate()).padStart(2, '0'),
 ].join('-');
-
-const formatDate = (value: string | null | undefined) => formatDateShared(value, { weekday: 'long', fallback: 'Tanggal tidak tersedia' });
-
-const formatShortDate = (value: string | null | undefined) => formatDateShared(value);
 
 const ensureDraft = (session: SessionItem): JournalForm => {
     if (!drafts[session.id]) {
@@ -516,7 +515,7 @@ const chart = computed(() => {
                 <div v-if="active_term" class="term-badge">
                     <span>Periode aktif</span>
                     <strong>{{ active_term.name }}</strong>
-                    <small>{{ formatShortDate(active_term.start_date) }} — {{ formatShortDate(active_term.end_date) }}</small>
+                    <small><DateText :value="active_term.start_date" /> — <DateText :value="active_term.end_date" /></small>
                 </div>
                 <div class="hero-actions">
                     <AppButton variant="primary" class="primary-button" type="button" :disabled="!assignments.length" @click="openNewSession()">
@@ -535,7 +534,7 @@ const chart = computed(() => {
                 <div class="section-toolbar">
                     <div>
                         <p class="eyebrow">Agenda mengajar</p>
-                        <h2>{{ formatDate(agendaDate) }}</h2>
+                        <h2><DateText :value="agendaDate" weekday="long" fallback="Tanggal tidak tersedia" /></h2>
                     </div>
                     <div class="date-controls">
                         <AppButton variant="secondary" icon-only type="button" class="icon-button" aria-label="Hari sebelumnya" @click="shiftDate(-1)">‹</AppButton>
@@ -555,7 +554,7 @@ const chart = computed(() => {
                     <article v-for="session in agenda_sessions" :key="session.id" class="session-card">
                         <div class="session-topline">
                             <span class="session-time">{{ session.start_time }}–{{ session.end_time }}</span>
-                            <span class="status-badge" :class="statusClass(session)">{{ statusLabel(session) }}</span>
+                            <StatusBadge :status="session.journal_status" :label="statusLabel(session)" />
                         </div>
                         <h3>{{ session.subject.name }}</h3>
                         <p class="session-code">{{ session.subject.code }} · {{ session.class_group.name }}</p>
@@ -567,10 +566,8 @@ const chart = computed(() => {
                             <span><b>{{ session.attendance_summary.absent }}</b> alpa</span>
                         </div>
                         <div class="session-actions">
-                            <Link class="secondary-button ui-button ui-button--secondary ui-button--md" :href="'/akademik/presensi?session_id=' + session.id + '&date=' + session.date">Presensi sesi</Link>
-                            <AppButton variant="primary" type="button" class="primary-button" @click="toggleJournal(session)">
-                                {{ session.journal_status === 'completed' ? 'Edit jurnal' : 'Isi jurnal' }}
-                            </AppButton>
+                            <RowActionButton action="view" label="Buka presensi sesi" :href="'/akademik/presensi?session_id=' + session.id + '&date=' + session.date" />
+                            <RowActionButton action="edit" :label="session.journal_status === 'completed' ? 'Ubah jurnal' : 'Isi jurnal'" @click="toggleJournal(session)" />
                         </div>
                     </article>
                 </div>
@@ -602,27 +599,25 @@ const chart = computed(() => {
                 </div>
                 <div v-if="journal_sessions.data.length" class="history-list">
                     <article v-for="session in journal_sessions.data" :key="session.id" class="history-row">
-                        <div class="history-date"><strong>{{ formatShortDate(session.date) }}</strong><span>{{ session.start_time }}–{{ session.end_time }}</span></div>
+                        <div class="history-date"><strong><DateText :value="session.date" /></strong><span>{{ session.start_time }}–{{ session.end_time }}</span></div>
                         <div class="history-main"><h3>{{ session.subject.name }}</h3><p>{{ session.class_group.name }} · {{ session.subject.code }} · Pertemuan {{ session.meeting_number ?? '—' }}</p><p v-if="session.journal" class="topic">{{ session.journal.topic }}</p><p v-else class="muted">Jurnal belum diisi</p></div>
-                        <span class="status-badge" :class="statusClass(session)">{{ session.journal_status === 'completed' ? 'Selesai' : 'Belum diisi' }}</span>
+                        <StatusBadge :status="session.journal_status" :label="session.journal_status === 'completed' ? 'Selesai' : 'Belum diisi'" />
                         <div class="history-actions">
-                            <AppButton variant="secondary" type="button" class="secondary-button" @click="openHistorySession(session)">{{ session.journal ? 'Buka / edit' : 'Isi jurnal' }}</AppButton>
-                            <AppButton variant="secondary" v-if="session.journal" type="button" class="secondary-button" @click="openNewSession(session)">Duplikat</AppButton>
+                            <RowActionButton action="edit" :label="session.journal ? 'Buka atau ubah jurnal' : 'Isi jurnal'" @click="openHistorySession(session)" />
+                            <RowActionButton action="edit" label="Duplikat jurnal" v-if="session.journal" @click="openNewSession(session)" />
                             <AppButton variant="secondary" icon="word" as="a" v-if="session.journal" class="file-action-button file-action-button--word" :href="`/akademik/jurnal/${session.id}/word`" :download="`Jurnal_${session.id}.docx`">Unduh Word</AppButton>
                             <AppButton variant="secondary" icon="pdf" as="a" v-if="session.journal" class="file-action-button file-action-button--pdf" :href="`/akademik/jurnal/${session.id}/pdf`" :download="`Jurnal_${session.id}.pdf`">Unduh PDF</AppButton>
-                            <AppButton variant="danger" size="sm" icon="delete" v-if="session.journal" class="secondary-button danger-action" type="button" @click="deleteJournal(session)">Hapus</AppButton>
+                            <RowActionButton action="delete" label="Hapus jurnal" v-if="session.journal" @click="deleteJournal(session)" />
                         </div>
                     </article>
                 </div>
                 <StateFeedback
                     v-else
-                    :state="(filters?.search || filters?.subject || filters?.class_group_id) ? 'filtered-empty' : 'empty'"
+                    :state="(historySearch || selectedSubject || selectedClass || historyDate || journalStatus !== 'all') ? 'filtered-empty' : 'empty'"
                     title="Riwayat belum tersedia"
                     description="Gunakan filter lain atau isi jurnal dari agenda hari ini."
                 />
-                <div v-if="journal_sessions.links.length > 3" class="pagination">
-                    <Link v-for="link in journal_sessions.links" :key="link.label" :href="link.url || '#'" :class="{ active: link.active, disabled: !link.url }" v-html="link.label" />
-                </div>
+                <TablePagination :links="journal_sessions.links" :total="journal_sessions.total" />
             </section>
 
             <section v-else class="journal-section">
@@ -663,7 +658,7 @@ const chart = computed(() => {
                         <div>
                             <p class="eyebrow">{{ activeJournalSession.subject.code }} · {{ activeJournalSession.class_group.name }} · Pertemuan {{ activeJournalSession.meeting_number ?? '—' }}</p>
                             <h2 id="journal-editor-title">{{ activeJournalSession.subject.name }}</h2>
-                            <p class="hero-copy">{{ formatDate(activeJournalSession.date) }} · {{ activeJournalSession.start_time }}–{{ activeJournalSession.end_time }}</p>
+                            <p class="hero-copy"><DateText :value="activeJournalSession.date" weekday="long" fallback="Tanggal tidak tersedia" /> · {{ activeJournalSession.start_time }}–{{ activeJournalSession.end_time }}</p>
                         </div>
                         <AppButton variant="ghost" type="button" class="modal-close-btn" aria-label="Tutup formulir jurnal" @click="expandedSessionId = null">×</AppButton>
                     </div>
@@ -827,8 +822,6 @@ input, select, textarea { width: 100%; border: 1px solid var(--line-strong); bor
 .session-card h3 { margin-top: 18px; font-size: 1.25rem; }
 .session-code { margin-bottom: 12px; color: var(--primary); font-weight: var(--weight-bold); }
 .session-meta { font-size: var(--type-sm); }
-.status-badge { display: inline-flex; border-radius: 999px; padding: 5px 10px; font-size: var(--type-meta); font-weight: var(--weight-bold); }
-.status-completed { color: var(--green); background: var(--green-soft); }.status-pending { color: var(--gold); background: var(--gold-soft); }.status-draft { color: var(--violet); background: color-mix(in srgb, var(--violet) 14%, transparent); }.status-cancelled { color: var(--red); background: var(--red-soft); }
 .attendance-strip { display: flex; gap: 12px; flex-wrap: wrap; margin: 18px 0; padding: 10px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--ink-soft); font-size: var(--type-meta); }
 .attendance-strip b { color: var(--ink); }
 .journal-form { display: grid; gap: 13px; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
@@ -837,7 +830,6 @@ input, select, textarea { width: 100%; border: 1px solid var(--line-strong); bor
 .empty-state { display: grid; justify-items: center; padding: 56px 20px; text-align: center; }.empty-state.compact { padding: 30px 20px; }.empty-icon { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 16px; border-radius: 50%; color: var(--primary); background: var(--primary-soft); font-size: 1.875rem; }
 .filter-panel { display: grid; grid-template-columns: 1.1fr 1fr 1fr 1fr auto; gap: 10px; align-items: end; margin-bottom: 20px; padding: 16px; border-radius: 8px; background: var(--surface-subtle); }
 .history-list { display: grid; gap: 10px; }.history-row { display: grid; grid-template-columns: 130px minmax(0, 1fr) auto; gap: 12px 18px; align-items: center; padding: 16px; border: 1px solid var(--line); border-radius: 8px; }.history-date { display: grid; gap: 4px; }.history-date span, .history-main p { margin: 0; color: var(--ink-soft); font-size: var(--type-meta); }.history-main h3 { margin-bottom: 3px; }.history-main .topic { margin-top: 8px; color: var(--ink); font-weight: var(--weight-semibold); }.muted { color: var(--ink-faint) !important; }.history-actions { grid-column: 2 / -1; display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 7px; }
-.pagination { display: flex; gap: 6px; justify-content: center; margin-top: 22px; }.pagination a { padding: 8px 11px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); text-decoration: none; }.pagination a.active { color: #fff; border-color: var(--primary-action); background: var(--primary-action); }.pagination a.disabled { opacity: .45; pointer-events: none; }
 .recap-metrics { grid-template-columns: repeat(4, 1fr); }.chart-card { margin-bottom: 20px; padding: 22px; border-radius: 8px; }.card-heading strong { color: var(--primary); font-size: 1.5rem; }.chart-wrap { margin-top: 20px; overflow-x: auto; }.chart-wrap svg { display: block; min-width: 620px; width: 100%; height: 240px; overflow: visible; }.chart-area { fill: var(--primary-soft); }.chart-line { fill: none; stroke: var(--primary); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }.chart-point { fill: var(--surface); stroke: var(--primary); stroke-width: 3; }.chart-labels { display: flex; justify-content: space-between; min-width: 620px; margin-top: 8px; color: var(--ink-soft); font-size: var(--type-caption); }
 .recap-table-wrap { overflow-x: auto; border-radius: 8px; }table { width: 100%; border-collapse: collapse; }th, td { padding: 15px 16px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }th { color: var(--ink-soft); background: var(--surface-subtle); font-size: var(--type-meta); }td { color: var(--ink); }.progress-value { color: var(--primary); font-weight: var(--weight-bold); }
 @media (max-width: 900px) { .agenda-grid, .filter-panel { grid-template-columns: 1fr 1fr; }.filter-actions { grid-column: 1 / -1; justify-content: flex-end; }.recap-metrics { grid-template-columns: repeat(2, 1fr); }.history-row { grid-template-columns: 110px 1fr auto; }.history-actions { grid-column: 2 / -1; justify-content: flex-start; } }

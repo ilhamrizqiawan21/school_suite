@@ -393,7 +393,7 @@ const deleteStudent = async (student: Student) => {
                                 <th scope="col" v-if="can_manage" class="student-actions-heading px-5 py-3.5 text-center">Aksi</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-slate-100 text-[var(--ink-soft)]">
+                        <tbody class="divide-y divide-[var(--line)] text-[var(--ink-soft)]">
                             <tr v-for="s in students.data" :key="s.id" class="student-data-row">
                                 <td class="text-center font-medium text-[var(--ink)] whitespace-nowrap">
                                     {{ s.nisn ? `${s.nis} / ${s.nisn}` : s.nis }}

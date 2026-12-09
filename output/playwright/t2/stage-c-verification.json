@@ -1,0 +1,369 @@
+{
+  "stage": "C",
+  "runs": [
+    {
+      "color": "#3157a4",
+      "role": "admin",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "mode": "light",
+      "primary": "#3157a4",
+      "overflow": false,
+      "fontLoaded": true,
+      "intro": {
+        "backgroundImage": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "none",
+        "padding": "0px"
+      },
+      "heading": {
+        "fontSize": "24px",
+        "fontWeight": "600"
+      },
+      "arrowGlyphs": false,
+      "icons": {
+        "count": 1,
+        "allHidden": true,
+        "all16px": true
+      },
+      "lead": null
+    },
+    {
+      "color": "#3157a4",
+      "role": "admin",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "mode": "dark",
+      "primary": "#3157a4",
+      "overflow": false,
+      "fontLoaded": true,
+      "intro": {
+        "backgroundImage": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "none",
+        "padding": "0px"
+      },
+      "heading": {
+        "fontSize": "24px",
+        "fontWeight": "600"
+      },
+      "arrowGlyphs": false,
+      "icons": {
+        "count": 1,
+        "allHidden": true,
+        "all16px": true
+      },
+      "lead": null
+    },
+    {
+      "color": "#3157a4",
+      "role": "admin",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "mode": "light",
+      "primary": "#3157a4",
+      "overflow": false,
+      "fontLoaded": true,
+      "intro": {
+        "backgroundImage": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "none",
+        "padding": "0px"
+      },
+      "heading": {
+        "fontSize": "24px",
+        "fontWeight": "600"
+      },
+      "arrowGlyphs": false,
+      "icons": {
+        "count": 1,
+        "allHidden": true,
+        "all16px": true
+      },
+      "lead": null
+    },
+    {
+      "color": "#3157a4",
+      "role": "admin",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "mode": "dark",
+      "primary": "#3157a4",
+      "overflow": false,
+      "fontLoaded": true,
+      "intro": {
+        "backgroundImage": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "none",
+        "padding": "0px"
+      },
+      "heading": {
+        "fontSize": "24px",
+        "fontWeight": "600"
+      },
+      "arrowGlyphs": false,
+      "icons": {
+        "count": 1,
+        "allHidden": true,
+        "all16px": true
+      },
+      "lead": null
+    },
+    {
+      "color": "#047857",
+      "role": "admin",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "mode": "light",
+      "primary": "#047857",
+      "overflow": false,
+      "fontLoaded": true,
+      "intro": {
+        "backgroundImage": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "none",
+        "padding": "0px"
+      },
+      "heading": {
+        "fontSize": "24px",
+        "fontWeight": "600"
+      },
+      "arrowGlyphs": false,
+      "icons": {
+        "count": 1,
+        "allHidden": true,
+        "all16px": true
+      },
+      "lead": null
+    },
+    {
+      "color": "#047857",
+      "role": "admin",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "mode": "dark",
+      "primary": "#047857",
+      "overflow": false,
+      "fontLoaded": true,
+      "intro": {
+        "backgroundImage": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "none",
+        "padding": "0px"
+      },
+      "heading": {
+        "fontSize": "24px",
+        "fontWeight": "600"
+      },
+      "arrowGlyphs": false,
+      "icons": {
+        "count": 1,
+        "allHidden": true,
+        "all16px": true
+      },
+      "lead": null
+    },
+    {
+      "color": "#047857",
+      "role": "admin",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "mode": "light",
+      "primary": "#047857",
+      "overflow": false,
+      "fontLoaded": true,
+      "intro": {
+        "backgroundImage": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "none",
+        "padding": "0px"
+      },
+      "heading": {
+        "fontSize": "24px",
+        "fontWeight": "600"
+      },
+      "arrowGlyphs": false,
+      "icons": {
+        "count": 1,
+        "allHidden": true,
+        "all16px": true
+      },
+      "lead": null
+    },
+    {
+      "color": "#047857",
+      "role": "admin",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "mode": "dark",
+      "primary": "#047857",
+      "overflow": false,
+      "fontLoaded": true,
+      "intro": {
+        "backgroundImage": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "none",
+        "padding": "0px"
+      },
+      "heading": {
+        "fontSize": "24px",
+        "fontWeight": "600"
+      },
+      "arrowGlyphs": false,
+      "icons": {
+        "count": 1,
+        "allHidden": true,
+        "all16px": true
+      },
+      "lead": null
+    },
+    {
+      "color": "#7255ae",
+      "role": "admin",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "mode": "light",
+      "primary": "#7255ae",
+      "overflow": false,
+      "fontLoaded": true,
+      "intro": {
+        "backgroundImage": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "none",
+        "padding": "0px"
+      },
+      "heading": {
+        "fontSize": "24px",
+        "fontWeight": "600"
+      },
+      "arrowGlyphs": false,
+      "icons": {
+        "count": 1,
+        "allHidden": true,
+        "all16px": true
+      },
+      "lead": null
+    },
+    {
+      "color": "#7255ae",
+      "role": "admin",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "mode": "dark",
+      "primary": "#7255ae",
+      "overflow": false,
+      "fontLoaded": true,
+      "intro": {
+        "backgroundImage": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "none",
+        "padding": "0px"
+      },
+      "heading": {
+        "fontSize": "24px",
+        "fontWeight": "600"
+      },
+      "arrowGlyphs": false,
+      "icons": {
+        "count": 1,
+        "allHidden": true,
+        "all16px": true
+      },
+      "lead": null
+    },
+    {
+      "color": "#7255ae",
+      "role": "admin",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "mode": "light",
+      "primary": "#7255ae",
+      "overflow": false,
+      "fontLoaded": true,
+      "intro": {
+        "backgroundImage": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "none",
+        "padding": "0px"
+      },
+      "heading": {
+        "fontSize": "24px",
+        "fontWeight": "600"
+      },
+      "arrowGlyphs": false,
+      "icons": {
+        "count": 1,
+        "allHidden": true,
+        "all16px": true
+      },
+      "lead": null
+    },
+    {
+      "color": "#7255ae",
+      "role": "admin",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "mode": "dark",
+      "primary": "#7255ae",
+      "overflow": false,
+      "fontLoaded": true,
+      "intro": {
+        "backgroundImage": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "none",
+        "padding": "0px"
+      },
+      "heading": {
+        "fontSize": "24px",
+        "fontWeight": "600"
+      },
+      "arrowGlyphs": false,
+      "icons": {
+        "count": 1,
+        "allHidden": true,
+        "all16px": true
+      },
+      "lead": null
+    }
+  ],
+  "errors": [],
+  "blockedRoles": [
+    {
+      "role": "principal",
+      "reason": "Rotasi kata sandi wajib; tidak diubah oleh verifikasi."
+    },
+    {
+      "role": "teacher",
+      "reason": "Rotasi kata sandi wajib; tidak diubah oleh verifikasi."
+    },
+    {
+      "role": "student",
+      "reason": "Rotasi kata sandi wajib; tidak diubah oleh verifikasi."
+    }
+  ],
+  "originalRestored": true
+}

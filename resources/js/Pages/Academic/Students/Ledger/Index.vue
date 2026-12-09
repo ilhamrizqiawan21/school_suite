@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import StatusBadge from '@/components/StatusBadge.vue';
+import RowActionButton from '@/components/RowActionButton.vue';
+import TablePagination from '@/components/TablePagination.vue';
 import { useConfirmedDialogClose } from '@/composables/useUnsavedDialog';
 import ButtonIcon from '@/components/ButtonIcon.vue';
 import AppButton from '@/components/AppButton.vue';
@@ -285,7 +288,7 @@ const requestQuickClose = useConfirmedDialogClose(quickForm, () => { editingStud
                                 <th scope="col" class="px-5 py-3 text-center">Buku induk</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-slate-200">
+                        <tbody class="divide-y divide-[var(--line)]">
                             <template v-for="student in students.data" :key="student.id">
                                 <tr>
                                     <td class="px-5 py-3.5">
@@ -296,46 +299,19 @@ const requestQuickClose = useConfirmedDialogClose(quickForm, () => { editingStud
                                         </span>
                                     </td>
                                     <td class="px-5 py-3.5 text-sm text-[var(--ink-soft)]">
-                                        {{ student.nis }}
-                                        <span class="mt-0.5 block text-meta text-[var(--ink-soft)]">NISN {{ student.nisn || '—' }}</span>
+                                        {{ student.nis || '—' }} / {{ student.nisn || '—' }}
                                     </td>
                                     <td class="px-5 py-3.5 text-[var(--ink-soft)]">{{ student.class_name || 'Belum ada rombel aktif' }}</td>
                                     <td class="px-5 py-3.5 text-center">
-                                        <span
-                                            class="rounded-full px-2.5 py-1 text-meta font-semibold"
-                                            :class="student.status === 'active' ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600'"
-                                        >
-                                            {{ statusLabels[student.status] || student.status }}
-                                        </span>
+                                        <StatusBadge :status="student.status" :label="statusLabels[student.status] || student.status" />
                                     </td>
                                     <td class="px-5 py-3.5 text-center">
-                                        <span
-                                            class="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-meta font-semibold"
-                                            :class="student.completeness_status === 'complete'
-                                                ? 'bg-emerald-50 text-emerald-700'
-                                                : student.completeness_status === 'partial'
-                                                    ? 'bg-amber-50 text-amber-800'
-                                                    : 'bg-slate-100 text-slate-600'"
-                                        >
-                                            {{ completenessLabels[student.completeness_status || 'empty'] }}
-                                            <span v-if="student.completeness_percent !== undefined">({{ student.completeness_percent }}%)</span>
-                                        </span>
+                                        <StatusBadge :status="student.completeness_status || 'empty'" :label="`${completenessLabels[student.completeness_status || 'empty']}${student.completeness_percent !== undefined ? ` (${student.completeness_percent}%)` : ''}`" />
                                     </td>
                                     <td class="px-5 py-3.5 text-center">
                                         <div class="inline-flex flex-wrap items-center justify-center gap-1.5">
-                                            <Link
-                                                class="ledger-profile-action ui-button ui-button--secondary ui-button--sm ui-button--icon-only" title="Lihat profil siswa" :aria-label="`Lihat profil ${student.name}`"
-                                                :href="`/akademik/buku-induk/${student.id}`"
-                                            >
-                                                <ButtonIcon name="view" />
-                                            </Link>
-                                            <button
-                                                type="button"
-                                                class="ui-button ui-button--secondary ui-button--md text-xs"
-                                                @click="toggleQuickEdit(student)"
-                                            >
-                                                {{ editingStudentId === student.id ? 'Tutup' : 'Isi cepat' }}
-                                            </button>
+                                            <RowActionButton action="view" :label="`Lihat profil ${student.name}`" :href="`/akademik/buku-induk/${student.id}`" />
+                                            <RowActionButton action="edit" :label="editingStudentId === student.id ? 'Tutup isi cepat' : 'Isi cepat buku induk'" @click="toggleQuickEdit(student)" />
                                             <AppButton icon="pdf" as="a"
                                                 class="ui-button ui-button--secondary ui-button--md text-xs"
                                                 target="_blank"
@@ -408,15 +384,7 @@ const requestQuickClose = useConfirmedDialogClose(quickForm, () => { editingStud
                     </table>
                 </div>
 
-                <footer class="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--line)] px-5 py-3.5 text-meta text-[var(--ink-soft)]">
-                    <span>Menampilkan {{ students.from ?? 0 }}–{{ students.to ?? 0 }} dari {{ students.total }} siswa</span>
-                    <nav class="flex flex-wrap gap-1" aria-label="Halaman daftar buku induk">
-                        <template v-for="(link, index) in students.links" :key="index">
-                            <span v-if="!link.url" class="rounded-md px-2.5 py-1.5 text-slate-300" v-html="link.label" />
-                            <Link v-else :href="link.url" class="rounded-md border px-2.5 py-1.5 transition" :class="link.active ? 'border-blue-700 bg-blue-700 font-semibold text-white' : 'border-slate-200 text-slate-600 hover:bg-slate-50'" v-html="link.label" />
-                        </template>
-                    </nav>
-                </footer>
+                <TablePagination :links="students.links" :total="students.total" />
             </section>
         </main>
     </AppLayout>
