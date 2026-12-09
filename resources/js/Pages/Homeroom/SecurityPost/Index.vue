@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { appUrl } from '@/lib/appUrl';
 import DateText from '@/components/DateText.vue';
 import { useConfirmedDialogClose } from '@/composables/useUnsavedDialog';
 import AppButton from '@/components/AppButton.vue';
@@ -96,7 +97,7 @@ const submitScan = async () => {
 
     scanning.value = true;
     try {
-        const res = await fetch('/pos-jaga/scan', {
+        const res = await fetch(appUrl('/pos-jaga/scan'), {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',

@@ -7,7 +7,7 @@
     <div>
         <div class="bg-slate-50 rounded-xl p-3 text-center relative mb-3 overflow-hidden">
             <span class="absolute top-2 right-2 bg-amber-500 text-white text-[10px] font-extrabold px-2 py-0.5 rounded shadow-sm">{{ $book['category_label'] }}</span>
-            <img src="{{ ($contentBlocks['copy.blade_library_book_card']['src_005'] ?? '/madrasah-theme/perpustakaan/database.png') }}" alt="{{ $book['title'] }}" class="h-40 mx-auto object-contain" loading="lazy">
+            <img src="{{ $safeUrl(($contentBlocks['copy.blade_library_book_card']['src_005'] ?? '/madrasah-theme/perpustakaan/database.png')) }}" alt="{{ $book['title'] }}" class="h-40 mx-auto object-contain" loading="lazy">
         </div>
         <span class="text-[10px] font-extrabold text-kemenag-700">{{ $book['code'] }}</span>
         <h3 class="text-sm font-bold text-slate-900 mt-1">{{ $book['title'] }}</h3>

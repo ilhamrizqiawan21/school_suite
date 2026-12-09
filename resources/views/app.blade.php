@@ -13,13 +13,13 @@
         $schoolAddress = ($profile['address'] ?? null) ?: 'Alamat belum tersedia';
         $schoolPhone = ($profile['phone'] ?? null) ?: 'Telepon belum tersedia';
         $schoolEmail = ($profile['email'] ?? null) ?: 'Email belum tersedia';
-        $schoolLogo = ($profile['logo_url'] ?? null) ?: '/madrasah-theme/images/logo-kemenag.png';
+        $schoolLogo = ($profile['logo_url'] ?? null) ?: asset('madrasah-theme/images/logo-kemenag.png');
         $madrasahFavicon = ($profile['favicon_url'] ?? null) ?: $schoolLogo;
         $portalPrimary = data_get($shellData, 'profile.theme.primary', '#3157a4');
     } elseif ($isMadrasahTheme) {
         $madrasahFavicon = ($page['props']['branding']['favicon_url'] ?? null)
             ?: ($page['props']['branding']['logo_url'] ?? null)
-            ?: '/madrasah-theme/images/logo-kemenag.png';
+            ?: asset('madrasah-theme/images/logo-kemenag.png');
     }
 @endphp
 <!DOCTYPE html>

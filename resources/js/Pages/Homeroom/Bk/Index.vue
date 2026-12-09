@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { appUrl } from '@/lib/appUrl';
 import RowActionButton from '@/components/RowActionButton.vue';
 import DateText from '@/components/DateText.vue';
 import { useConfirmedDialogClose } from '@/composables/useUnsavedDialog';
@@ -93,7 +94,7 @@ const searchStudentByCodeOrName = async (queryOverride?: string) => {
     const query = (queryOverride ?? studentLookup.value).trim();
     studentLookupLoading.value = true;
     try {
-        const res = await fetch(`/bk/kasus/cari-siswa?q=${encodeURIComponent(query)}`, {
+        const res = await fetch(appUrl(`/bk/kasus/cari-siswa?q=${encodeURIComponent(query)}`), {
             headers: { Accept: 'application/json' },
         });
         if (res.ok) {

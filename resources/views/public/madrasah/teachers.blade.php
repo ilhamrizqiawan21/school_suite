@@ -73,7 +73,7 @@
             Mengenal lebih dekat tenaga pendidik dan kependidikan profesional {{ $schoolName }} yang berdedikasi membimbing peserta didik berakhlak mulia, berprestasi, dan siap menghadapi masa depan.
           </p>
 
-          <form action="/direktori-gtk" method="GET" class="mt-6 flex flex-col sm:flex-row gap-2 max-w-2xl">
+          <form action="{{ $safeUrl('/direktori-gtk') }}" method="GET" class="mt-6 flex flex-col sm:flex-row gap-2 max-w-2xl">
             <div class="relative flex-1">
               <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
               <input type="search" name="q" aria-label="{{ __('public.teachers.search_label') }}" value="{{ $q }}" placeholder="{{ __('public.teachers.search_placeholder') }}" class="w-full pl-11 pr-4 py-3 rounded-xl bg-white text-slate-900 text-sm shadow-lg focus:outline-none focus:ring-2 focus:ring-emerald-400">
@@ -137,7 +137,7 @@
         <div class="bg-white rounded-3xl p-6 border border-slate-200 hover:border-emerald-500 hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
           <div>
             <div class="w-28 h-28 sm:w-32 sm:h-32 mx-auto rounded-2xl overflow-hidden border-2 border-emerald-600/30 group-hover:border-emerald-600 mb-4 bg-slate-100 shadow-sm relative transition duration-300">
-              <img src="{{ $teacher['avatar'] }}" alt="{{ $teacher['name'] }}" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500">
+              <img src="{{ $safeUrl($teacher['avatar']) }}" alt="{{ $teacher['name'] }}" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500">
             </div>
 
             <div class="text-center mb-2.5">

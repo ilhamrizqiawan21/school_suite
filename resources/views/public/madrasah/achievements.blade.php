@@ -70,7 +70,7 @@
           Koleksi piala, medali, dan penghargaan yang diraih santri dan siswa {{ $schoolName }} dalam ajang riset sains, keagamaan, seni, dan olahraga.
         </p>
 
-        <form action="/prestasi" method="GET" class="mt-6 flex flex-col sm:flex-row gap-2 max-w-2xl">
+        <form action="{{ $safeUrl('/prestasi') }}" method="GET" class="mt-6 flex flex-col sm:flex-row gap-2 max-w-2xl">
           @if ($selectedLevel !== '')
             <input type="hidden" name="tingkat" value="{{ $selectedLevel }}">
           @endif
@@ -101,7 +101,7 @@
           Semua Tingkat ({{ count($list) }})
         </a>
         @foreach ($levels as $lvl)
-          <a href="/prestasi?tingkat={{ urlencode($lvl) }}&amp;q={{ urlencode($q) }}" class="px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition {{ $selectedLevel === $lvl ? 'bg-kemenag-700 text-white shadow-md' : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200' }}">
+          <a href="{{ $safeUrl('/prestasi') }}?tingkat={{ urlencode($lvl) }}&amp;q={{ urlencode($q) }}" class="px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition {{ $selectedLevel === $lvl ? 'bg-kemenag-700 text-white shadow-md' : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200' }}">
             {{ $lvl }}
           </a>
         @endforeach
@@ -126,10 +126,10 @@
               class="w-full h-44 rounded-2xl overflow-hidden mb-4 border border-slate-200/60 bg-slate-100 cursor-pointer block"
               data-open-dialog="lightboxModal"
               aria-haspopup="dialog"
-              data-image="{{ $item['image'] }}"
+              data-image="{{ $safeUrl($item['image']) }}"
               data-caption="{{ $item['title'] }} — {{ $item['winner'] }}"
             >
-              <img src="{{ $item['image'] }}" alt="{{ $item['title'] }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+              <img src="{{ $safeUrl($item['image']) }}" alt="{{ $item['title'] }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
             </button>
             <h2 class="font-extrabold text-slate-900 text-base leading-snug group-hover:text-kemenag-700 transition">{{ $item['title'] }}</h2>
             <p class="text-xs text-kemenag-700 font-bold mt-1.5 inline-flex items-center gap-1">

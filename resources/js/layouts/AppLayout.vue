@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import AppButton from '@/components/AppButton.vue';
+import { appUrl } from '@/lib/appUrl';
 import { applyAdminBranding, type AdminTheme } from '@/lib/adminBranding';
 import { useTheme } from '@/composables/useTheme';
 import { Head, Link, router, usePage } from '@inertiajs/vue3';
@@ -23,8 +24,8 @@ interface PageProps {
 
 const page = usePage<PageProps>();
 const activePeriodLabel = computed(() => (page.props.activePeriod?.label ?? 'Periode belum diatur').replace(/Semester\s+Semester/gi, 'Semester'));
-const appBasePath = document.querySelector<HTMLMetaElement>('meta[name="app-base-path"]')?.content?.replace(/\/+$/, '') ?? '';
-const adminLogoUrl = `${appBasePath}/madrasah-theme/images/logo-kemenag.png`;
+const adminLogoUrl = computed(() => page.props.school?.logo_url || appUrl('/brand/logos/school-suite-logo-symbol-transparent.png'));
+const appBasePath = appUrl('/').replace(/\/$/, '');
 const appName = computed(() => String(page.props.appName ?? '').trim() || 'School Suite');
 const currentRole = computed(() => page.props.auth?.user?.role);
 watch(appName, (name) => { document.documentElement.dataset.applicationName = name; }, { immediate: true });
@@ -276,9 +277,9 @@ onBeforeUnmount(() => {
             <div class="sidebar-backdrop" :class="{ 'is-visible': sidebarOpen }" aria-hidden="true" @click="closeSidebar" />
             <aside id="mobile-sidebar" class="sidebar kp-mobile-sidebar" :class="{ 'is-open': sidebarOpen }" :role="sidebarOpen ? 'dialog' : undefined" :aria-modal="sidebarOpen ? true : undefined" :inert="!sidebarOpen" aria-label="Menu navigasi">
                 <div class="sidebar-header kp-sidebar-header">
-                    <Link href="/dashboard" class="brand" :aria-label="`Buka beranda ${appName}`" @click="closeSidebar">
+                    <Link :href="appUrl('/dashboard')" class="brand" :aria-label="`Buka beranda ${appName}`" @click="closeSidebar">
                         <div class="brand-mark kp-brand-mark" aria-hidden="true">
-                            <img :src="adminLogoUrl" alt="Logo Kementerian Agama">
+                            <img :src="adminLogoUrl" :alt="`Logo ${page.props.school?.name ?? appName}`">
                         </div>
                         <div class="brand-copy">
                             <strong>{{ appName }}</strong>
@@ -309,9 +310,9 @@ onBeforeUnmount(() => {
                     >
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
                     </button>
-                    <Link href="/dashboard" class="brand topbar-brand kp-brand" :aria-label="`Buka dashboard ${appName}`">
+                    <Link :href="appUrl('/dashboard')" class="brand topbar-brand kp-brand" :aria-label="`Buka dashboard ${appName}`">
                         <div class="brand-mark kp-brand-mark" aria-hidden="true">
-                            <img :src="adminLogoUrl" alt="Logo Kementerian Agama">
+                            <img :src="adminLogoUrl" :alt="`Logo ${page.props.school?.name ?? appName}`">
                         </div>
                         <div class="brand-copy">
                             <strong>{{ appName }}</strong>
@@ -343,7 +344,7 @@ onBeforeUnmount(() => {
                                     v-for="(entry, index) in searchResults"
                                     :key="entry.href + '-' + entry.label"
                                     :id="`menu-result-${index}`"
-                                    :href="entry.href"
+                                    :href="appUrl(entry.href)"
                                     class="global-search-result"
                                     :class="{ 'is-highlighted': index === activeSearchIndex }"
                                     role="option"

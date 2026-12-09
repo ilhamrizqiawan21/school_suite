@@ -32,7 +32,7 @@
     <div class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12">
       <div class="flex items-center justify-between h-20 gap-4">
         <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_209'] ?? '/', '/') }}" class="flex items-center gap-3 min-w-0 flex-1 xl:flex-initial">
-          <img src="{{ $schoolLogo }}" alt="Logo {{ $schoolName }}" class="w-11 h-11 object-contain shrink-0">
+          <img src="{{ $safeUrl($schoolLogo) }}" alt="Logo {{ $schoolName }}" class="w-11 h-11 object-contain shrink-0">
           <div class="min-w-0">
             <span class="block font-extrabold text-base sm:text-lg text-slate-900 tracking-tight leading-none truncate">{{ $schoolName }}</span>
             <span class="text-[11px] text-slate-500 font-medium tracking-wide block truncate">{{ ($contentBlocks['copy.blade_navigation']['text_009'] ?? 'Portal Informasi & Akademik Terpadu') }}</span>
@@ -95,7 +95,7 @@
   <header data-madrasah-navigation class="ptsp-header sticky top-0 z-40 shadow-md">
     <div class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-4">
       <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_210'] ?? '/layanan/ptsp', '/layanan/ptsp') }}" class="flex items-center gap-2.5 text-white min-w-0 flex-1 md:flex-initial">
-        <img src="{{ $schoolLogo }}" alt="Logo {{ $schoolName }}" class="w-9 h-9 object-contain shrink-0">
+        <img src="{{ $safeUrl($schoolLogo) }}" alt="Logo {{ $schoolName }}" class="w-9 h-9 object-contain shrink-0">
         <span class="font-extrabold text-sm sm:text-base tracking-tight uppercase truncate">{{ $schoolName }}</span>
         <span class="ptsp-badge shrink-0">{{ ($contentBlocks['copy.blade_navigation']['text_026'] ?? 'PTSP DIGITAL') }}</span>
       </a>
@@ -143,7 +143,7 @@
   <header data-madrasah-navigation class="db-navbar sticky top-0 z-40 bg-white border-b border-slate-200">
     <div class="db-nav-container db-nav-inner py-1 flex items-center justify-between gap-4">
       <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_209'] ?? '/', '/') }}" class="flex items-center gap-2.5 shrink-0">
-        <img src="{{ $schoolLogo }}" alt="Logo {{ $schoolName }}" class="db-nav-logo">
+        <img src="{{ $safeUrl($schoolLogo) }}" alt="Logo {{ $schoolName }}" class="db-nav-logo">
         <div>
           <span class="db-nav-title block font-bold text-emerald-700 leading-tight">{{ ($contentBlocks['copy.blade_navigation']['text_038'] ?? 'APLIKASI DATABASE SISWA') }}</span>
           <span class="db-nav-sub block font-medium text-slate-500 uppercase tracking-tight">{{ strtoupper($schoolName) }}</span>
@@ -182,7 +182,7 @@
   <header data-madrasah-navigation class="sticky top-0 z-40 bg-emerald-900/95 backdrop-blur-md text-white border-b border-emerald-700/60 shadow-md">
     <div class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 h-20 flex items-center justify-between gap-4">
       <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_209'] ?? '/', '/') }}" class="flex items-center gap-3 min-w-0 flex-1 md:flex-initial">
-        <img src="{{ $schoolLogo }}" alt="Logo {{ $schoolName }}" class="w-10 h-10 object-contain shrink-0">
+        <img src="{{ $safeUrl($schoolLogo) }}" alt="Logo {{ $schoolName }}" class="w-10 h-10 object-contain shrink-0">
         <div class="min-w-0">
           <div class="flex items-center gap-2 min-w-0">
             <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-200 truncate">{{ ($contentBlocks['copy.blade_navigation']['text_049'] ?? 'KEMENTERIAN AGAMA REPUBLIK INDONESIA') }}</span>
@@ -224,7 +224,7 @@
   <header data-madrasah-navigation class="parity-gb-header">
     <div class="parity-gb-container parity-gb-header-inner">
       <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_209'] ?? '/', '/') }}" class="parity-gb-brand">
-        <img src="{{ $schoolLogo }}" alt="Logo {{ $schoolName }}" class="parity-gb-logo">
+        <img src="{{ $safeUrl($schoolLogo) }}" alt="Logo {{ $schoolName }}" class="parity-gb-logo">
         <div class="parity-gb-title">
           <span class="parity-gb-subtitle">{{ ($contentBlocks['copy.blade_navigation']['text_058'] ?? 'SISTEM BUKU TAMU DIGITAL') }}</span>
           <span class="parity-gb-schoolname">{{ strtoupper($schoolName) }}</span>
@@ -430,7 +430,7 @@
   <header data-madrasah-navigation class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
     <div class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-3 flex items-center justify-between gap-4">
       <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_212'] ?? '/alumni', '/alumni') }}" class="flex items-center gap-3 min-w-0 flex-1 md:flex-initial group">
-        <img src="{{ $schoolLogo }}" alt="Logo {{ $schoolName }}" class="w-11 h-11 sm:w-12 sm:h-12 object-contain shrink-0 drop-shadow-sm">
+        <img src="{{ $safeUrl($schoolLogo) }}" alt="Logo {{ $schoolName }}" class="w-11 h-11 sm:w-12 sm:h-12 object-contain shrink-0 drop-shadow-sm">
         <div class="min-w-0">
           <div class="flex items-center gap-1.5 min-w-0">
             <span class="font-black text-sm sm:text-base tracking-tight text-slate-900 truncate">{{ ($contentBlocks['copy.blade_navigation']['text_094'] ?? 'IKATAN KELUARGA ALUMNI (IKA)') }}</span>
@@ -514,7 +514,7 @@
   <header data-madrasah-navigation class="sticky top-0 z-40 bg-white border-b border-slate-200 shadow-sm">
     <div class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-2.5 flex items-center justify-between gap-4">
       <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_211'] ?? '/perpustakaan', '/perpustakaan') }}" class="flex items-center gap-3 min-w-0 flex-1 md:flex-initial">
-        <img src="{{ $schoolLogo }}" alt="Logo {{ $schoolName }}" class="w-9 h-9 object-contain shrink-0">
+        <img src="{{ $safeUrl($schoolLogo) }}" alt="Logo {{ $schoolName }}" class="w-9 h-9 object-contain shrink-0">
         <div class="min-w-0">
           <div class="flex items-center gap-2 min-w-0">
             <span class="font-extrabold text-sm sm:text-base text-slate-900 truncate">{{ strtoupper($schoolName) }}</span>
@@ -581,7 +581,7 @@
           <i class="fa-solid fa-chevron-down text-[10px] text-emerald-300"></i>
         </div>
         @elseif (auth()->check() && auth()->user()?->can('manage-school-settings'))
-        <a href="/sekolah/edit" class="flex items-center gap-2 bg-kemenag-800/90 px-3 py-1 rounded-full border border-amber-400/50 text-amber-200 hover:bg-kemenag-700 transition">
+        <a href="{{ $safeUrl('/sekolah/edit') }}" class="flex items-center gap-2 bg-kemenag-800/90 px-3 py-1 rounded-full border border-amber-400/50 text-amber-200 hover:bg-kemenag-700 transition">
           <i class="fa-solid fa-mosque text-accent-yellow"></i>
           <span>Atur lokasi jadwal sholat di pengaturan</span>
         </a>
@@ -736,7 +736,7 @@
 
       <!-- Brand Logo -->
       <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_209'] ?? '/', '/') }}" class="portal-brand flex items-center gap-2.5 sm:gap-3 group">
-                  <img src="{{ $schoolLogo }}" alt="Logo {{ $schoolName }}" class="w-9 h-9 sm:w-10 sm:h-10 object-contain group-hover:scale-105 transition-transform">
+                  <img src="{{ $safeUrl($schoolLogo) }}" alt="Logo {{ $schoolName }}" class="w-9 h-9 sm:w-10 sm:h-10 object-contain group-hover:scale-105 transition-transform">
                 <div class="flex flex-col justify-center">
           <p class="text-sm sm:text-base lg:text-lg font-bold font-sans text-slate-900 tracking-tight leading-tight group-hover:text-kemenag-700 transition-colors">
             {{ $schoolName }}          </p>
@@ -1099,7 +1099,7 @@
       <div>
         <div class="flex items-center justify-between pb-4 border-b border-slate-100">
           <div class="flex items-center gap-2.5 min-w-0">
-            <img src="{{ $schoolLogo }}" alt="Logo {{ $schoolName }}" class="w-9 h-9 object-contain shrink-0">
+            <img src="{{ $safeUrl($schoolLogo) }}" alt="Logo {{ $schoolName }}" class="w-9 h-9 object-contain shrink-0">
             <div class="min-w-0">
               <span class="block font-extrabold text-sm text-emerald-700 leading-tight truncate">{{ request()->is('alumni*') ? 'IKATAN KELUARGA ALUMNI (IKA)' : 'APLIKASI DATABASE SISWA' }}</span>
               <span class="block text-[10px] font-bold text-slate-500 uppercase truncate">{{ strtoupper($schoolName) }}</span>

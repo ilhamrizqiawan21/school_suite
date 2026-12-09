@@ -41,6 +41,11 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
+        // Operational JSON probes must work before the school schema is installed.
+        if ($request->routeIs('health.up', 'health.index')) {
+            return [];
+        }
+
         $user = $request->user();
         $brandingSchool = $request->routeIs('private.file.download')
             ? null

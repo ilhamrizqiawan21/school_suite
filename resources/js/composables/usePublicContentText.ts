@@ -1,4 +1,5 @@
 import { usePage } from '@inertiajs/vue3';
+import { appUrl } from '@/lib/appUrl';
 
 type ContentBlocks = Record<string, Record<string, unknown>>;
 
@@ -8,6 +9,8 @@ export function usePublicContentText() {
     return (block: string, field: string, fallback: string): string => {
         const value = page.props.contentBlocks?.[block]?.[field] ?? page.props.publicContentBlocks?.[block]?.[field];
 
-        return typeof value === 'string' ? value : fallback;
+        const text = typeof value === 'string' ? value : fallback;
+
+        return /^(src|href)_/.test(field) ? appUrl(text) : text;
     };
 }

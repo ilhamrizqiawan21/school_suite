@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { appUrl } from '@/lib/appUrl';
 import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
 import QrScanPanel from '@/components/QrScanPanel.vue';
 import OperationsLayout from '@/layouts/OperationsLayout.vue';
@@ -228,7 +229,7 @@ const speakGreeting = (text: string, delayMs = 360) => {
 const refreshStats = async () => {
     if (!isOnline.value) return;
     try {
-        const res = await fetch('/kios-presensi/stats', { headers: { Accept: 'application/json' } });
+        const res = await fetch(appUrl('/kios-presensi/stats'), { headers: { Accept: 'application/json' } });
         if (!res.ok) return;
         const data = await res.json();
         if (data.stats) {
@@ -272,7 +273,7 @@ const submitScan = async (rawCode: string, method: 'rfid' | 'qr' = 'rfid') => {
     }
 
     try {
-        const res = await fetch('/kios-presensi/scan', {
+        const res = await fetch(appUrl('/kios-presensi/scan'), {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -359,7 +360,7 @@ const syncOfflineQueue = async () => {
     if (!offlineQueue.value.length || !isOnline.value) return;
 
     try {
-        const res = await fetch('/kios-presensi/sinkron', {
+        const res = await fetch(appUrl('/kios-presensi/sinkron'), {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -395,7 +396,7 @@ const saveGate = async () => {
     gateModalOpen.value = false;
 
     try {
-        const res = await fetch('/kios-presensi/gate', {
+        const res = await fetch(appUrl('/kios-presensi/gate'), {
             method: 'POST',
             headers: { 'X-CSRF-TOKEN': csrfToken(), Accept: 'application/json' },
         });

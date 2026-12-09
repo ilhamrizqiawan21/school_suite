@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Link, usePage } from '@inertiajs/vue3';
+import { appUrl } from '@/lib/appUrl';
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 
 const props = withDefaults(defineProps<{ mode?: 'sidebar' | 'topbar'; collapsed?: boolean }>(), { mode: 'sidebar', collapsed: false });
@@ -189,7 +190,10 @@ const sections: NavSection[] = [
 ];
 
 const page = usePage();
-const currentUrl = computed(() => page.url);
+const currentUrl = computed(() => {
+    const prefix = appUrl('/');
+    return prefix !== '/' && page.url.startsWith(prefix) ? page.url.slice(prefix.length - 1) : page.url;
+});
 const userId = computed(() => (page.props.auth as any)?.user?.id as number | undefined);
 const currentRole = computed(() => (page.props.auth as any)?.user?.role as string | undefined);
 const displayName = (item: NavItem) => {
@@ -517,7 +521,7 @@ watch([currentUrl, activeSectionKey, visibleSections], () => {
 <template>
     <nav ref="navRoot" class="nav-stack" :class="{ 'is-topbar': props.mode === 'topbar' }" aria-label="Navigasi Utama">
         <Link
-            :href="resolvedItem(homeItem).href"
+            :href="appUrl(resolvedItem(homeItem).href)"
             :class="['nav-item', isItemActive(resolvedItem(homeItem)) ? 'is-active' : '']"
             :aria-current="isItemActive(resolvedItem(homeItem)) ? 'page' : undefined"
             :aria-label="homeItem.name"
@@ -537,7 +541,7 @@ watch([currentUrl, activeSectionKey, visibleSections], () => {
         <template v-if="collapsed">
             <template v-for="section in visibleSections" :key="section.title">
                 <template v-for="item in section.items" :key="item.key">
-                    <Link v-for="entry in (item.children?.length ? item.children : [item])" :key="entry.key" :href="entry.href" class="nav-item" :class="{ 'is-active': isItemActive(entry) }" :aria-label="displayName(entry)" :title="displayName(entry)" :aria-current="isItemActive(entry) ? 'page' : undefined">
+                    <Link v-for="entry in (item.children?.length ? item.children : [item])" :key="entry.key" :href="appUrl(entry.href)" class="nav-item" :class="{ 'is-active': isItemActive(entry) }" :aria-label="displayName(entry)" :title="displayName(entry)" :aria-current="isItemActive(entry) ? 'page' : undefined">
                         <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" :d="entry.icon" /></svg>
                     </Link>
                 </template>
@@ -588,7 +592,7 @@ watch([currentUrl, activeSectionKey, visibleSections], () => {
                                 <div v-if="shouldShowSubGroup(colItems, itemIndex)" class="nav-sub-heading" role="presentation">{{ item.subGroup }}</div>
                                 <div v-else-if="itemIndex > 0 && !item.subGroup && colItems[itemIndex - 1]?.subGroup" class="nav-sub-heading" role="presentation">Konfigurasi</div>
                                 <Link
-                                    :href="item.href"
+                                    :href="appUrl(item.href)"
                                     :class="['nav-item', isItemActive(item) ? 'is-active' : '']"
                                     :aria-current="isItemActive(item) ? 'page' : undefined"
                                     :aria-label="displayName(item)"
@@ -632,7 +636,7 @@ watch([currentUrl, activeSectionKey, visibleSections], () => {
                                     <Link
                                         v-for="child in item.children"
                                         :key="child.key"
-                                        :href="child.href"
+                                        :href="appUrl(child.href)"
                                         :class="['nav-item', 'nav-subitem', isItemActive(child) ? 'is-active' : '']"
                                         :aria-current="isItemActive(child) ? 'page' : undefined"
                                         :aria-label="child.name"
@@ -649,7 +653,7 @@ watch([currentUrl, activeSectionKey, visibleSections], () => {
                         </template>
                         <Link
                             v-else
-                            :href="item.href"
+                            :href="appUrl(item.href)"
                             :class="['nav-item', isItemActive(item) ? 'is-active' : '', item.desc && props.mode === 'topbar' ? 'is-rich-item' : '']"
                             :aria-current="isItemActive(item) ? 'page' : undefined"
                             :aria-label="displayName(item)"
@@ -703,7 +707,7 @@ watch([currentUrl, activeSectionKey, visibleSections], () => {
                                 <Link
                                     v-for="child in item.children"
                                     :key="child.key"
-                                    :href="child.href"
+                                    :href="appUrl(child.href)"
                                     :class="['nav-item', isItemActive(child) ? 'is-active' : '']"
                                     :aria-current="isItemActive(child) ? 'page' : undefined"
                                 >
@@ -713,7 +717,7 @@ watch([currentUrl, activeSectionKey, visibleSections], () => {
                             </template>
                             <Link
                                 v-else
-                                :href="item.href"
+                                :href="appUrl(item.href)"
                                 :class="['nav-item', isItemActive(item) ? 'is-active' : '']"
                                 :aria-current="isItemActive(item) ? 'page' : undefined"
                             >

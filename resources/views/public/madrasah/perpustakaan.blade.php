@@ -27,18 +27,18 @@
   @if (!empty($metadata['image_url']))<meta property="og:image" content="{{ $metadata['image_url'] }}">@endif
   @if (!empty($metadata['canonical_url']) && !request()->boolean('preview_draft'))<link rel="canonical" href="{{ $metadata['canonical_url'] }}">@endif
   @if (request()->boolean('preview_draft'))<meta name="robots" content="noindex, nofollow">@endif
-  <link rel="shortcut icon" href="{{ $school['favicon_url'] ?? $school['logo_url'] ?? '/madrasah-theme/images/logo-kemenag.png' }}">
+  <link rel="icon" href="{{ $safeUrl($school['favicon_url'] ?? $school['logo_url'] ?? '/madrasah-theme/images/logo-kemenag.png') }}">
   
   <!-- Font Google: Inter & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com/">
   <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
-  <link href="/madrasah-theme/fonts.css" rel="stylesheet">
+  <link href="{{ $safeUrl('/madrasah-theme/fonts.css') }}" rel="stylesheet">
   
   <!-- Font Awesome 6 Pro Icons -->
-  <link rel="stylesheet" href="/madrasah-theme/perpustakaan/all.min.css">
+  <link rel="stylesheet" href="{{ $safeUrl('/madrasah-theme/perpustakaan/all.min.css') }}">
   <!-- Font Awesome 4.7 for legacy support -->
-  <link rel="stylesheet" href="/madrasah-theme/perpustakaan/font-awesome.min.css">
-  <link rel="stylesheet" href="/madrasah-theme/perpustakaan/iziToast.min.css">
+  <link rel="stylesheet" href="{{ $safeUrl('/madrasah-theme/perpustakaan/font-awesome.min.css') }}">
+  <link rel="stylesheet" href="{{ $safeUrl('/madrasah-theme/perpustakaan/iziToast.min.css') }}">
 
   @php
     $libPrimary = data_get($profile ?? [], 'theme.primary') ?: data_get($school ?? [], 'theme.primary', '#3157a4');
@@ -52,7 +52,7 @@
     $libShades = [50 => 4, 100 => 10, 200 => 20, 300 => 35, 400 => 55, 500 => 75, 600 => 90, 700 => 100, 800 => 85, 900 => 70, 950 => 55];
   @endphp
   <!-- Tailwind CSS CDN -->
-  <script src="/madrasah-theme/perpustakaan/saved_resource"></script>
+  <script src="{{ asset('madrasah-theme/perpustakaan/saved_resource') }}"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -696,7 +696,7 @@
       
       <!-- Brand Logo -->
       <a href="{{ isset($safeUrl) ? $safeUrl($contentBlocks['copy.blade_perpustakaan']['href_318'] ?? '/perpustakaan', '/perpustakaan') : ($contentBlocks['copy.blade_perpustakaan']['href_318'] ?? '/perpustakaan') }}" class="flex items-center gap-2.5 sm:gap-3 group">
-                  <img src="{{ ($school['logo_url'] ?? $contentBlocks['copy.blade_perpustakaan']['src_319'] ?? '/madrasah-theme/images/logo-kemenag.png') }}" alt="Logo {{ $school['name'] ?? 'Perpustakaan Sekolah' }}" class="w-9 h-9 sm:w-10 sm:h-10 object-contain group-hover:scale-105 transition-transform">
+                  <img src="{{ $safeUrl(($school['logo_url'] ?? $contentBlocks['copy.blade_perpustakaan']['src_319'] ?? '/madrasah-theme/images/logo-kemenag.png')) }}" alt="Logo {{ $school['name'] ?? 'Perpustakaan Sekolah' }}" class="w-9 h-9 sm:w-10 sm:h-10 object-contain group-hover:scale-105 transition-transform">
                 <div class="flex flex-col justify-center">
           <div class="flex items-center gap-2">
             <h1 class="text-sm sm:text-base lg:text-lg font-bold font-sans text-slate-900 tracking-tight leading-tight group-hover:text-kemenag-700 transition-colors">
@@ -902,7 +902,7 @@
         </p>
 
         <!-- FLOATING SEARCH HUB & FILTER -->
-        <form method="GET" action="/perpustakaan" class="bg-white/95 backdrop-blur-md p-2 rounded-2xl shadow-2xl border border-white/20 text-slate-800">
+        <form method="GET" action="{{ $safeUrl('/perpustakaan') }}" class="bg-white/95 backdrop-blur-md p-2 rounded-2xl shadow-2xl border border-white/20 text-slate-800">
           <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
             <div class="sm:col-span-6 flex items-center px-3 gap-2">
               <i class="fa-solid fa-magnifying-glass text-emerald-600"></i>
@@ -976,7 +976,7 @@
       <div class="lg:col-span-5 relative">
         <div class="relative mx-auto max-w-md lg:max-w-none">
           <div class="rounded-3xl overflow-hidden shadow-2xl border-4 border-emerald-500/30 bg-kemenag-800 relative group">
-            <img src="{{ ($contentBlocks['copy.blade_perpustakaan']['src_335'] ?? '/madrasah-theme/perpustakaan/photo-1521587760476-6c12a4b040da') }}" alt="Ruang Baca Modern {{ $school['name'] ?? 'Perpustakaan Sekolah' }}" class="w-full h-80 sm:h-96 object-cover group-hover:scale-105 transition-transform duration-700">
+            <img src="{{ $safeUrl(($contentBlocks['copy.blade_perpustakaan']['src_335'] ?? '/madrasah-theme/perpustakaan/photo-1521587760476-6c12a4b040da')) }}" alt="Ruang Baca Modern {{ $school['name'] ?? 'Perpustakaan Sekolah' }}" class="w-full h-80 sm:h-96 object-cover group-hover:scale-105 transition-transform duration-700">
             <div class="absolute inset-0 bg-gradient-to-t from-kemenag-950 via-kemenag-950/30 to-transparent"></div>
             
             <!-- Floating Badge 1 (Top Left) -->
@@ -1127,7 +1127,7 @@
           <div class="lg:col-span-3 text-center">
             <div class="inline-block group">
               <div class="book-cover-3d-wrap">
-            <img src="{{ ($contentBlocks['copy.blade_library_book_card']['src_005'] ?? '/madrasah-theme/perpustakaan/database.png') }}" alt="{{ ($contentBlocks['copy.blade_perpustakaan']['alt_337'] ?? 'Cover') }}" class="book-cover-3d-img" style="max-height: 172px; max-width: 100%; border-radius: 4px 8px 8px 4px; box-shadow: -4px 0 0 0 #0f172a, inset 4px 0 8px rgba(0,0,0,0.32), 5px 10px 22px rgba(0,0,0,0.22); object-fit: contain;">
+            <img src="{{ $safeUrl(($contentBlocks['copy.blade_library_book_card']['src_005'] ?? '/madrasah-theme/perpustakaan/database.png')) }}" alt="{{ ($contentBlocks['copy.blade_perpustakaan']['alt_337'] ?? 'Cover') }}" class="book-cover-3d-img" style="max-height: 172px; max-width: 100%; border-radius: 4px 8px 8px 4px; box-shadow: -4px 0 0 0 #0f172a, inset 4px 0 8px rgba(0,0,0,0.32), 5px 10px 22px rgba(0,0,0,0.22); object-fit: contain;">
         </div>            </div>
           </div>
 
@@ -1318,7 +1318,7 @@
         <!-- Foto / Ilustrasi Kiri -->
         <div class="lg:col-span-5 relative">
           <div class="rounded-3xl overflow-hidden shadow-xl border-4 border-emerald-500/20 bg-kemenag-900 relative">
-            <img src="{{ ($contentBlocks['copy.blade_perpustakaan']['src_344'] ?? '/madrasah-theme/perpustakaan/photo-1544717305-2782549b5136') }}" alt="{{ ($contentBlocks['copy.blade_perpustakaan']['alt_345'] ?? 'Pustakawan Madrasah') }}" class="w-full h-80 sm:h-96 object-cover">
+            <img src="{{ $safeUrl(($contentBlocks['copy.blade_perpustakaan']['src_344'] ?? '/madrasah-theme/perpustakaan/photo-1544717305-2782549b5136')) }}" alt="{{ ($contentBlocks['copy.blade_perpustakaan']['alt_345'] ?? 'Pustakawan Madrasah') }}" class="w-full h-80 sm:h-96 object-cover">
             <div class="absolute inset-0 bg-gradient-to-t from-kemenag-950 via-kemenag-950/20 to-transparent"></div>
             
             <div class="absolute bottom-4 left-4 right-4 bg-kemenag-950/90 backdrop-blur-md p-3.5 rounded-2xl border border-emerald-500/40 text-white">
@@ -1394,7 +1394,7 @@
       <!-- Brand & Kontak -->
       <div class="lg:col-span-4 space-y-3">
         <div class="flex items-center gap-3">
-          <img src="{{ ($school['logo_url'] ?? $contentBlocks['copy.blade_perpustakaan']['src_319'] ?? '/madrasah-theme/images/logo-kemenag.png') }}" alt="Logo {{ $school['name'] ?? 'Perpustakaan Sekolah' }}" class="w-10 h-10 object-contain">
+          <img src="{{ $safeUrl(($school['logo_url'] ?? $contentBlocks['copy.blade_perpustakaan']['src_319'] ?? '/madrasah-theme/images/logo-kemenag.png')) }}" alt="Logo {{ $school['name'] ?? 'Perpustakaan Sekolah' }}" class="w-10 h-10 object-contain">
           <div>
             <h4 class="font-bold text-white text-sm">{{ $school['name'] ?? 'Perpustakaan Sekolah' }}</h4>
             <span class="text-[11px] text-emerald-400 font-semibold block">{{ ($contentBlocks['copy.blade_perpustakaan']['text_120'] ?? 'E-Perpustakaan Digital Terpadu') }}</span>
@@ -1992,7 +1992,7 @@
                         <div class="detail-buku-left-col" style="width: 140px; min-width: 140px; flex-shrink: 0;">
                             <!-- COVER WRAPPER -->
                             <div class="detail-cover-box position-relative w-100 rounded-xl overflow-hidden shadow-sm border border-slate-200 bg-slate-50 d-flex align-items-center justify-content-center" style="height: 198px; max-height: 198px;">
-                                <img id="detail-cover" src="{{ ($contentBlocks['copy.blade_perpustakaan']['src_361'] ?? '/madrasah-theme/perpustakaan/database.png') }}" alt="{{ ($contentBlocks['copy.blade_perpustakaan']['alt_362'] ?? 'Cover Buku') }}" class="w-100 h-100" style="object-fit: contain; padding: 14px; transition: all 0.2s;">
+                                <img id="detail-cover" src="{{ $safeUrl(($contentBlocks['copy.blade_perpustakaan']['src_361'] ?? '/madrasah-theme/perpustakaan/database.png')) }}" alt="{{ ($contentBlocks['copy.blade_perpustakaan']['alt_362'] ?? 'Cover Buku') }}" class="w-100 h-100" style="object-fit: contain; padding: 14px; transition: all 0.2s;">
                                 <div id="detail-ebook-badge" class="position-absolute" style="top: 7px; left: 7px; z-index: 5;">
                                     <span class="bg-emerald-700 text-white font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded shadow-sm d-inline-flex align-items-center" style="font-size: 8.5px;">
                                         <i class="fa fa-file-text-o mr-1"></i> {{ ($contentBlocks['copy.blade_perpustakaan']['text_223'] ?? 'E-BOOK RESMI') }}
@@ -2627,14 +2627,14 @@
     </div>
 
     <!-- SCRIPTS -->
-    <script src="/madrasah-theme/perpustakaan/jquery-3.3.1.min.js"></script>
+    <script src="{{ asset('madrasah-theme/perpustakaan/jquery-3.3.1.min.js') }}"></script>
 <script>$.ajaxSetup({headers:{'X-CSRF-TOKEN':document.querySelector('meta[name="csrf-token"]')?.getAttribute('content')||''}});</script>
-    <script src="/madrasah-theme/perpustakaan/popper.min.js"></script>
-    <script src="/madrasah-theme/perpustakaan/bootstrap.min.js"></script>
-    <script src="/madrasah-theme/perpustakaan/iziToast.min.js"></script>
-    <script src="/madrasah-theme/perpustakaan/html5-qrcode.min.js"></script>
-    <script src="/madrasah-theme/perpustakaan/chart.js"></script>
-    <script src="/madrasah-theme/perpustakaan/pdf.min.js"></script>
+    <script src="{{ asset('madrasah-theme/perpustakaan/popper.min.js') }}"></script>
+    <script src="{{ asset('madrasah-theme/perpustakaan/bootstrap.min.js') }}"></script>
+    <script src="{{ asset('madrasah-theme/perpustakaan/iziToast.min.js') }}"></script>
+    <script src="{{ asset('madrasah-theme/perpustakaan/html5-qrcode.min.js') }}"></script>
+    <script src="{{ asset('madrasah-theme/perpustakaan/chart.js') }}"></script>
+    <script src="{{ asset('madrasah-theme/perpustakaan/pdf.min.js') }}"></script>
 
     <script>
     var isUserLoggedIn =  @json($memberLoggedIn) ;
@@ -3186,7 +3186,7 @@
     }
 
     function lihatDetailBuku(idBuku) {
-        $.getJSON('/perpustakaan/aksi?pg=detail_buku&id=' + idBuku, function(res) {
+        $.getJSON('{{ $safeUrl('/perpustakaan/aksi') }}?pg=detail_buku&id=' + idBuku, function(res) {
             if (res.status === 'success') {
                 currentDetailBook = res;
 
@@ -3201,7 +3201,7 @@
                 if (res.cover_url && res.cover_url !== '/madrasah-theme/perpustakaan/database.png') {
                     $('#detail-cover').attr('src', res.cover_url).css({'object-fit': 'cover', 'padding': '0'});
                 } else {
-                    $('#detail-cover').attr('src', '/madrasah-theme/perpustakaan/database.png').css({'object-fit': 'contain', 'padding': '14px'});
+                    $('#detail-cover').attr('src', @json(asset('madrasah-theme/perpustakaan/database.png'))).css({'object-fit': 'contain', 'padding': '14px'});
                 }
                 if (res.ebook_url) {
                     $('#detail-ebook-badge').html('<span class="bg-emerald-700 text-white font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded shadow-sm d-inline-flex align-items-center" style="font-size: 8px;"><i class="fa fa-file-text-o mr-1"></i> E-BOOK RESMI</span>');
@@ -3322,7 +3322,7 @@
         $('#btn-submit-usulan').prop('disabled', true);
         $.ajax({
             type: 'POST',
-            url: '/perpustakaan/aksi?pg=usulkan_buku',
+            url: '{{ $safeUrl('/perpustakaan/aksi') }}?pg=usulkan_buku',
             data: $(this).serialize(),
             dataType: 'json',
             success: function(res) {
@@ -3485,7 +3485,7 @@
         $btn.prop('disabled', true).html('<i class="fa fa-spinner fa-spin"></i> Menyimpan...');
 
         $.ajax({
-            url: '/perpustakaan/aksi?pg=buku_tamu',
+            url: '{{ $safeUrl('/perpustakaan/aksi') }}?pg=buku_tamu',
             type: 'POST',
             data: $(this).serialize(),
             dataType: 'json',
@@ -3511,7 +3511,7 @@
         $btn.prop('disabled', true).html('<i class="fa fa-spinner fa-spin"></i> Menyimpan...');
 
         $.ajax({
-            url: '/perpustakaan/aksi?pg=buku_tamu',
+            url: '{{ $safeUrl('/perpustakaan/aksi') }}?pg=buku_tamu',
             type: 'POST',
             data: $(this).serialize(),
             dataType: 'json',
@@ -3537,7 +3537,7 @@
         $btn.prop('disabled', true).html('<i class="fa fa-spinner fa-spin"></i> Menyimpan...');
 
         $.ajax({
-            url: '/perpustakaan/aksi?pg=buku_tamu',
+            url: '{{ $safeUrl('/perpustakaan/aksi') }}?pg=buku_tamu',
             type: 'POST',
             data: $(this).serialize(),
             dataType: 'json',
@@ -3634,7 +3634,7 @@
         $btn.prop('disabled', true).html('<i class="fa fa-spinner fa-spin"></i> Masuk...');
 
         $.ajax({
-            url: '/perpustakaan/aksi?pg=login_siswa',
+            url: '{{ $safeUrl('/perpustakaan/aksi') }}?pg=login_siswa',
             type: 'POST',
             data: $(this).serialize(),
             dataType: 'json',
@@ -3680,7 +3680,7 @@
         $btn.prop('disabled', true).html('<i class="fa fa-spinner fa-spin"></i> Memproses...');
 
         $.ajax({
-            url: '/perpustakaan/aksi?pg=booking_pinjam',
+            url: '{{ $safeUrl('/perpustakaan/aksi') }}?pg=booking_pinjam',
             type: 'POST',
             data: $(this).serialize(),
             dataType: 'json',
@@ -3720,7 +3720,7 @@
         $result.slideUp();
 
         $.ajax({
-            url: '/perpustakaan/aksi?pg=cek_bebas_pustaka',
+            url: '{{ $safeUrl('/perpustakaan/aksi') }}?pg=cek_bebas_pustaka',
             type: 'POST',
             data: $(this).serialize(),
             dataType: 'json',
@@ -3773,7 +3773,7 @@
     // 7. LOGOUT SISWA
     function logoutSiswa() {
         sessionStorage.removeItem('perpus_guestbook_verified');
-        $.post('/perpustakaan/aksi?pg=logout_siswa', {}, function(res) {
+        $.post('{{ $safeUrl('/perpustakaan/aksi') }}?pg=logout_siswa', {}, function(res) {
             iziToast.info({ title: 'Keluar', message: res.message, position: 'topRight' });
             setTimeout(function() {
                 location.reload();
@@ -3797,7 +3797,7 @@
         $('#stat-content').hide();
 
         $.ajax({
-            url: '/perpustakaan/aksi?pg=statistik_kunjungan',
+            url: '{{ $safeUrl('/perpustakaan/aksi') }}?pg=statistik_kunjungan',
             type: 'GET',
             dataType: 'json',
             success: function(res) {
@@ -4171,7 +4171,7 @@
         }
 
         function fetchLiveTraffic() {
-            fetch('/perpustakaan/aksi?pg=traffic&t=' + Date.now())
+            fetch('{{ $safeUrl('/perpustakaan/aksi') }}?pg=traffic&t=' + Date.now())
                 .then(function(res) {
                     if (!res.ok) throw new Error('HTTP ' + res.status);
                     return res.json();

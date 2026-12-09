@@ -97,6 +97,15 @@ class PublicPortalService
      *
      * @return array<string, mixed>
      */
+    public function primaryMadrasahShellData(): array
+    {
+        $school = School::query()->orderBy('id')->first();
+
+        return $school !== null ? $this->madrasahShellData($school, false) : [
+            'safeUrl' => static fn (?string $url, string $fallback = '#'): string => SafePublicUrl::forApplication($url, $fallback),
+        ];
+    }
+
     public function madrasahShellData(School $school, bool $incrementVisit = false): array
     {
         $schoolId = (int) $school->id;
@@ -139,7 +148,7 @@ class PublicPortalService
             'usesPublicTables' => $usesTables,
             'tableSections' => $tableSections,
             'publicSection' => static fn (string $page, string $key): ?array => $tableSections[$page][$key] ?? null,
-            'safeUrl' => static fn (?string $url, string $fallback = '#'): string => SafePublicUrl::sanitize($url, $fallback),
+            'safeUrl' => static fn (?string $url, string $fallback = '#'): string => SafePublicUrl::forApplication($url, $fallback),
             'seoCurrent' => $seoFromTable,
             'gtkCount' => $this->academicQuery->countPublicDirectoryTeachers($schoolId),
             'spmbSummary' => $this->candidatePortal->publicPeriodSummary($schoolId),

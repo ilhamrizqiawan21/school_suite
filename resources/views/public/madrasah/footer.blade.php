@@ -27,7 +27,7 @@
     <div class="parity-lapor-container">
       <div class="parity-lapor-footer-top">
         <div class="parity-lapor-footer-brand">
-          <img src="{{ $schoolLogo }}" alt="Logo {{ $schoolName }}" class="parity-lapor-footer-logo">
+          <img src="{{ $safeUrl($schoolLogo) }}" alt="Logo {{ $schoolName }}" class="parity-lapor-footer-logo">
           <div>
             <div class="parity-lapor-footer-title">Siap Lapor — {{ strtoupper($schoolName) }}</div>
             <p class="parity-lapor-footer-sub">{{ ($contentBlocks['copy.blade_footer']['text_010'] ?? 'Sistem Pengelolaan Aspirasi & Pengaduan Pelayanan Publik Terpadu') }}</p>
@@ -74,7 +74,7 @@
     <div class="ika-footer-columns">
       <div class="space-y-3">
         <div class="ika-footer-brand">
-          <img src="{{ $schoolLogo }}" alt="Logo {{ $schoolName }}">
+          <img src="{{ $safeUrl($schoolLogo) }}" alt="Logo {{ $schoolName }}">
           <div>
             <strong class="block text-base text-white">{{ ($contentBlocks['copy.blade_footer']['text_027'] ?? 'IKATAN KELUARGA ALUMNI (IKA)') }}</strong>
             <span class="text-xs text-slate-400">{{ strtoupper($schoolName) }}</span>
@@ -517,7 +517,7 @@
       <button data-close-dialog aria-label="{{ ($contentBlocks['copy.blade_footer']['aria_label_154'] ?? 'Tutup dialog') }}" class="absolute -top-10 right-0 text-white text-2xl hover:text-accent-yellow">
         <i class="fa-solid fa-xmark"></i>
       </button>
-      <img id="lightboxImg" src="{{ ($contentBlocks['copy.blade_footer']['src_165'] ?? '/madrasah-theme/images/campus.webp') }}" alt="{{ ($contentBlocks['copy.blade_footer']['alt_166'] ?? 'Dokumentasi') }}" class="max-h-[80vh] mx-auto rounded-2xl shadow-2xl border-2 border-emerald-500/30">
+      <img id="lightboxImg" src="{{ $safeUrl(($contentBlocks['copy.blade_footer']['src_165'] ?? '/madrasah-theme/images/campus.webp')) }}" alt="{{ ($contentBlocks['copy.blade_footer']['alt_166'] ?? 'Dokumentasi') }}" class="max-h-[80vh] mx-auto rounded-2xl shadow-2xl border-2 border-emerald-500/30">
       <p id="lightboxCaption" class="text-white text-sm font-semibold mt-3"></p>
     </div>
   </div>
@@ -537,7 +537,7 @@
           <span><i class="fa-solid fa-user-pen text-slate-400 mr-1"></i> <span id="bmPenulis"></span></span>
         </div>
         <div class="h-60 sm:h-72 rounded-xl overflow-hidden my-4 border border-slate-100">
-          <img id="bmGambar" src="{{ ($contentBlocks['copy.blade_footer']['src_165'] ?? '/madrasah-theme/images/campus.webp') }}" alt="{{ ($contentBlocks['copy.blade_footer']['alt_168'] ?? 'Thumbnail') }}" class="w-full h-full object-cover">
+          <img id="bmGambar" src="{{ $safeUrl(($contentBlocks['copy.blade_footer']['src_165'] ?? '/madrasah-theme/images/campus.webp')) }}" alt="{{ ($contentBlocks['copy.blade_footer']['alt_168'] ?? 'Thumbnail') }}" class="w-full h-full object-cover">
         </div>
         <div id="bmIsi" class="text-slate-700 text-sm leading-relaxed space-y-3 whitespace-pre-line"></div>
       </div>
@@ -547,7 +547,7 @@
   <!-- 5. Quick Global Search Modal -->
   <div id="searchModal" role="dialog" aria-modal="true" aria-label="{{ ($contentBlocks['copy.blade_footer']['aria_label_169'] ?? 'Cari layanan') }}" tabindex="-1" class="fixed inset-0 bg-slate-900/60 z-50 hidden backdrop-blur-sm flex items-start justify-center pt-20 p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-2xl relative">
-      <form action="/e-layanan" method="get" class="flex items-center gap-2 border-b border-slate-200 pb-3">
+      <form action="{{ $safeUrl('/e-layanan') }}" method="get" class="flex items-center gap-2 border-b border-slate-200 pb-3">
         <i class="fa-solid fa-magnifying-glass text-slate-400" aria-hidden="true"></i>
         <input type="search" name="q" id="globalSearchInput" aria-label="{{ ($contentBlocks['copy.blade_footer']['aria_label_170'] ?? 'Kata kunci layanan') }}" placeholder="{{ ($contentBlocks['copy.blade_footer']['placeholder_171'] ?? 'Cari layanan School Suite') }}" class="w-full text-xs sm:text-sm outline-none">
         <button type="submit" class="bg-kemenag-700 text-white font-bold px-3 py-2 rounded-xl text-xs">{{ ($contentBlocks['copy.blade_footer']['text_105'] ?? 'Cari') }}</button>

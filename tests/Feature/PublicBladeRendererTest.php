@@ -16,6 +16,7 @@ use App\Modules\Core\Interface\Http\Requests\Rules\SafePublicUrl;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\URL;
 use Tests\TestCase;
 
 class PublicBladeRendererTest extends TestCase
@@ -84,6 +85,26 @@ class PublicBladeRendererTest extends TestCase
             $response->assertOk();
             $response->assertSee('Madrasah Uji Terpadu');
         }
+    }
+
+    public function test_public_assets_and_navigation_keep_the_installation_subpath(): void
+    {
+        config(['app.url' => 'https://school.example.test/school_suite']);
+        URL::forceRootUrl('https://school.example.test/school_suite');
+
+        $response = $this->get('https://school.example.test/');
+        $response->assertOk();
+        $response->assertDontSee('src="/madrasah-theme/', false);
+        $response->assertDontSee('href="/madrasah-theme/', false);
+        $response->assertDontSee('data-image="/madrasah-theme/', false);
+        $response->assertSee('/school_suite/madrasah-theme/images/logo-kemenag.png', false);
+        $response->assertSee('href="/school_suite/login"', false);
+
+        $library = $this->get('https://school.example.test/perpustakaan');
+        $library->assertOk();
+        $library->assertDontSee('href="/madrasah-theme/', false);
+        $library->assertDontSee("$.getJSON('/perpustakaan/", false);
+        $library->assertSee('/school_suite/perpustakaan/aksi?pg=detail_buku', false);
     }
 
     public function test_hidden_section_and_out_of_range_scheduled_items_are_not_rendered(): void

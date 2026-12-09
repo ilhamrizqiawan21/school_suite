@@ -116,7 +116,7 @@
         </p>
 
         <!-- Search Bar -->
-        <form method="GET" action="/galeri/video" class="flex flex-col sm:flex-row gap-2 max-w-xl">
+        <form method="GET" action="{{ $safeUrl('/galeri/video') }}" class="flex flex-col sm:flex-row gap-2 max-w-xl">
           @if ($selectedCategory !== '')
             <input type="hidden" name="kategori" value="{{ $selectedCategory }}">
           @endif
@@ -148,14 +148,14 @@
           <i class="fa-solid fa-filter" aria-hidden="true"></i> {{ ($contentBlocks['copy.blade_videos']['text_004'] ?? 'Kategori:') }}
         </span>
         <a
-          href="/galeri/video{{ $q !== '' ? '?q=' . urlencode($q) : '' }}"
+          href="{{ $safeUrl('/galeri/video') }}{{ $q !== '' ? '?q=' . urlencode($q) : '' }}"
           class="px-4 py-2 rounded-xl transition {{ $selectedCategory === '' ? 'bg-kemenag-700 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}"
         >
           Semua Video ({{ count($allVideos) }})
         </a>
         @foreach ($categoryPills as $catKey => $catLabel)
           <a
-            href="/galeri/video?kategori={{ urlencode($catKey) }}{{ $q !== '' ? '&q=' . urlencode($q) : '' }}"
+            href="{{ $safeUrl('/galeri/video') }}?kategori={{ urlencode($catKey) }}{{ $q !== '' ? '&q=' . urlencode($q) : '' }}"
             class="px-4 py-2 rounded-xl transition {{ mb_strtolower($selectedCategory) === mb_strtolower($catKey) ? 'bg-kemenag-700 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}"
           >
             {{ $catLabel }}
@@ -179,10 +179,10 @@
             controls
             playsinline
             preload="none"
-            poster="{{ $featured['poster'] }}"
+            poster="{{ $safeUrl($featured['poster']) }}"
             aria-label="Video contoh: {{ $featured['title'] }}"
           >
-            <source src="{{ $featured['src'] }}" type="video/webm">
+            <source src="{{ $safeUrl($featured['src']) }}" type="video/webm">
           </video>
         </div>
 
@@ -210,8 +210,8 @@
             <button
               type="button"
               data-open-dialog="videoPlayerModal"
-              data-video-src="{{ $featured['src'] }}"
-              data-video-poster="{{ $featured['poster'] }}"
+              data-video-src="{{ $safeUrl($featured['src']) }}"
+              data-video-poster="{{ $safeUrl($featured['poster']) }}"
               data-video-title="{{ $featured['title'] }}"
               aria-haspopup="dialog"
               class="text-amber-300 hover:text-amber-200 font-bold flex items-center gap-1.5"
@@ -251,10 +251,10 @@
                 controls
                 playsinline
                 preload="none"
-                poster="{{ $video['poster'] }}"
+                poster="{{ $safeUrl($video['poster']) }}"
                 aria-label="Video contoh: {{ $video['title'] }}"
               >
-                <source src="{{ $video['src'] }}" type="video/webm">
+                <source src="{{ $safeUrl($video['src']) }}" type="video/webm">
               </video>
               <span class="absolute top-3 left-3 bg-slate-900/80 backdrop-blur-md text-white font-extrabold text-[10px] px-2.5 py-1 rounded-lg uppercase tracking-wider pointer-events-none">
                 {{ $video['category'] }}
@@ -276,8 +276,8 @@
             <button
               type="button"
               data-open-dialog="videoPlayerModal"
-              data-video-src="{{ $video['src'] }}"
-              data-video-poster="{{ $video['poster'] }}"
+              data-video-src="{{ $safeUrl($video['src']) }}"
+              data-video-poster="{{ $safeUrl($video['poster']) }}"
               data-video-title="{{ $video['title'] }}"
               aria-haspopup="dialog"
               class="font-extrabold text-kemenag-700 hover:text-kemenag-800 flex items-center gap-1"
@@ -333,7 +333,7 @@
       </div>
       <div class="bg-black">
         <video id="videoModalPlayer" class="madrasah-video-thumbnail" controls playsinline preload="none">
-          <source id="videoModalSource" src="{{ ($contentBlocks['copy.blade_videos']['src_022'] ?? '/madrasah-theme/images/videos/tur-kampus.webm') }}" type="video/webm">
+          <source id="videoModalSource" src="{{ $safeUrl(($contentBlocks['copy.blade_videos']['src_022'] ?? '/madrasah-theme/images/videos/tur-kampus.webm')) }}" type="video/webm">
         </video>
       </div>
     </div>

@@ -104,7 +104,7 @@
           Temukan liputan agenda sekolah, prestasi ilmiah, program adiwiyata, serta informasi terkini seputar civitas akademika {{ $schoolName }}.
         </p>
 
-        <form action="/berita" method="GET" class="mt-6 flex flex-col sm:flex-row gap-2 max-w-xl">
+        <form action="{{ $safeUrl('/berita') }}" method="GET" class="mt-6 flex flex-col sm:flex-row gap-2 max-w-xl">
           @if ($selectedCategory !== '')
             <input type="hidden" name="kategori" value="{{ $selectedCategory }}">
           @endif
@@ -124,11 +124,11 @@
   <main id="main-content" class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-10 flex-1 w-full">
     <div class="flex items-center justify-between flex-wrap gap-4 mb-8 pb-4 border-b border-slate-200">
       <div class="madrasah-catalog-filters">
-        <a href="/berita?q={{ urlencode($q) }}" class="px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition {{ $selectedCategory === '' ? 'bg-kemenag-700 text-white shadow-md' : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200' }}">
+        <a href="{{ $safeUrl('/berita') }}?q={{ urlencode($q) }}" class="px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition {{ $selectedCategory === '' ? 'bg-kemenag-700 text-white shadow-md' : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200' }}">
           Semua Kategori ({{ $totalArticles }})
         </a>
         @foreach ($categories as $cat)
-          <a href="/berita?kategori={{ urlencode($cat) }}&amp;q={{ urlencode($q) }}" class="px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition {{ $selectedCategory === $cat ? 'bg-kemenag-700 text-white shadow-md' : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200' }}">
+          <a href="{{ $safeUrl('/berita') }}?kategori={{ urlencode($cat) }}&amp;q={{ urlencode($q) }}" class="px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition {{ $selectedCategory === $cat ? 'bg-kemenag-700 text-white shadow-md' : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200' }}">
             {{ $categoryLabels[$cat] ?? $cat }}
           </a>
         @endforeach
@@ -144,7 +144,7 @@
           <div>
             <div class="news-reference-cover overflow-hidden relative">
               @if ($article['image'])
-                <img src="{{ $article['image'] }}" alt="{{ $article['title'] }}" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                <img src="{{ $safeUrl($article['image']) }}" alt="{{ $article['title'] }}" class="w-full h-full object-cover hover:scale-105 transition duration-500">
               @else
                 <span class="news-reference-placeholder">{{ $schoolName }}</span>
               @endif

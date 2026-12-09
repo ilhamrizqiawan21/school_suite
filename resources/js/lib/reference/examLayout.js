@@ -103,7 +103,7 @@ function para(text, opts = {}) {
   const { bold = false, size = 20, align, after = 50, keepNext = false, indent, border, tabStops } = opts;
   return new Paragraph({ children: String(text ?? '').split('\n').map((line, i) => new TextRun({ text: line, break: i ? 1 : 0, bold, size })), alignment: align, spacing: { after, line: 250 }, keepNext, keepLines: true, indent, border, tabStops: tabStops || (indent?.hanging ? [{ type: TabStopType.LEFT, position: indent.left }] : undefined) });
 }
-const noBorders = Object.fromEntries(['top', 'bottom', 'left', 'right', 'insideHorizontal', 'insideVertical'].map(k => [k, { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' }]));
+let noBorders;
 function table(rows, widths, borders, indent = 0) {
   return new Table({ width: { size: widths.reduce((a, b) => a + b, 0), type: WidthType.DXA }, columnWidths: widths, borders, indent: { size: indent, type: WidthType.DXA },
     rows: rows.map((row, n) => new TableRow({ cantSplit: true, tableHeader: n === 0 && !borders, children: row.map((content, i) => new TableCell({ width: { size: widths[i], type: WidthType.DXA }, margins: { top: 40, bottom: 40, left: 75, right: 75 }, children: Array.isArray(content) ? content : [para(content, { size: 18, after: 0 })] })) })) });
@@ -129,7 +129,7 @@ function docxHeader(exam, profile, mode, headerWidth) {
   if (exam.paper.orientasi === 'landscape' && mode === 'paper') {
     if (k.gambar) {
       const type = k.gambar.startsWith('data:image/png') ? 'png' : 'jpg';
-      head.push(new Paragraph({ children: [new ImageRun({ type, data: Buffer.from(k.gambar.split(',')[1], 'base64'), transformation: { width: Math.round(headerWidth / 15), height: Math.round(headerWidth / 15 / k.rasioGambar) } })], keepNext: true }));
+      head.push(new Paragraph({ children: [new ImageRun({ type, data: imageBytes(k.gambar.split(',')[1]), transformation: { width: Math.round(headerWidth / 15), height: Math.round(headerWidth / 15 / k.rasioGambar) } })], keepNext: true }));
     } else {
       const inst = [
         ...(k.yayasan ? [para(k.yayasan.toUpperCase(), { size: 20, bold: true, align: center, keepNext: true })] : []),
@@ -139,7 +139,7 @@ function docxHeader(exam, profile, mode, headerWidth) {
       ];
       if (logo) {
         const type = logo.startsWith('data:image/png') ? 'png' : 'jpg';
-        const image = new Paragraph({ children: [new ImageRun({ type, data: Buffer.from(logo.split(',')[1], 'base64'), transformation: { width: 55, height: 55 } })] });
+        const image = new Paragraph({ children: [new ImageRun({ type, data: imageBytes(logo.split(',')[1]), transformation: { width: 55, height: 55 } })] });
         head.push(table([[[image], inst, [para('')]]], [twip(17), headerWidth - twip(34), twip(17)], noBorders));
       } else head.push(...inst);
     }
@@ -156,10 +156,10 @@ function docxHeader(exam, profile, mode, headerWidth) {
     ];
     if (k.gambar) {
       const type = k.gambar.startsWith('data:image/png') ? 'png' : 'jpg';
-      head.push(new Paragraph({ children: [new ImageRun({ type, data: Buffer.from(k.gambar.split(',')[1], 'base64'), transformation: { width: Math.round(headerWidth / 15), height: Math.round(headerWidth / 15 / k.rasioGambar) } })], keepNext: true, spacing: { after: 100 } }));
+      head.push(new Paragraph({ children: [new ImageRun({ type, data: imageBytes(k.gambar.split(',')[1]), transformation: { width: Math.round(headerWidth / 15), height: Math.round(headerWidth / 15 / k.rasioGambar) } })], keepNext: true, spacing: { after: 100 } }));
     } else if (logo) {
       const type = logo.startsWith('data:image/png') ? 'png' : 'jpg', logoSize = multiCol ? 55 : 80, sideWidth = multiCol ? twip(17) : twip(24);
-      const image = new Paragraph({ children: [new ImageRun({ type, data: Buffer.from(logo.split(',')[1], 'base64'), transformation: { width: logoSize, height: logoSize } })], keepNext: true });
+      const image = new Paragraph({ children: [new ImageRun({ type, data: imageBytes(logo.split(',')[1]), transformation: { width: logoSize, height: logoSize } })], keepNext: true });
       head.push(table([[[image], text, [para('')]]], [sideWidth, headerWidth - sideWidth * 2, sideWidth], noBorders));
     } else head.push(...text);
     if (!k.gambar) head.push(para('', { size: 2, after: 100, keepNext: true, border: { bottom: { style: BorderStyle.DOUBLE, size: 6, color: '111111', space: 3 } } }));
@@ -173,6 +173,7 @@ function docxHeader(exam, profile, mode, headerWidth) {
 async function buildDocx(exam, questions, profile, mode) {
   ({ Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType,
     AlignmentType, BorderStyle, PageOrientation, SectionType, Footer, PageNumber, ImageRun, TabStopType } = await import('docx'));
+  noBorders = Object.fromEntries(['top', 'bottom', 'left', 'right', 'insideHorizontal', 'insideVertical'].map(k => [k, { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' }]));
   const sectionGroups = groups(questions), ordered = sectionGroups.flatMap(g => g.questions);
   const [w] = pageSize(exam.paper), width = twip(w - 28);
   const colWidth = Math.floor((width - twip(8) * (exam.paper.columns - 1)) / exam.paper.columns);

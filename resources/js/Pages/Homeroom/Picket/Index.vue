@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { appUrl } from '@/lib/appUrl';
 import RowActionButton from '@/components/RowActionButton.vue';
 import DateText from '@/components/DateText.vue';
 import { useConfirmedDialogClose } from '@/composables/useUnsavedDialog';
@@ -82,7 +83,7 @@ const applyFilter = () => {
 const lookupStudent = async () => {
     searchLoading.value = true;
     try {
-        const res = await fetch(`/piket/izin-keluar/cari-siswa?q=${encodeURIComponent(searchQuery.value)}`, {
+        const res = await fetch(appUrl(`/piket/izin-keluar/cari-siswa?q=${encodeURIComponent(searchQuery.value)}`), {
             headers: { Accept: 'application/json' },
         });
         if (res.ok) {

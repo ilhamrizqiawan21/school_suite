@@ -3,7 +3,7 @@
   $schoolAddress = ($profile["address"] ?? null) ?: "Alamat belum tersedia";
   $schoolPhone = ($profile["phone"] ?? null) ?: "Belum tersedia";
   $schoolEmail = ($profile["email"] ?? null) ?: "Email belum tersedia";
-  $schoolLogo = ($profile["logo_url"] ?? null) ?: "/madrasah-theme/images/logo-kemenag.png";
+  $schoolLogo = ($profile["logo_url"] ?? null) ?: asset('madrasah-theme/images/logo-kemenag.png');
   $metadata = !empty($seoCurrent) ? $seoCurrent : ($contentBlocks['seo.current'] ?? []);
 @endphp
 <!doctype html>

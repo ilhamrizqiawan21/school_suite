@@ -37,6 +37,9 @@ class DatabaseSeeder extends Seeder
             DemoStaffFacilitiesSeeder::class,
             DemoReportSeeder::class,
             DemoAdmissionsSeeder::class,
+            DemoSchoolOperationsSeeder::class,
+            DemoAlumniSeeder::class,
+            DemoLibrarySeeder::class,
         ]);
     }
 }

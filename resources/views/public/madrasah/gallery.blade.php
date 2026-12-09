@@ -68,7 +68,7 @@
           Semua Album Foto ({{ count($items) }})
         </a>
         @foreach ($categories as $cat)
-          <a href="/galeri?kategori={{ urlencode($cat) }}" class="px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition {{ $selectedCategory === $cat ? 'bg-kemenag-700 text-white shadow-md' : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200' }}">
+          <a href="{{ $safeUrl('/galeri') }}?kategori={{ urlencode($cat) }}" class="px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition {{ $selectedCategory === $cat ? 'bg-kemenag-700 text-white shadow-md' : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200' }}">
             {{ $cat }}
           </a>
         @endforeach
@@ -85,10 +85,10 @@
           class="group relative rounded-3xl overflow-hidden shadow-sm h-56 cursor-pointer text-left border border-slate-200"
           data-open-dialog="lightboxModal"
           aria-haspopup="dialog"
-          data-image="{{ $album['url'] }}"
+          data-image="{{ $safeUrl($album['url']) }}"
           data-caption="{{ $album['caption'] }}"
         >
-          <img src="{{ $album['url'] }}" alt="{{ $album['title'] }}" loading="lazy" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+          <img src="{{ $safeUrl($album['url']) }}" alt="{{ $album['title'] }}" loading="lazy" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
           <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/20 backdrop-blur-md text-white flex items-center justify-center text-xs opacity-90 group-hover:scale-110 transition">
             <i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i>
           </span>

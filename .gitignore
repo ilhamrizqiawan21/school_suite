@@ -17,6 +17,8 @@
 /node_modules
 /public/build
 /.playwright-mcp/
+/test-results/
+/playwright-report/
 /*.png
 /public/fonts-manifest.dev.json
 /public/hot

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import AppButton from '@/components/AppButton.vue';
 import FormField from '@/components/FormField.vue';
+import { appUrl } from '@/lib/appUrl';
 import { Head, Link, useForm } from '@inertiajs/vue3';
 import { computed, ref, watch } from 'vue';
 
@@ -34,7 +35,7 @@ watch(() => form.current_password, (password) => {
 
 const checkCurrent = async (password: string, sequence: number) => {
     try {
-        const response = await fetch('/ganti-password/periksa', {
+        const response = await fetch(appUrl('/ganti-password/periksa'), {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',

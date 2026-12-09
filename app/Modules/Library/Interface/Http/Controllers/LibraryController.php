@@ -12,7 +12,6 @@ use App\Modules\Core\Application\Services\PublicPortalService;
 use App\Modules\Core\Application\Services\SchoolScopeService;
 use App\Modules\Core\Application\Services\ServiceDocumentService;
 use App\Modules\Core\Domain\RoleEnum;
-use App\Modules\Core\Infrastructure\Models\School;
 use App\Modules\Library\Application\Services\LibraryService;
 use App\Modules\Library\Infrastructure\Models\LibraryClearanceCertificate;
 use App\Modules\Library\Infrastructure\Models\LibraryCollection;
@@ -46,8 +45,7 @@ class LibraryController extends Controller
     {
         $school = $this->schoolScope->findPrimaryPublicSnapshot();
         $schoolId = (int) ($school['id'] ?? 0);
-        $schoolModel = $schoolId > 0 ? School::query()->find($schoolId) : null;
-        $shellData = $schoolModel !== null ? $this->publicPortal->madrasahShellData($schoolModel, false) : [];
+        $shellData = $this->publicPortal->primaryMadrasahShellData();
         $spotlightSection = ($shellData['usesPublicTables'] ?? false)
             ? (($shellData['publicSection'])('perpustakaan', 'spotlight') ?? ($shellData['publicSection'])('library', 'spotlight'))
             : null;

@@ -182,7 +182,7 @@
         <div class="lg:col-span-5 relative">
           <div class="relative mx-auto max-w-md lg:max-w-none">
             <div class="rounded-3xl overflow-hidden shadow-2xl border-4 border-emerald-500/30 bg-kemenag-800 relative group">
-              <img src="{{ ($contentBlocks['copy.blade_home']['src_257'] ?? '/madrasah-theme/images/lab.webp') }}" alt="Laboratorium Sains &amp; Riset Modern {{ $schoolName }}" class="w-full h-80 sm:h-96 object-cover group-hover:scale-105 transition-transform duration-700">
+              <img src="{{ $safeUrl(($contentBlocks['copy.blade_home']['src_257'] ?? '/madrasah-theme/images/lab.webp')) }}" alt="Laboratorium Sains &amp; Riset Modern {{ $schoolName }}" class="w-full h-80 sm:h-96 object-cover group-hover:scale-105 transition-transform duration-700">
               <div class="absolute inset-0 bg-gradient-to-t from-kemenag-950 via-kemenag-950/20 to-transparent"></div>
 
               <!-- Floating Badge 1 (Top Left) -->
@@ -392,7 +392,7 @@
 
         <div class="lg:col-span-4 flex flex-col items-center text-center">
           <div class="relative w-56 h-64 sm:w-64 sm:h-72 rounded-2xl overflow-hidden shadow-xl border-4 border-kemenag-700 bg-kemenag-800">
-                        <img src="{{ ($contentBlocks['copy.blade_home']['src_268'] ?? '/madrasah-theme/images/portrait.webp') }}" alt="Kepala {{ $schoolName }}" class="w-full h-full object-cover">
+                        <img src="{{ $safeUrl(($contentBlocks['copy.blade_home']['src_268'] ?? '/madrasah-theme/images/portrait.webp')) }}" alt="Kepala {{ $schoolName }}" class="w-full h-full object-cover">
           </div>
           <h3 class="font-extrabold text-slate-900 text-base mt-3">{{ ($profile['principal_name'] ?? null) ?: 'Pimpinan Madrasah' }}</h3>
           <p class="text-xs text-kemenag-700 font-semibold">Kepala {{ $schoolName }}</p>
@@ -483,8 +483,8 @@
             </div>
 
             <!-- Foto Mini Banner Penandatanganan Pakta Integritas Pimpinan -->
-            <div class="relative rounded-2xl overflow-hidden border border-emerald-500/40 mb-4 shadow-md group cursor-pointer" role="button" tabindex="0" data-open-dialog="lightboxModal" data-image="/madrasah-theme/images/campus.webp" data-caption="Deklarasi Pencanangan Pembangunan Zona Integritas Menuju WBK &amp; WBBM {{ $schoolName }}">
-              <img src="{{ ($contentBlocks['copy.blade_home']['src_270'] ?? '/madrasah-theme/images/campus.webp') }}" alt="{{ ($contentBlocks['copy.blade_home']['alt_271'] ?? 'Pencanangan ZI') }}" class="w-full h-36 object-cover group-hover:scale-105 transition duration-500">
+            <div class="relative rounded-2xl overflow-hidden border border-emerald-500/40 mb-4 shadow-md group cursor-pointer" role="button" tabindex="0" data-open-dialog="lightboxModal" data-image="{{ asset('madrasah-theme/images/campus.webp') }}" data-caption="Deklarasi Pencanangan Pembangunan Zona Integritas Menuju WBK &amp; WBBM {{ $schoolName }}">
+              <img src="{{ $safeUrl(($contentBlocks['copy.blade_home']['src_270'] ?? '/madrasah-theme/images/campus.webp')) }}" alt="{{ ($contentBlocks['copy.blade_home']['alt_271'] ?? 'Pencanangan ZI') }}" class="w-full h-36 object-cover group-hover:scale-105 transition duration-500">
               <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent flex items-end p-3">
                 <div class="flex items-center justify-between w-full">
                   <span class="text-[11px] font-bold text-white flex items-center gap-1.5">
@@ -713,10 +713,10 @@
 
         <div class="grid sm:grid-cols-3 gap-4">
           <!-- Eviden 1: Pencanangan & Pakta Integritas -->
-          <div class="group bg-white rounded-2xl overflow-hidden border border-slate-200 hover:border-emerald-500 shadow-xs hover:shadow-md transition duration-300 cursor-pointer flex flex-col justify-between" role="button" tabindex="0" data-open-dialog="lightboxModal" data-image="/madrasah-theme/images/classroom.webp" data-caption="Deklarasi &amp; Pakta Integritas Bersama">
+          <div class="group bg-white rounded-2xl overflow-hidden border border-slate-200 hover:border-emerald-500 shadow-xs hover:shadow-md transition duration-300 cursor-pointer flex flex-col justify-between" role="button" tabindex="0" data-open-dialog="lightboxModal" data-image="{{ asset('madrasah-theme/images/classroom.webp') }}" data-caption="Deklarasi &amp; Pakta Integritas Bersama">
             <div>
               <div class="h-44 overflow-hidden relative">
-                <img src="{{ ($contentBlocks['copy.blade_home']['src_274'] ?? '/madrasah-theme/images/classroom.webp') }}" alt="{{ ($contentBlocks['copy.blade_home']['alt_275'] ?? 'Deklarasi & Pakta Integritas Bersama') }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                <img src="{{ $safeUrl(($contentBlocks['copy.blade_home']['src_274'] ?? '/madrasah-theme/images/classroom.webp')) }}" alt="{{ ($contentBlocks['copy.blade_home']['alt_275'] ?? 'Deklarasi & Pakta Integritas Bersama') }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                 <span class="absolute top-2.5 left-2.5 bg-emerald-700 text-white text-[9.5px] font-extrabold px-2 py-0.5 rounded-full uppercase shadow-xs">
                   {{ ($contentBlocks['copy.blade_home']['text_085'] ?? 'Area 1: Manajemen Perubahan') }}
                 </span>
@@ -736,10 +736,10 @@
           </div>
 
           <!-- Eviden 2: Pelayanan Prima PTSP -->
-          <div class="group bg-white rounded-2xl overflow-hidden border border-slate-200 hover:border-amber-500 shadow-xs hover:shadow-md transition duration-300 cursor-pointer flex flex-col justify-between" role="button" tabindex="0" data-open-dialog="lightboxModal" data-image="/madrasah-theme/images/reception.webp" data-caption="Pelayanan PTSP Ramah &amp; Bebas Calo">
+          <div class="group bg-white rounded-2xl overflow-hidden border border-slate-200 hover:border-amber-500 shadow-xs hover:shadow-md transition duration-300 cursor-pointer flex flex-col justify-between" role="button" tabindex="0" data-open-dialog="lightboxModal" data-image="{{ asset('madrasah-theme/images/reception.webp') }}" data-caption="Pelayanan PTSP Ramah &amp; Bebas Calo">
             <div>
               <div class="h-44 overflow-hidden relative">
-                <img src="{{ ($contentBlocks['copy.blade_home']['src_276'] ?? '/madrasah-theme/images/reception.webp') }}" alt="{{ ($contentBlocks['copy.blade_home']['alt_277'] ?? 'Pelayanan PTSP Ramah & Bebas Calo') }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                <img src="{{ $safeUrl(($contentBlocks['copy.blade_home']['src_276'] ?? '/madrasah-theme/images/reception.webp')) }}" alt="{{ ($contentBlocks['copy.blade_home']['alt_277'] ?? 'Pelayanan PTSP Ramah & Bebas Calo') }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                 <span class="absolute top-2.5 left-2.5 bg-amber-600 text-white text-[9.5px] font-extrabold px-2 py-0.5 rounded-full uppercase shadow-xs">
                   {{ ($contentBlocks['copy.blade_home']['text_090'] ?? 'Area 6: Kualitas Pelayanan') }}
                 </span>
@@ -759,10 +759,10 @@
           </div>
 
           <!-- Eviden 3: Sosialisasi Anti Gratifikasi & WBS -->
-          <div class="group bg-white rounded-2xl overflow-hidden border border-slate-200 hover:border-teal-500 shadow-xs hover:shadow-md transition duration-300 cursor-pointer flex flex-col justify-between" role="button" tabindex="0" data-open-dialog="lightboxModal" data-image="/madrasah-theme/images/classroom.webp" data-caption="Kampanye Budaya Tolak Gratifikasi">
+          <div class="group bg-white rounded-2xl overflow-hidden border border-slate-200 hover:border-teal-500 shadow-xs hover:shadow-md transition duration-300 cursor-pointer flex flex-col justify-between" role="button" tabindex="0" data-open-dialog="lightboxModal" data-image="{{ asset('madrasah-theme/images/classroom.webp') }}" data-caption="Kampanye Budaya Tolak Gratifikasi">
             <div>
               <div class="h-44 overflow-hidden relative">
-                <img src="{{ ($contentBlocks['copy.blade_home']['src_274'] ?? '/madrasah-theme/images/classroom.webp') }}" alt="{{ ($contentBlocks['copy.blade_home']['alt_278'] ?? 'Kampanye Budaya Tolak Gratifikasi') }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                <img src="{{ $safeUrl(($contentBlocks['copy.blade_home']['src_274'] ?? '/madrasah-theme/images/classroom.webp')) }}" alt="{{ ($contentBlocks['copy.blade_home']['alt_278'] ?? 'Kampanye Budaya Tolak Gratifikasi') }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                 <span class="absolute top-2.5 left-2.5 bg-teal-700 text-white text-[9.5px] font-extrabold px-2 py-0.5 rounded-full uppercase shadow-xs">
                   {{ ($contentBlocks['copy.blade_home']['text_094'] ?? 'Area 5: Penguatan Pengawasan') }}
                 </span>
@@ -1273,7 +1273,7 @@
             <div>
               @if ($photo = $article['photos'][0] ?? null)
                 <div class="h-44 overflow-hidden relative">
-                  <img src="{{ $photo['url'] }}" alt="{{ $photo['caption'] ?: $article['title'] }}" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                  <img src="{{ $safeUrl($photo['url']) }}" alt="{{ $photo['caption'] ?: $article['title'] }}" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition duration-500">
                 </div>
               @endif
               <div class="p-5">
@@ -1296,7 +1296,7 @@
                     <article class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200 hover:border-kemenag-500 hover:shadow-md transition flex flex-col justify-between">
               <div>
                 <div class="h-44 overflow-hidden relative">
-                  <img src="{{ ($contentBlocks['copy.blade_home']['src_283'] ?? '/madrasah-theme/images/award.webp') }}" alt="{{ ($contentBlocks['copy.blade_home']['alt_284'] ?? 'Kompetisi Akademik & Bahasa Tingkat Nasional') }}" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                  <img src="{{ $safeUrl(($contentBlocks['copy.blade_home']['src_283'] ?? '/madrasah-theme/images/award.webp')) }}" alt="{{ ($contentBlocks['copy.blade_home']['alt_284'] ?? 'Kompetisi Akademik & Bahasa Tingkat Nasional') }}" class="w-full h-full object-cover hover:scale-105 transition duration-500">
                   <span class="absolute top-3 left-3 bg-kemenag-700 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase">{{ ($contentBlocks['copy.blade_home']['text_175'] ?? 'Keagamaan & Tahfidz') }}</span>
                 </div>
                 <div class="p-5">
@@ -1311,7 +1311,7 @@
                 </div>
               </div>
               <div class="px-5 pb-5 pt-0">
-                <button type="button" data-open-dialog="beritaModal" data-article="{&quot;category&quot;: &quot;Keagamaan &amp; Tahfidz&quot;, &quot;title&quot;: &quot;Kompetisi Akademik & Bahasa Tingkat Nasional&quot;, &quot;date&quot;: &quot;2026-11-13&quot;, &quot;author&quot;: &quot;Humas Madrasah&quot;, &quot;image&quot;: &quot;/madrasah-theme/images/award.webp&quot;, &quot;text&quot;: &quot;Alhamdulillah, rasa syukur dan bangga yang tak terhingga menyelimuti keluarga besar Madrasah. Peserta didik terbaik sekolah meraih prestasi membanggakan pada ajang kompetisi akademik tingkat nasional.\r\n\r\nPencapaian gemilang di tingkat nasional ini merupakan buah dari kerja keras, ketekunan, dan proses seleksi berjenjang yang panjang:\r\n\r\n* Seleksi Tingkat Madrasah (13 April): Perjalanan dimulai dari seleksi internal secara luring (offline) di Madrasah. Dari seleksi ketat ini, terpilih 6 peserta didik terbaik untuk mewakili madrasah.\r\n* Seleksi Tingkat Kabupaten (16 Mei): Keenam delegasi bertanding secara daring (online) dengan fasilitas penuh dari madrasah menggunakan laboratorium komputer. Madrasah sukses mendominasi dengan menyapu bersih Juara 1 hingga 4, di mana Juara 1, 2, dan 3 berhak melaju ke tingkat provinsi.\r\n* Seleksi Tingkat Provinsi tingkat provinsi (29 Agustus): Bertempat di SMAN 1 setempat, para wakil kita bersaing secara luring melawan peserta terbaik se-tingkat provinsi. Dari ajang ini, terpilih 2 orang perwakilan (1 siswa dan 1 siswi) yang sukses lolos mewakili Provinsi tingkat provinsi ke kancah nasional.\r\n* Babak Grand Final Tingkat Nasional (10–12 November): Setelah melalui masa bimbingan yang intensif, kedua delegasi bertanding di Asrama Haji Pondok Gede, Jakarta. Pada pengumuman puncak, ananda Tim Bahasa Arab sukses mengharumkan nama madrasah dan Provinsi tingkat provinsi dengan mempersembahkan Medali Emas.\r\n\r\nSemoga prestasi luar biasa ini menjadi motivasi bagi seluruh siswa-siswi Madrasah untuk terus mencintai Bahasa Arab, berani bermimpi besar, dan mencetak prestasi gemilang di masa depan. Barakallahu fiik!&quot;}" class="text-xs font-bold text-kemenag-700 hover:text-kemenag-800 flex items-center gap-1">
+                <button type="button" data-open-dialog="beritaModal" data-article="{&quot;category&quot;: &quot;Keagamaan &amp; Tahfidz&quot;, &quot;title&quot;: &quot;Kompetisi Akademik & Bahasa Tingkat Nasional&quot;, &quot;date&quot;: &quot;2026-11-13&quot;, &quot;author&quot;: &quot;Humas Madrasah&quot;, &quot;image&quot;: &quot;{{ asset('madrasah-theme/images/award.webp') }}&quot;, &quot;text&quot;: &quot;Alhamdulillah, rasa syukur dan bangga yang tak terhingga menyelimuti keluarga besar Madrasah. Peserta didik terbaik sekolah meraih prestasi membanggakan pada ajang kompetisi akademik tingkat nasional.\r\n\r\nPencapaian gemilang di tingkat nasional ini merupakan buah dari kerja keras, ketekunan, dan proses seleksi berjenjang yang panjang:\r\n\r\n* Seleksi Tingkat Madrasah (13 April): Perjalanan dimulai dari seleksi internal secara luring (offline) di Madrasah. Dari seleksi ketat ini, terpilih 6 peserta didik terbaik untuk mewakili madrasah.\r\n* Seleksi Tingkat Kabupaten (16 Mei): Keenam delegasi bertanding secara daring (online) dengan fasilitas penuh dari madrasah menggunakan laboratorium komputer. Madrasah sukses mendominasi dengan menyapu bersih Juara 1 hingga 4, di mana Juara 1, 2, dan 3 berhak melaju ke tingkat provinsi.\r\n* Seleksi Tingkat Provinsi tingkat provinsi (29 Agustus): Bertempat di SMAN 1 setempat, para wakil kita bersaing secara luring melawan peserta terbaik se-tingkat provinsi. Dari ajang ini, terpilih 2 orang perwakilan (1 siswa dan 1 siswi) yang sukses lolos mewakili Provinsi tingkat provinsi ke kancah nasional.\r\n* Babak Grand Final Tingkat Nasional (10–12 November): Setelah melalui masa bimbingan yang intensif, kedua delegasi bertanding di Asrama Haji Pondok Gede, Jakarta. Pada pengumuman puncak, ananda Tim Bahasa Arab sukses mengharumkan nama madrasah dan Provinsi tingkat provinsi dengan mempersembahkan Medali Emas.\r\n\r\nSemoga prestasi luar biasa ini menjadi motivasi bagi seluruh siswa-siswi Madrasah untuk terus mencintai Bahasa Arab, berani bermimpi besar, dan mencetak prestasi gemilang di masa depan. Barakallahu fiik!&quot;}" class="text-xs font-bold text-kemenag-700 hover:text-kemenag-800 flex items-center gap-1">
                   {{ ($contentBlocks['copy.blade_home']['text_174'] ?? 'Baca Selengkapnya') }} <i class="fa-solid fa-angle-right text-[10px]"></i>
                 </button>
               </div>
@@ -1319,7 +1319,7 @@
                     <article class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200 hover:border-kemenag-500 hover:shadow-md transition flex flex-col justify-between">
               <div>
                 <div class="h-44 overflow-hidden relative">
-                  <img src="{{ ($contentBlocks['copy.blade_home']['src_285'] ?? '/madrasah-theme/images/volunteer.webp') }}" alt="{{ ($contentBlocks['copy.blade_home']['alt_286'] ?? 'Aksi Bersih Rawa dan Bank Sampah Santri Wujudkan Madrasah Zero-Waste') }}" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                  <img src="{{ $safeUrl(($contentBlocks['copy.blade_home']['src_285'] ?? '/madrasah-theme/images/volunteer.webp')) }}" alt="{{ ($contentBlocks['copy.blade_home']['alt_286'] ?? 'Aksi Bersih Rawa dan Bank Sampah Santri Wujudkan Madrasah Zero-Waste') }}" class="w-full h-full object-cover hover:scale-105 transition duration-500">
                   <span class="absolute top-3 left-3 bg-emerald-600 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase">{{ ($contentBlocks['copy.blade_home']['text_180'] ?? 'Adiwiyata') }}</span>
                 </div>
                 <div class="p-5">
@@ -1334,7 +1334,7 @@
                 </div>
               </div>
               <div class="px-5 pb-5 pt-0">
-                <button type="button" data-open-dialog="beritaModal" data-article="{&quot;category&quot;: &quot;Adiwiyata&quot;, &quot;title&quot;: &quot;Aksi Bersih Rawa dan Bank Sampah Santri Wujudkan Madrasah Zero-Waste&quot;, &quot;date&quot;: &quot;2026-09-14&quot;, &quot;author&quot;: &quot;Humas Madrasah&quot;, &quot;image&quot;: &quot;/madrasah-theme/images/volunteer.webp&quot;, &quot;text&quot;: &quot;Sebagai madrasah berwawasan adiwiyata mandiri, kader lingkungan madrasah bersama dewan guru dan OSIM menyelenggarakan aksi peduli lingkungan air dan pemilahan limbah plastik untuk disetorkan ke bank sampah madrasah.&quot;}" class="text-xs font-bold text-kemenag-700 hover:text-kemenag-800 flex items-center gap-1">
+                <button type="button" data-open-dialog="beritaModal" data-article="{&quot;category&quot;: &quot;Adiwiyata&quot;, &quot;title&quot;: &quot;Aksi Bersih Rawa dan Bank Sampah Santri Wujudkan Madrasah Zero-Waste&quot;, &quot;date&quot;: &quot;2026-09-14&quot;, &quot;author&quot;: &quot;Humas Madrasah&quot;, &quot;image&quot;: &quot;{{ asset('madrasah-theme/images/volunteer.webp') }}&quot;, &quot;text&quot;: &quot;Sebagai madrasah berwawasan adiwiyata mandiri, kader lingkungan madrasah bersama dewan guru dan OSIM menyelenggarakan aksi peduli lingkungan air dan pemilahan limbah plastik untuk disetorkan ke bank sampah madrasah.&quot;}" class="text-xs font-bold text-kemenag-700 hover:text-kemenag-800 flex items-center gap-1">
                   {{ ($contentBlocks['copy.blade_home']['text_174'] ?? 'Baca Selengkapnya') }} <i class="fa-solid fa-angle-right text-[10px]"></i>
                 </button>
               </div>
@@ -1342,7 +1342,7 @@
                     <article class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200 hover:border-kemenag-500 hover:shadow-md transition flex flex-col justify-between">
               <div>
                 <div class="h-44 overflow-hidden relative">
-                  <img src="{{ ($contentBlocks['copy.blade_home']['src_270'] ?? '/madrasah-theme/images/campus.webp') }}" alt="{{ ($contentBlocks['copy.blade_home']['alt_287'] ?? 'Khatmil Qur\'an & Uji Publik Tahfidz Juz 30 Siswa Kelas X dan XI') }}" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                  <img src="{{ $safeUrl(($contentBlocks['copy.blade_home']['src_270'] ?? '/madrasah-theme/images/campus.webp')) }}" alt="{{ ($contentBlocks['copy.blade_home']['alt_287'] ?? 'Khatmil Qur\'an & Uji Publik Tahfidz Juz 30 Siswa Kelas X dan XI') }}" class="w-full h-full object-cover hover:scale-105 transition duration-500">
                   <span class="absolute top-3 left-3 bg-amber-600 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase">{{ ($contentBlocks['copy.blade_home']['text_184'] ?? 'Keagamaan') }}</span>
                 </div>
                 <div class="p-5">
@@ -1357,7 +1357,7 @@
                 </div>
               </div>
               <div class="px-5 pb-5 pt-0">
-                <button type="button" data-open-dialog="beritaModal" data-article="{&quot;category&quot;: &quot;Keagamaan&quot;, &quot;title&quot;: &quot;Khatmil Qur&#x27;an &amp; Uji Publik Tahfidz Juz 30 Siswa Kelas X dan XI&quot;, &quot;date&quot;: &quot;2026-09-14&quot;, &quot;author&quot;: &quot;Humas Madrasah&quot;, &quot;image&quot;: &quot;/madrasah-theme/images/campus.webp&quot;, &quot;text&quot;: &quot;Kegiatan rutin uji publik tahfidz Al-Qur&#x27;an juz 30 dan juz pilihan berlangsung khidmat di Masjid Kampus Madrasah. Para siswa memperdengarkan hafalan secara langsung tanpa teks di hadapan para penguji berkompeten dan wali santri.&quot;}" class="text-xs font-bold text-kemenag-700 hover:text-kemenag-800 flex items-center gap-1">
+                <button type="button" data-open-dialog="beritaModal" data-article="{&quot;category&quot;: &quot;Keagamaan&quot;, &quot;title&quot;: &quot;Khatmil Qur&#x27;an &amp; Uji Publik Tahfidz Juz 30 Siswa Kelas X dan XI&quot;, &quot;date&quot;: &quot;2026-09-14&quot;, &quot;author&quot;: &quot;Humas Madrasah&quot;, &quot;image&quot;: &quot;{{ asset('madrasah-theme/images/campus.webp') }}&quot;, &quot;text&quot;: &quot;Kegiatan rutin uji publik tahfidz Al-Qur&#x27;an juz 30 dan juz pilihan berlangsung khidmat di Masjid Kampus Madrasah. Para siswa memperdengarkan hafalan secara langsung tanpa teks di hadapan para penguji berkompeten dan wali santri.&quot;}" class="text-xs font-bold text-kemenag-700 hover:text-kemenag-800 flex items-center gap-1">
                   {{ ($contentBlocks['copy.blade_home']['text_174'] ?? 'Baca Selengkapnya') }} <i class="fa-solid fa-angle-right text-[10px]"></i>
                 </button>
               </div>
@@ -1365,7 +1365,7 @@
                     <article class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200 hover:border-kemenag-500 hover:shadow-md transition flex flex-col justify-between">
               <div>
                 <div class="h-44 overflow-hidden relative">
-                  <img src="{{ ($contentBlocks['copy.blade_home']['src_288'] ?? '/madrasah-theme/images/robotics.webp') }}" alt="{{ ($contentBlocks['copy.blade_home']['alt_289'] ?? 'Tim Riset Sekolah Lolos Finalis Proposal Riset Ilmiah Remaja') }}" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                  <img src="{{ $safeUrl(($contentBlocks['copy.blade_home']['src_288'] ?? '/madrasah-theme/images/robotics.webp')) }}" alt="{{ ($contentBlocks['copy.blade_home']['alt_289'] ?? 'Tim Riset Sekolah Lolos Finalis Proposal Riset Ilmiah Remaja') }}" class="w-full h-full object-cover hover:scale-105 transition duration-500">
                   <span class="absolute top-3 left-3 bg-blue-600 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase">{{ ($contentBlocks['copy.blade_home']['text_187'] ?? 'Prestasi Sains') }}</span>
                 </div>
                 <div class="p-5">
@@ -1380,7 +1380,7 @@
                 </div>
               </div>
               <div class="px-5 pb-5 pt-0">
-                <button type="button" data-open-dialog="beritaModal" data-article="{&quot;category&quot;: &quot;Prestasi Sains&quot;, &quot;title&quot;: &quot;Tim Riset Sekolah Lolos Finalis Proposal Riset Ilmiah Remaja&quot;, &quot;date&quot;: &quot;2026-09-14&quot;, &quot;author&quot;: &quot;Humas Madrasah&quot;, &quot;image&quot;: &quot;/madrasah-theme/images/robotics.webp&quot;, &quot;text&quot;: &quot;Tim riset siswa madrasah berhasil menembus babak finalis kompetisi riset ilmiah remaja tingkat nasional. Penelitian ini mengangkat inovasi bio-komposit ramah lingkungan dari vegetasi rawa lokal setempat.&quot;}" class="text-xs font-bold text-kemenag-700 hover:text-kemenag-800 flex items-center gap-1">
+                <button type="button" data-open-dialog="beritaModal" data-article="{&quot;category&quot;: &quot;Prestasi Sains&quot;, &quot;title&quot;: &quot;Tim Riset Sekolah Lolos Finalis Proposal Riset Ilmiah Remaja&quot;, &quot;date&quot;: &quot;2026-09-14&quot;, &quot;author&quot;: &quot;Humas Madrasah&quot;, &quot;image&quot;: &quot;{{ asset('madrasah-theme/images/robotics.webp') }}&quot;, &quot;text&quot;: &quot;Tim riset siswa madrasah berhasil menembus babak finalis kompetisi riset ilmiah remaja tingkat nasional. Penelitian ini mengangkat inovasi bio-komposit ramah lingkungan dari vegetasi rawa lokal setempat.&quot;}" class="text-xs font-bold text-kemenag-700 hover:text-kemenag-800 flex items-center gap-1">
                   {{ ($contentBlocks['copy.blade_home']['text_174'] ?? 'Baca Selengkapnya') }} <i class="fa-solid fa-angle-right text-[10px]"></i>
                 </button>
               </div>
@@ -1416,7 +1416,7 @@
                 <time class="text-[11px] font-bold text-slate-400" datetime="{{ $achievement['published_at'] }}">{{ \Illuminate\Support\Carbon::parse($achievement['published_at'])->format('Y') }}</time>
               </div>
               @if ($achievement['photo_url'])
-                <div class="h-32 rounded-xl overflow-hidden mb-3 border border-slate-200/60 bg-white"><img src="{{ $achievement['photo_url'] }}" alt="{{ $achievement['title'] }}" loading="lazy" class="w-full h-full object-cover"></div>
+                <div class="h-32 rounded-xl overflow-hidden mb-3 border border-slate-200/60 bg-white"><img src="{{ $safeUrl($achievement['photo_url']) }}" alt="{{ $achievement['title'] }}" loading="lazy" class="w-full h-full object-cover"></div>
               @endif
               <h3 class="font-bold text-slate-900 text-base">{{ $achievement['title'] }}</h3>
               <p class="text-xs text-slate-600 mt-2">{{ $achievement['excerpt'] }}</p>
@@ -1432,7 +1432,7 @@
                 <span class="text-[11px] font-bold text-slate-400">2026</span>
               </div>
                             <div class="h-32 rounded-xl overflow-hidden mb-3 border border-slate-200/60 bg-white">
-                <img src="{{ ($contentBlocks['copy.blade_home']['src_283'] ?? '/madrasah-theme/images/award.webp') }}" alt="{{ ($contentBlocks['copy.blade_home']['alt_284'] ?? 'Kompetisi Akademik & Bahasa Tingkat Nasional') }}" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                <img src="{{ $safeUrl(($contentBlocks['copy.blade_home']['src_283'] ?? '/madrasah-theme/images/award.webp')) }}" alt="{{ ($contentBlocks['copy.blade_home']['alt_284'] ?? 'Kompetisi Akademik & Bahasa Tingkat Nasional') }}" class="w-full h-full object-cover hover:scale-105 transition duration-500">
               </div>
                             <h3 class="font-bold text-slate-900 text-base">{{ ($contentBlocks['copy.blade_home']['text_178'] ?? 'Kompetisi Akademik & Bahasa Tingkat Nasional') }}</h3>
               <p class="text-xs text-kemenag-700 font-semibold mt-1">{{ ($contentBlocks['copy.blade_home']['text_195'] ?? 'Nasional') }}</p>
@@ -1508,16 +1508,16 @@
 
       <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
         @forelse ($gallery as $album)
-          <button type="button" class="group relative rounded-2xl overflow-hidden shadow-sm h-48 sm:h-56 cursor-pointer text-left" data-open-dialog="lightboxModal" aria-haspopup="dialog" data-image="{{ $album['url'] }}" data-caption="{{ $album['caption'] ?: $album['title'] }}">
-            <img src="{{ $album['url'] }}" alt="{{ $album['title'] }}" loading="lazy" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+          <button type="button" class="group relative rounded-2xl overflow-hidden shadow-sm h-48 sm:h-56 cursor-pointer text-left" data-open-dialog="lightboxModal" aria-haspopup="dialog" data-image="{{ $safeUrl($album['url']) }}" data-caption="{{ $album['caption'] ?: $album['title'] }}">
+            <img src="{{ $safeUrl($album['url']) }}" alt="{{ $album['title'] }}" loading="lazy" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
             <span class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3">
               <span class="text-white text-xs font-semibold line-clamp-1">{{ $album['title'] }}</span>
             </span>
           </button>
         @empty
           @if (!$hideDemo && !$useTables)
-                  <div class="group relative rounded-2xl overflow-hidden shadow-sm h-48 sm:h-56 cursor-pointer" role="button" tabindex="0" data-open-dialog="lightboxModal" data-image="/madrasah-theme/images/robotics.webp" data-caption="Untuk negeri yang kita cintai selalu ada doa agar Indonesia tetap damai">
-            <img src="{{ ($contentBlocks['copy.blade_home']['src_288'] ?? '/madrasah-theme/images/robotics.webp') }}" alt="{{ ($contentBlocks['copy.blade_home']['alt_290'] ?? 'Untuk negeri yang kita cintai selalu ada doa agar Indonesia tetap damai') }}" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                  <div class="group relative rounded-2xl overflow-hidden shadow-sm h-48 sm:h-56 cursor-pointer" role="button" tabindex="0" data-open-dialog="lightboxModal" data-image="{{ asset('madrasah-theme/images/robotics.webp') }}" data-caption="Untuk negeri yang kita cintai selalu ada doa agar Indonesia tetap damai">
+            <img src="{{ $safeUrl(($contentBlocks['copy.blade_home']['src_288'] ?? '/madrasah-theme/images/robotics.webp')) }}" alt="{{ ($contentBlocks['copy.blade_home']['alt_290'] ?? 'Untuk negeri yang kita cintai selalu ada doa agar Indonesia tetap damai') }}" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
             <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3">
               <div>
                 <span class="text-[10px] font-bold text-emerald-300 block uppercase">{{ ($contentBlocks['copy.blade_home']['text_213'] ?? 'Umum') }}</span>
@@ -1525,8 +1525,8 @@
               </div>
             </div>
           </div>
-                  <div class="group relative rounded-2xl overflow-hidden shadow-sm h-48 sm:h-56 cursor-pointer" role="button" tabindex="0" data-open-dialog="lightboxModal" data-image="/madrasah-theme/images/ceremony.webp" data-caption="OMI  Tahun 2026 Tingkat Provinsi tingkat provinsi">
-            <img src="{{ ($contentBlocks['copy.blade_home']['src_291'] ?? '/madrasah-theme/images/ceremony.webp') }}" alt="{{ ($contentBlocks['copy.blade_home']['alt_292'] ?? 'OMI  Tahun 2026 Tingkat Provinsi tingkat provinsi') }}" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                  <div class="group relative rounded-2xl overflow-hidden shadow-sm h-48 sm:h-56 cursor-pointer" role="button" tabindex="0" data-open-dialog="lightboxModal" data-image="{{ asset('madrasah-theme/images/ceremony.webp') }}" data-caption="OMI  Tahun 2026 Tingkat Provinsi tingkat provinsi">
+            <img src="{{ $safeUrl(($contentBlocks['copy.blade_home']['src_291'] ?? '/madrasah-theme/images/ceremony.webp')) }}" alt="{{ ($contentBlocks['copy.blade_home']['alt_292'] ?? 'OMI  Tahun 2026 Tingkat Provinsi tingkat provinsi') }}" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
             <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3">
               <div>
                 <span class="text-[10px] font-bold text-emerald-300 block uppercase">{{ ($contentBlocks['copy.blade_home']['text_187'] ?? 'Prestasi Sains') }}</span>
@@ -1534,8 +1534,8 @@
               </div>
             </div>
           </div>
-                  <div class="group relative rounded-2xl overflow-hidden shadow-sm h-48 sm:h-56 cursor-pointer" role="button" tabindex="0" data-open-dialog="lightboxModal" data-image="/madrasah-theme/images/library.webp" data-caption="Assalam Futsal Turnamen ( AFT ) Tahun 2026">
-            <img src="{{ ($contentBlocks['copy.blade_home']['src_293'] ?? '/madrasah-theme/images/library.webp') }}" alt="{{ ($contentBlocks['copy.blade_home']['alt_294'] ?? 'Assalam Futsal Turnamen ( AFT ) Tahun 2026') }}" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                  <div class="group relative rounded-2xl overflow-hidden shadow-sm h-48 sm:h-56 cursor-pointer" role="button" tabindex="0" data-open-dialog="lightboxModal" data-image="{{ asset('madrasah-theme/images/library.webp') }}" data-caption="Assalam Futsal Turnamen ( AFT ) Tahun 2026">
+            <img src="{{ $safeUrl(($contentBlocks['copy.blade_home']['src_293'] ?? '/madrasah-theme/images/library.webp')) }}" alt="{{ ($contentBlocks['copy.blade_home']['alt_294'] ?? 'Assalam Futsal Turnamen ( AFT ) Tahun 2026') }}" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
             <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3">
               <div>
                 <span class="text-[10px] font-bold text-emerald-300 block uppercase">{{ ($contentBlocks['copy.blade_home']['text_216'] ?? 'Olahraga & Prestasi') }}</span>
@@ -1543,8 +1543,8 @@
               </div>
             </div>
           </div>
-                  <div class="group relative rounded-2xl overflow-hidden shadow-sm h-48 sm:h-56 cursor-pointer" role="button" tabindex="0" data-open-dialog="lightboxModal" data-image="/madrasah-theme/images/ceremony.webp" data-caption="Upacara Bendera Peringatan Hari Santri Nasional">
-            <img src="{{ ($contentBlocks['copy.blade_home']['src_291'] ?? '/madrasah-theme/images/ceremony.webp') }}" alt="{{ ($contentBlocks['copy.blade_home']['alt_295'] ?? 'Upacara Bendera Peringatan Hari Santri Nasional') }}" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                  <div class="group relative rounded-2xl overflow-hidden shadow-sm h-48 sm:h-56 cursor-pointer" role="button" tabindex="0" data-open-dialog="lightboxModal" data-image="{{ asset('madrasah-theme/images/ceremony.webp') }}" data-caption="Upacara Bendera Peringatan Hari Santri Nasional">
+            <img src="{{ $safeUrl(($contentBlocks['copy.blade_home']['src_291'] ?? '/madrasah-theme/images/ceremony.webp')) }}" alt="{{ ($contentBlocks['copy.blade_home']['alt_295'] ?? 'Upacara Bendera Peringatan Hari Santri Nasional') }}" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
             <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3">
               <div>
                 <span class="text-[10px] font-bold text-emerald-300 block uppercase">{{ ($contentBlocks['copy.blade_home']['text_218'] ?? 'Upacara') }}</span>
@@ -1552,8 +1552,8 @@
               </div>
             </div>
           </div>
-                  <div class="group relative rounded-2xl overflow-hidden shadow-sm h-48 sm:h-56 cursor-pointer" role="button" tabindex="0" data-open-dialog="lightboxModal" data-image="/madrasah-theme/images/award.webp" data-caption="Upacara Hari Kesaktian Pancasila">
-            <img src="{{ ($contentBlocks['copy.blade_home']['src_283'] ?? '/madrasah-theme/images/award.webp') }}" alt="{{ ($contentBlocks['copy.blade_home']['alt_296'] ?? 'Upacara Hari Kesaktian Pancasila') }}" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                  <div class="group relative rounded-2xl overflow-hidden shadow-sm h-48 sm:h-56 cursor-pointer" role="button" tabindex="0" data-open-dialog="lightboxModal" data-image="{{ asset('madrasah-theme/images/award.webp') }}" data-caption="Upacara Hari Kesaktian Pancasila">
+            <img src="{{ $safeUrl(($contentBlocks['copy.blade_home']['src_283'] ?? '/madrasah-theme/images/award.webp')) }}" alt="{{ ($contentBlocks['copy.blade_home']['alt_296'] ?? 'Upacara Hari Kesaktian Pancasila') }}" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
             <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3">
               <div>
                 <span class="text-[10px] font-bold text-emerald-300 block uppercase">{{ ($contentBlocks['copy.blade_home']['text_220'] ?? 'Upacara & Hari Besar') }}</span>
@@ -1561,8 +1561,8 @@
               </div>
             </div>
           </div>
-                  <div class="group relative rounded-2xl overflow-hidden shadow-sm h-48 sm:h-56 cursor-pointer" role="button" tabindex="0" data-open-dialog="lightboxModal" data-image="/madrasah-theme/images/sports.webp" data-caption="Dokumentasi Prestasi &amp; Kegiatan Siswa">
-            <img src="{{ ($contentBlocks['copy.blade_home']['src_297'] ?? '/madrasah-theme/images/sports.webp') }}" alt="{{ ($contentBlocks['copy.blade_home']['alt_298'] ?? 'Dokumentasi Prestasi & Kegiatan Siswa') }}" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                  <div class="group relative rounded-2xl overflow-hidden shadow-sm h-48 sm:h-56 cursor-pointer" role="button" tabindex="0" data-open-dialog="lightboxModal" data-image="{{ asset('madrasah-theme/images/sports.webp') }}" data-caption="Dokumentasi Prestasi &amp; Kegiatan Siswa">
+            <img src="{{ $safeUrl(($contentBlocks['copy.blade_home']['src_297'] ?? '/madrasah-theme/images/sports.webp')) }}" alt="{{ ($contentBlocks['copy.blade_home']['alt_298'] ?? 'Dokumentasi Prestasi & Kegiatan Siswa') }}" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
             <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3">
               <div>
                 <span class="text-[10px] font-bold text-emerald-300 block uppercase">{{ ($contentBlocks['copy.blade_home']['text_175'] ?? 'Keagamaan & Tahfidz') }}</span>
@@ -1570,8 +1570,8 @@
               </div>
             </div>
           </div>
-                  <div class="group relative rounded-2xl overflow-hidden shadow-sm h-48 sm:h-56 cursor-pointer" role="button" tabindex="0" data-open-dialog="lightboxModal" data-image="/madrasah-theme/images/volunteer.webp" data-caption="Juara 1 Olimpiade Madrasah Indonesia OMI Tingkat Provinsi tingkat provinsi">
-            <img src="{{ ($contentBlocks['copy.blade_home']['src_285'] ?? '/madrasah-theme/images/volunteer.webp') }}" alt="{{ ($contentBlocks['copy.blade_home']['alt_299'] ?? 'Juara 1 Olimpiade Madrasah Indonesia OMI Tingkat Provinsi tingkat provinsi') }}" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                  <div class="group relative rounded-2xl overflow-hidden shadow-sm h-48 sm:h-56 cursor-pointer" role="button" tabindex="0" data-open-dialog="lightboxModal" data-image="{{ asset('madrasah-theme/images/volunteer.webp') }}" data-caption="Juara 1 Olimpiade Madrasah Indonesia OMI Tingkat Provinsi tingkat provinsi">
+            <img src="{{ $safeUrl(($contentBlocks['copy.blade_home']['src_285'] ?? '/madrasah-theme/images/volunteer.webp')) }}" alt="{{ ($contentBlocks['copy.blade_home']['alt_299'] ?? 'Juara 1 Olimpiade Madrasah Indonesia OMI Tingkat Provinsi tingkat provinsi') }}" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
             <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3">
               <div>
                 <span class="text-[10px] font-bold text-emerald-300 block uppercase">{{ ($contentBlocks['copy.blade_home']['text_187'] ?? 'Prestasi Sains') }}</span>
@@ -1579,8 +1579,8 @@
               </div>
             </div>
           </div>
-                  <div class="group relative rounded-2xl overflow-hidden shadow-sm h-48 sm:h-56 cursor-pointer" role="button" tabindex="0" data-open-dialog="lightboxModal" data-image="/madrasah-theme/images/science.webp" data-caption="Olimpiade Madrasah Indonesia OMI Tingkat Nasinal">
-            <img src="{{ ($contentBlocks['copy.blade_home']['src_300'] ?? '/madrasah-theme/images/science.webp') }}" alt="{{ ($contentBlocks['copy.blade_home']['alt_301'] ?? 'Olimpiade Madrasah Indonesia OMI Tingkat Nasinal') }}" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                  <div class="group relative rounded-2xl overflow-hidden shadow-sm h-48 sm:h-56 cursor-pointer" role="button" tabindex="0" data-open-dialog="lightboxModal" data-image="{{ asset('madrasah-theme/images/science.webp') }}" data-caption="Olimpiade Madrasah Indonesia OMI Tingkat Nasinal">
+            <img src="{{ $safeUrl(($contentBlocks['copy.blade_home']['src_300'] ?? '/madrasah-theme/images/science.webp')) }}" alt="{{ ($contentBlocks['copy.blade_home']['alt_301'] ?? 'Olimpiade Madrasah Indonesia OMI Tingkat Nasinal') }}" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
             <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3">
               <div>
                 <span class="text-[10px] font-bold text-emerald-300 block uppercase">{{ ($contentBlocks['copy.blade_home']['text_187'] ?? 'Prestasi Sains') }}</span>
@@ -1780,7 +1780,7 @@
               <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
             </a>
           </div>
-          <img src="{{ ($contentBlocks['copy.blade_home']['src_270'] ?? '/madrasah-theme/images/campus.webp') }}" alt="{{ ($contentBlocks['copy.blade_home']['alt_303'] ?? 'Ilustrasi lingkungan madrasah, dibuat dengan AI') }}" class="w-full h-full object-cover" loading="lazy">
+          <img src="{{ $safeUrl(($contentBlocks['copy.blade_home']['src_270'] ?? '/madrasah-theme/images/campus.webp')) }}" alt="{{ ($contentBlocks['copy.blade_home']['alt_303'] ?? 'Ilustrasi lingkungan madrasah, dibuat dengan AI') }}" class="w-full h-full object-cover" loading="lazy">
         </div>
 
       </div>

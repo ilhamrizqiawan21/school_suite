@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { appUrl } from '@/lib/appUrl';
 import { usePublicContentText } from '@/composables/usePublicContentText';
 import { useForm, usePage } from '@inertiajs/vue3';
 import Head from '@/components/PublicHead.vue';
@@ -82,7 +83,7 @@ const permitKinds = [
     { value: 'other', type: 'other', label: publicText("copy.vue_services_studentpermit", "text_12008", "Lainnya (Isi Keterangan)") },
 ];
 async function permitRequest(path: string, payload: Record<string, string>) {
-    const response = await fetch(`/layanan/izin-siswa/${path}`, {
+    const response = await fetch(appUrl(`/layanan/izin-siswa/${path}`), {
         method: 'POST', credentials: 'same-origin',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-CSRF-TOKEN': document.querySelector<HTMLMetaElement>('meta[name="csrf-token"]')?.content ?? '' },
         body: JSON.stringify(payload),

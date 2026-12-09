@@ -60,6 +60,20 @@ class SafePublicUrl implements ValidationRule
         return $trimmed;
     }
 
+    public static function forApplication(?string $url, string $fallback = '#'): string
+    {
+        $safe = self::sanitize($url, $fallback);
+        $basePath = rtrim(parse_url((string) config('app.url'), PHP_URL_PATH) ?: '', '/');
+
+        if ($basePath === '' || ! str_starts_with($safe, '/') || str_starts_with($safe, '//')
+            || $safe === $basePath || str_starts_with($safe, $basePath.'/')
+            || str_starts_with($safe, $basePath.'?') || str_starts_with($safe, $basePath.'#')) {
+            return $safe;
+        }
+
+        return $basePath.$safe;
+    }
+
     /**
      * Periksa kunci bertipe URL di dalam array options/meta.
      *

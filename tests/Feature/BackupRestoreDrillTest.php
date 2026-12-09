@@ -22,10 +22,19 @@ class BackupRestoreDrillTest extends TestCase
 
     private string $drillFilesDir;
 
+    private string $testStoragePath;
+
     protected function setUp(): void
     {
         parent::setUp();
         config(['backup.password' => str_repeat('test-backup-secret-', 3)]);
+
+        // Each drill owns its complete storage tree, including private files.
+        // Interrupted or parallel runs must never package the demo's live files.
+        $this->testStoragePath = sys_get_temp_dir().'/school-suite-backup-drill-'.bin2hex(random_bytes(12));
+        $this->app->useStoragePath($this->testStoragePath);
+        config(['filesystems.disks.local.root' => storage_path('app/private')]);
+        File::makeDirectory(storage_path('app/private'), 0700, true, true);
 
         $this->backupTestDir = storage_path('app/testing_backups');
         $this->drillDbPath = storage_path('app/testing_drill_db.sqlite');
@@ -36,14 +45,8 @@ class BackupRestoreDrillTest extends TestCase
 
     protected function tearDown(): void
     {
-        if (File::isDirectory($this->backupTestDir)) {
-            File::deleteDirectory($this->backupTestDir);
-        }
-        if (File::exists($this->drillDbPath)) {
-            File::delete($this->drillDbPath);
-        }
-        if (File::isDirectory($this->drillFilesDir)) {
-            File::deleteDirectory($this->drillFilesDir);
+        if (isset($this->testStoragePath) && File::isDirectory($this->testStoragePath)) {
+            File::deleteDirectory($this->testStoragePath);
         }
 
         parent::tearDown();

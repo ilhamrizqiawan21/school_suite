@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { appUrl } from '@/lib/appUrl';
 import { usePublicContentText } from '@/composables/usePublicContentText';
 import { router } from '@inertiajs/vue3';
 import Head from '@/components/PublicHead.vue';
@@ -321,7 +322,7 @@ async function checkEkartu() {
     ekartuLoading.value = true;
     try {
         const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
-        const res = await fetch('/alumni/cek-ekta', {
+        const res = await fetch(appUrl('/alumni/cek-ekta'), {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',

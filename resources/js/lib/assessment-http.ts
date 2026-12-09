@@ -1,5 +1,7 @@
+import { appUrl } from './appUrl';
+
 export async function assessmentRequest(path: string, body?: unknown, method = 'POST'): Promise<Response> {
-    const response = await fetch(path, {
+    const response = await fetch(appUrl(path), {
         method,
         credentials: 'same-origin',
         headers: {
