@@ -125,7 +125,7 @@
 
           <!-- Main Headline -->
           <h1 class="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-extrabold font-sans leading-[1.15] tracking-tight text-white">
-            {{ $headlinePrefix }} <span class="text-transparent bg-clip-text bg-gradient-to-r from-accent-yellow via-yellow-200 to-emerald-300">{{ $headlineHighlight }}</span>{{ $headlineSuffix }}
+            {{ $headlinePrefix }} <span style="color: var(--portal-accent, #fbc128);">{{ $headlineHighlight }}</span>{{ $headlineSuffix }}
           </h1>
 
           <!-- School Pitch -->
@@ -457,7 +457,7 @@
           @if (!empty($ziSection['title']))
             {{ $ziSection['title'] }}
           @else
-            {{ ($contentBlocks['copy.blade_home']['text_036'] ?? 'Komitmen Pelayanan Bersih,') }} <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-700 to-teal-600">{{ ($contentBlocks['copy.blade_home']['text_037'] ?? 'Transparan & Berintegritas') }}</span>
+            {{ ($contentBlocks['copy.blade_home']['text_036'] ?? 'Komitmen Pelayanan Bersih,') }} <span class="text-kemenag-700">{{ ($contentBlocks['copy.blade_home']['text_037'] ?? 'Transparan & Berintegritas') }}</span>
           @endif
         </h2>
         <p class="text-slate-600 text-xs sm:text-sm mt-2 leading-relaxed">

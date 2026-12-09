@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { usePublicContentText } from '@/composables/usePublicContentText';
 import AppButton from '@/components/AppButton.vue';
+import FormField from '@/components/FormField.vue';
+import StatusBadge from '@/components/StatusBadge.vue';
 import { formatDate as formatDateShared } from '@/lib/format';
 import PublicHeader from '@/components/PublicHeader.vue';
 import { publicThemeStyle } from '@/composables/publicTheme';
@@ -249,7 +251,7 @@ const publicText = usePublicContentText();
                 </div>
             </div>
 
-            <div v-if="issuedReceipt" class="mb-6 rounded-xl border border-emerald-200 bg-emerald-50 p-5 text-sm text-emerald-950 space-y-2">
+            <div v-if="issuedReceipt" class="mb-6 rounded-[var(--public-radius-md)] border border-[color-mix(in_srgb,var(--green)_35%,var(--public-line))] bg-[var(--green-soft)] p-5 text-sm text-[var(--public-ink)] space-y-2">
                 <p class="font-bold">{{ publicText("copy.vue_admissions_index", "text_017", "Bukti Pendaftaran PPDB Diterbitkan!") }}</p>
                 <p>{{ publicText("copy.vue_admissions_index", "text_018", "Nomor Pendaftaran:") }} <strong class="font-mono">{{ issuedReceipt.registration_no }}</strong> {{ publicText("copy.vue_admissions_index", "text_019", "| PIN Verifikasi:") }} <strong class="font-mono">{{ issuedReceipt.verification_secret }}</strong></p>
                 <p v-if="issuedReceipt.ticket_code">{{ publicText("copy.vue_admissions_index", "text_020", "Kode Pelacakan (/lacak):") }} <strong class="font-mono">{{ issuedReceipt.ticket_code }}</strong></p>
@@ -257,89 +259,74 @@ const publicText = usePublicContentText();
                     :href="`/ppdb/bukti/${issuedReceipt.id}/pdf`"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-block rounded-lg bg-emerald-700 px-3 py-1.5 text-xs font-semibold text-white"
+                    class="ui-button ui-button--primary ui-button--sm"
                 >
                     {{ publicText("copy.vue_admissions_index", "text_021", "Unduh Bukti Pendaftaran (PDF)") }}
                 </a>
             </div>
 
-            <div v-if="activePortalTab === 'register'" class="rounded-xl border border-slate-200 bg-white p-6 space-y-4">
-                <p v-if="!registrationOpen" class="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+            <div v-if="activePortalTab === 'register'" class="rounded-[var(--public-radius-md)] border border-[var(--public-line)] bg-[var(--public-surface)] p-6 space-y-4">
+                <p v-if="!registrationOpen" class="rounded-[var(--public-radius-sm)] border border-[color-mix(in_srgb,var(--gold)_35%,var(--public-line))] bg-[var(--gold-soft)] px-4 py-3 text-sm text-[var(--gold)]">
                     {{ publicText("copy.vue_admissions_index", "text_022", "Saat ini belum ada periode dengan status pendaftaran dibuka. Pengajuan sebelum jadwal resmi akan ditolak oleh sistem.") }}
                 </p>
 
                 <form v-if="periods.length" @submit.prevent="submitRegistration" class="space-y-4">
                     <div class="grid gap-3 md:grid-cols-2">
-                        <div>
-                            <label for="ppdb-period" class="block text-xs font-semibold uppercase text-slate-600">{{ publicText("copy.vue_admissions_index", "text_023", "Periode SPMB *") }}</label>
-                            <select id="ppdb-period" v-model="registerForm.period_id" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+                        <FormField id="ppdb-period" :label="publicText('copy.vue_admissions_index', 'text_023', 'Periode SPMB')" required :error="registerForm.errors.period_id" v-slot="{ inputId, describedBy, invalid }">
+                            <select :id="inputId" v-model="registerForm.period_id" :aria-describedby="describedBy" :aria-invalid="invalid">
                                 <option v-for="p in periods" :key="p.id" :value="p.id">{{ p.name }} ({{ statusLabel(p.status) }})</option>
                             </select>
-                            <p v-if="registerForm.errors.period_id" class="mt-1 text-xs text-rose-600">{{ registerForm.errors.period_id }}</p>
-                        </div>
-                        <div>
-                            <label for="ppdb-track" class="block text-xs font-semibold uppercase text-slate-600">{{ publicText("copy.vue_admissions_index", "text_024", "Jalur Pendaftaran *") }}</label>
-                            <select id="ppdb-track" v-model="registerForm.track_id" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+                        </FormField>
+                        <FormField id="ppdb-track" :label="publicText('copy.vue_admissions_index', 'text_024', 'Jalur Pendaftaran')" required :error="registerForm.errors.track_id" v-slot="{ inputId, describedBy, invalid }">
+                            <select :id="inputId" v-model="registerForm.track_id" :aria-describedby="describedBy" :aria-invalid="invalid">
                                 <option v-for="t in (selectedPeriod?.tracks ?? [])" :key="t.id" :value="t.id">{{ t.name }} {{ publicText("copy.vue_admissions_index", "text_9003", "(Kuota:") }} {{ t.quota }})</option>
                             </select>
-                            <p v-if="registerForm.errors.track_id" class="mt-1 text-xs text-rose-600">{{ registerForm.errors.track_id }}</p>
-                        </div>
+                        </FormField>
                     </div>
 
                     <div class="grid gap-3 md:grid-cols-3">
-                        <div>
-                            <label for="ppdb-name" class="block text-xs font-semibold uppercase text-slate-600">{{ publicText("copy.vue_admissions_index", "text_025", "Nama Lengkap Calon Siswa *") }}</label>
-                            <input id="ppdb-name" v-model="registerForm.name" type="text" required class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
-                            <p v-if="registerForm.errors.name" class="mt-1 text-xs text-rose-600">{{ registerForm.errors.name }}</p>
-                        </div>
-                        <div>
-                            <label for="ppdb-nisn" class="block text-xs font-semibold uppercase text-slate-600">{{ publicText("copy.vue_admissions_index", "text_026", "NISN") }}</label>
-                            <input id="ppdb-nisn" v-model="registerForm.nisn" type="text" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
-                            <p v-if="registerForm.errors.nisn" class="mt-1 text-xs text-rose-600">{{ registerForm.errors.nisn }}</p>
-                        </div>
-                        <div>
-                            <label for="ppdb-gender" class="block text-xs font-semibold uppercase text-slate-600">{{ publicText("copy.vue_admissions_index", "text_027", "Jenis Kelamin *") }}</label>
-                            <select id="ppdb-gender" v-model="registerForm.gender" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+                        <FormField id="ppdb-name" :label="publicText('copy.vue_admissions_index', 'text_025', 'Nama Lengkap Calon Siswa')" required :error="registerForm.errors.name" v-slot="{ inputId, describedBy, invalid }">
+                            <input :id="inputId" v-model="registerForm.name" type="text" required :aria-describedby="describedBy" :aria-invalid="invalid" />
+                        </FormField>
+                        <FormField id="ppdb-nisn" :label="publicText('copy.vue_admissions_index', 'text_026', 'NISN')" :error="registerForm.errors.nisn" v-slot="{ inputId, describedBy, invalid }">
+                            <input :id="inputId" v-model="registerForm.nisn" type="text" :aria-describedby="describedBy" :aria-invalid="invalid" />
+                        </FormField>
+                        <FormField id="ppdb-gender" :label="publicText('copy.vue_admissions_index', 'text_027', 'Jenis Kelamin')" required v-slot="{ inputId }">
+                            <select :id="inputId" v-model="registerForm.gender">
                                 <option value="L">{{ publicText("copy.vue_admissions_index", "text_028", "Laki-laki") }}</option>
                                 <option value="P">{{ publicText("copy.vue_admissions_index", "text_029", "Perempuan") }}</option>
                             </select>
-                        </div>
+                        </FormField>
                     </div>
 
                     <div class="grid gap-3 md:grid-cols-3">
-                        <div>
-                            <label for="ppdb-birth-place" class="block text-xs font-semibold uppercase text-slate-600">{{ publicText("copy.vue_admissions_index", "text_030", "Tempat Lahir") }}</label>
-                            <input id="ppdb-birth-place" v-model="registerForm.birth_place" type="text" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
-                        </div>
-                        <div>
-                            <label for="ppdb-birth-date" class="block text-xs font-semibold uppercase text-slate-600">{{ publicText("copy.vue_admissions_index", "text_031", "Tanggal Lahir") }}</label>
-                            <input id="ppdb-birth-date" v-model="registerForm.birth_date" type="date" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
-                        </div>
-                        <div>
-                            <label for="ppdb-prev-school" class="block text-xs font-semibold uppercase text-slate-600">{{ publicText("copy.vue_admissions_index", "text_032", "Sekolah Asal") }}</label>
-                            <input id="ppdb-prev-school" v-model="registerForm.previous_school" type="text" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
-                        </div>
+                        <FormField id="ppdb-birth-place" :label="publicText('copy.vue_admissions_index', 'text_030', 'Tempat Lahir')" v-slot="{ inputId }">
+                            <input :id="inputId" v-model="registerForm.birth_place" type="text" />
+                        </FormField>
+                        <FormField id="ppdb-birth-date" :label="publicText('copy.vue_admissions_index', 'text_031', 'Tanggal Lahir')" v-slot="{ inputId }">
+                            <input :id="inputId" v-model="registerForm.birth_date" type="date" />
+                        </FormField>
+                        <FormField id="ppdb-prev-school" :label="publicText('copy.vue_admissions_index', 'text_032', 'Sekolah Asal')" v-slot="{ inputId }">
+                            <input :id="inputId" v-model="registerForm.previous_school" type="text" />
+                        </FormField>
                     </div>
 
                     <div class="grid gap-3 md:grid-cols-3">
-                        <div>
-                            <label for="ppdb-parent" class="block text-xs font-semibold uppercase text-slate-600">{{ publicText("copy.vue_admissions_index", "text_033", "Nama Orang Tua / Wali") }}</label>
-                            <input id="ppdb-parent" v-model="registerForm.parent_name" type="text" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
-                        </div>
-                        <div>
-                            <label for="ppdb-phone" class="block text-xs font-semibold uppercase text-slate-600">{{ publicText("copy.vue_admissions_index", "text_034", "No. Telepon / WA") }}</label>
-                            <input id="ppdb-phone" v-model="registerForm.parent_phone" type="text" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
-                        </div>
-                        <div>
-                            <label for="ppdb-address" class="block text-xs font-semibold uppercase text-slate-600">{{ publicText("copy.vue_admissions_index", "text_035", "Alamat Domisili") }}</label>
-                            <input id="ppdb-address" v-model="registerForm.address" type="text" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
-                        </div>
+                        <FormField id="ppdb-parent" :label="publicText('copy.vue_admissions_index', 'text_033', 'Nama Orang Tua / Wali')" v-slot="{ inputId }">
+                            <input :id="inputId" v-model="registerForm.parent_name" type="text" />
+                        </FormField>
+                        <FormField id="ppdb-phone" :label="publicText('copy.vue_admissions_index', 'text_034', 'No. Telepon / WA')" v-slot="{ inputId }">
+                            <input :id="inputId" v-model="registerForm.parent_phone" type="text" />
+                        </FormField>
+                        <FormField id="ppdb-address" :label="publicText('copy.vue_admissions_index', 'text_035', 'Alamat Domisili')" v-slot="{ inputId }">
+                            <input :id="inputId" v-model="registerForm.address" type="text" />
+                        </FormField>
                     </div>
 
-                    <div v-if="selectedTrack?.requirements?.length" class="space-y-2 rounded-lg border border-slate-200 bg-slate-50 p-4">
-                        <p class="text-xs font-bold uppercase text-slate-600">{{ publicText("copy.vue_admissions_index", "text_036", "Unggah Persyaratan Jalur") }}</p>
+                    <div v-if="selectedTrack?.requirements?.length" class="space-y-2 rounded-[var(--public-radius-sm)] border border-[var(--public-line)] bg-[var(--public-surface-alt)] p-4">
+                        <p class="text-xs font-bold text-[var(--public-muted)]">{{ publicText("copy.vue_admissions_index", "text_036", "Unggah Persyaratan Jalur") }}</p>
                         <div v-for="req in selectedTrack.requirements" :key="req.id ?? req.label" class="flex flex-wrap items-center justify-between gap-2 text-sm">
-                            <span>{{ req.label }} <strong v-if="req.is_required" class="text-rose-600">*</strong></span>
+                            <span>{{ req.label }} <strong v-if="req.is_required" class="text-[var(--red)]">*</strong></span>
                             <input
                                 v-if="req.id"
                                 type="file"
@@ -356,54 +343,59 @@ const publicText = usePublicContentText();
                 </form>
             </div>
 
-            <div v-else class="rounded-xl border border-slate-200 bg-white p-6 space-y-5">
+            <div v-else class="rounded-[var(--public-radius-md)] border border-[var(--public-line)] bg-[var(--public-surface)] p-6 space-y-5">
                 <form @submit.prevent="submitLookup" class="grid gap-3 md:grid-cols-3 items-end">
-                    <div>
-                        <label for="ppdb-lookup-reg" class="block text-xs font-semibold uppercase text-slate-600">{{ publicText("copy.vue_admissions_index", "text_037", "Nomor Pendaftaran") }}</label>
-                        <input id="ppdb-lookup-reg" v-model="lookupForm.registration_no" type="text" :placeholder="publicText('copy.vue_admissions_index', 'placeholder_061', 'SPMB-2026-...')" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 font-mono text-sm uppercase" />
-                    </div>
-                    <div>
-                        <label for="ppdb-lookup-pin" class="block text-xs font-semibold uppercase text-slate-600">{{ publicText("copy.vue_admissions_index", "text_038", "PIN Verifikasi (6 Digit)") }}</label>
-                        <input id="ppdb-lookup-pin" v-model="lookupForm.pin" type="password" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 font-mono text-sm" />
-                    </div>
+                    <FormField id="ppdb-lookup-reg" :label="publicText('copy.vue_admissions_index', 'text_037', 'Nomor Pendaftaran')" v-slot="{ inputId }">
+                        <input :id="inputId" v-model="lookupForm.registration_no" type="text" :placeholder="publicText('copy.vue_admissions_index', 'placeholder_061', 'SPMB-2026-...')" class="font-mono" />
+                    </FormField>
+                    <FormField id="ppdb-lookup-pin" :label="publicText('copy.vue_admissions_index', 'text_038', 'PIN Verifikasi (6 Digit)')" v-slot="{ inputId }">
+                        <input :id="inputId" v-model="lookupForm.pin" type="password" class="font-mono" />
+                    </FormField>
                     <AppButton type="submit" :disabled="lookupForm.processing">{{ publicText("copy.vue_admissions_index", "text_039", "Periksa Status & Hasil") }}</AppButton>
                 </form>
 
-                <div v-if="lookupResult && !lookupResult.authorized" class="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
+                <div v-if="lookupResult && !lookupResult.authorized" class="rounded-[var(--public-radius-sm)] border border-[color-mix(in_srgb,var(--red)_35%,var(--public-line))] bg-[var(--red-soft)] px-4 py-3 text-sm text-[var(--red)]" role="alert">
                     {{ lookupResult.message }}
                 </div>
 
-                <div v-if="lookupResult?.authorized && lookupResult.applicant" class="rounded-xl border border-slate-200 bg-slate-50 p-5 space-y-4 text-sm">
+                <div v-if="lookupResult?.authorized && lookupResult.applicant" class="rounded-[var(--public-radius-md)] border border-[var(--public-line)] bg-[var(--public-surface-alt)] p-5 space-y-4 text-sm">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
-                            <p class="font-bold text-slate-900">{{ lookupResult.applicant.name }} ({{ lookupResult.applicant.registration_no }})</p>
-                            <p class="text-xs text-slate-600">{{ lookupResult.applicant.period_name }} — {{ lookupResult.applicant.track_name }}</p>
+                            <p class="font-bold text-[var(--public-ink)]">{{ lookupResult.applicant.name }} ({{ lookupResult.applicant.registration_no }})</p>
+                            <p class="text-xs text-[var(--public-muted)]">{{ lookupResult.applicant.period_name }} — {{ lookupResult.applicant.track_name }}</p>
                         </div>
                         <a
                             :href="`/ppdb/bukti/${lookupResult.applicant.id}/pdf`"
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700"
+                            class="ui-button ui-button--secondary ui-button--sm"
                         >
                             {{ publicText("copy.vue_admissions_index", "text_040", "Unduh Bukti (PDF)") }}
                         </a>
                     </div>
 
-                    <p>{{ publicText("copy.vue_admissions_index", "text_041", "Status Saat Ini:") }} <strong class="uppercase">{{ lookupResult.applicant.status }}</strong></p>
+                    <p class="flex flex-wrap items-center gap-2">
+                        <span>{{ publicText("copy.vue_admissions_index", "text_041", "Status Saat Ini:") }}</span>
+                        <StatusBadge :status="lookupResult.applicant.status" size="sm" />
+                    </p>
 
-                    <div v-if="!lookupResult.applicant.is_result_released" class="rounded-lg border border-amber-200 bg-amber-50 p-3 text-amber-900">
+                    <div v-if="!lookupResult.applicant.is_result_released" class="rounded-[var(--public-radius-sm)] border border-[color-mix(in_srgb,var(--gold)_35%,var(--public-line))] bg-[var(--gold-soft)] p-3 text-[var(--gold)]">
                         {{ publicText("copy.vue_admissions_index", "text_9004", "Hasil seleksi belum dibuka sebelum jadwal pengumuman resmi (") }}{{ lookupResult.applicant.announcement_at || 'menunggu penetapan panitia' }}).
                     </div>
-                    <div v-else class="rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-emerald-950">
-                        {{ publicText("copy.vue_admissions_index", "text_042", "Keputusan Seleksi:") }} <strong class="uppercase">{{ lookupResult.applicant.selection_decision || 'Dalam Peninjauan' }}</strong>
+                    <div v-else class="rounded-[var(--public-radius-sm)] border border-[color-mix(in_srgb,var(--green)_35%,var(--public-line))] bg-[var(--green-soft)] p-3 text-[var(--public-ink)]">
+                        {{ publicText("copy.vue_admissions_index", "text_042", "Keputusan Seleksi:") }} <StatusBadge :status="lookupResult.applicant.selection_decision || 'Dalam Peninjauan'" size="sm" />
                         <span v-if="lookupResult.applicant.selection_rank"> {{ publicText("copy.vue_admissions_index", "text_9005", "(Peringkat #") }}{{ lookupResult.applicant.selection_rank }})</span>
                     </div>
 
-                    <form v-if="lookupResult.applicant.status === 'needs_revision'" @submit.prevent="submitRevision" class="rounded-lg border border-amber-300 bg-white p-4 space-y-3">
-                        <p class="font-semibold text-amber-900">{{ publicText("copy.vue_admissions_index", "text_9006", "Perlu Perbaikan Data/Berkas:") }} {{ lookupResult.applicant.revision_notes }}</p>
+                    <form v-if="lookupResult.applicant.status === 'needs_revision'" @submit.prevent="submitRevision" class="rounded-[var(--public-radius-sm)] border border-[color-mix(in_srgb,var(--gold)_40%,var(--public-line))] bg-[var(--public-surface)] p-4 space-y-3">
+                        <p class="font-semibold text-[var(--gold)]">{{ publicText("copy.vue_admissions_index", "text_9006", "Perlu Perbaikan Data/Berkas:") }} {{ lookupResult.applicant.revision_notes }}</p>
                         <div class="grid gap-3 md:grid-cols-2">
-                            <input v-model="revisionForm.name" type="text" :placeholder="publicText('copy.vue_admissions_index', 'placeholder_062', 'Nama lengkap')" class="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
-                            <input v-model="revisionForm.previous_school" type="text" :placeholder="publicText('copy.vue_admissions_index', 'placeholder_063', 'Sekolah asal')" class="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+                            <FormField id="ppdb-rev-name" label="Nama lengkap" v-slot="{ inputId }">
+                                <input :id="inputId" v-model="revisionForm.name" type="text" :placeholder="publicText('copy.vue_admissions_index', 'placeholder_062', 'Nama lengkap')" />
+                            </FormField>
+                            <FormField id="ppdb-rev-school" label="Sekolah asal" v-slot="{ inputId }">
+                                <input :id="inputId" v-model="revisionForm.previous_school" type="text" :placeholder="publicText('copy.vue_admissions_index', 'placeholder_063', 'Sekolah asal')" />
+                            </FormField>
                         </div>
                         <div v-for="req in lookupResult.applicant.requirements" :key="req.id" class="flex items-center justify-between gap-2 text-xs">
                             <span>{{ req.label }}</span>
@@ -412,9 +404,11 @@ const publicText = usePublicContentText();
                         <AppButton type="submit" :disabled="revisionForm.processing">{{ publicText("copy.vue_admissions_index", "text_043", "Kirim Perbaikan Berkas") }}</AppButton>
                     </form>
 
-                    <form v-if="lookupResult.applicant.can_re_register && !lookupResult.applicant.re_registration_submitted" @submit.prevent="submitReRegistration" class="rounded-lg border border-emerald-300 bg-white p-4 space-y-3">
-                        <p class="font-semibold text-emerald-900">{{ publicText("copy.vue_admissions_index", "text_044", "Selamat! Anda dinyatakan DITERIMA. Ajukan konfirmasi daftar ulang:") }}</p>
-                        <input v-model="reRegisterForm.notes" type="text" :placeholder="publicText('copy.vue_admissions_index', 'placeholder_064', 'Catatan daftar ulang (opsional)')" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+                    <form v-if="lookupResult.applicant.can_re_register && !lookupResult.applicant.re_registration_submitted" @submit.prevent="submitReRegistration" class="rounded-[var(--public-radius-sm)] border border-[color-mix(in_srgb,var(--green)_40%,var(--public-line))] bg-[var(--public-surface)] p-4 space-y-3">
+                        <p class="font-semibold text-[var(--green)]">{{ publicText("copy.vue_admissions_index", "text_044", "Selamat! Anda dinyatakan DITERIMA. Ajukan konfirmasi daftar ulang:") }}</p>
+                        <FormField id="ppdb-rereg-notes" label="Catatan daftar ulang (opsional)" v-slot="{ inputId }">
+                            <input :id="inputId" v-model="reRegisterForm.notes" type="text" :placeholder="publicText('copy.vue_admissions_index', 'placeholder_064', 'Catatan daftar ulang (opsional)')" />
+                        </FormField>
                         <AppButton type="submit" :disabled="reRegisterForm.processing">{{ publicText("copy.vue_admissions_index", "text_045", "Konfirmasi Daftar Ulang") }}</AppButton>
                     </form>
                 </div>

@@ -232,7 +232,7 @@ const publicText = usePublicContentText();
                             <span>{{ publicText("copy.vue_services_legalization", "text_019", "Jadwal Pelayanan TU") }}</span>
                         </div>
                         <div class="sidebar-card-body">
-                            <table class="table-jam">
+                            <table class="app-table table-jam">
                                 <tbody>
                                     <tr>
                                         <td><strong>{{ publicText("copy.vue_services_legalization", "text_020", "Senin - Kamis") }}</strong></td>
@@ -434,7 +434,7 @@ const publicText = usePublicContentText();
                                 :href="`/layanan/legalisir/dokumen/${req.legalization_document_id}`"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                class="text-xs font-semibold text-emerald-700 underline"
+                                class="text-xs font-semibold text-[var(--public-primary)] underline"
                             >
                                 {{ publicText("copy.vue_services_legalization", "text_052", "Unduh Lembar Pengesahan") }}
                             </a>

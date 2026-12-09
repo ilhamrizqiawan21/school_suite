@@ -36,5 +36,7 @@ export const publicThemeStyle = (theme?: PublicThemeTokens) => {
         '--public-deep': `color-mix(in srgb, ${primary} 45%, var(--mix-deep, #0b0f14))`,
         '--public-deep-hover': `color-mix(in srgb, ${primary} 32%, var(--mix-deep, #0b0f14))`,
         '--public-link': `color-mix(in srgb, ${primary} 88%, var(--mix-deep, #0b0f14))`,
+        '--public-on-deep': 'var(--topbar-ribbon-ink, #ffffff)',
+        '--public-on-deep-muted': `color-mix(in srgb, var(--topbar-ribbon-ink, #ffffff) 82%, ${primary})`,
     };
 };

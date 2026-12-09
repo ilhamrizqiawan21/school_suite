@@ -57,20 +57,20 @@ const publicText = usePublicContentText();
                 <p class="mt-1 text-sm text-slate-600">{{ publicText("copy.vue_services_powerofattorney", "text_002", "Terbitkan PDF resmi versi sekolah yang terhubung langsung ke permohonan legalisir.") }}</p>
             </div>
 
-            <div v-if="generatedDocument" class="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-950 space-y-2">
+            <div v-if="generatedDocument" class="rounded-[var(--public-radius-md)] border border-[color-mix(in_srgb,var(--green)_35%,var(--public-line))] bg-[var(--green-soft)] p-4 text-sm text-[var(--public-ink)] space-y-2">
                 <p class="font-bold">{{ publicText("copy.vue_services_powerofattorney", "text_003", "Dokumen Resmi Diterbitkan!") }}</p>
                 <p>{{ publicText("copy.vue_services_powerofattorney", "text_004", "Nomor:") }} <strong class="font-mono">{{ generatedDocument.document_number }}</strong> {{ publicText("copy.vue_services_powerofattorney", "text_005", "| Token Verifikasi:") }} <strong class="font-mono">{{ generatedDocument.verification_token }}</strong></p>
                 <a
                     :href="`/layanan/legalisir/dokumen/${generatedDocument.document_id}`"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-block rounded-lg bg-emerald-700 px-3 py-1.5 text-xs font-semibold text-white"
+                    class="ui-button ui-button--primary ui-button--sm"
                 >
                     {{ publicText("copy.vue_services_powerofattorney", "text_006", "Unduh PDF Dokumen Resmi") }}
                 </a>
             </div>
 
-            <form @submit.prevent="submit" class="rounded-2xl border border-slate-200 bg-white p-6 space-y-4">
+            <form @submit.prevent="submit" class="rounded-[var(--public-radius-md)] border border-[var(--public-line)] bg-[var(--public-surface)] p-6 space-y-4">
                 <div class="grid gap-3 md:grid-cols-2">
                     <FormField id="poa-type" :label="publicText('copy.vue_services_powerofattorney', 'label_10001', 'Jenis Template Dokumen')" required>
                         <select id="poa-type" v-model="form.template_type" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">

@@ -110,7 +110,7 @@ const publicText = usePublicContentText();
         <main id="tracer-alumni" class="alumni-container">
             <section class="alumni-ika"><div><span>{{ publicText("copy.vue_alumni_portal", "text_003", "Website Resmi IKA Alumni") }}</span><h2>{{ publicText("copy.vue_alumni_portal", "text_004", "Ingin Akses Komunitas & KTA Digital Alumni?") }}</h2><p>{{ publicText("copy.vue_alumni_portal", "text_005", "Kunjungi website Ikatan Keluarga Alumni untuk direktori, jejaring, dan informasi komunitas.") }}</p></div><a :href="publicText('copy.vue_alumni_portal', 'href_029', '/alumni')">{{ publicText("copy.vue_alumni_portal", "text_006", "Buka Web Alumni (IKA) →") }}</a></section>
             <section id="tracer-form" class="alumni-panel">
-                <p v-if="flashMessage" role="status" class="rounded-xl bg-emerald-50 p-4 text-sm font-semibold text-emerald-800">{{ flashMessage }}</p>
+                <p v-if="flashMessage" role="status" class="rounded-[var(--public-radius-sm)] border border-[color-mix(in_srgb,var(--green)_35%,var(--public-line))] bg-[var(--green-soft)] p-4 text-sm font-semibold text-[var(--green)]">{{ flashMessage }}</p>
                 <header class="alumni-form-heading">
                     <div>
                         <h2><i class="fa-solid fa-id-card text-blue-600" aria-hidden="true"></i> {{ publicText("copy.vue_alumni_portal", "text_007", "Formulir Pendaftaran & Pembaruan Status Alumni") }}</h2>
@@ -143,7 +143,7 @@ const publicText = usePublicContentText();
                             :href="`/alumni/${profile.id}/ekta.pdf`"
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="rounded-lg bg-emerald-700 px-3 py-1.5 text-xs font-semibold text-white"
+                            class="ui-button ui-button--primary ui-button--sm"
                         >
                             {{ publicText("copy.vue_alumni_portal", "text_016", "Unduh E-KTA (PDF)") }}
                         </a>

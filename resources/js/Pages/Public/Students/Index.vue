@@ -161,12 +161,12 @@ const publicText = usePublicContentText();
                         </tbody>
                     </table>
                 </div>
-                <div class="mt-5 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
+                <div class="mt-5 flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--public-muted)]">
                     <p>{{ publicText("copy.vue_students_index", "text_9002", "Menampilkan") }} {{ pageStudents.length ? pageOffset + 1 : 0 }} {{ publicText("copy.vue_students_index", "text_9003", "s/d") }} {{ pageOffset + pageStudents.length }} {{ publicText("copy.vue_students_index", "text_9004", "dari") }} {{ visibleDemoStudents.length }} {{ publicText("copy.vue_students_index", "text_9005", "siswa") }}</p>
-                    <nav class="flex" :aria-label="publicText('copy.vue_students_index', 'aria_label_027', 'Halaman daftar siswa')">
-                        <button type="button" class="border border-slate-200 px-3 py-2 disabled:opacity-50" :disabled="directoryPage === 1" :aria-label="publicText('copy.vue_students_index', 'aria_label_028', 'Halaman sebelumnya')" @click="directoryPage--">‹</button>
-                        <button v-for="number in pageCount" :key="number" type="button" class="border border-slate-200 px-3 py-2" :class="{ 'bg-blue-600 text-white': directoryPage === number }" :aria-current="directoryPage === number ? 'page' : undefined" @click="directoryPage = number">{{ number }}</button>
-                        <button type="button" class="border border-slate-200 px-3 py-2 disabled:opacity-50" :disabled="directoryPage === pageCount" :aria-label="publicText('copy.vue_students_index', 'aria_label_029', 'Halaman berikutnya')" @click="directoryPage++">›</button>
+                    <nav class="flex items-center gap-1.5" :aria-label="publicText('copy.vue_students_index', 'aria_label_027', 'Halaman daftar siswa')">
+                        <button type="button" class="students-page-btn" :disabled="directoryPage === 1" :aria-label="publicText('copy.vue_students_index', 'aria_label_028', 'Halaman sebelumnya')" @click="directoryPage--">‹</button>
+                        <button v-for="number in pageCount" :key="number" type="button" class="students-page-btn" :class="{ 'is-active': directoryPage === number }" :aria-current="directoryPage === number ? 'page' : undefined" @click="directoryPage = number">{{ number }}</button>
+                        <button type="button" class="students-page-btn" :disabled="directoryPage === pageCount" :aria-label="publicText('copy.vue_students_index', 'aria_label_029', 'Halaman berikutnya')" @click="directoryPage++">›</button>
                     </nav>
                 </div>
             </section>
@@ -313,6 +313,10 @@ const publicText = usePublicContentText();
 .demo-student-gender, .demo-student-class { display: inline-block; border-radius: 999px; padding: 6px 10px; font-weight: var(--weight-bold); }
 .demo-student-gender { background: var(--blue-soft); color: var(--blue); }
 .demo-student-class { background: var(--public-primary); color: var(--public-on-deep); white-space: nowrap; }
+.students-page-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 32px; height: 32px; padding: 0 10px; border: 1px solid var(--public-line); border-radius: var(--public-radius-sm); background: var(--public-surface); color: var(--public-muted); font-size: var(--type-sm); font-weight: var(--weight-medium); transition: background .15s ease, border-color .15s ease, color .15s ease; }
+.students-page-btn:hover:not(:disabled):not(.is-active) { background: var(--public-surface-alt); color: var(--public-ink); }
+.students-page-btn.is-active { background: var(--public-primary); border-color: var(--public-primary); color: var(--public-on-deep); font-weight: var(--weight-semibold); }
+.students-page-btn:disabled { opacity: .45; cursor: default; }
 
 .students-content-grid {
     display: grid;

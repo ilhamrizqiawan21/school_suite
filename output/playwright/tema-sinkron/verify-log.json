@@ -12,11 +12,11 @@
             "publicPrimary": "",
             "portalPrimary": "",
             "portalIdentity": "",
-            "loginPrimary": ""
+            "primaryAction": "#3157a4"
           },
           "focusInfo": {
             "tag": "A",
-            "outline": "solid 2px rgb(49, 87, 164)",
+            "outline": "rgb(49, 87, 164) solid 2px",
             "boxShadow": "none"
           }
         },
@@ -27,28 +27,50 @@
             "publicPrimary": "",
             "portalPrimary": "",
             "portalIdentity": "",
-            "loginPrimary": ""
+            "primaryAction": "color-mix(in srgb, #3157a4 45%, #14263c)"
           },
           "focusInfo": {
             "tag": "A",
-            "outline": "solid 2px color(srgb 0.532706 0.630745 0.806275)",
+            "outline": "color(srgb 0.532706 0.630745 0.806275) solid 2px",
             "boxShadow": "none"
           }
+        },
+        {
+          "label": "dashboard-light-390",
+          "tokens": {
+            "schoolPrimary": "#3157a4",
+            "publicPrimary": "",
+            "portalPrimary": "",
+            "portalIdentity": "",
+            "primaryAction": "#3157a4"
+          },
+          "focusInfo": null
         },
         {
           "label": "home-1440",
           "tokens": {
             "schoolPrimary": "",
             "publicPrimary": "",
-            "portalPrimary": "",
+            "portalPrimary": "#3157a4",
             "portalIdentity": "#3157a4",
-            "loginPrimary": ""
+            "primaryAction": ""
           },
           "focusInfo": {
             "tag": "A",
-            "outline": "solid 2px rgb(251, 191, 36)",
+            "outline": "rgb(251, 191, 36) solid 2px",
             "boxShadow": "none"
           }
+        },
+        {
+          "label": "home-390",
+          "tokens": {
+            "schoolPrimary": "",
+            "publicPrimary": "",
+            "portalPrimary": "#3157a4",
+            "portalIdentity": "#3157a4",
+            "primaryAction": ""
+          },
+          "focusInfo": null
         },
         {
           "label": "ptsp-1440",
@@ -57,13 +79,23 @@
             "publicPrimary": "",
             "portalPrimary": "#3157a4",
             "portalIdentity": "#3157a4",
-            "loginPrimary": ""
+            "primaryAction": "#3157a4",
+            "selector": ".ptsp-topbar",
+            "backgroundColor": "color(srgb 0.159373 0.279059 0.518902)",
+            "color": "rgb(255, 255, 255)"
           },
-          "focusInfo": {
-            "tag": "A",
-            "outline": "solid 2px rgb(251, 191, 36)",
-            "boxShadow": "none"
-          }
+          "focusInfo": null
+        },
+        {
+          "label": "ptsp-390",
+          "tokens": {
+            "schoolPrimary": "#3157a4",
+            "publicPrimary": "",
+            "portalPrimary": "#3157a4",
+            "portalIdentity": "#3157a4",
+            "primaryAction": "#3157a4"
+          },
+          "focusInfo": null
         },
         {
           "label": "form-legalisir-1440",
@@ -72,13 +104,20 @@
             "publicPrimary": "",
             "portalPrimary": "#3157a4",
             "portalIdentity": "#3157a4",
-            "loginPrimary": ""
+            "primaryAction": "#3157a4"
           },
-          "focusInfo": {
-            "tag": "A",
-            "outline": "solid 2px rgb(251, 191, 36)",
-            "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px"
-          }
+          "focusInfo": null
+        },
+        {
+          "label": "form-legalisir-390",
+          "tokens": {
+            "schoolPrimary": "#3157a4",
+            "publicPrimary": "",
+            "portalPrimary": "#3157a4",
+            "portalIdentity": "#3157a4",
+            "primaryAction": "#3157a4"
+          },
+          "focusInfo": null
         },
         {
           "label": "tabel-siswa-1440",
@@ -87,13 +126,20 @@
             "publicPrimary": "",
             "portalPrimary": "#3157a4",
             "portalIdentity": "#3157a4",
-            "loginPrimary": ""
+            "primaryAction": "#3157a4"
           },
-          "focusInfo": {
-            "tag": "A",
-            "outline": "solid 2px rgb(251, 191, 36)",
-            "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px"
-          }
+          "focusInfo": null
+        },
+        {
+          "label": "tabel-siswa-390",
+          "tokens": {
+            "schoolPrimary": "#3157a4",
+            "publicPrimary": "",
+            "portalPrimary": "#3157a4",
+            "portalIdentity": "#3157a4",
+            "primaryAction": "#3157a4"
+          },
+          "focusInfo": null
         },
         {
           "label": "error-404-1440",
@@ -102,28 +148,32 @@
             "publicPrimary": "",
             "portalPrimary": "",
             "portalIdentity": "",
-            "loginPrimary": ""
+            "primaryAction": "#3157a4",
+            "selector": ".error-action--primary",
+            "backgroundColor": "rgb(49, 87, 164)",
+            "color": "rgb(255, 255, 255)"
           },
-          "focusInfo": {
-            "tag": "A",
-            "outline": "solid 3px rgb(49, 87, 164)",
-            "boxShadow": "none"
-          }
+          "focusInfo": null
         },
         {
-          "label": "login-1440",
+          "label": "error-404-390",
           "tokens": {
             "schoolPrimary": "#3157a4",
             "publicPrimary": "",
             "portalPrimary": "",
             "portalIdentity": "",
-            "loginPrimary": "#3157a4"
+            "primaryAction": "#3157a4"
           },
-          "focusInfo": {
-            "tag": "BUTTON",
-            "outline": "solid 3px color(srgb 0.192157 0.341176 0.643137 / 0.35)",
-            "boxShadow": "none"
-          }
+          "focusInfo": null
+        },
+        {
+          "label": "login-1440",
+          "tokens": {
+            "schoolPrimary": "#3157a4",
+            "primaryAction": "#3157a4",
+            "submitBg": "rgb(49, 87, 164)"
+          },
+          "focusInfo": null
         }
       ]
     },
@@ -138,11 +188,11 @@
             "publicPrimary": "",
             "portalPrimary": "",
             "portalIdentity": "",
-            "loginPrimary": ""
+            "primaryAction": "#047857"
           },
           "focusInfo": {
             "tag": "A",
-            "outline": "solid 2px rgb(4, 120, 87)",
+            "outline": "rgb(4, 120, 87) solid 2px",
             "boxShadow": "none"
           }
         },
@@ -153,28 +203,50 @@
             "publicPrimary": "",
             "portalPrimary": "",
             "portalIdentity": "",
-            "loginPrimary": ""
+            "primaryAction": "color-mix(in srgb, #047857 45%, #14263c)"
           },
           "focusInfo": {
             "tag": "A",
-            "outline": "solid 2px color(srgb 0.448 0.692863 0.661333)",
+            "outline": "color(srgb 0.448 0.692863 0.661333) solid 2px",
             "boxShadow": "none"
           }
+        },
+        {
+          "label": "dashboard-light-390",
+          "tokens": {
+            "schoolPrimary": "#047857",
+            "publicPrimary": "",
+            "portalPrimary": "",
+            "portalIdentity": "",
+            "primaryAction": "#047857"
+          },
+          "focusInfo": null
         },
         {
           "label": "home-1440",
           "tokens": {
             "schoolPrimary": "",
             "publicPrimary": "",
-            "portalPrimary": "",
+            "portalPrimary": "#047857",
             "portalIdentity": "#047857",
-            "loginPrimary": ""
+            "primaryAction": ""
           },
           "focusInfo": {
             "tag": "A",
-            "outline": "solid 2px rgb(251, 191, 36)",
+            "outline": "rgb(251, 191, 36) solid 2px",
             "boxShadow": "none"
           }
+        },
+        {
+          "label": "home-390",
+          "tokens": {
+            "schoolPrimary": "",
+            "publicPrimary": "",
+            "portalPrimary": "#047857",
+            "portalIdentity": "#047857",
+            "primaryAction": ""
+          },
+          "focusInfo": null
         },
         {
           "label": "ptsp-1440",
@@ -183,13 +255,23 @@
             "publicPrimary": "",
             "portalPrimary": "#047857",
             "portalIdentity": "#047857",
-            "loginPrimary": ""
+            "primaryAction": "#047857",
+            "selector": ".ptsp-topbar",
+            "backgroundColor": "color(srgb 0.0217255 0.38 0.283373)",
+            "color": "rgb(255, 255, 255)"
           },
-          "focusInfo": {
-            "tag": "A",
-            "outline": "solid 2px rgb(251, 191, 36)",
-            "boxShadow": "none"
-          }
+          "focusInfo": null
+        },
+        {
+          "label": "ptsp-390",
+          "tokens": {
+            "schoolPrimary": "#047857",
+            "publicPrimary": "",
+            "portalPrimary": "#047857",
+            "portalIdentity": "#047857",
+            "primaryAction": "#047857"
+          },
+          "focusInfo": null
         },
         {
           "label": "form-legalisir-1440",
@@ -198,13 +280,20 @@
             "publicPrimary": "",
             "portalPrimary": "#047857",
             "portalIdentity": "#047857",
-            "loginPrimary": ""
+            "primaryAction": "#047857"
           },
-          "focusInfo": {
-            "tag": "A",
-            "outline": "solid 2px rgb(251, 191, 36)",
-            "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px"
-          }
+          "focusInfo": null
+        },
+        {
+          "label": "form-legalisir-390",
+          "tokens": {
+            "schoolPrimary": "#047857",
+            "publicPrimary": "",
+            "portalPrimary": "#047857",
+            "portalIdentity": "#047857",
+            "primaryAction": "#047857"
+          },
+          "focusInfo": null
         },
         {
           "label": "tabel-siswa-1440",
@@ -213,13 +302,20 @@
             "publicPrimary": "",
             "portalPrimary": "#047857",
             "portalIdentity": "#047857",
-            "loginPrimary": ""
+            "primaryAction": "#047857"
           },
-          "focusInfo": {
-            "tag": "A",
-            "outline": "solid 2px rgb(251, 191, 36)",
-            "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px"
-          }
+          "focusInfo": null
+        },
+        {
+          "label": "tabel-siswa-390",
+          "tokens": {
+            "schoolPrimary": "#047857",
+            "publicPrimary": "",
+            "portalPrimary": "#047857",
+            "portalIdentity": "#047857",
+            "primaryAction": "#047857"
+          },
+          "focusInfo": null
         },
         {
           "label": "error-404-1440",
@@ -228,28 +324,32 @@
             "publicPrimary": "",
             "portalPrimary": "",
             "portalIdentity": "",
-            "loginPrimary": ""
+            "primaryAction": "#047857",
+            "selector": ".error-action--primary",
+            "backgroundColor": "rgb(4, 120, 87)",
+            "color": "rgb(255, 255, 255)"
           },
-          "focusInfo": {
-            "tag": "A",
-            "outline": "solid 3px rgb(4, 120, 87)",
-            "boxShadow": "none"
-          }
+          "focusInfo": null
+        },
+        {
+          "label": "error-404-390",
+          "tokens": {
+            "schoolPrimary": "#047857",
+            "publicPrimary": "",
+            "portalPrimary": "",
+            "portalIdentity": "",
+            "primaryAction": "#047857"
+          },
+          "focusInfo": null
         },
         {
           "label": "login-1440",
           "tokens": {
-            "schoolPrimary": "#3157a4",
-            "publicPrimary": "",
-            "portalPrimary": "",
-            "portalIdentity": "",
-            "loginPrimary": "#047857"
+            "schoolPrimary": "#047857",
+            "primaryAction": "#047857",
+            "submitBg": "rgb(4, 120, 87)"
           },
-          "focusInfo": {
-            "tag": "BUTTON",
-            "outline": "solid 3px color(srgb 0.0156863 0.470588 0.341176 / 0.35)",
-            "boxShadow": "none"
-          }
+          "focusInfo": null
         }
       ]
     },
@@ -264,11 +364,11 @@
             "publicPrimary": "",
             "portalPrimary": "",
             "portalIdentity": "",
-            "loginPrimary": ""
+            "primaryAction": "#7255ae"
           },
           "focusInfo": {
             "tag": "A",
-            "outline": "solid 2px rgb(114, 85, 174)",
+            "outline": "rgb(114, 85, 174) solid 2px",
             "boxShadow": "none"
           }
         },
@@ -279,28 +379,50 @@
             "publicPrimary": "",
             "portalPrimary": "",
             "portalIdentity": "",
-            "loginPrimary": ""
+            "primaryAction": "color-mix(in srgb, #7255ae 45%, #14263c)"
           },
           "focusInfo": {
             "tag": "A",
-            "outline": "solid 2px color(srgb 0.655059 0.62698 0.825098)",
+            "outline": "color(srgb 0.655059 0.62698 0.825098) solid 2px",
             "boxShadow": "none"
           }
+        },
+        {
+          "label": "dashboard-light-390",
+          "tokens": {
+            "schoolPrimary": "#7255ae",
+            "publicPrimary": "",
+            "portalPrimary": "",
+            "portalIdentity": "",
+            "primaryAction": "#7255ae"
+          },
+          "focusInfo": null
         },
         {
           "label": "home-1440",
           "tokens": {
             "schoolPrimary": "",
             "publicPrimary": "",
-            "portalPrimary": "",
+            "portalPrimary": "#7255ae",
             "portalIdentity": "#7255ae",
-            "loginPrimary": ""
+            "primaryAction": ""
           },
           "focusInfo": {
             "tag": "A",
-            "outline": "solid 2px rgb(251, 191, 36)",
+            "outline": "rgb(251, 191, 36) solid 2px",
             "boxShadow": "none"
           }
+        },
+        {
+          "label": "home-390",
+          "tokens": {
+            "schoolPrimary": "",
+            "publicPrimary": "",
+            "portalPrimary": "#7255ae",
+            "portalIdentity": "#7255ae",
+            "primaryAction": ""
+          },
+          "focusInfo": null
         },
         {
           "label": "ptsp-1440",
@@ -309,13 +431,23 @@
             "publicPrimary": "",
             "portalPrimary": "#7255ae",
             "portalIdentity": "#7255ae",
-            "loginPrimary": ""
+            "primaryAction": "#7255ae",
+            "selector": ".ptsp-topbar",
+            "backgroundColor": "color(srgb 0.358196 0.272941 0.54949)",
+            "color": "rgb(255, 255, 255)"
           },
-          "focusInfo": {
-            "tag": "A",
-            "outline": "solid 2px rgb(251, 191, 36)",
-            "boxShadow": "none"
-          }
+          "focusInfo": null
+        },
+        {
+          "label": "ptsp-390",
+          "tokens": {
+            "schoolPrimary": "#7255ae",
+            "publicPrimary": "",
+            "portalPrimary": "#7255ae",
+            "portalIdentity": "#7255ae",
+            "primaryAction": "#7255ae"
+          },
+          "focusInfo": null
         },
         {
           "label": "form-legalisir-1440",
@@ -324,13 +456,20 @@
             "publicPrimary": "",
             "portalPrimary": "#7255ae",
             "portalIdentity": "#7255ae",
-            "loginPrimary": ""
+            "primaryAction": "#7255ae"
           },
-          "focusInfo": {
-            "tag": "A",
-            "outline": "solid 2px rgb(251, 191, 36)",
-            "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px"
-          }
+          "focusInfo": null
+        },
+        {
+          "label": "form-legalisir-390",
+          "tokens": {
+            "schoolPrimary": "#7255ae",
+            "publicPrimary": "",
+            "portalPrimary": "#7255ae",
+            "portalIdentity": "#7255ae",
+            "primaryAction": "#7255ae"
+          },
+          "focusInfo": null
         },
         {
           "label": "tabel-siswa-1440",
@@ -339,13 +478,20 @@
             "publicPrimary": "",
             "portalPrimary": "#7255ae",
             "portalIdentity": "#7255ae",
-            "loginPrimary": ""
+            "primaryAction": "#7255ae"
           },
-          "focusInfo": {
-            "tag": "A",
-            "outline": "solid 2px rgb(251, 191, 36)",
-            "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px"
-          }
+          "focusInfo": null
+        },
+        {
+          "label": "tabel-siswa-390",
+          "tokens": {
+            "schoolPrimary": "#7255ae",
+            "publicPrimary": "",
+            "portalPrimary": "#7255ae",
+            "portalIdentity": "#7255ae",
+            "primaryAction": "#7255ae"
+          },
+          "focusInfo": null
         },
         {
           "label": "error-404-1440",
@@ -354,32 +500,44 @@
             "publicPrimary": "",
             "portalPrimary": "",
             "portalIdentity": "",
-            "loginPrimary": ""
+            "primaryAction": "#7255ae",
+            "selector": ".error-action--primary",
+            "backgroundColor": "rgb(114, 85, 174)",
+            "color": "rgb(255, 255, 255)"
           },
-          "focusInfo": {
-            "tag": "A",
-            "outline": "solid 3px rgb(114, 85, 174)",
-            "boxShadow": "none"
-          }
+          "focusInfo": null
+        },
+        {
+          "label": "error-404-390",
+          "tokens": {
+            "schoolPrimary": "#7255ae",
+            "publicPrimary": "",
+            "portalPrimary": "",
+            "portalIdentity": "",
+            "primaryAction": "#7255ae"
+          },
+          "focusInfo": null
         },
         {
           "label": "login-1440",
           "tokens": {
-            "schoolPrimary": "#3157a4",
-            "publicPrimary": "",
-            "portalPrimary": "",
-            "portalIdentity": "",
-            "loginPrimary": "#7255ae"
+            "schoolPrimary": "#7255ae",
+            "primaryAction": "#7255ae",
+            "submitBg": "rgb(114, 85, 174)"
           },
-          "focusInfo": {
-            "tag": "BUTTON",
-            "outline": "solid 3px color(srgb 0.447059 0.333333 0.682353 / 0.35)",
-            "boxShadow": "none"
-          }
+          "focusInfo": null
         }
       ]
     }
   ],
   "consoleErrors": [],
+  "expected404Logs": [
+    "http://127.0.0.1:8000/halaman-tidak-ada-404 :: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "http://127.0.0.1:8000/halaman-tidak-ada-404 :: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "http://127.0.0.1:8000/halaman-tidak-ada-404 :: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "http://127.0.0.1:8000/halaman-tidak-ada-404 :: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "http://127.0.0.1:8000/halaman-tidak-ada-404 :: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "http://127.0.0.1:8000/halaman-tidak-ada-404 :: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
   "pageErrors": []
 }

@@ -95,7 +95,7 @@ const publicText = usePublicContentText();
                 </AppButton>
             </div>
 
-            <div v-if="activeMode === 'document'" class="rounded-2xl border border-slate-200 bg-white p-6 space-y-5">
+            <div v-if="activeMode === 'document'" class="rounded-[var(--public-radius-md)] border border-[var(--public-line)] bg-[var(--public-surface)] p-6 space-y-5">
                 <form @submit.prevent="submitDoc" class="space-y-4">
                     <FormField id="verify-code" :label="publicText('copy.vue_verification_index', 'label_10001', 'Kode Verifikasi / Nomor Dokumen')" :error="docForm.errors.code" required>
                         <input
@@ -103,7 +103,7 @@ const publicText = usePublicContentText();
                             v-model="docForm.code"
                             type="text"
                             :placeholder="publicText('copy.vue_verification_index', 'placeholder_011', 'Tempel kode verifikasi atau nomor SKL/Legalisir')"
-                            class="w-full rounded-lg border border-slate-300 px-3 py-2 font-mono text-sm"
+                            class="font-mono"
                         />
                     </FormField>
                     <AppButton type="submit" :disabled="docForm.processing">
@@ -113,11 +113,11 @@ const publicText = usePublicContentText();
 
                 <div
                     v-if="documentResult"
-                    class="rounded-xl border p-4 space-y-2 text-sm"
+                    class="rounded-[var(--public-radius-sm)] border p-4 space-y-2 text-sm"
                     :class="
                         documentResult.status === 'valid'
-                            ? 'border-emerald-200 bg-emerald-50 text-emerald-950'
-                            : 'border-rose-200 bg-rose-50 text-rose-950'
+                            ? 'border-[color-mix(in_srgb,var(--green)_35%,var(--public-line))] bg-[var(--green-soft)] text-[var(--public-ink)]'
+                            : 'border-[color-mix(in_srgb,var(--red)_35%,var(--public-line))] bg-[var(--red-soft)] text-[var(--red)]'
                     "
                 >
                     <div class="flex items-center justify-between gap-2">
@@ -135,13 +135,13 @@ const publicText = usePublicContentText();
                 </div>
             </div>
 
-            <div v-else class="rounded-2xl border border-slate-200 bg-white p-6 space-y-5">
+            <div v-else class="rounded-[var(--public-radius-md)] border border-[var(--public-line)] bg-[var(--public-surface)] p-6 space-y-5">
                 <form @submit.prevent="submitStudent" class="grid gap-3 md:grid-cols-2">
                     <FormField id="verify-nisn" :label="publicText('copy.vue_verification_index', 'label_10002', 'NISN Siswa')" :error="studentForm.errors.nisn" required>
-                        <input id="verify-nisn" v-model="studentForm.nisn" type="text" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+                        <input id="verify-nisn" v-model="studentForm.nisn" type="text" />
                     </FormField>
                     <FormField id="verify-name" :label="publicText('copy.vue_verification_index', 'label_10003', 'Nama Siswa (Minimal 3 Huruf)')" :error="studentForm.errors.name" required>
-                        <input id="verify-name" v-model="studentForm.name" type="text" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+                        <input id="verify-name" v-model="studentForm.name" type="text" />
                     </FormField>
                     <div class="md:col-span-2">
                         <AppButton type="submit" :disabled="studentForm.processing">
@@ -152,8 +152,8 @@ const publicText = usePublicContentText();
 
                 <div
                     v-if="studentResult"
-                    class="rounded-xl border p-4 text-sm space-y-1"
-                    :class="studentResult.found ? 'border-emerald-200 bg-emerald-50 text-emerald-950' : 'border-rose-200 bg-rose-50 text-rose-950'"
+                    class="rounded-[var(--public-radius-sm)] border p-4 text-sm space-y-1"
+                    :class="studentResult.found ? 'border-[color-mix(in_srgb,var(--green)_35%,var(--public-line))] bg-[var(--green-soft)] text-[var(--public-ink)]' : 'border-[color-mix(in_srgb,var(--red)_35%,var(--public-line))] bg-[var(--red-soft)] text-[var(--red)]'"
                 >
                     <p class="font-semibold">{{ studentResult.message }}</p>
                     <div v-if="studentResult.found" class="text-xs space-y-0.5">

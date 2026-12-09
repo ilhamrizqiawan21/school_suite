@@ -81,7 +81,7 @@ const categoryIcon = (value: string): string => {
             <header v-if="contentBlocks?.['tracking.hero']?.visible !== false" class="portal-hero madrasah-service-hero text-center">
                 <p class="madrasah-service-label mx-auto"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> {{ heroBlock.label || 'PUSAT LAYANAN INFORMASI & PELACAKAN RESMI' }}</p>
                 <h1>{{ heroBlock.title || 'Pusat Lacak Status Layanan Terpadu' }}</h1>
-                <p class="font-bold tracking-wider uppercase text-emerald-100">{{ school.name }}</p>
+                <p class="font-semibold text-[var(--public-on-deep-muted)]">{{ school.name }}</p>
                 <p class="mx-auto">{{ heroBlock.subtitle || 'Lacak progres seluruh permohonan online Anda secara transparan dan realtime dengan memasukkan Nomor Tiket atau Kode Registrasi Pengajuan beserta PIN Verifikasi.' }}</p>
                 <div class="tracking-wave" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0,45 C320,110 440,15 720,65 C1000,115 1140,25 1440,55 L1440,120 L0,120 Z" fill="var(--public-paper)" /></svg></div>
             </header>

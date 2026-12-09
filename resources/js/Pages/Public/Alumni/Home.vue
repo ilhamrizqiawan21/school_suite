@@ -705,7 +705,7 @@ const initials = (name: string) =>
 
                         <!-- Mode 3: Tabel Rapi -->
                         <div v-else-if="view === 'table'" class="ika-table-scroll">
-                            <table>
+                            <table class="app-table">
                                 <thead>
                                     <tr>
                                         <th>{{ publicText("copy.vue_alumni_home", "text_050", "Profil") }}</th>
@@ -954,12 +954,12 @@ const initials = (name: string) =>
                         </button>
                     </form>
 
-                    <div v-if="ekartuSearched && ekartuMatched" class="max-w-md mx-auto mb-6 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-left text-xs space-y-1">
-                        <p class="font-extrabold text-emerald-950 text-sm">{{ ekartuMatched.full_name }}</p>
-                        <p class="text-emerald-800">{{ publicText("copy.vue_alumni_home", "text_9003", "Angkatan") }} {{ ekartuMatched.graduation_year }} • {{ ekartuMatched.major_or_class || 'Alumni Terverifikasi' }}</p>
-                        <p class="text-emerald-700">{{ publicText("copy.vue_alumni_home", "text_076", "Profil ditemukan di direktori. Silakan masuk ke akun alumni Anda untuk mengunduh PDF E-KTA resmi ber-QR.") }}</p>
+                    <div v-if="ekartuSearched && ekartuMatched" class="max-w-md mx-auto mb-6 rounded-[var(--public-radius-md)] border border-[color-mix(in_srgb,var(--green)_35%,var(--public-line))] bg-[var(--green-soft)] p-4 text-left text-xs space-y-1">
+                        <p class="font-bold text-[var(--public-ink)] text-sm">{{ ekartuMatched.full_name }}</p>
+                        <p class="text-[var(--green)]">{{ publicText("copy.vue_alumni_home", "text_9003", "Angkatan") }} {{ ekartuMatched.graduation_year }} • {{ ekartuMatched.major_or_class || 'Alumni Terverifikasi' }}</p>
+                        <p class="text-[var(--public-muted)]">{{ publicText("copy.vue_alumni_home", "text_076", "Profil ditemukan di direktori. Silakan masuk ke akun alumni Anda untuk mengunduh PDF E-KTA resmi ber-QR.") }}</p>
                     </div>
-                    <div v-else-if="ekartuSearched" class="max-w-md mx-auto mb-6 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-900">
+                    <div v-else-if="ekartuSearched" class="max-w-md mx-auto mb-6 rounded-[var(--public-radius-md)] border border-[color-mix(in_srgb,var(--gold)_35%,var(--public-line))] bg-[var(--gold-soft)] p-4 text-xs text-[var(--gold)]">
                         {{ publicText("copy.vue_alumni_home", "text_077", "Untuk mengunduh file PDF E-KTA resmi ber-QR Code, silakan masuk ke akun alumni dan pastikan profil telah disetujui.") }}
                     </div>
 

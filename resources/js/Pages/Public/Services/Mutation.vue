@@ -154,7 +154,7 @@ const publicText = usePublicContentText();
                 {{ publicText("copy.vue_services_mutation", "text_004", "Periode/semester aktif belum tersedia sehingga pengajuan mutasi sementara ditutup.") }}
             </div>
 
-            <div v-if="issuedReceipt" class="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-950 space-y-1 mb-6">
+            <div v-if="issuedReceipt" class="rounded-[var(--public-radius-md)] border border-[color-mix(in_srgb,var(--green)_35%,var(--public-line))] bg-[var(--green-soft)] p-4 text-sm text-[var(--public-ink)] space-y-1 mb-6">
                 <p class="font-bold">{{ publicText("copy.vue_services_mutation", "text_005", "Permohonan Mutasi Terkirim!") }}</p>
                 <p>{{ publicText("copy.vue_services_mutation", "text_006", "Kode Mutasi:") }} <strong class="font-mono">{{ issuedReceipt.mutation_code }}</strong> {{ publicText("copy.vue_services_mutation", "text_007", "| Tiket Lacak:") }} <strong class="font-mono">{{ issuedReceipt.ticket_code }}</strong> {{ publicText("copy.vue_services_mutation", "text_008", "| PIN:") }} <strong class="font-mono">{{ issuedReceipt.verification_secret }}</strong></p>
             </div>
@@ -181,7 +181,7 @@ const publicText = usePublicContentText();
                             <span><strong>{{ publicText("copy.vue_services_mutation", "text_013", "Mutasi Keluar") }}</strong><small>{{ publicText("copy.vue_services_mutation", "text_014", "Pindah ke sekolah tujuan") }}</small></span>
                         </label>
                     </div>
-                    <p v-if="form.errors.direction" class="text-sm text-rose-700" role="alert">{{ form.errors.direction }}</p>
+                    <p v-if="form.errors.direction" class="text-sm text-[var(--red)]" role="alert">{{ form.errors.direction }}</p>
                 </fieldset>
 
                 <div class="form-section-header">
@@ -247,37 +247,38 @@ const publicText = usePublicContentText();
                 <div class="form-section-header">
                     <i class="fa-solid fa-clock-rotate-left mr-2" aria-hidden="true"></i>{{ publicText("copy.vue_services_mutation", "text_018", "Riwayat Pengajuan Mutasi Anda") }}
                 </div>
-                <div v-for="m in myMutations" :key="m.id" class="rounded-xl border border-slate-200 p-4 text-sm space-y-2">
+                <div v-for="m in myMutations" :key="m.id" class="rounded-[var(--public-radius-md)] border border-[var(--public-line)] p-4 text-sm space-y-2">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <p class="font-semibold">{{ m.mutation_code }} — {{ m.student_name }} ({{ m.direction === 'incoming' ? 'Masuk' : 'Keluar' }})</p>
                         <StatusBadge :status="m.status" :tone="statusTone(m.status)" size="sm" />
                     </div>
-                    <p class="text-xs text-slate-600">{{ m.reason }}</p>
-                    <p v-if="m.revision_note" class="text-xs text-amber-800">{{ publicText("copy.vue_services_mutation", "text_9001", "Catatan Perbaikan:") }} {{ m.revision_note }}</p>
-                    <p v-if="m.decision_note" class="text-xs text-slate-700">{{ publicText("copy.vue_services_mutation", "text_9002", "Catatan Keputusan:") }} {{ m.decision_note }}</p>
+                    <p class="text-xs text-[var(--public-muted)]">{{ m.reason }}</p>
+                    <p v-if="m.revision_note" class="text-xs text-[var(--gold)]">{{ publicText("copy.vue_services_mutation", "text_9001", "Catatan Perbaikan:") }} {{ m.revision_note }}</p>
+                    <p v-if="m.decision_note" class="text-xs text-[var(--public-ink)]">{{ publicText("copy.vue_services_mutation", "text_9002", "Catatan Keputusan:") }} {{ m.decision_note }}</p>
                     <div class="flex flex-wrap gap-2">
                         <a
                             v-if="m.has_official_letter"
                             :href="`/layanan/mutasi/${m.id}/surat.pdf`"
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="rounded-md bg-emerald-700 px-3 py-1 text-xs font-semibold text-white"
+                            class="ui-button ui-button--primary ui-button--sm"
                         >
                             {{ publicText("copy.vue_services_mutation", "text_019", "Unduh Surat Mutasi (PDF)") }}
                         </a>
-                        <button
+                        <AppButton
                             v-if="m.status === 'needs_revision'"
                             type="button"
-                            class="rounded-md border border-amber-300 px-3 py-1 text-xs font-semibold text-amber-800"
+                            variant="secondary"
+                            size="sm"
                             @click="startRevision(m)"
                         >
                             {{ publicText("copy.vue_services_mutation", "text_020", "Perbaiki Berkas") }}
-                        </button>
+                        </AppButton>
                     </div>
                 </div>
             </div>
 
-            <form v-if="revisingItem" @submit.prevent="submitRevision" class="card-custom mutasi-form-card border border-amber-300 space-y-3 mt-6">
+            <form v-if="revisingItem" @submit.prevent="submitRevision" class="card-custom mutasi-form-card border border-[color-mix(in_srgb,var(--gold)_40%,var(--public-line))] space-y-3 mt-6">
                 <div class="form-section-header">
                     <i class="fa-solid fa-pen-clip mr-2" aria-hidden="true"></i>{{ publicText("copy.vue_services_mutation", "text_9003", "Perbaikan Permohonan") }} {{ revisingItem.mutation_code }}
                 </div>

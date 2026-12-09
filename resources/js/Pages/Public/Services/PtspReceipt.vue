@@ -3,6 +3,8 @@ import { usePublicContentText } from '@/composables/usePublicContentText';
 import { Link, useForm, usePage } from '@inertiajs/vue3';
 import Head from '@/components/PublicHead.vue';
 import { computed, ref } from 'vue';
+import AppButton from '@/components/AppButton.vue';
+import FormField from '@/components/FormField.vue';
 import PublicHeader from '@/components/PublicHeader.vue';
 import StatusBadge from '@/components/StatusBadge.vue';
 import { publicThemeStyle } from '@/composables/publicTheme';
@@ -114,12 +116,13 @@ const publicText = usePublicContentText();
                 </div>
 
                 <form v-if="canCancel && showCancelForm" class="cancel-form" @submit.prevent="submitCancel">
-                    <label for="cancel-reason" class="cancel-label">{{ publicText("copy.vue_services_ptspreceipt", "text_013", "Alasan Pembatalan Permohonan") }}</label>
-                    <textarea id="cancel-reason" v-model="cancelForm.reason" rows="2" :placeholder="publicText('copy.vue_services_ptspreceipt', 'placeholder_018', 'Tuliskan alasan pembatalan (opsional)...')" />
+                    <FormField id="cancel-reason" :label="publicText('copy.vue_services_ptspreceipt', 'text_013', 'Alasan Pembatalan Permohonan')" :error="cancelForm.errors.reason">
+                        <textarea id="cancel-reason" v-model="cancelForm.reason" rows="2" :placeholder="publicText('copy.vue_services_ptspreceipt', 'placeholder_018', 'Tuliskan alasan pembatalan (opsional)...')" />
+                    </FormField>
                     <div class="action-row">
-                        <button type="submit" class="ui-button ui-button--danger ui-button--sm" :disabled="cancelForm.processing">
+                        <AppButton type="submit" variant="danger" size="sm" :loading="cancelForm.processing" :disabled="cancelForm.processing">
                             {{ publicText("copy.vue_services_ptspreceipt", "text_014", "Konfirmasi Batalkan Permohonan") }}
-                        </button>
+                        </AppButton>
                     </div>
                 </form>
             </section>

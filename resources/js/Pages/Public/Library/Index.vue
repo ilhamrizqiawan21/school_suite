@@ -205,14 +205,14 @@ const publicText = usePublicContentText();
                         </div>
                         <p class="text-xs text-slate-500">{{ publicText("copy.vue_library_index", "text_9001", "Kode:") }} {{ item.code }} {{ publicText("copy.vue_library_index", "text_9002", "• Rak:") }} {{ item.shelf_location || '-' }}</p>
                         <div v-if="item.can_access_material && (item.has_ebook_file || item.ebook_url)" class="pt-1 flex gap-2">
-                            <a v-if="item.has_ebook_file" :href="`/perpustakaan/koleksi/${item.id}/unduh`" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-emerald-700 underline">
+                            <a v-if="item.has_ebook_file" :href="`/perpustakaan/koleksi/${item.id}/unduh`" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-[var(--public-primary)] underline">
                                 {{ publicText("copy.vue_library_index", "text_030", "Unduh E-Book") }}
                             </a>
-                            <a v-if="item.ebook_url" :href="item.ebook_url" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-indigo-700 underline">
+                            <a v-if="item.ebook_url" :href="item.ebook_url" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-[var(--public-primary)] underline">
                                 {{ publicText("copy.vue_library_index", "text_031", "Buka Tautan Baca") }}
                             </a>
                         </div>
-                        <p v-else-if="item.format !== 'physical' && !item.can_access_material" class="text-xs text-amber-700">
+                        <p v-else-if="item.format !== 'physical' && !item.can_access_material" class="text-xs text-[var(--gold)]">
                             {{ publicText("copy.vue_library_index", "text_032", "Masuk sebagai anggota sekolah untuk mengakses materi digital ini.") }}
                         </p>
                     </article>
@@ -220,57 +220,57 @@ const publicText = usePublicContentText();
             </div>
 
             <div class="grid gap-6 md:grid-cols-2">
-                <form id="kunjungan-pustaka" @submit.prevent="submitVisit" class="rounded-2xl border border-slate-200 bg-white p-6 space-y-3">
-                    <h2 class="text-base font-bold text-slate-900">{{ publicText("copy.vue_library_index", "text_033", "Presensi Kunjungan Perpustakaan") }}</h2>
-                    <div v-if="visitReceipt" class="rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-900">
+                <form id="kunjungan-pustaka" @submit.prevent="submitVisit" class="rounded-[var(--public-radius-md)] border border-[var(--public-line)] bg-[var(--public-surface)] p-6 space-y-3">
+                    <h2 class="text-base font-bold text-[var(--public-ink)]">{{ publicText("copy.vue_library_index", "text_033", "Presensi Kunjungan Perpustakaan") }}</h2>
+                    <div v-if="visitReceipt" class="rounded-[var(--public-radius-sm)] border border-[color-mix(in_srgb,var(--green)_35%,var(--public-line))] bg-[var(--green-soft)] p-3 text-xs text-[var(--public-ink)]">
                         {{ publicText("copy.vue_library_index", "text_034", "Kunjungan") }} <strong>{{ visitReceipt.visitor_name }}</strong> {{ publicText("copy.vue_library_index", "text_9003", "tercatat (") }}{{ visitReceipt.method }}).
                     </div>
                     <FormField id="lib-visit-qr" :label="publicText('copy.vue_library_index', 'label_10001', 'Scan QR / Token Kartu Siswa (Opsional)')">
-                        <input id="lib-visit-qr" v-model="visitForm.card_token" type="text" :placeholder="publicText('copy.vue_library_index', 'placeholder_055', 'Tempel kode QR kartu')" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+                        <input id="lib-visit-qr" v-model="visitForm.card_token" type="text" :placeholder="publicText('copy.vue_library_index', 'placeholder_055', 'Tempel kode QR kartu')" />
                     </FormField>
                     <FormField id="lib-visit-name" :label="publicText('copy.vue_library_index', 'label_10002', 'Atau Input Nama Manual')">
-                        <input id="lib-visit-name" v-model="visitForm.visitor_name" type="text" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+                        <input id="lib-visit-name" v-model="visitForm.visitor_name" type="text" />
                     </FormField>
                     <FormField id="lib-visit-purpose" :label="publicText('copy.vue_library_index', 'label_10003', 'Keperluan Kunjungan')">
-                        <input id="lib-visit-purpose" v-model="visitForm.purpose" type="text" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+                        <input id="lib-visit-purpose" v-model="visitForm.purpose" type="text" />
                     </FormField>
                     <AppButton type="submit" :disabled="visitForm.processing">{{ publicText("copy.vue_library_index", "text_035", "Catat Kunjungan") }}</AppButton>
                 </form>
 
                 <div v-if="isLoggedIn" class="space-y-6">
-                    <form id="bebas-pustaka" v-if="students.length" @submit.prevent="submitClearance" class="rounded-2xl border border-slate-200 bg-white p-6 space-y-3">
-                        <h2 class="text-base font-bold text-slate-900">{{ publicText("copy.vue_library_index", "text_036", "Bebas Pustaka") }}</h2>
+                    <form id="bebas-pustaka" v-if="students.length" @submit.prevent="submitClearance" class="rounded-[var(--public-radius-md)] border border-[var(--public-line)] bg-[var(--public-surface)] p-6 space-y-3">
+                        <h2 class="text-base font-bold text-[var(--public-ink)]">{{ publicText("copy.vue_library_index", "text_036", "Bebas Pustaka") }}</h2>
                         <FormField id="lib-clr-student" :label="publicText('copy.vue_library_index', 'label_10004', 'Pilih Siswa')" required>
-                            <select id="lib-clr-student" v-model="clearanceForm.student_id" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+                            <select id="lib-clr-student" v-model="clearanceForm.student_id">
                                 <option v-for="s in students" :key="s.student_id" :value="s.student_id">{{ s.name }} ({{ s.nis }})</option>
                             </select>
                         </FormField>
                         <AppButton type="submit" :disabled="clearanceForm.processing">{{ publicText("copy.vue_library_index", "text_037", "Cek & Terbitkan Bebas Pustaka") }}</AppButton>
-                        <div v-if="clearanceResult" class="rounded-lg border p-3 text-xs" :class="clearanceResult.status === 'cleared' ? 'border-emerald-200 bg-emerald-50 text-emerald-900' : 'border-rose-200 bg-rose-50 text-rose-900'">
+                        <div v-if="clearanceResult" class="rounded-[var(--public-radius-sm)] border p-3 text-xs" :class="clearanceResult.status === 'cleared' ? 'border-[color-mix(in_srgb,var(--green)_35%,var(--public-line))] bg-[var(--green-soft)] text-[var(--public-ink)]' : 'border-[color-mix(in_srgb,var(--red)_35%,var(--public-line))] bg-[var(--red-soft)] text-[var(--red)]'">
                             <p class="font-bold">{{ clearanceResult.clearance_code }} — {{ clearanceResult.notes }}</p>
                         </div>
                         <div v-for="c in myClearances" :key="c.id" class="text-xs flex justify-between items-center border-t pt-2">
                             <span>{{ c.clearance_code }} ({{ c.status }})</span>
-                            <a v-if="c.status === 'cleared'" :href="`/perpustakaan/bebas-pustaka/${c.id}/pdf`" target="_blank" rel="noopener noreferrer" class="text-emerald-700 font-semibold underline">{{ publicText("copy.vue_library_index", "text_038", "Unduh PDF") }}</a>
+                            <a v-if="c.status === 'cleared'" :href="`/perpustakaan/bebas-pustaka/${c.id}/pdf`" target="_blank" rel="noopener noreferrer" class="text-[var(--public-primary)] font-semibold underline">{{ publicText("copy.vue_library_index", "text_038", "Unduh PDF") }}</a>
                         </div>
                     </form>
 
-                    <form id="usulan-pustaka" @submit.prevent="submitProcurement" class="rounded-2xl border border-slate-200 bg-white p-6 space-y-3">
-                        <h2 class="text-base font-bold text-slate-900">{{ publicText("copy.vue_library_index", "text_039", "Usul Pengadaan Koleksi Baru") }}</h2>
+                    <form id="usulan-pustaka" @submit.prevent="submitProcurement" class="rounded-[var(--public-radius-md)] border border-[var(--public-line)] bg-[var(--public-surface)] p-6 space-y-3">
+                        <h2 class="text-base font-bold text-[var(--public-ink)]">{{ publicText("copy.vue_library_index", "text_039", "Usul Pengadaan Koleksi Baru") }}</h2>
                         <FormField id="lib-proc-title" :label="publicText('copy.vue_library_index', 'label_10005', 'Judul Buku / Koleksi')" :error="procurementForm.errors.title" required>
-                            <input id="lib-proc-title" v-model="procurementForm.title" type="text" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+                            <input id="lib-proc-title" v-model="procurementForm.title" type="text" />
                         </FormField>
                         <FormField id="lib-proc-reason" :label="publicText('copy.vue_library_index', 'label_10006', 'Alasan / Kebutuhan')" :error="procurementForm.errors.reason" required>
-                            <textarea id="lib-proc-reason" v-model="procurementForm.reason" rows="2" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+                            <textarea id="lib-proc-reason" v-model="procurementForm.reason" rows="2" />
                         </FormField>
                         <AppButton type="submit" :disabled="procurementForm.processing">{{ publicText("copy.vue_library_index", "text_040", "Kirim Usulan Buku") }}</AppButton>
                     </form>
                 </div>
             </div>
 
-            <section class="rounded-3xl bg-gradient-to-r from-kemenag-900 to-emerald-800 p-8 text-center text-white space-y-2">
-                <h2 class="text-xl font-extrabold">{{ publicText("copy.vue_library_index", "text_041", "Membangun Generasi Emas Melalui Kegemaran Membaca") }}</h2>
-                <h3 class="text-sm font-semibold text-amber-300">{{ publicText("copy.vue_library_index", "text_042", "“Iqra’ — Membaca untuk Berakhlak, Berkarya, dan Memimpin”") }}</h3>
+            <section class="rounded-[var(--public-radius-md)] bg-[var(--public-deep)] p-8 text-center text-[var(--public-on-deep)] space-y-2">
+                <h2 class="text-xl font-bold">{{ publicText("copy.vue_library_index", "text_041", "Membangun Generasi Emas Melalui Kegemaran Membaca") }}</h2>
+                <h3 class="text-sm font-semibold text-[var(--public-accent)]">{{ publicText("copy.vue_library_index", "text_042", "“Iqra’ — Membaca untuk Berakhlak, Berkarya, dan Memimpin”") }}</h3>
             </section>
         </main>
     </div>

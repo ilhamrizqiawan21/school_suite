@@ -71,14 +71,6 @@
                     --portal-primary: {{ $portalPrimary }};
                     --portal-primary-deep: color-mix(in srgb, var(--portal-primary) 78%, var(--mix-deep, #0b0f14));
                 }
-                body.madrasah-inertia-shell :is(.bg-kemenag-700, .bg-emerald-700, .bg-emerald-800) { background-color: var(--portal-primary) !important; }
-                body.madrasah-inertia-shell :is(.bg-kemenag-800, .bg-kemenag-900, .bg-kemenag-950, .bg-emerald-900, .bg-emerald-950) { background-color: var(--portal-primary-deep) !important; }
-                body.madrasah-inertia-shell :is(.text-kemenag-600, .text-kemenag-700, .text-kemenag-800, .text-emerald-600, .text-emerald-700, .text-emerald-800) { color: var(--portal-primary) !important; }
-                body.madrasah-inertia-shell :is(.border-kemenag-700, .border-kemenag-800, .border-emerald-500, .border-emerald-600, .border-emerald-700) { border-color: color-mix(in srgb, var(--portal-primary) 72%, transparent) !important; }
-                body.madrasah-inertia-shell :is(.from-kemenag-700, .from-emerald-700) { --tw-gradient-from: var(--portal-primary) var(--tw-gradient-from-position); }
-                body.madrasah-inertia-shell :is(.to-kemenag-800, .to-emerald-800, .to-emerald-700) { --tw-gradient-to: var(--portal-primary) var(--tw-gradient-to-position); }
-                body.madrasah-inertia-shell :is(.hover\:bg-kemenag-700:hover, .hover\:bg-kemenag-800:hover, .hover\:bg-emerald-800:hover) { background-color: var(--portal-primary) !important; }
-                body.madrasah-inertia-shell :is(.hover\:text-kemenag-700:hover, .hover\:text-kemenag-800:hover, .hover\:text-emerald-700:hover, .hover\:text-emerald-800:hover) { color: var(--portal-primary) !important; }
             </style>
         @elseif (($page['component'] ?? '') === 'Academic/Attendance/Kiosk')
             <link rel="stylesheet" href="{{ asset('madrasah-theme/fonts.css') }}">

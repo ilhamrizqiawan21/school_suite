@@ -7,7 +7,8 @@
     --brand-facebook: #1877f2;
 }
 
-.public-site {
+.public-site,
+[data-madrasah-service] {
     --public-primary: var(--school-primary);
     --public-accent: var(--admin-accent, var(--topbar-accent));
     --public-tint: 2.5%;
@@ -284,7 +285,8 @@ body .public-site .status-badge.is-open {
 }
 
 /* Public pages inherit each school's configured identity color. */
-.public-site {
+.public-site,
+[data-madrasah-service] {
     --paper: var(--public-paper);
     --deep: var(--public-deep);
     --gold: var(--public-gold);

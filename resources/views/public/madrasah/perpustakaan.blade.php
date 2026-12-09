@@ -40,6 +40,17 @@
   <link rel="stylesheet" href="/madrasah-theme/perpustakaan/font-awesome.min.css">
   <link rel="stylesheet" href="/madrasah-theme/perpustakaan/iziToast.min.css">
 
+  @php
+    $libPrimary = data_get($profile ?? [], 'theme.primary') ?: data_get($school ?? [], 'theme.primary', '#3157a4');
+    if (! is_string($libPrimary) || preg_match('/^#[0-9a-fA-F]{6}$/', $libPrimary) !== 1) {
+        $libPrimary = '#3157a4';
+    }
+    $libAccent = data_get($profile ?? [], 'theme.accent') ?: data_get($school ?? [], 'theme.accent', '#fbc128');
+    if (! is_string($libAccent) || preg_match('/^#[0-9a-fA-F]{6}$/', $libAccent) !== 1) {
+        $libAccent = '#fbc128';
+    }
+    $libShades = [50 => 4, 100 => 10, 200 => 20, 300 => 35, 400 => 55, 500 => 75, 600 => 90, 700 => 100, 800 => 85, 900 => 70, 950 => 55];
+  @endphp
   <!-- Tailwind CSS CDN -->
   <script src="/madrasah-theme/perpustakaan/saved_resource"></script>
   <script>
@@ -48,21 +59,21 @@
         extend: {
           colors: {
             kemenag: {
-              50: '#ecfdf5',
-              100: '#d1fae5',
-              200: '#a7f3d0',
-              300: '#6ee7b7',
-              400: '#34d399',
-              500: '#10b981',
-              600: '#059669',
-              700: '#047857',
-              800: '#065f46',
-              900: '#064e3b',
-              950: '#022c22'
+              50: '#eef2f9',
+              100: '#dce5f4',
+              200: '#b8cbe8',
+              300: '#90aedc',
+              400: '#6790cf',
+              500: '#4973bb',
+              600: '#3962ad',
+              700: '{{ $libPrimary }}',
+              800: '#274685',
+              900: '#1f386b',
+              950: '#142344'
             },
             accent: {
-              gold: '#f59e0b',
-              yellow: '#fbbf24',
+              gold: '{{ $libAccent }}',
+              yellow: '{{ $libAccent }}',
               soft: '#fef3c7'
             }
           },
@@ -86,11 +97,23 @@
   </script>
 
   <style>
+    :root { --portal-identity: {{ $libPrimary }}; --mix-deep: #0b0f14; }
+    @foreach ($libShades as $shade => $weight)
+      @php
+        $mixTarget = $shade >= 800 ? 'var(--mix-deep, #0b0f14)' : '#ffffff';
+        $tone = "color-mix(in srgb, var(--portal-identity) {$weight}%, {$mixTarget})";
+      @endphp
+      .text-kemenag-{{ $shade }}, .text-emerald-{{ $shade }}, .hover\:text-kemenag-{{ $shade }}:hover, .hover\:text-emerald-{{ $shade }}:hover { color: {{ $tone }} !important; }
+      .bg-kemenag-{{ $shade }}, .bg-emerald-{{ $shade }}, .hover\:bg-kemenag-{{ $shade }}:hover, .hover\:bg-emerald-{{ $shade }}:hover { background-color: {{ $tone }} !important; }
+      .border-kemenag-{{ $shade }}, .border-emerald-{{ $shade }}, .hover\:border-kemenag-{{ $shade }}:hover, .hover\:border-emerald-{{ $shade }}:hover { border-color: {{ $tone }} !important; }
+      .from-kemenag-{{ $shade }}, .from-emerald-{{ $shade }} { --tw-gradient-from: {{ $tone }} var(--tw-gradient-from-position) !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important; }
+      .to-kemenag-{{ $shade }}, .to-emerald-{{ $shade }} { --tw-gradient-to: {{ $tone }} var(--tw-gradient-to-position) !important; }
+    @endforeach
     /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: #f1f5f9; }
-    ::-webkit-scrollbar-thumb { background: #059669; border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: #047857; }
+    ::-webkit-scrollbar-thumb { background: var(--portal-identity); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: color-mix(in srgb, var(--portal-identity) 85%, var(--mix-deep)); }
 
     /* Pause Animation on Hover */
     .pause-on-hover:hover { animation-play-state: paused !important; }
@@ -870,7 +893,7 @@
           @if (!empty($libraryHeroSection['title']))
             {{ $libraryHeroSection['title'] }}
           @else
-            {{ ($contentBlocks['copy.blade_perpustakaan']['text_039'] ?? 'Membuka Cakrawala Ilmu,') }} <span class="text-transparent bg-clip-text bg-gradient-to-r from-accent-yellow via-yellow-200 to-emerald-200">{{ ($contentBlocks['copy.blade_perpustakaan']['text_040'] ?? 'Menumbuhkan Karakter Mulia') }}</span> {{ ($contentBlocks['copy.blade_perpustakaan']['text_041'] ?? 'Melalui Literasi') }}
+            {{ ($contentBlocks['copy.blade_perpustakaan']['text_039'] ?? 'Membuka Cakrawala Ilmu,') }} <span class="text-accent-yellow">{{ ($contentBlocks['copy.blade_perpustakaan']['text_040'] ?? 'Menumbuhkan Karakter Mulia') }}</span> {{ ($contentBlocks['copy.blade_perpustakaan']['text_041'] ?? 'Melalui Literasi') }}
           @endif
         </h1>
 

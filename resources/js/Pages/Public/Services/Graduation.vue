@@ -117,19 +117,19 @@ const countdownParts = computed(() => remaining.value ?? ['Hari', 'Jam', 'Menit'
                 </AppButton>
             </form>
 
-            <div v-if="result" class="rounded-2xl border p-6 text-sm space-y-3" :class="result.found && result.released ? 'border-emerald-200 bg-emerald-50 text-emerald-950' : 'border-amber-200 bg-amber-50 text-amber-950'">
+            <div v-if="result" class="rounded-[var(--public-radius-md)] border p-6 text-sm space-y-3" :class="result.found && result.released ? 'border-[color-mix(in_srgb,var(--green)_35%,var(--public-line))] bg-[var(--green-soft)] text-[var(--public-ink)]' : 'border-[color-mix(in_srgb,var(--gold)_35%,var(--public-line))] bg-[var(--gold-soft)] text-[var(--gold)]'">
                 <p class="font-bold">{{ result.message }}</p>
                 <div v-if="result.released && result.record" class="space-y-1 text-xs sm:text-sm">
                     <p>{{ publicText("copy.vue_services_graduation", "text_009", "Program:") }} <strong>{{ result.record.batch_title }}</strong></p>
                     <p>{{ publicText("copy.vue_services_graduation", "text_010", "Nama:") }} <strong>{{ result.record.student_name }}</strong> {{ publicText("copy.vue_services_graduation", "text_9002", "(NIS") }} {{ result.record.nis }})</p>
-                    <p>{{ publicText("copy.vue_services_graduation", "text_011", "Keputusan:") }} <strong class="uppercase">{{ result.record.decision === 'graduated' ? 'LULUS' : 'TIDAK LULUS' }}</strong></p>
+                    <p>{{ publicText("copy.vue_services_graduation", "text_011", "Keputusan:") }} <strong>{{ result.record.decision === 'graduated' ? 'Lulus' : 'Tidak lulus' }}</strong></p>
                     <p>{{ publicText("copy.vue_services_graduation", "text_012", "Nomor SKL:") }} <strong class="font-mono">{{ result.record.skl_number }}</strong></p>
                     <div v-if="result.record.has_skl_pdf" class="pt-2">
                         <a
                             :href="`/layanan/kelulusan/${result.record.id}/skl.pdf`"
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="inline-block rounded-lg bg-emerald-700 px-4 py-2 text-xs font-semibold text-white"
+                            class="ui-button ui-button--primary ui-button--sm"
                         >
                             {{ publicText("copy.vue_services_graduation", "text_013", "Unduh Dokumen SKL (PDF)") }}
                         </a>
