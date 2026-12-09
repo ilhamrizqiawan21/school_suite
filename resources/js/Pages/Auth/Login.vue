@@ -45,13 +45,14 @@ onMounted(() => {
         const savedTheme = localStorage.getItem('school-suite-theme');
         if (savedTheme === 'dark' || savedTheme === 'light') {
             document.documentElement.setAttribute('data-theme', savedTheme);
+            document.documentElement.style.colorScheme = savedTheme;
         }
     } catch {
         // Ignore storage errors in restricted contexts.
     }
 
     if (props.branding?.theme_primary) {
-        document.documentElement.style.setProperty('--primary', props.branding.theme_primary);
+        document.documentElement.style.setProperty('--school-primary', props.branding.theme_primary);
     }
 
     if (props.branding?.favicon_url) {
@@ -67,6 +68,9 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
     document.documentElement.classList.remove('login-page-active');
+    if (props.branding?.theme_primary) {
+        document.documentElement.style.removeProperty('--school-primary');
+    }
 });
 
 const submit = () => {

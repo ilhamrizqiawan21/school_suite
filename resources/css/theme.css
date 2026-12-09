@@ -13,8 +13,8 @@ html[data-theme='dark'] { color-scheme: dark; }
 html[data-admin-branding] {
     --school-primary: var(--admin-primary);
     --topbar-accent: var(--admin-accent, #fbc128);
-    --topbar-ribbon-bg: color-mix(in srgb, var(--admin-primary) 42%, #022018);
-    --topbar-ribbon-border: color-mix(in srgb, var(--admin-primary) 55%, #022018);
+    --topbar-ribbon-bg: color-mix(in srgb, var(--admin-primary) 42%, var(--mix-deep, #0b0f14));
+    --topbar-ribbon-border: color-mix(in srgb, var(--admin-primary) 55%, var(--mix-deep, #0b0f14));
     --font-ui: var(--admin-font);
     --button-radius: 6px;
     --radius-sm: var(--admin-radius);
