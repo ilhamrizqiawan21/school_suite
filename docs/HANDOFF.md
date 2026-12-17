@@ -1,6 +1,43 @@
 # Implementation Handoff — School Suite
 
-Dokumen kerja ini diisi ulang oleh Gemini untuk perubahan yang diserahkan untuk review.
+## Mulai di sini — Refactor panel School Suite
+
+**Status 16 Desember 2026.** Tahap 0 selesai. Mockup Tahap 1 siap ditinjau. Tujuan pekerjaan ini adalah menjaga identitas sekolah sepanjang alur portal publik → login → panel, sambil menyesuaikan isi dan kepadatan layar dengan pekerjaan setiap peran.
+
+**Aturan sesi dari pengguna.** Setiap tahap atau pengerjaan diakhiri dengan pergantian sesi. Sebelum menutup sesi, perbarui status di bagian ini dan tambahkan catatan hasil di bawahnya. Cantumkan lingkup, berkas atau tautan desain, keputusan, verifikasi aktual, bukti, risiko, cara meninjau dan membatalkan perubahan, serta langkah pertama sesi berikutnya. Pertahankan riwayat. Berhenti di batas pekerjaan yang diminta. Jika pekerjaan baru sebagian, tandai bagian yang tersisa agar sesi berikutnya dapat melanjutkannya.
+
+### Sesi berikutnya · Tinjauan Tahap 1
+
+1. Buka [file FigCraft](audit-panel/mockup/school-suite-tahap-1.figcraft) dan ikuti [urutan tinjauan](audit-panel/MOCKUP-TAHAP-1.md). Mulai dari frame 2636 untuk alur ponsel dengan warna sekolah dan 2953 untuk Academic Blue di desktop.
+2. Setelah desain disetujui, mulai Tahap 2 dengan memetakan prioritas `theme_primary` dan `admin_theme.primary` pada konfigurasi lama. Gunakan fixture sintetis untuk kondisi bawaan, warna sekolah, serta dua nilai lama yang berbeda. Pertahankan data, rute, dan policy yang berlaku.
+
+### Urutan rencana setelah desain
+
+| Tahap | Lingkup | Status |
+|---|---|---|
+| 2 | Satukan token, identitas sekolah, tipografi dan tema | Belum dimulai |
+| 3 | Selaraskan login, header dan navigasi desktop serta mobile | Belum dimulai |
+| 4 | Rapikan komponen bersama, tabel, formulir dan dialog | Belum dimulai |
+| 5 | Sesuaikan dashboard dan pintasan berdasarkan peran serta izin | Belum dimulai |
+| 6 | Terapkan pola ke halaman modul, termasuk layout operasional | Belum dimulai |
+| 7 | Bandingkan dengan bukti awal, uji aksesibilitas dan regresi | Belum dimulai |
+
+## Tahap 1 · Mockup panel lintas peran · 16 Desember 2026
+
+- Desain UI-1 sampai UI-3 siap ditinjau. [File FigCraft](audit-panel/mockup/school-suite-tahap-1.figcraft) memuat lembar token dan komponen, alur portal–login–panel, menu desktop dan laci ponsel, empat dasbor menurut peran serta Data Siswa. [Catatan desain dan indeks frame](audit-panel/MOCKUP-TAHAP-1.md) memuat keputusan, deviasi, dan cara meninjau.
+- FigCraft merender 68 frame. Arsip desain memuat 6 titik mulai, 132 perpindahan dengan tujuan valid dan 24 aksi kembali. Audit aksesibilitas FigCraft melaporkan 0 temuan. Sebelas pasangan warna teks yang dihitung berada pada 5,68:1–12,39:1. Nama sekolah dua baris dan semester diperiksa ulang dalam laci terang dan gelap pada 360 px. Bukti PNG lokal ada di `storage/framework/testing/panel-tahap-1/`.
+- Peta menu lengkap, autentikasi nyata, izin, keyboard dan regresi browser mengikuti tahap implementasi. Keputusan kompatibilitas untuk instalasi dengan dua warna tersimpan masih terbuka. Tidak ada perubahan kode, konfigurasi aplikasi, atau migrasi.
+- Untuk membatalkan dokumentasi desain, hapus file FigCraft dan catatan Tahap 1, lalu kembalikan status bagian teratas ke akhir Tahap 0. Bukti lokal dapat dihapus terpisah dari sumber.
+
+## Tahap 0 — Audit panel lintas peran — 16 Desember 2026
+
+- Acuan Git `9e8e2e1`. Inventaris mencakup 124 berkas Pages, 32 komponen, dua layout dan 51 template Blade. Sebanyak 67 dari 78 berkas yang memakai AppLayout memiliki gaya lokal. Periksa dampak perubahan komponen pada halaman yang memiliki gaya sendiri.
+- Build terbaru menunjukkan login madrasah sudah membawa identitas portal. Pada data uji, warna login `#277450` berubah menjadi `#3157a4` karena AppLayout memprioritaskan nilai bawaan dari `School::adminTheme()`. Nama sekolah dan periode hilang dari bilah atas pada 360 px. Uji prioritas warna lama sebelum mengubahnya.
+- Sebelas peran memakai daftar pintasan umum. Untuk wali murid, ketiga tujuan yang diuji mengembalikan 403. Sesuaikan pintasan dengan izin tanpa melonggarkan policy. Pada `/satgas/aduan`, lebar dokumen mencapai 587 px di layar 360 px dalam kedua tema. Temuan ini masih terbuka.
+- Lingkup UI-1 sampai UI-3 berupa inventaris dan bukti awal sebelum desain. [Laporan dan temuan](audit-panel/README.md), [inventaris](audit-panel/INVENTARIS.md), [peran](audit-panel/PERAN.md), [indeks](audit-panel/BUKTI.md).
+- Build terisolasi berhasil. Chromium merekam 180 gambar pada 360 dan 1280 px untuk 52 skenario termasuk 17 dashboard. Data sintetis, dua varian publik, tema panel terang dan gelap bila tersedia. Arsip lokal di `storage/framework/testing/panel-20261216/baseline.zip` diabaikan Git.
+- Review manual dimulai dari bukti 01–07 untuk warna dan logo, 35–38 untuk pintasan wali murid yang ditolak dan 51 untuk luapan filter. Belum ada perubahan UI, migrasi, atau pengujian regresi lengkap. Batas pemeriksaan tercantum di laporan.
+- Untuk membatalkan dokumentasi, hapus hanya bagian ini dan direktori baru `docs/audit-panel/`. Tidak ada perubahan aplikasi yang perlu dikembalikan.
 
 ## Paket T2 Bagian 2 — Codex — 9 Desember 2026 — SEBAGIAN (batas Tahap D)
 
