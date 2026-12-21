@@ -365,7 +365,7 @@ class StudentCardKioskService
                 clientEventId: isset($event['client_event_id']) ? (string) $event['client_event_id'] : null,
                 actor: $actor,
                 scannedAtIso: isset($event['scanned_at']) ? (string) $event['scanned_at'] : null,
-            );
+            ) + ['client_event_id' => $event['client_event_id'] ?? null];
         }
 
         return $results;
