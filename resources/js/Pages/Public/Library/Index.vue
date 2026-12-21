@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { appUrl } from '@/lib/appUrl';
 import { usePublicContentText } from '@/composables/usePublicContentText';
 import AppButton from '@/components/AppButton.vue';
 import FormField from '@/components/FormField.vue';
@@ -212,7 +213,7 @@ const publicText = usePublicContentText();
                         </div>
                         <p class="text-xs text-slate-500">{{ publicText("copy.vue_library_index", "text_9001", "Kode:") }} {{ item.code }} {{ publicText("copy.vue_library_index", "text_9002", "• Rak:") }} {{ item.shelf_location || '-' }}</p>
                         <div v-if="item.can_access_material && (item.has_ebook_file || item.ebook_url)" class="pt-1 flex gap-2">
-                            <a v-if="item.has_ebook_file" :href="`/perpustakaan/koleksi/${item.id}/unduh`" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-[var(--public-primary)] underline">
+                            <a v-if="item.has_ebook_file" :href="appUrl(`/perpustakaan/koleksi/${item.id}/unduh`)" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-[var(--public-primary)] underline">
                                 {{ publicText("copy.vue_library_index", "text_030", "Unduh E-Book") }}
                             </a>
                             <a v-if="item.ebook_url" :href="item.ebook_url" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-[var(--public-primary)] underline">
@@ -258,7 +259,7 @@ const publicText = usePublicContentText();
                         </div>
                         <div v-for="c in myClearances" :key="c.id" class="text-xs flex justify-between items-center border-t pt-2">
                             <span>{{ c.clearance_code }} ({{ c.status }})</span>
-                            <a v-if="c.status === 'cleared'" :href="`/perpustakaan/bebas-pustaka/${c.id}/pdf`" target="_blank" rel="noopener noreferrer" class="text-[var(--public-primary)] font-semibold underline">{{ publicText("copy.vue_library_index", "text_038", "Unduh PDF") }}</a>
+                            <a v-if="c.status === 'cleared'" :href="appUrl(`/perpustakaan/bebas-pustaka/${c.id}/pdf`)" target="_blank" rel="noopener noreferrer" class="text-[var(--public-primary)] font-semibold underline">{{ publicText("copy.vue_library_index", "text_038", "Unduh PDF") }}</a>
                         </div>
                     </form>
 

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { appUrl } from '@/lib/appUrl';
+import { acknowledgeScans, serializeScans } from '@/lib/kiosk-queue';
 import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
 import QrScanPanel from '@/components/QrScanPanel.vue';
 import OperationsLayout from '@/layouts/OperationsLayout.vue';
@@ -53,7 +54,8 @@ const gateDraft = ref('Gate Utama');
 const qrModalOpen = ref(false);
 const manualCode = ref('');
 const codeInput = ref('');
-const isProcessing = ref(false);
+const syncInProgress = ref(false);
+const enqueueScan = serializeScans();
 const isOnline = ref(typeof navigator !== 'undefined' ? navigator.onLine : true);
 const isFullscreen = ref(false);
 const gateMessage = ref('');
@@ -250,14 +252,17 @@ const scheduleIdleReset = (ms = 3500) => {
 
 const csrfToken = () => document.querySelector<HTMLMetaElement>('meta[name="csrf-token"]')?.content ?? '';
 
-const submitScan = async (rawCode: string, method: 'rfid' | 'qr' = 'rfid') => {
+const submitScan = (rawCode: string, method: 'rfid' | 'qr' = 'rfid') => {
     const code = rawCode.trim();
-    if (!code || isProcessing.value) return;
+    if (!code) return;
 
-    isProcessing.value = true;
     const eventId = `kiosk-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
     const nowIso = new Date().toISOString();
+    const deviceId = selectedDeviceId.value;
+    void enqueueScan(() => processScan(code, method, eventId, nowIso, deviceId));
+};
 
+const processScan = async (code: string, method: QueuedScanEvent['scan_method'], eventId: string, nowIso: string, deviceId: number | null) => {
     if (!isOnline.value) {
         offlineQueue.value.push({ code, scan_method: method, client_event_id: eventId, scanned_at: nowIso });
         saveQueue();
@@ -268,7 +273,6 @@ const submitScan = async (rawCode: string, method: 'rfid' | 'qr' = 'rfid') => {
             scanned_at: nowIso,
         };
         scheduleIdleReset(3200);
-        isProcessing.value = false;
         return;
     }
 
@@ -283,12 +287,13 @@ const submitScan = async (rawCode: string, method: 'rfid' | 'qr' = 'rfid') => {
             body: JSON.stringify({
                 code,
                 scan_method: method,
-                device_id: selectedDeviceId.value,
+                device_id: deviceId,
                 client_event_id: eventId,
                 scanned_at: nowIso,
             }),
         });
         const data = await res.json();
+        if ((!res.ok && data.status !== 'rejected') || typeof data.status !== 'string') throw new Error('Pemindaian belum dikonfirmasi');
         lastResult.value = data;
         if (data.stats) stats.value = data.stats;
 
@@ -330,7 +335,6 @@ const submitScan = async (rawCode: string, method: 'rfid' | 'qr' = 'rfid') => {
         };
         scheduleIdleReset(3200);
     } finally {
-        isProcessing.value = false;
         focusRfidInput();
     }
 };
@@ -357,29 +361,40 @@ const handleQrDetected = (code: string) => {
 };
 
 const syncOfflineQueue = async () => {
-    if (!offlineQueue.value.length || !isOnline.value) return;
+    if (!offlineQueue.value.length || !isOnline.value || syncInProgress.value) return;
+    syncInProgress.value = true;
+    const snapshot = [...offlineQueue.value];
+    const deviceId = selectedDeviceId.value;
+    let acknowledged = 0;
 
     try {
-        const res = await fetch(appUrl('/kios-presensi/sinkron'), {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'X-CSRF-TOKEN': csrfToken(),
-                Accept: 'application/json',
-            },
-            body: JSON.stringify({
-                device_id: selectedDeviceId.value,
-                events: offlineQueue.value.slice(0, 50),
-            }),
-        });
-        if (res.ok) {
-            offlineQueue.value = offlineQueue.value.slice(50);
+        for (let index = 0; index < snapshot.length; index += 50) {
+            const batch = snapshot.slice(index, index + 50);
+            const res = await fetch(appUrl('/kios-presensi/sinkron'), {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': csrfToken(),
+                    Accept: 'application/json',
+                },
+                body: JSON.stringify({ device_id: deviceId, events: batch }),
+            });
+            if (!res.ok) throw new Error('Sinkronisasi belum dikonfirmasi');
+            const data = await res.json();
+            const result = acknowledgeScans(offlineQueue.value, batch, data.results);
+            offlineQueue.value = result.remaining;
+            acknowledged += result.acknowledged;
             saveQueue();
-            lastResult.value = { status: 'recorded', message: 'Antrean offline berhasil disinkronkan.' };
-            scheduleIdleReset(3000);
         }
     } catch {
-        // Keep queue for next retry
+        // Any scan without a positive acknowledgement stays available for retry.
+    } finally {
+        syncInProgress.value = false;
+        const pending = offlineQueue.value.length;
+        lastResult.value = pending
+            ? { status: 'queued', message: `${acknowledged} scan terkonfirmasi; ${pending} masih dalam antrean. Periksa kartu yang ditolak dan coba lagi.` }
+            : { status: 'recorded', message: 'Antrean offline berhasil disinkronkan.' };
+        scheduleIdleReset(3000);
     }
 };
 
@@ -618,7 +633,7 @@ onBeforeUnmount(() => {
                     <div v-if="gateMessage" class="kiosk-alert-pill" role="status">{{ gateMessage }}</div>
                     <div v-if="offlineQueue.length" class="kiosk-alert-pill is-warn" role="status">
                         <span>{{ offlineQueue.length }} scan tersimpan offline.</span>
-                        <button type="button" @click="syncOfflineQueue">Sinkronkan</button>
+                        <button type="button" :disabled="syncInProgress" @click="syncOfflineQueue">{{ syncInProgress ? 'Menyinkronkan…' : 'Sinkronkan' }}</button>
                     </div>
                 </div>
 
