@@ -704,6 +704,8 @@ class OperationsPermitKioskPicketBkTest extends TestCase
                 ->assertOk()
                 ->assertJsonPath('synced_count', 2)
                 ->assertJsonPath('results.0.status', 'recorded')
+                ->assertJsonPath('results.0.client_event_id', 'offline-a2-001')
+                ->assertJsonPath('results.1.client_event_id', 'offline-foreign-001')
                 ->assertJsonPath('results.1.status', 'rejected');
 
             // Kiosk index renders Inertia component & stats endpoint enforces auth/role
