@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { requestConfirmation } from '@/composables/useActionConfirmation';
+import { useConfirmedDialogClose } from '@/composables/useUnsavedDialog';
 import AppButton from '@/components/AppButton.vue';
 import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
 import StateFeedback from '@/components/StateFeedback.vue';
@@ -56,7 +57,10 @@ watch(activeOverlay, async (open) => {
 });
 const handleOverlayKeydown = (event: KeyboardEvent) => {
     if (!activeOverlay.value) return;
-    if (event.key === 'Escape') { showAddClassModal.value = false; showAssignHomeroomModal.value = false; }
+    if (event.key === 'Escape') {
+        if (showAddClassModal.value) void requestCloseClassForm();
+        else showAssignHomeroomModal.value = false;
+    }
     if (event.key !== 'Tab' || !overlayRoot.value) return;
     const focusable = Array.from(overlayRoot.value.querySelectorAll<HTMLElement>('button:not([disabled]), input:not([disabled]), select:not([disabled])'));
     const first = focusable[0];
@@ -74,13 +78,14 @@ const changeYear = () => {
 };
 
 const changeTerm = () => router.get('/akademik/kelas', { academic_year_id: selectedYear.value, term_id: selectedTerm.value });
-const openAdd = () => { editingId.value = null; classForm.reset(); classForm.clearErrors(); showAddClassModal.value = true; };
+const openAdd = () => { editingId.value = null; classForm.defaults(blankClass); classForm.reset(); classForm.clearErrors(); showAddClassModal.value = true; };
 const openEdit = (cls: ClassGroup) => {
     editingId.value = cls.id;
     classForm.clearErrors();
     classForm.name = cls.name;
     classForm.grade_level = cls.grade_level;
     classForm.capacity = cls.capacity;
+    classForm.defaults();
     showAddClassModal.value = true;
 };
 const deleteClass = async (cls: ClassGroup) => {
@@ -94,6 +99,13 @@ const classForm = useForm({
     name: '',
     homeroom_teacher_id: '',
     capacity: 32,
+});
+
+const blankClass = classForm.data();
+const requestCloseClassForm = useConfirmedDialogClose(classForm, () => {
+    showAddClassModal.value = false;
+    classForm.reset();
+    classForm.clearErrors();
 });
 
 const submitAddClass = () => {
@@ -267,7 +279,7 @@ const submitAssignHomeroom = () => {
             <div class="class-drawer space-y-4">
                 <div class="flex items-center justify-between border-b pb-3">
                     <h3 id="class-form-title" class="text-lg font-bold text-[var(--ink)]">{{ editingId ? 'Ubah Rombongan Belajar' : 'Tambah Rombongan Belajar' }}</h3>
-                    <AppButton variant="ghost" type="button" @click="showAddClassModal = false" class="class-close" aria-label="Tutup formulir rombel">✕</AppButton>
+                    <AppButton variant="ghost" type="button" @click="requestCloseClassForm" class="class-close" aria-label="Tutup formulir rombel">✕</AppButton>
                 </div>
 
                 <form @submit.prevent="submitAddClass" class="space-y-3">
@@ -301,7 +313,7 @@ const submitAssignHomeroom = () => {
                     <ul v-if="Object.keys(classForm.errors).length" role="alert" class="text-sm text-red-700"><li v-for="(error, field) in classForm.errors" :key="field">{{ error }}</li></ul>
                     <p v-if="editingId" class="text-meta text-[var(--ink-soft)]">Tahun ajaran tetap. Tingkat kelas dengan siswa atau penugasan tidak dapat diubah.</p>
                     <div class="flex justify-end gap-2 pt-3 border-t">
-                        <AppButton variant="secondary" type="button" @click="showAddClassModal = false" >
+                        <AppButton variant="secondary" type="button" @click="requestCloseClassForm" >
                             Batal
                         </AppButton>
                         <AppButton variant="primary" :loading="classForm.processing" type="submit" :disabled="classForm.processing" >

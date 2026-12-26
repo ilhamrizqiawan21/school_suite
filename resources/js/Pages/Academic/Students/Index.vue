@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { requestConfirmation } from '@/composables/useActionConfirmation';
+import { useConfirmedDialogClose } from '@/composables/useUnsavedDialog';
 import AppButton from '@/components/AppButton.vue';
 import FormField from '@/components/FormField.vue';
 import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
@@ -80,7 +81,7 @@ const closeOverlayOnEscape = (event: KeyboardEvent) => {
     if (event.key === 'Escape') {
         if (showEditModal.value) closeEdit();
         else if (showImportModal.value) showImportModal.value = false;
-        else showAddModal.value = false;
+        else void requestCloseAdd();
     }
 };
 onMounted(() => document.addEventListener('keydown', closeOverlayOnEscape));
@@ -131,6 +132,12 @@ const form = useForm({
     parent_name: '',
     class_group_id: '',
     term_id: props.active_term?.id ? String(props.active_term.id) : '',
+});
+
+const requestCloseAdd = useConfirmedDialogClose(form, () => {
+    showAddModal.value = false;
+    form.reset();
+    form.clearErrors();
 });
 
 const submitAdd = () => {
@@ -494,7 +501,7 @@ const deleteStudent = async (student: Student) => {
             <div class="student-drawer space-y-4">
                 <div class="student-drawer-header flex items-center justify-between border-b pb-3">
                     <h3 id="student-add-title" class="text-lg font-semibold text-[var(--ink)]">Tambah siswa</h3>
-                    <AppButton variant="ghost" icon-only icon="close" type="button" @click="showAddModal = false" class="modal-close-button" aria-label="Tutup formulir tambah siswa">Tutup</AppButton>
+                    <AppButton variant="ghost" icon-only icon="close" type="button" @click="requestCloseAdd" class="modal-close-button" aria-label="Tutup formulir tambah siswa">Tutup</AppButton>
                 </div>
 
                 <form @submit.prevent="submitAdd" novalidate class="space-y-4">
@@ -553,7 +560,7 @@ const deleteStudent = async (student: Student) => {
                     </div>
 
                     <div class="student-drawer-footer flex justify-end gap-2 pt-3 border-t">
-                        <AppButton variant="secondary" type="button" @click="showAddModal = false" >
+                        <AppButton variant="secondary" type="button" @click="requestCloseAdd" >
                             Batal
                         </AppButton>
                         <AppButton variant="primary" :loading="form.processing" type="submit" :disabled="form.processing" class="primary-button">

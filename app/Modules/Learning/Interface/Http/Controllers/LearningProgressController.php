@@ -76,19 +76,32 @@ class LearningProgressController extends Controller
             ->whereNotNull('submitted_at')
             ->get();
 
+        // Kelompokkan sekali di awal agar perulangan siswa x mapel tidak memindai ulang seluruh data.
+        $subjectsByClass = $assignments->groupBy('class_group_id')->map(fn ($classAssignments) => $classAssignments->groupBy('subject_id')->map(function ($assignmentGroup) use ($materials, $learningAssignments): array {
+            $assignmentIds = $assignmentGroup->pluck('id');
+
+            return [
+                'assignment' => $assignmentGroup->first(),
+                'materials' => $materials->whereIn('teaching_assignment_id', $assignmentIds)->keyBy('id'),
+                'tasks' => $learningAssignments->whereIn('teaching_assignment_id', $assignmentIds)->keyBy('id'),
+            ];
+        }));
+        $readsByEnrollment = $reads->groupBy('enrollment_id');
+        $submissionsByEnrollment = $submissions->groupBy('enrollment_id');
+
         $rows = [];
         foreach ($enrollments as $enrollment) {
-            $subjectAssignments = $assignments->where('class_group_id', $enrollment->class_group_id)->groupBy('subject_id');
-            foreach ($subjectAssignments as $subjectId => $assignmentGroup) {
-                $assignmentIds = $assignmentGroup->pluck('id');
-                $assignment = $assignmentGroup->first();
-                $subjectMaterials = $materials->whereIn('teaching_assignment_id', $assignmentIds);
-                $subjectTasks = $learningAssignments->whereIn('teaching_assignment_id', $assignmentIds);
-                $studentReads = $reads->where('enrollment_id', $enrollment->id)->whereIn('learning_material_id', $subjectMaterials->pluck('id'));
-                $studentSubmissions = $submissions->where('enrollment_id', $enrollment->id)->whereIn('learning_assignment_id', $subjectTasks->pluck('id'));
+            $enrollmentReads = $readsByEnrollment->get($enrollment->id, collect());
+            $enrollmentSubmissions = $submissionsByEnrollment->get($enrollment->id, collect());
+            foreach ($subjectsByClass->get($enrollment->class_group_id, collect()) as $subjectId => $subject) {
+                $assignment = $subject['assignment'];
+                $subjectMaterials = $subject['materials'];
+                $subjectTasks = $subject['tasks'];
+                $studentReads = $enrollmentReads->filter(fn ($read) => $subjectMaterials->has($read->learning_material_id));
+                $studentSubmissions = $enrollmentSubmissions->filter(fn ($submission) => $subjectTasks->has($submission->learning_assignment_id));
                 $graded = $studentSubmissions->whereNotNull('score');
                 $scorePercentages = $graded->map(function ($submission) use ($subjectTasks): float {
-                    $max = (float) ($subjectTasks->firstWhere('id', $submission->learning_assignment_id)?->max_score ?? 0);
+                    $max = (float) ($subjectTasks->get($submission->learning_assignment_id)?->max_score ?? 0);
 
                     return $max > 0 ? ((float) $submission->score / $max) * 100 : 0;
                 });

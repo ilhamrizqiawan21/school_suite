@@ -28,6 +28,11 @@ class AppServiceProvider extends ServiceProvider
             Limit::perMinute(60)->by((string) ($request->user()?->id ?? $request->ip())),
         ]);
 
+        // Kios melayani antrean satu sekolah dengan satu akun, jadi tidak berbagi kuota dengan halaman lain.
+        RateLimiter::for('kiosk', fn (Request $request) => [
+            Limit::perMinute(300)->by('kiosk:'.($request->user()?->id ?? $request->ip())),
+        ]);
+
         RateLimiter::for('uploads', fn (Request $request) => [
             Limit::perMinute(20)->by((string) ($request->user()?->id ?? $request->ip())),
         ]);

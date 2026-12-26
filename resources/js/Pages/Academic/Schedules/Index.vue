@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { requestConfirmation } from '@/composables/useActionConfirmation';
+import { useConfirmedDialogClose } from '@/composables/useUnsavedDialog';
 import AppButton from '@/components/AppButton.vue';
 import { Head, router, useForm, usePage } from '@inertiajs/vue3';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
@@ -196,8 +197,16 @@ const form = useForm({
     room: '',
 });
 
+const blankSlot = form.data();
+const requestCloseForm = useConfirmedDialogClose(form, () => {
+    showAddModal.value = false;
+    form.reset();
+    form.clearErrors();
+});
+
 const openAdd = (defaultDay?: number) => {
     editingId.value = null;
+    form.defaults(blankSlot);
     form.reset();
     form.clearErrors();
     form.term_id = selectedTerm.value;
@@ -212,6 +221,7 @@ const openAdd = (defaultDay?: number) => {
     if (selectedTeacher.value) {
         form.teacher_id = selectedTeacher.value;
     }
+    form.defaults();
     showAddModal.value = true;
 };
 
@@ -226,6 +236,7 @@ const openEdit = (slot: ScheduleItem) => {
     form.start_time = slot.start_time.substring(0, 5);
     form.end_time = slot.end_time.substring(0, 5);
     form.room = slot.room ?? '';
+    form.defaults();
     showAddModal.value = true;
 };
 
@@ -742,8 +753,8 @@ const deleteSchedule = async (id: number) => {
             aria-modal="true"
             aria-labelledby="schedule-form-title"
             class="schedule-overlay"
-            @keydown.esc="showAddModal = false"
-            @click.self="showAddModal = false"
+            @keydown.esc="requestCloseForm"
+            @click.self="requestCloseForm"
         >
             <div class="schedule-drawer space-y-4">
                 <div class="flex items-center justify-between border-b pb-3">
@@ -757,7 +768,7 @@ const deleteSchedule = async (id: number) => {
                     </div>
                     <AppButton variant="ghost"
                         type="button"
-                        @click="showAddModal = false"
+                        @click="requestCloseForm"
                         class="schedule-close"
                         aria-label="Tutup formulir jadwal"
                     >
@@ -822,7 +833,7 @@ const deleteSchedule = async (id: number) => {
                     </div>
 
                     <div class="flex justify-end gap-2 pt-3 border-t">
-                        <AppButton variant="secondary" type="button" @click="showAddModal = false" >
+                        <AppButton variant="secondary" type="button" @click="requestCloseForm" >
                             Batal
                         </AppButton>
                         <AppButton variant="primary" :loading="form.processing" type="submit" :disabled="form.processing" >

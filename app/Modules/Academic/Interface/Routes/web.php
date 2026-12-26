@@ -156,7 +156,7 @@ Route::prefix('layanan/tracer-alumni')->name('academic.alumni.tracer.')->group(f
 });
 
 // Kios Presensi RFID & QR (M4-OPS-03)
-Route::middleware(['auth', 'role:admin,operator,picket', 'throttle:sensitive'])->prefix('kios-presensi')->name('academic.kiosk.')->group(function (): void {
+Route::middleware(['auth', 'role:admin,operator,picket', 'throttle:kiosk'])->prefix('kios-presensi')->name('academic.kiosk.')->group(function (): void {
     Route::get('/', [StudentCardKioskController::class, 'kioskIndex'])->name('index');
     Route::get('/stats', [StudentCardKioskController::class, 'stats'])->name('stats');
     Route::post('/scan', [StudentCardKioskController::class, 'scan'])->name('scan');

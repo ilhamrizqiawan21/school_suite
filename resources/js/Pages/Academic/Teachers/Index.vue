@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { requestConfirmation } from '@/composables/useActionConfirmation';
+import { useConfirmedDialogClose } from '@/composables/useUnsavedDialog';
 import AppButton from '@/components/AppButton.vue';
 import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
 import StateFeedback from '@/components/StateFeedback.vue';
@@ -80,7 +81,10 @@ watch(activeOverlay, async (open) => {
 });
 const handleOverlayKeydown = (event: KeyboardEvent) => {
     if (!activeOverlay.value) return;
-    if (event.key === 'Escape') { showAddModal.value = false; showImportModal.value = false; }
+    if (event.key === 'Escape') {
+        if (showAddModal.value) void requestCloseForm();
+        else showImportModal.value = false;
+    }
     if (event.key !== 'Tab' || !overlayRoot.value) return;
     const focusable = Array.from(overlayRoot.value.querySelectorAll<HTMLElement>('button:not([disabled]), input:not([disabled]), select:not([disabled]), a[href]'));
     const first = focusable[0];
@@ -118,8 +122,15 @@ const form = useForm({
     user_id: null as number | null,
 });
 
+const blankTeacher = form.data();
+const requestCloseForm = useConfirmedDialogClose(form, () => {
+    showAddModal.value = false;
+    form.reset();
+    form.clearErrors();
+});
 const openAdd = () => {
     editingId.value = null;
+    form.defaults(blankTeacher);
     form.reset();
     form.clearErrors();
     showAddModal.value = true;
@@ -136,6 +147,7 @@ const openEdit = (teacher: Teacher) => {
     form.employment_status = teacher.employment_status ?? '';
     form.is_active = teacher.is_active;
     form.user_id = teacher.user_id ?? null;
+    form.defaults();
     showAddModal.value = true;
 };
 const submitAdd = () => {
@@ -398,7 +410,7 @@ const submitImport = () => {
             <div class="teacher-drawer space-y-4">
                 <div class="flex items-center justify-between border-b pb-3">
                     <h3 id="teacher-form-title" class="text-lg font-bold text-[var(--ink)]">{{ editingId ? 'Ubah Data Guru' : 'Tambah Guru Baru' }}</h3>
-                    <AppButton variant="ghost" type="button" @click="showAddModal = false" class="teacher-close" aria-label="Tutup formulir guru">✕</AppButton>
+                    <AppButton variant="ghost" type="button" @click="requestCloseForm" class="teacher-close" aria-label="Tutup formulir guru">✕</AppButton>
                 </div>
 
                 <form @submit.prevent="submitAdd" class="space-y-3">
@@ -469,7 +481,7 @@ const submitImport = () => {
                     <p v-else class="text-meta text-[var(--ink-soft)]">Status ini berlaku untuk data guru. Penautan akun login hanya dapat dilakukan admin.</p>
                     <ul v-if="Object.keys(form.errors).length" class="text-sm text-red-700" role="alert"><li v-for="(error, field) in form.errors" :key="field">{{ error }}</li></ul>
                     <div class="flex justify-end gap-2 pt-3 border-t">
-                        <AppButton variant="secondary" type="button" @click="showAddModal = false" >
+                        <AppButton variant="secondary" type="button" @click="requestCloseForm" >
                             Batal
                         </AppButton>
                         <AppButton variant="primary" :loading="form.processing" type="submit" :disabled="form.processing" >

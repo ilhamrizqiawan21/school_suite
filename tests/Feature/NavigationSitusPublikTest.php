@@ -71,15 +71,15 @@ class NavigationSitusPublikTest extends TestCase
 
     public function test_sidebar_keys_and_navigation_config_match_except_documented_exemptions(): void
     {
-        $vue = file_get_contents(resource_path('js/components/SidebarNavigation.vue'));
-        $this->assertIsString($vue);
+        $menuSource = file_get_contents(resource_path('js/lib/navigation.ts'));
+        $this->assertIsString($menuSource);
 
-        preg_match_all("/\bkey:\s*'([a-z0-9-]+)'/", $vue, $matches);
-        $vueKeys = array_values(array_unique($matches[1]));
+        preg_match_all("/\bkey:\s*'([a-z0-9-]+)'/", $menuSource, $matches);
+        $menuKeys = array_values(array_unique($matches[1]));
         $configKeys = array_keys(config('navigation.roles', []));
 
         // §6 pengecualian: key yang diatur kode di SidebarNavigationService, bukan config/navigation.php
-        $vueExemptions = [
+        $menuExemptions = [
             'home',
             'account-settings',
             'admissions-applicants',
@@ -87,11 +87,11 @@ class NavigationSitusPublikTest extends TestCase
             'admissions-settings',
         ];
 
-        $missingInConfig = array_values(array_diff($vueKeys, $configKeys, $vueExemptions));
-        $missingInVue = array_values(array_diff($configKeys, $vueKeys));
+        $missingInConfig = array_values(array_diff($menuKeys, $configKeys, $menuExemptions));
+        $missingInMenu = array_values(array_diff($configKeys, $menuKeys));
 
-        $this->assertSame([], $missingInConfig, 'Key di SidebarNavigation.vue yang belum ada di config/navigation.php: '.implode(', ', $missingInConfig));
-        $this->assertSame([], $missingInVue, 'Key di config/navigation.php yang tidak ada di SidebarNavigation.vue: '.implode(', ', $missingInVue));
+        $this->assertSame([], $missingInConfig, 'Key di lib/navigation.ts yang belum ada di config/navigation.php: '.implode(', ', $missingInConfig));
+        $this->assertSame([], $missingInMenu, 'Key di config/navigation.php yang tidak ada di lib/navigation.ts: '.implode(', ', $missingInMenu));
     }
 
     public function test_old_pengaturan_public_uris_redirect_301_with_query_string(): void
@@ -117,8 +117,8 @@ class NavigationSitusPublikTest extends TestCase
 
     public function test_principal_menu_labels_remain_unchanged(): void
     {
-        $vue = file_get_contents(resource_path('js/components/SidebarNavigation.vue'));
-        $this->assertIsString($vue);
+        $menuSource = file_get_contents(resource_path('js/lib/navigation.ts'));
+        $this->assertIsString($menuSource);
 
         foreach ([
             "reports: 'Rapor Siswa'",
@@ -129,7 +129,7 @@ class NavigationSitusPublikTest extends TestCase
             "'communication-chat': 'Kalender'",
             "'attendance-report': 'Rekap Absensi'",
         ] as $expectedSnippet) {
-            $this->assertStringContainsString($expectedSnippet, $vue);
+            $this->assertStringContainsString($expectedSnippet, $menuSource);
         }
     }
 

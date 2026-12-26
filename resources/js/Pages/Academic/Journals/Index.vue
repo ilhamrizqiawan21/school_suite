@@ -4,6 +4,7 @@ import RowActionButton from '@/components/RowActionButton.vue';
 import DateText from '@/components/DateText.vue';
 import TablePagination from '@/components/TablePagination.vue';
 import { requestConfirmation } from '@/composables/useActionConfirmation';
+import { useConfirmedDialogClose } from '@/composables/useUnsavedDialog';
 import AppButton from '@/components/AppButton.vue';
 import StateFeedback from '@/components/StateFeedback.vue';
 import { Head, Link, router, useForm } from '@inertiajs/vue3';
@@ -450,8 +451,15 @@ const openNewSession = (source?: SessionItem) => {
             newSessionForm.date = toDateInputValue(nextDate);
         }
     }
+    newSessionForm.defaults();
     showSessionModal.value = true;
 };
+
+const requestCloseSessionForm = useConfirmedDialogClose(newSessionForm, () => {
+    showSessionModal.value = false;
+    newSessionForm.reset();
+    newSessionForm.clearErrors();
+});
 
 const createSession = () => {
     newSessionForm.post('/akademik/jurnal/sesi', {
@@ -730,7 +738,7 @@ const chart = computed(() => {
                 </form>
             </div>
 
-            <div v-if="showSessionModal" role="dialog" aria-modal="true" aria-labelledby="journal-session-title" class="session-modal-backdrop" @click.self="showSessionModal = false" @keydown.esc="showSessionModal = false">
+            <div v-if="showSessionModal" role="dialog" aria-modal="true" aria-labelledby="journal-session-title" class="session-modal-backdrop" @click.self="requestCloseSessionForm" @keydown.esc="requestCloseSessionForm">
                 <form ref="newSessionModalRef" class="session-modal" @submit.prevent="createSession">
                     <div>
                         <p class="eyebrow">Pertemuan baru</p>
@@ -759,7 +767,7 @@ const chart = computed(() => {
                         {{ newSessionForm.errors.teaching_assignment_id || newSessionForm.errors.date }}
                     </p>
                     <div class="form-footer">
-                        <AppButton variant="secondary" class="secondary-button" type="button" @click="showSessionModal = false">Batal</AppButton>
+                        <AppButton variant="secondary" class="secondary-button" type="button" @click="requestCloseSessionForm">Batal</AppButton>
                         <AppButton variant="primary" class="primary-button" type="submit" :disabled="newSessionForm.processing || !assignments.length">
                             {{ newSessionForm.processing ? 'Menyimpan…' : 'Buat sesi' }}
                         </AppButton>

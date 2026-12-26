@@ -4,6 +4,8 @@ import ButtonIcon from '@/components/ButtonIcon.vue';
 import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
 import AppLayout from '../layouts/AppLayout.vue';
 import { formatDate, formatDateTime as formatDateTimeShared } from '@/lib/format';
+import { appUrl } from '@/lib/appUrl';
+import { navEntries, visibleNavSections } from '@/lib/navigation';
 import { Link, router, usePage } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
 
@@ -200,11 +202,12 @@ const studentActions = [
     { title: 'Kelas daring', description: 'Masuk ke ruang pertemuan virtual interaktif.', href: '/akademik/kelas-daring', icon: 'M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z' },
     { title: 'Diskusi kelas', description: 'Berinteraksi dengan guru dan teman dalam ruang kelas.', href: '/komunikasi/chat', icon: 'M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 4v-4z' },
 ];
-const fallbackActions = [
-    { title: 'Data siswa', description: 'Kelola identitas peserta didik dan penempatan kelas.', href: '/akademik/siswa', icon: 'M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2m6-10a4 4 0 100-8 4 4 0 000 8' },
-    { title: 'Presensi siswa', description: 'Catat kehadiran dan tinjau rekap kelas.', href: '/akademik/presensi', icon: 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2m-4 0a2 2 0 104 0' },
-    { title: 'Input nilai', description: 'Isi capaian belajar sesuai skema penilaian aktif.', href: '/penilaian/skor', icon: 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2m-2-2a2 2 0 00-2 2v2h6V5a2 2 0 00-2-2h-2' },
-];
+const ACCOUNT_NAV_KEYS = ['profile', 'security'];
+const permittedActions = computed(() => {
+    const entries = navEntries(visibleNavSections(new Set((page.props as any).navigation?.visible_keys ?? []), role.value), role.value);
+    const work = entries.filter((entry) => !ACCOUNT_NAV_KEYS.includes(entry.key));
+    return (work.length ? work : entries).map((entry) => ({ title: entry.label, description: entry.section, href: appUrl(entry.href), icon: entry.icon }));
+});
 
 const actions = computed(() => {
     if (isAdmin.value) return adminActions;
@@ -213,7 +216,7 @@ const actions = computed(() => {
     if (isHomeroom.value) return homeroomActions;
     if (isTeacher.value) return teacherActions;
     if (isStudent.value) return studentActions;
-    return fallbackActions;
+    return permittedActions.value;
 });
 const workspaceTitle = computed(() => {
     if (isStudent.value) return 'Belajar hari ini';

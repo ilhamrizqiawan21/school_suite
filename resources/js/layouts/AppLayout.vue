@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import AppButton from '@/components/AppButton.vue';
 import { appUrl } from '@/lib/appUrl';
+import { homeItem, navEntries, visibleNavSections } from '@/lib/navigation';
 import { applyAdminBranding, type AdminTheme } from '@/lib/adminBranding';
 import { useTheme } from '@/composables/useTheme';
 import { Head, Link, router, usePage } from '@inertiajs/vue3';
-import { computed, nextTick, ref, onMounted, onBeforeUnmount, watch } from 'vue';
+import { computed, ref, onMounted, onBeforeUnmount, watch } from 'vue';
 import TopNavbar from '../components/TopNavbar.vue';
 import SidebarNavigation from '../components/SidebarNavigation.vue';
 import Breadcrumbs from '../components/Breadcrumbs.vue';
@@ -19,6 +20,7 @@ interface PageProps {
     school?: { name?: string; logo_url?: string | null; favicon_url?: string | null; theme_primary?: string; admin_theme?: AdminTheme };
     activePeriod?: { label?: string };
     auth?: { user?: { id?: number; role?: string } };
+    navigation?: { visible_keys?: string[] };
     [key: string]: unknown;
 }
 
@@ -66,7 +68,10 @@ const searchRoot = ref<HTMLElement | null>(null);
 const searchQuery = ref('');
 const searchFocused = ref(false);
 const activeSearchIndex = ref(0);
-const menuEntries = ref<Array<{ label: string; href: string; section: string }>>([]);
+const menuEntries = computed(() => [
+    { label: homeItem.name, href: homeItem.href, section: 'Menu' },
+    ...navEntries(visibleNavSections(new Set(page.props.navigation?.visible_keys ?? []), currentRole.value), currentRole.value),
+]);
 const sidebarOpen = ref(false);
 const sidebarCollapsed = ref(false);
 const sidebarPreferenceKey = computed(() => `school-sidebar:${page.props.auth?.user?.id ?? 'guest'}`);
@@ -104,22 +109,7 @@ const searchResults = computed(() => {
 
 const searchOpen = computed(() => searchFocused.value && searchQuery.value.trim().length > 0);
 
-const collectMenuEntries = () => {
-    const entries = Array.from(document.querySelectorAll<HTMLAnchorElement>('.topbar-navigation a.nav-item, .sidebar a.nav-item'))
-        .map((link) => ({
-            label: link.getAttribute('aria-label') || link.querySelector('span')?.textContent?.trim() || link.textContent?.trim() || '',
-            href: link.getAttribute('href') || '',
-            section: link.closest('.nav-section')?.querySelector('.nav-section-trigger .nav-label')?.textContent?.trim() || 'Menu',
-        }))
-        .filter((entry) => entry.label && entry.href && entry.href !== '#');
-
-    menuEntries.value = Array.from(new Map(entries.map((entry) => [`${entry.href}|${entry.label}`, entry])).values());
-};
-
-const refreshMenuSearch = () => {
-    collectMenuEntries();
-    activeSearchIndex.value = 0;
-};
+const resetSearchHighlight = () => { activeSearchIndex.value = 0; };
 
 const closeMenuSearch = () => {
     searchFocused.value = false;
@@ -132,7 +122,7 @@ const selectSearchResult = () => {
     if (!result) return;
 
     closeMenuSearch();
-    router.visit(result.href);
+    router.visit(appUrl(result.href));
 };
 
 const handleSearchKeydown = (event: KeyboardEvent) => {
@@ -183,7 +173,6 @@ const handleViewportMediaChange = (event: MediaQueryListEvent | MediaQueryList) 
     if (!event.matches) {
         closeSidebar();
     }
-    nextTick(collectMenuEntries);
 };
 
 const closeOnEscape = (event: KeyboardEvent) => {
@@ -202,7 +191,6 @@ const closeOnEscape = (event: KeyboardEvent) => {
     if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault();
         searchFocused.value = true;
-        collectMenuEntries();
         searchInput.value?.focus();
     }
 };
@@ -226,7 +214,6 @@ onMounted(() => {
     mobileMediaQuery = window.matchMedia('(max-width: 1023px)');
     handleViewportMediaChange(mobileMediaQuery);
     mobileMediaQuery.addEventListener('change', handleViewportMediaChange);
-    nextTick(collectMenuEntries);
     removeNavigateListener = router.on('navigate', () => {
         closeMenuSearch();
         closeSidebar();
@@ -334,8 +321,8 @@ onBeforeUnmount(() => {
                             :aria-expanded="searchOpen"
                             :aria-activedescendant="searchOpen && searchResults.length ? `menu-result-${activeSearchIndex}` : undefined"
                             placeholder="Cari menu…"
-                            @focus="searchFocused = true; refreshMenuSearch()"
-                            @input="refreshMenuSearch"
+                            @focus="searchFocused = true; resetSearchHighlight()"
+                            @input="resetSearchHighlight"
                             @keydown="handleSearchKeydown"
                         />
                         <div v-if="searchOpen" id="global-search-results" class="global-search-results" role="listbox" aria-label="Hasil pencarian menu">
@@ -465,9 +452,10 @@ onBeforeUnmount(() => {
     border-color: var(--topbar-accent, #fbc128);
 }
 .kp-topbar-ribbon .kp-search > svg { color: rgba(255, 255, 255, 0.75); }
-.kp-topbar-ribbon .kp-search .kp-search-input {
+.kp-topbar-ribbon .kp-search input.kp-search-input:not([type='checkbox']) {
     height: auto;
     min-height: 0;
+    color-scheme: dark;
     color: #ffffff;
     background: transparent;
     border: 0;

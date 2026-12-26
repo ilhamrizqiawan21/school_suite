@@ -6,6 +6,23 @@
 
 **Aturan sesi dari pengguna.** Setiap tahap atau pengerjaan diakhiri dengan pergantian sesi. Sebelum menutup sesi, perbarui status di bagian ini dan tambahkan catatan hasil di bawahnya. Cantumkan lingkup, berkas atau tautan desain, keputusan, verifikasi aktual, bukti, risiko, cara meninjau dan membatalkan perubahan, serta langkah pertama sesi berikutnya. Pertahankan riwayat. Berhenti di batas pekerjaan yang diminta. Jika pekerjaan baru sebagian, tandai bagian yang tersisa agar sesi berikutnya dapat melanjutkannya.
 
+### Audit lanjutan · 26 Desember 2026
+
+[Laporan](audit-panel/AUDIT-2026-12-26.md) menguji tautan menu 17 peran, dialog, keyboard, tema gelap, dan waktu server. Saat audit ditulis belum ada perubahan kode. Enam temuan P1 (paket A): pintasan dasbor 403 pada 11 peran, pencarian menu, formulir tertutup tanpa konfirmasi saat Esc, batas permintaan kios, luapan ponsel, dan lambatnya progress belajar.
+
+#### Paket A selesai dikerjakan · 26 Desember 2026
+
+- **Pintasan dan pencarian:** daftar menu dipindah dari `SidebarNavigation.vue` ke `resources/js/lib/navigation.ts`. Dasbor dan pencarian memakai daftar yang sama dan hanya memuat menu yang diizinkan server (`visible_keys`).
+- **Formulir:** siswa, guru, rombel, ujian, jadwal, dan catat pertemuan meminta konfirmasi sebelum membuang isian (Esc, tombol tutup, Batal; klik latar bila ada), lewat `useConfirmedDialogClose`.
+- **Kios:** limiter `kiosk` 300/menit per akun, terpisah dari `sensitive`. Jawaban selain 2xx/422 masuk antrean dan dikirim ulang tiap 15 detik.
+- **Ponsel:** penilaian sikap, katalog layanan, dan aduan tidak lagi meluber pada 360 px.
+- **Progress belajar:** data dikelompokkan sekali; admin ±2,0 dtk menjadi ±0,3 dtk, hasil 36 kombinasi akun dan filter identik.
+- **Verifikasi (salinan terisolasi, data demo):** typecheck, build, Pint, tes JS, dan `ui:audit` lulus; menu 17 peran sama sebelum dan sesudah; semua pintasan berstatus 200. Suite PHP 665 tes, 14 gagal, sama persis dengan 14 yang gagal di `0327cce`: 13 tes halaman publik masih mengharapkan Inertia padahal tampil lewat Blade, 1 tes seeder guru pengganti bergantung pada tanggal akhir semester. `npm run test:ui` 10 lulus. E2E Playwright bawaan repo tidak dijalankan.
+- **Bukti:** `storage/framework/testing/panel-20261226/p1/` (diabaikan Git), berkas `sebelum-*` dan `sesudah-*`.
+- **Risiko:** batas 300/menit adalah perkiraan; sesuaikan bila satu akun dipakai di banyak gerbang. Pindaian yang ditolak saat dikirim ulang tidak ditampilkan ke petugas.
+- **Membatalkan:** `git revert` commit paket A ini. Tidak ada migrasi.
+- **Langkah pertama berikutnya:** tinjau gambar `sesudah-*`, lalu lanjut ke P2.
+
 ### Sesi berikutnya · Tinjauan Tahap 1
 
 1. Buka [file FigCraft](audit-panel/mockup/school-suite-tahap-1.figcraft) dan ikuti [urutan tinjauan](audit-panel/MOCKUP-TAHAP-1.md). Mulai dari frame 2636 untuk alur ponsel dengan warna sekolah dan 2953 untuk Academic Blue di desktop.

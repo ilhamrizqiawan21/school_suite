@@ -258,16 +258,16 @@ const submitScan = async (rawCode: string, method: 'rfid' | 'qr' = 'rfid') => {
     const eventId = `kiosk-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
     const nowIso = new Date().toISOString();
 
-    if (!isOnline.value) {
+    const queueScan = (message: string) => {
         offlineQueue.value.push({ code, scan_method: method, client_event_id: eventId, scanned_at: nowIso });
         saveQueue();
         playTone('warning');
-        lastResult.value = {
-            status: 'queued',
-            message: 'Jaringan terputus. Scan disimpan di antrean lokal untuk sinkronisasi otomatis.',
-            scanned_at: nowIso,
-        };
+        lastResult.value = { status: 'queued', message, scanned_at: nowIso };
         scheduleIdleReset(3200);
+    };
+
+    if (!isOnline.value) {
+        queueScan('Jaringan terputus. Scan disimpan di antrean lokal untuk sinkronisasi otomatis.');
         isProcessing.value = false;
         return;
     }
@@ -289,6 +289,11 @@ const submitScan = async (rawCode: string, method: 'rfid' | 'qr' = 'rfid') => {
             }),
         });
         const data = await res.json();
+        // 422 berarti kartu ditolak. Galat lain (429, 419, 5xx) bukan jawaban atas kartu ini.
+        if (!res.ok && res.status !== 422) {
+            queueScan('Server sedang sibuk. Scan disimpan dan akan dikirim ulang otomatis.');
+            return;
+        }
         lastResult.value = data;
         if (data.stats) stats.value = data.stats;
 
@@ -320,15 +325,7 @@ const submitScan = async (rawCode: string, method: 'rfid' | 'qr' = 'rfid') => {
         }
         scheduleIdleReset(data.status === 'rejected' ? 3000 : 3500);
     } catch {
-        offlineQueue.value.push({ code, scan_method: method, client_event_id: eventId, scanned_at: nowIso });
-        saveQueue();
-        playTone('warning');
-        lastResult.value = {
-            status: 'queued',
-            message: 'Koneksi ke server gagal. Scan disimpan ke antrean offline.',
-            scanned_at: nowIso,
-        };
-        scheduleIdleReset(3200);
+        queueScan('Koneksi ke server gagal. Scan disimpan ke antrean offline.');
     } finally {
         isProcessing.value = false;
         focusRfidInput();
@@ -356,9 +353,12 @@ const handleQrDetected = (code: string) => {
     submitScan(code, 'qr');
 };
 
+let isSyncing = false;
 const syncOfflineQueue = async () => {
-    if (!offlineQueue.value.length || !isOnline.value) return;
+    if (isSyncing || !offlineQueue.value.length || !isOnline.value) return;
 
+    isSyncing = true;
+    const batch = offlineQueue.value.slice(0, 50);
     try {
         const res = await fetch(appUrl('/kios-presensi/sinkron'), {
             method: 'POST',
@@ -369,17 +369,20 @@ const syncOfflineQueue = async () => {
             },
             body: JSON.stringify({
                 device_id: selectedDeviceId.value,
-                events: offlineQueue.value.slice(0, 50),
+                events: batch,
             }),
         });
         if (res.ok) {
-            offlineQueue.value = offlineQueue.value.slice(50);
+            // Pindaian baru bisa masuk selama permintaan berjalan; buang hanya yang terkirim.
+            offlineQueue.value = offlineQueue.value.slice(batch.length);
             saveQueue();
             lastResult.value = { status: 'recorded', message: 'Antrean offline berhasil disinkronkan.' };
             scheduleIdleReset(3000);
         }
     } catch {
         // Keep queue for next retry
+    } finally {
+        isSyncing = false;
     }
 };
 
@@ -524,7 +527,10 @@ onMounted(() => {
     loadLocalState();
     updateClock();
     clockInterval = setInterval(updateClock, 1000);
-    statsInterval = setInterval(refreshStats, 15000);
+    statsInterval = setInterval(() => {
+        void refreshStats();
+        if (!isProcessing.value && !lastResult.value) void syncOfflineQueue();
+    }, 15000);
     focusRfidInput();
     focusInterval = setInterval(focusRfidInput, 1500);
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
@@ -649,9 +655,9 @@ onBeforeUnmount(() => {
                                 @error="onAvatarError"
                             />
                             <div class="student-info">
-                                <h2>{{ lastResult.student?.name ?? 'Kartu Tidak Dikenali' }}</h2>
+                                <h2>{{ lastResult.student?.name ?? (lastResult.status === 'queued' ? 'Pindaian Tersimpan' : 'Kartu Tidak Dikenali') }}</h2>
                                 <div class="meta-tag">
-                                    <span class="student-class-badge">{{ lastResult.student?.class_name ?? 'Tidak Terdaftar' }}</span>
+                                    <span class="student-class-badge">{{ lastResult.student?.class_name ?? (lastResult.status === 'queued' ? 'Menunggu dikirim' : 'Tidak Terdaftar') }}</span>
                                 </div>
                                 <div class="meta-tag meta-status">
                                     <span>Status Hari Ini: <b :style="{ color: resultBadgeMeta.subColor }">{{ resultBadgeMeta.subLabel }}</b></span>

@@ -91,7 +91,7 @@ const submit = () => {
             <div v-if="page.props.flash?.message" class="notice success" role="status">{{ page.props.flash.message }}</div>
 
             <section class="panel">
-                <div class="table-scroll">
+                <div class="table-scroll" tabindex="0" role="region" aria-label="Tabel katalog layanan">
                     <table class="app-table admin-table">
                         <thead>
                             <tr>
@@ -167,7 +167,7 @@ const submit = () => {
 </template>
 
 <style scoped>
-.public-catalog-view { display: grid; gap: 16px; }
+.public-catalog-view { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .public-catalog-view .panel { padding: 18px 20px; }
 .page-head h1 { margin: 0; font-size: 1.5rem; font-weight: 600; }
 .page-head p { margin: 4px 0 0; color: var(--ink-soft); font-size: .875rem; }

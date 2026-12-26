@@ -95,12 +95,12 @@ const submitHandle = () => {
                     <h1 class="text-xl font-bold text-[var(--ink)]">Antrean Terbatas Satgas Pengaduan</h1>
                     <p class="text-sm text-[var(--ink-soft)]">Telaah aduan bernama/anonim, alokasi petugas, unggah bukti selesai privat, balasan tiket, serta ringkasan publik termoderasi.</p>
                 </div>
-                <div class="flex gap-2">
-                    <select v-model="categoryFilter" class="rounded-lg border border-[var(--line)] px-3 py-2 text-sm" @change="applyFilters">
+                <div class="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
+                    <select v-model="categoryFilter" aria-label="Filter kategori" class="rounded-lg border border-[var(--line)] px-3 py-2 text-sm" @change="applyFilters">
                         <option value="">Semua Kategori</option>
                         <option v-for="c in categories" :key="c.value" :value="c.value">{{ c.label }}</option>
                     </select>
-                    <select v-model="statusFilter" class="rounded-lg border border-[var(--line)] px-3 py-2 text-sm" @change="applyFilters">
+                    <select v-model="statusFilter" aria-label="Filter status" class="rounded-lg border border-[var(--line)] px-3 py-2 text-sm" @change="applyFilters">
                         <option value="">Semua Status</option>
                         <option value="submitted">Diajukan</option>
                         <option value="in_review">Ditelaah Satgas</option>
