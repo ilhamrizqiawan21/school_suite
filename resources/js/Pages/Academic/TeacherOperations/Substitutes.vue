@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import AppButton from '@/components/AppButton.vue';
+import StateFeedback from '@/components/StateFeedback.vue';
+import StatusBadge from '@/components/StatusBadge.vue';
 import { formatDate } from '@/lib/format';
 import AppLayout from '@/layouts/AppLayout.vue';
-import { Head, Link, router, usePage } from '@inertiajs/vue3';
-import { computed, reactive } from 'vue';
+import { Head, router, usePage } from '@inertiajs/vue3';
+import { computed, reactive, ref } from 'vue';
 
 interface Slot { id: number; subject: string | null; class_name: string | null; start_time: string; end_time: string; substitute: { id: number; name: string } | null; candidates: { id: number; name: string; nip: string | null }[] }
 const props = defineProps<{ attendance: { id: number; date: string; status: string; teacher_name: string }; slots: Slot[] }>();
@@ -14,12 +16,20 @@ const choices = reactive<Record<number, string>>({});
 const notes = reactive<Record<number, string>>({});
 const dateLabel = computed(() => formatDate(props.attendance.date, { weekday: 'long' }));
 
+const filter = ref<'open' | 'assigned'>('open');
+const pending = ref<number | null>(null);
+const availableSlots = computed(() => props.slots.filter(slot => !slot.substitute));
+const assignedSlots = computed(() => props.slots.filter(slot => slot.substitute));
+const visibleSlots = computed(() => filter.value === 'open' ? availableSlots.value : assignedSlots.value);
+const statuses: Record<string, string> = { permitted: 'Izin', sick: 'Sakit', absent: 'Alpa' };
+
 function assign(slot: Slot) {
+    if (pending.value !== null || !choices[slot.id]) return;
     router.post(`/akademik/absensi-guru/${props.attendance.id}/pengganti`, {
         schedule_id: slot.id,
         substitute_teacher_id: choices[slot.id],
         notes: notes[slot.id] ?? '',
-    }, { preserveScroll: true });
+    }, { preserveScroll: true, onStart: () => { pending.value = slot.id; }, onFinish: () => { pending.value = null; } });
 }
 </script>
 
@@ -27,24 +37,42 @@ function assign(slot: Slot) {
     <AppLayout title="Guru Pengganti">
         <Head title="Guru Pengganti" />
         <main class="view space-y-6">
-            <section class="hero-card">
-                <div><h1>Atur guru pengganti</h1><p>{{ attendance.teacher_name }} berstatus {{ attendance.status }}. Pilih guru pengganti untuk sesi jadwal yang terdampak.</p></div>
-                <Link class="secondary-button ui-button ui-button--secondary ui-button--md" href="/akademik/absensi-guru">Kembali ke absensi</Link>
-            </section>
-            <p v-if="message" class="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800" role="status">{{ message }}</p>
-            <p v-if="errors.schedule_id || errors.substitute_teacher_id" class="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-800" role="alert">{{ errors.schedule_id || errors.substitute_teacher_id }}</p>
+            <header class="page-heading">
+                <div><h1>Guru pengganti</h1><p>{{ attendance.teacher_name }} · {{ statuses[attendance.status] ?? attendance.status }} · {{ dateLabel }}</p></div>
+                <AppButton variant="secondary" size="sm" type="button" @click="router.get('/akademik/absensi-guru', { date: attendance.date })">Kembali ke presensi</AppButton>
+            </header>
+            <p v-if="message" class="panel p-4" role="status">{{ message }}</p>
+            <div v-if="Object.keys(errors ?? {}).length" class="panel p-4" role="alert">
+                <p v-for="(error, key) in errors" :key="key">{{ error }}</p>
+            </div>
             <section class="panel overflow-hidden">
-                <div v-if="!slots.length" class="px-6 py-14 text-center"><strong class="font-semibold text-[var(--ink)]">Tidak ada sesi terjadwal</strong><p class="mt-1 text-sm text-[var(--ink-soft)]">Tidak ada jadwal terbit untuk guru ini pada tanggal tersebut.</p></div>
-                <div v-else class="divide-y divide-[var(--line)]">
-                    <article v-for="slot in slots" :key="slot.id" class="grid gap-4 p-5 lg:grid-cols-[minmax(0,1fr)_minmax(260px,380px)]">
-                        <div><span class="text-meta font-semibold text-blue-700">{{ slot.start_time }}–{{ slot.end_time }}</span><h2 class="mt-1 font-semibold text-[var(--ink)]">{{ slot.subject || 'Mata pelajaran' }}</h2><p class="mt-1 text-sm text-[var(--ink-soft)]">Kelas {{ slot.class_name || '—' }}</p><p v-if="slot.substitute" class="mt-3 inline-flex rounded-full bg-emerald-50 px-3 py-1 text-sm font-semibold text-emerald-800">Pengganti: {{ slot.substitute.name }}</p></div>
-                        <form v-if="!slot.substitute" class="flex flex-col justify-center gap-2" @submit.prevent="assign(slot)">
-                            <select v-model="choices[slot.id]" class="min-h-10 rounded-lg border border-[var(--line)] bg-[var(--surface)] px-3 text-sm" required :disabled="!slot.candidates.length" :aria-label="`Guru pengganti untuk ${slot.subject}`"><option value="">{{ slot.candidates.length ? 'Pilih guru pengganti' : 'Tidak ada guru yang tersedia' }}</option><option v-for="candidate in slot.candidates" :key="candidate.id" :value="String(candidate.id)">{{ candidate.name }}<template v-if="candidate.nip"> · {{ candidate.nip }}</template></option></select>
-                            <input v-model="notes[slot.id]" class="min-h-10 rounded-lg border border-[var(--line)] bg-[var(--surface)] px-3 text-sm" maxlength="255" placeholder="Catatan opsional" />
-                            <div class="flex justify-end"><AppButton variant="primary" type="submit" class="primary-button" :disabled="!slot.candidates.length">Tetapkan pengganti</AppButton></div>
-                        </form>
-                    </article>
+                <div class="flex flex-wrap gap-2 p-4" role="group" aria-label="Status guru pengganti">
+                    <AppButton :variant="filter === 'open' ? 'primary' : 'secondary'" type="button" :aria-pressed="filter === 'open'" @click="filter = 'open'">
+                        Belum ada pengganti <span v-if="availableSlots.length">{{ availableSlots.length }}</span>
+                    </AppButton>
+                    <AppButton :variant="filter === 'assigned' ? 'primary' : 'secondary'" type="button" :aria-pressed="filter === 'assigned'" @click="filter = 'assigned'">
+                        Sudah ditetapkan <span v-if="assignedSlots.length">{{ assignedSlots.length }}</span>
+                    </AppButton>
                 </div>
+                <StateFeedback v-if="!visibleSlots.length" :state="slots.length ? 'filtered-empty' : 'empty'"
+                    :title="!slots.length ? 'Tidak ada sesi terjadwal' : filter === 'open' ? 'Semua sesi sudah memiliki pengganti' : 'Belum ada pengganti yang ditetapkan'" />
+                <article v-for="slot in visibleSlots" :key="slot.id" class="grid gap-3 border-t border-[var(--line)] p-4 md:grid-cols-2">
+                    <div class="space-y-1">
+                        <h2 class="font-semibold">{{ slot.subject || 'Mata pelajaran' }}<span v-if="slot.class_name"> · {{ slot.class_name }}</span></h2>
+                        <p class="text-meta text-[var(--ink-soft)]">{{ slot.start_time }}–{{ slot.end_time }}</p>
+                        <StatusBadge :status="slot.substitute ? 'approved' : 'warning'" :label="slot.substitute ? 'Sudah ditetapkan' : 'Belum ada pengganti'" />
+                        <p v-if="slot.substitute">Pengganti: {{ slot.substitute.name }}</p>
+                        <p v-else-if="!slot.candidates.length" class="text-meta text-[var(--ink-soft)]">Tidak ada guru yang tersedia pada jam ini.</p>
+                    </div>
+                    <form v-if="!slot.substitute && slot.candidates.length" class="grid content-start gap-2" @submit.prevent="assign(slot)">
+                        <select v-model="choices[slot.id]" class="min-h-11 rounded-md border border-[var(--line)] bg-[var(--surface)] px-3" required :disabled="pending !== null" :aria-label="`Guru pengganti untuk ${slot.subject} ${slot.class_name}`">
+                            <option :value="undefined" disabled>Pilih guru pengganti</option>
+                            <option v-for="candidate in slot.candidates" :key="candidate.id" :value="String(candidate.id)">{{ candidate.name }}</option>
+                        </select>
+                        <input v-model="notes[slot.id]" class="min-h-11 rounded-md border border-[var(--line)] bg-[var(--surface)] px-3" maxlength="255" placeholder="Catatan opsional" :aria-label="`Catatan pengganti ${slot.class_name}`" />
+                        <div class="flex justify-end"><AppButton variant="primary" size="sm" type="submit" :loading="pending === slot.id" :disabled="pending !== null || !choices[slot.id]">Tetapkan pengganti</AppButton></div>
+                    </form>
+                </article>
             </section>
         </main>
     </AppLayout>

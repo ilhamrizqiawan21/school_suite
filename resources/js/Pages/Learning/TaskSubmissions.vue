@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
 import AppButton from '@/components/AppButton.vue';
 import StateFeedback from '@/components/StateFeedback.vue';
 import { formatDateTime } from '@/lib/format';
@@ -57,24 +56,34 @@ const handleDetailKeydown = (event: KeyboardEvent) => {
 onMounted(() => document.addEventListener('keydown', handleDetailKeydown));
 onBeforeUnmount(() => document.removeEventListener('keydown', handleDetailKeydown));
 const search = ref('');
-const statusFilter = ref('all');
+const statusFilter = ref('pending');
 const gradeForm = useForm({ score: null as number | null, feedback: '', review_status: 'approved' as 'approved' | 'needs_revision' });
 
+const submissionGroup = (row: SubmissionRow) => {
+    if (row.status === 'not_submitted') return 'not_submitted';
+    if (row.review_status === 'needs_revision') return 'revision';
+    if (row.review_status === 'approved' || row.status === 'graded') return 'graded';
+    return 'pending';
+};
+
+const submissionFilters = [
+    { value: 'pending', label: 'Perlu dinilai' },
+    { value: 'not_submitted', label: 'Belum kumpul' },
+    { value: 'graded', label: 'Sudah dinilai' },
+    { value: 'revision', label: 'Perlu diperbaiki' },
+    { value: 'all', label: 'Semua' },
+];
+const counts = computed(() => props.submissions.reduce<Record<string, number>>((totals, row) => {
+    const group = submissionGroup(row);
+    totals[group] = (totals[group] ?? 0) + 1;
+    return totals;
+}, { all: props.submissions.length }));
+
 const filteredSubmissions = computed(() => props.submissions.filter((row) => {
-    const query = search.value.toLowerCase();
-    const matchesSearch = !query || `${row.student.name ?? ''} ${row.student.nis ?? ''} ${row.content ?? ''}`.toLowerCase().includes(query);
-    const matchesStatus = statusFilter.value === 'all'
-        || (statusFilter.value === 'not_submitted' && row.status === 'not_submitted')
-        || (statusFilter.value === 'needs_revision' && row.review_status === 'needs_revision')
-        || (statusFilter.value === 'graded' && (row.review_status === 'approved' || row.status === 'graded'))
-        || (statusFilter.value === 'submitted' && row.status !== 'not_submitted' && row.review_status !== 'needs_revision' && row.review_status !== 'approved' && row.status !== 'graded');
-    return matchesSearch && matchesStatus;
+    const query = search.value.trim().toLowerCase();
+    const matchesSearch = `${row.student.name ?? ''} ${row.student.nis ?? ''} ${row.content ?? ''}`.toLowerCase().includes(query);
+    return matchesSearch && (statusFilter.value === 'all' || statusFilter.value === submissionGroup(row));
 }));
-const studentsCount = computed(() => props.submissions.length);
-const submittedCount = computed(() => props.submissions.filter((row) => row.status !== 'not_submitted').length);
-const gradedCount = computed(() => props.submissions.filter((row) => row.review_status === 'approved' || row.status === 'graded').length);
-const needsGradingCount = computed(() => props.submissions.filter((row) => row.status !== 'not_submitted' && row.review_status !== 'approved' && row.status !== 'graded').length);
-const notSubmittedCount = computed(() => props.submissions.filter((row) => row.status === 'not_submitted').length);
 const openDetail = (row: SubmissionRow) => {
     selected.value = row;
     gradeForm.score = row.score === null || row.score === undefined ? null : Number(row.score);
@@ -116,17 +125,22 @@ const formatDate = (value?: string | null) => formatDateTime(value);
                 <div><h1>{{ assignment.title }}</h1><p>Periksa jawaban, beri nilai, dan kirim umpan balik kepada siswa.</p></div>
                 <div class="heading-actions"><Link class="secondary-button ui-button ui-button--secondary ui-button--md" :href="back_url">Kembali ke tugas</Link><Link class="primary-button ui-button ui-button--primary ui-button--md" :href="assignment_url">Detail tugas</Link></div>
             </header>
-            <section class="ss-summary-grid ss-summary-grid--5" aria-label="Ringkasan pengumpulan">
-                <MetricSummaryCard label="Siswa" :value="studentsCount" note="terdaftar di kelas" tone="blue" icon="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2m6-10a4 4 0 100-8 4 4 0 000 8z" />
-                <MetricSummaryCard label="Sudah kumpul" :value="submittedCount" note="jawaban diterima" tone="green" icon="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                <MetricSummaryCard label="Sudah dinilai" :value="gradedCount" note="nilai tersimpan" tone="violet" icon="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5zM14 3v5h5M9 13h6M9 17h6" />
-                <MetricSummaryCard label="Perlu dinilai" :value="needsGradingCount" note="menunggu pemeriksaan" tone="rose" icon="M12 9v4m0 4h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z" />
-                <MetricSummaryCard label="Belum kumpul" :value="notSubmittedCount" note="belum mengirim jawaban" tone="amber" icon="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </section>
+            <div class="flex flex-wrap gap-2" role="group" aria-label="Status pengumpulan">
+                <AppButton
+                    v-for="filter in submissionFilters"
+                    :key="filter.value"
+                    type="button"
+                    :variant="statusFilter === filter.value ? 'primary' : 'secondary'"
+                    :aria-pressed="statusFilter === filter.value"
+                    @click="statusFilter = filter.value"
+                >
+                    {{ filter.label }} ({{ counts[filter.value] ?? 0 }})
+                </AppButton>
+            </div>
             <section class="panel overflow-hidden">
                 <div class="submission-toolbar">
                     <div><p class="eyebrow">Daftar pengumpulan</p><h2>Jawaban siswa</h2></div>
-                    <div class="submission-tools"><label class="table-search search-control-shell"><span>⌕</span><input v-model="search" type="search" placeholder="Cari siswa" /></label><select v-model="statusFilter"><option value="all">Semua status</option><option value="submitted">Terkirim</option><option value="graded">Dinilai</option><option value="needs_revision">Perlu perbaikan</option><option value="not_submitted">Belum mengumpulkan</option></select><AppButton variant="secondary" icon="excel" class="file-action-button file-action-button--excel compact" type="button" title="Ekspor Excel" @click="exportCsv">Ekspor Excel</AppButton><AppButton variant="secondary" icon="pdf" class="file-action-button file-action-button--pdf compact" type="button" title="Cetak / Simpan PDF" @click="printPage">Cetak PDF</AppButton></div>
+                    <div class="submission-tools"><label class="table-search search-control-shell"><span>⌕</span><input v-model="search" type="search" aria-label="Cari siswa" placeholder="Cari siswa" /></label><AppButton variant="secondary" icon="excel" class="file-action-button file-action-button--excel compact" type="button" title="Ekspor Excel" @click="exportCsv">Ekspor Excel</AppButton><AppButton variant="secondary" icon="pdf" class="file-action-button file-action-button--pdf compact" type="button" title="Cetak / Simpan PDF" @click="printPage">Cetak PDF</AppButton></div>
                 </div>
                 <div class="table-scroll" tabindex="0" role="region" aria-label="Tabel data">
                     <table class="app-table submission-table">

@@ -55,7 +55,7 @@ try {
             continue;
         }
         // Check the rendered role-specific workspace, without depending on Inertia's transport format.
-        const workspace = { admin: '.is-admin-dashboard', principal: '.principal-lead', teacher: '.teacher-overview', student: '.is-student-dashboard' }[account.role];
+        const workspace = { admin: '.admin-home', principal: '.principal-home', teacher: '.teacher-overview', student: '.student-home' }[account.role];
         if (!workspace) throw new Error('Peran verifikasi tidak didukung.');
         await page.locator(workspace).waitFor({ state: 'visible' });
         sessions.push({ role: account.role, page, context });
@@ -93,11 +93,10 @@ try {
                             heading: { fontSize: getComputedStyle(heading).fontSize, fontWeight: getComputedStyle(heading).fontWeight },
                             arrowGlyphs: [...document.querySelectorAll('.dashboard-view *')].some(node => [...node.childNodes].some(child => child.nodeType === Node.TEXT_NODE && /[\u2197\u2192]/.test(child.textContent))),
                             icons: { count: icons.length, allHidden: icons.every(icon => icon.getAttribute('aria-hidden') === 'true'), all16px: icons.every(icon => getComputedStyle(icon).width === '16px') },
-                            lead: document.querySelector('.principal-lead') ? {
-                                backgroundImage: getComputedStyle(document.querySelector('.principal-lead')).backgroundImage,
-                                numberColor: getComputedStyle(document.querySelector('.principal-lead-number')).color,
+                            lead: document.querySelector('.principal-home .home-lead') ? {
+                                backgroundImage: getComputedStyle(document.querySelector('.home-lead')).backgroundImage,
+                                numberColor: getComputedStyle(document.querySelector('.lead-number')).color,
                                 ink: getComputedStyle(root).getPropertyValue('--ink').trim(),
-                                sharedButton: Boolean(document.querySelector('.principal-lead .ui-button--primary')),
                             } : null,
                         };
                     });

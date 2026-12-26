@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { vTableCards } from '@/lib/tableCards';
 import AppButton from '@/components/AppButton.vue';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import StateFeedback from '@/components/StateFeedback.vue';
@@ -252,9 +253,9 @@ const confirmDeleteUser = () => {
 
             <!-- Users Table -->
             <div class="panel user-table-panel overflow-hidden">
-                <p class="px-4 py-3 text-meta text-[var(--ink-soft)]">Geser tabel ke samping pada layar kecil untuk melihat semua kolom dan tindakan.</p>
+                <p class="hidden sm:block px-4 py-3 text-meta text-[var(--ink-soft)]">Geser tabel ke samping pada layar kecil untuk melihat semua kolom dan tindakan.</p>
                 <div class="overflow-x-auto table-scroll" tabindex="0" role="region" aria-label="Daftar pengguna">
-                    <table class="app-table min-w-[680px] w-full text-left border-collapse text-meta">
+                    <table v-table-cards class="app-table cards-inset min-w-[680px] w-full text-left border-collapse text-meta">
                         <thead>
                             <tr>
                                 <th scope="col">Nama Lengkap</th>
@@ -266,7 +267,7 @@ const confirmDeleteUser = () => {
                         </thead>
                         <tbody>
                             <tr v-for="u in users.data" :key="u.id">
-                                <td class="font-semibold text-[var(--ink)]">
+                                <td class="card-title font-semibold text-[var(--ink)]">
                                     {{ u.name }}<span v-if="u.id === current_user_id" class="ml-2 text-meta font-normal text-blue-700">Anda</span>
                                     <span v-if="u.phone" class="block text-meta font-normal text-[var(--ink-soft)]">{{ u.phone }}</span>
                                 </td>
@@ -274,7 +275,7 @@ const confirmDeleteUser = () => {
                                     <div class="font-medium text-[var(--ink)]">{{ u.email }}</div>
                                     <div v-if="u.username" class="text-meta text-[var(--ink-soft)]">@{{ u.username }}</div>
                                 </td>
-                                <td class="is-status">
+                                <td class="card-field is-status">
                                     {{ u.role?.label ?? '—' }}
                                 </td>
                                 <td class="is-status">

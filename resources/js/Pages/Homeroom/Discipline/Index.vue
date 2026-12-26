@@ -1,5 +1,8 @@
 <script setup lang="ts">
+import { toDateInputValue } from '@/lib/format';
+import { vTableCards } from '@/lib/tableCards';
 import AppButton from '@/components/AppButton.vue';
+import DateText from '@/components/DateText.vue';
 import { Head, router, useForm } from '@inertiajs/vue3';
 import { ref } from 'vue';
 import AppLayout from '../../../layouts/AppLayout.vue';
@@ -99,7 +102,7 @@ const incidentForm = useForm({
     student_id: '',
     term_id: props.active_term?.id ? String(props.active_term.id) : '',
     class_group_id: selectedClass.value || '',
-    incident_date: new Date().toISOString().substring(0, 10),
+    incident_date: toDateInputValue(),
     title: '',
     description: '',
     category: 'Keterlambatan',
@@ -124,7 +127,7 @@ const achievementForm = useForm({
     achievement_type: 'academic',
     level: 'city',
     rank: 'Juara 1',
-    event_date: new Date().toISOString().substring(0, 10),
+    event_date: toDateInputValue(),
     organizer: '',
     notes: '',
 });
@@ -141,7 +144,7 @@ const submitAchievement = () => {
 const assistanceForm = useForm({
     student_id: '',
     term_id: props.active_term?.id ? String(props.active_term.id) : '',
-    date: new Date().toISOString().substring(0, 10),
+    date: toDateInputValue(),
     type: 'counseling',
     summary: '',
     agreed_solution: '',
@@ -160,8 +163,8 @@ const submitAssistance = () => {
 const dispensationForm = useForm({
     student_id: '',
     term_id: props.active_term?.id ? String(props.active_term.id) : '',
-    start_date: new Date().toISOString().substring(0, 10),
-    end_date: new Date().toISOString().substring(0, 10),
+    start_date: toDateInputValue(),
+    end_date: toDateInputValue(),
     type: 'sick',
     title: '',
     reason: '',
@@ -184,16 +187,16 @@ const submitDispensation = () => {
 
         <div class="space-y-6 discipline-page">
             <!-- Header bar -->
-            <div class="discipline-header flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <header class="page-heading discipline-header">
                 <div>
-                    <h1 class="text-2xl font-bold tracking-tight text-[var(--ink)]">Kedisiplinan, Prestasi, & Dispensasi Siswa</h1>
-                    <p class="text-sm text-[var(--ink-soft)] mt-1">
+                    <h1>Kedisiplinan, Prestasi, & Dispensasi Siswa</h1>
+                    <p>
                         Pencatatan insiden tata tertib, rekam prestasi kejuaraan, surat dispensasi/izin, dan tindak lanjut pendampingan siswa.
                     </p>
                 </div>
 
                 <div class="flex items-center gap-3">
-                    <AppButton variant="secondary"
+                    <AppButton variant="primary"
                         v-if="activeTab === 'incidents'"
                         type="button"
                         @click="showIncidentModal = true"
@@ -201,7 +204,7 @@ const submitDispensation = () => {
                     >
                         + Catat Insiden
                     </AppButton>
-                    <AppButton variant="secondary"
+                    <AppButton variant="primary"
                         v-if="activeTab === 'achievements'"
                         type="button"
                         @click="showAchievementModal = true"
@@ -217,7 +220,7 @@ const submitDispensation = () => {
                     >
                         + Catat Tindak Lanjut
                     </AppButton>
-                    <AppButton variant="secondary"
+                    <AppButton variant="primary"
                         v-if="activeTab === 'dispensations'"
                         type="button"
                         @click="showDispensationModal = true"
@@ -226,7 +229,7 @@ const submitDispensation = () => {
                         + Catat Dispensasi / Izin
                     </AppButton>
                 </div>
-            </div>
+            </header>
 
             <!-- Tab Headers & Filter -->
             <div class="discipline-tabs flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[var(--line)]">
@@ -267,6 +270,7 @@ const submitDispensation = () => {
 
                 <div class="pb-2">
                     <select
+                        aria-label="Filter rombel"
                         v-model="selectedClass"
                         @change="applyFilters"
                         class="px-3 py-1.5 text-meta border border-[var(--line)] rounded-lg bg-[var(--surface)]"
@@ -279,7 +283,7 @@ const submitDispensation = () => {
 
             <!-- Content Tab 1: Insiden & Pelanggaran -->
             <div v-if="activeTab === 'incidents'" class="bg-[var(--surface)] rounded-lg border border-[var(--line)] shadow-xs overflow-x-auto" tabindex="0" role="region" aria-label="Data kedisiplinan">
-                <table class="app-table w-full text-left text-sm border-collapse">
+                <table v-table-cards class="app-table cards-inset w-full text-left text-sm border-collapse">
                     <thead class="bg-[var(--surface-subtle)] border-b border-[var(--line)] text-meta font-semibold text-[var(--ink-soft)]">
                         <tr>
                             <th scope="col" class="px-4 py-3">Tanggal</th>
@@ -295,8 +299,8 @@ const submitDispensation = () => {
                             <td colspan="6" class="px-4 py-8 text-center text-[var(--ink-soft)]">Belum ada rekam catatan insiden/pelanggaran.</td>
                         </tr>
                         <tr v-for="inc in incidents.data" :key="inc.id" class="hover:bg-slate-50/50">
-                            <td class="px-4 py-3 font-mono text-meta text-[var(--ink-soft)]">{{ inc.incident_date }}</td>
-                            <td class="px-4 py-3 font-medium text-[var(--ink)]">
+                            <td class="px-4 py-3 whitespace-nowrap text-meta text-[var(--ink-soft)]"><DateText :value="inc.incident_date" /></td>
+                            <td class="card-title px-4 py-3 font-medium text-[var(--ink)]">
                                 {{ students.find(s => s.id === inc.student_id)?.name || 'Siswa #' + inc.student_id }}
                             </td>
                             <td class="px-4 py-3">
@@ -317,7 +321,7 @@ const submitDispensation = () => {
 
             <!-- Content Tab 2: Prestasi Siswa -->
             <div v-if="activeTab === 'achievements'" class="bg-[var(--surface)] rounded-lg border border-[var(--line)] shadow-xs overflow-x-auto" tabindex="0" role="region" aria-label="Data kedisiplinan">
-                <table class="app-table w-full text-left text-sm border-collapse">
+                <table v-table-cards class="app-table cards-inset w-full text-left text-sm border-collapse">
                     <thead class="bg-[var(--surface-subtle)] border-b border-[var(--line)] text-meta font-semibold text-[var(--ink-soft)]">
                         <tr>
                             <th scope="col" class="px-4 py-3">Tanggal</th>
@@ -333,8 +337,8 @@ const submitDispensation = () => {
                             <td colspan="6" class="px-4 py-8 text-center text-[var(--ink-soft)]">Belum ada rekam prestasi siswa tercatat.</td>
                         </tr>
                         <tr v-for="ach in achievements.data" :key="ach.id" class="hover:bg-slate-50/50">
-                            <td class="px-4 py-3 font-mono text-meta text-[var(--ink-soft)]">{{ ach.event_date }}</td>
-                            <td class="px-4 py-3 font-medium text-[var(--ink)]">
+                            <td class="px-4 py-3 whitespace-nowrap text-meta text-[var(--ink-soft)]"><DateText :value="ach.event_date" /></td>
+                            <td class="card-title px-4 py-3 font-medium text-[var(--ink)]">
                                 {{ students.find(s => s.id === ach.student_id)?.name || 'Siswa #' + ach.student_id }}
                             </td>
                             <td class="px-4 py-3 font-bold text-[var(--ink)]">{{ ach.title }}</td>
@@ -352,7 +356,7 @@ const submitDispensation = () => {
 
             <!-- Content Tab 3: Tindak Lanjut & Konseling -->
             <div v-if="activeTab === 'assistances'" class="bg-[var(--surface)] rounded-lg border border-[var(--line)] shadow-xs overflow-x-auto" tabindex="0" role="region" aria-label="Data kedisiplinan">
-                <table class="app-table w-full text-left text-sm border-collapse">
+                <table v-table-cards class="app-table cards-inset w-full text-left text-sm border-collapse">
                     <thead class="bg-[var(--surface-subtle)] border-b border-[var(--line)] text-meta font-semibold text-[var(--ink-soft)]">
                         <tr>
                             <th scope="col" class="px-4 py-3">Tanggal</th>
@@ -368,8 +372,8 @@ const submitDispensation = () => {
                             <td colspan="6" class="px-4 py-8 text-center text-[var(--ink-soft)]">Belum ada catatan tindak lanjut / konseling.</td>
                         </tr>
                         <tr v-for="ast in assistances.data" :key="ast.id" class="hover:bg-slate-50/50">
-                            <td class="px-4 py-3 font-mono text-meta text-[var(--ink-soft)]">{{ ast.date }}</td>
-                            <td class="px-4 py-3 font-medium text-[var(--ink)]">
+                            <td class="px-4 py-3 whitespace-nowrap text-meta text-[var(--ink-soft)]"><DateText :value="ast.date" /></td>
+                            <td class="card-title px-4 py-3 font-medium text-[var(--ink)]">
                                 {{ students.find(s => s.id === ast.student_id)?.name || 'Siswa #' + ast.student_id }}
                             </td>
                             <td class="px-4 py-3 text-meta font-semibold capitalize text-indigo-700">{{ ast.type.replace('_', ' ') }}</td>
@@ -383,7 +387,7 @@ const submitDispensation = () => {
 
             <!-- Content Tab 4: Dispensasi & Surat Izin -->
             <div v-if="activeTab === 'dispensations'" class="bg-[var(--surface)] rounded-lg border border-[var(--line)] shadow-xs overflow-x-auto" tabindex="0" role="region" aria-label="Data kedisiplinan">
-                <table class="app-table w-full text-left text-sm border-collapse">
+                <table v-table-cards class="app-table cards-inset w-full text-left text-sm border-collapse">
                     <thead class="bg-[var(--surface-subtle)] border-b border-[var(--line)] text-meta font-semibold text-[var(--ink-soft)]">
                         <tr>
                             <th scope="col" class="px-4 py-3">Periode Tanggal</th>
@@ -399,10 +403,10 @@ const submitDispensation = () => {
                             <td colspan="6" class="px-4 py-8 text-center text-[var(--ink-soft)]">Belum ada data surat dispensasi / izin tercatat.</td>
                         </tr>
                         <tr v-for="dsp in (dispensations?.data || [])" :key="dsp.id" class="hover:bg-slate-50/50">
-                            <td class="px-4 py-3 font-mono text-meta text-[var(--ink-soft)]">
-                                {{ dsp.start_date }} <span v-if="dsp.start_date !== dsp.end_date">s/d {{ dsp.end_date }}</span>
+                            <td class="px-4 py-3 whitespace-nowrap text-meta text-[var(--ink-soft)]">
+                                <DateText :value="dsp.start_date" :end-value="dsp.start_date === dsp.end_date ? undefined : dsp.end_date" />
                             </td>
-                            <td class="px-4 py-3 font-medium text-[var(--ink)]">
+                            <td class="card-title px-4 py-3 font-medium text-[var(--ink)]">
                                 {{ students.find(s => s.id === dsp.student_id)?.name || 'Siswa #' + dsp.student_id }}
                             </td>
                             <td class="px-4 py-3">
@@ -436,38 +440,38 @@ const submitDispensation = () => {
                 </div>
                 <form @submit.prevent="submitIncident" class="space-y-3">
                     <div>
-                        <label class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Peserta Didik *</label>
-                        <select v-model="incidentForm.student_id" required class="w-full px-3 py-2 text-sm border rounded-lg bg-[var(--surface)]">
+                        <label for="incident-form-student-id" class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Peserta Didik *</label>
+                        <select id="incident-form-student-id" v-model="incidentForm.student_id" required class="w-full px-3 py-2 text-sm border rounded-lg bg-[var(--surface)]">
                             <option value="">Pilih siswa...</option>
                             <option v-for="s in students" :key="s.id" :value="String(s.id)">{{ s.name }} (NIS: {{ s.nis }})</option>
                         </select>
                     </div>
                     <div class="grid grid-cols-2 gap-3">
                         <div>
-                            <label class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Tanggal *</label>
-                            <input v-model="incidentForm.incident_date" type="date" required class="w-full px-3 py-2 text-sm border rounded-lg" />
+                            <label for="incident-form-incident-date" class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Tanggal *</label>
+                            <input id="incident-form-incident-date" v-model="incidentForm.incident_date" type="date" required class="w-full px-3 py-2 text-sm border rounded-lg" />
                         </div>
                         <div>
-                            <label class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Kategori *</label>
-                            <input v-model="incidentForm.category" type="text" required class="w-full px-3 py-2 text-sm border rounded-lg" />
+                            <label for="incident-form-category" class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Kategori *</label>
+                            <input id="incident-form-category" v-model="incidentForm.category" type="text" required class="w-full px-3 py-2 text-sm border rounded-lg" />
                         </div>
                     </div>
                     <div>
-                        <label class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Judul Insiden *</label>
-                        <input v-model="incidentForm.title" type="text" required class="w-full px-3 py-2 text-sm border rounded-lg" />
+                        <label for="incident-form-title" class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Judul Insiden *</label>
+                        <input id="incident-form-title" v-model="incidentForm.title" type="text" required class="w-full px-3 py-2 text-sm border rounded-lg" />
                     </div>
                     <div>
-                        <label class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Deskripsi Kejadian *</label>
-                        <textarea v-model="incidentForm.description" rows="3" required class="w-full px-3 py-2 text-sm border rounded-lg" />
+                        <label for="incident-form-description" class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Deskripsi Kejadian *</label>
+                        <textarea id="incident-form-description" v-model="incidentForm.description" rows="3" required class="w-full px-3 py-2 text-sm border rounded-lg" />
                     </div>
                     <div class="grid grid-cols-2 gap-3">
                         <div>
-                            <label class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Poin Pelanggaran</label>
-                            <input v-model="incidentForm.penalty_points" type="number" min="0" max="100" class="w-full px-3 py-2 text-sm border rounded-lg" />
+                            <label for="incident-form-penalty-points" class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Poin Pelanggaran</label>
+                            <input id="incident-form-penalty-points" v-model="incidentForm.penalty_points" type="number" min="0" max="100" class="w-full px-3 py-2 text-sm border rounded-lg" />
                         </div>
                         <div>
-                            <label class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Tindak Lanjut Langsung</label>
-                            <input v-model="incidentForm.follow_up_action" type="text" class="w-full px-3 py-2 text-sm border rounded-lg" />
+                            <label for="incident-form-follow-up-action" class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Tindak Lanjut Langsung</label>
+                            <input id="incident-form-follow-up-action" v-model="incidentForm.follow_up_action" type="text" class="w-full px-3 py-2 text-sm border rounded-lg" />
                         </div>
                     </div>
                     <div class="flex justify-end gap-2 pt-3 border-t">
@@ -487,20 +491,20 @@ const submitDispensation = () => {
                 </div>
                 <form @submit.prevent="submitAchievement" class="space-y-3">
                     <div>
-                        <label class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Peserta Didik *</label>
-                        <select v-model="achievementForm.student_id" required class="w-full px-3 py-2 text-sm border rounded-lg bg-[var(--surface)]">
+                        <label for="achievement-form-student-id" class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Peserta Didik *</label>
+                        <select id="achievement-form-student-id" v-model="achievementForm.student_id" required class="w-full px-3 py-2 text-sm border rounded-lg bg-[var(--surface)]">
                             <option value="">Pilih siswa...</option>
                             <option v-for="s in students" :key="s.id" :value="String(s.id)">{{ s.name }} (NIS: {{ s.nis }})</option>
                         </select>
                     </div>
                     <div>
-                        <label class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Nama Prestasi / Kejuaraan *</label>
-                        <input v-model="achievementForm.title" type="text" required class="w-full px-3 py-2 text-sm border rounded-lg" />
+                        <label for="achievement-form-title" class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Nama Prestasi / Kejuaraan *</label>
+                        <input id="achievement-form-title" v-model="achievementForm.title" type="text" required class="w-full px-3 py-2 text-sm border rounded-lg" />
                     </div>
                     <div class="grid grid-cols-3 gap-3">
                         <div>
-                            <label class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Bidang *</label>
-                            <select v-model="achievementForm.achievement_type" class="w-full px-3 py-2 text-sm border rounded-lg bg-[var(--surface)]">
+                            <label for="achievement-form-achievement-type" class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Bidang *</label>
+                            <select id="achievement-form-achievement-type" v-model="achievementForm.achievement_type" class="w-full px-3 py-2 text-sm border rounded-lg bg-[var(--surface)]">
                                 <option value="academic">Akademik</option>
                                 <option value="sports">Olahraga</option>
                                 <option value="arts">Seni & Budaya</option>
@@ -509,8 +513,8 @@ const submitDispensation = () => {
                             </select>
                         </div>
                         <div>
-                            <label class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Tingkat *</label>
-                            <select v-model="achievementForm.level" class="w-full px-3 py-2 text-sm border rounded-lg bg-[var(--surface)]">
+                            <label for="achievement-form-level" class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Tingkat *</label>
+                            <select id="achievement-form-level" v-model="achievementForm.level" class="w-full px-3 py-2 text-sm border rounded-lg bg-[var(--surface)]">
                                 <option value="school">Sekolah</option>
                                 <option value="district">Kecamatan</option>
                                 <option value="city">Kota/Kabupaten</option>
@@ -520,18 +524,18 @@ const submitDispensation = () => {
                             </select>
                         </div>
                         <div>
-                            <label class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Peringkat *</label>
-                            <input v-model="achievementForm.rank" type="text" required class="w-full px-3 py-2 text-sm border rounded-lg" />
+                            <label for="achievement-form-rank" class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Peringkat *</label>
+                            <input id="achievement-form-rank" v-model="achievementForm.rank" type="text" required class="w-full px-3 py-2 text-sm border rounded-lg" />
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-3">
                         <div>
-                            <label class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Tanggal Event *</label>
-                            <input v-model="achievementForm.event_date" type="date" required class="w-full px-3 py-2 text-sm border rounded-lg" />
+                            <label for="achievement-form-event-date" class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Tanggal Event *</label>
+                            <input id="achievement-form-event-date" v-model="achievementForm.event_date" type="date" required class="w-full px-3 py-2 text-sm border rounded-lg" />
                         </div>
                         <div>
-                            <label class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Penyelenggara</label>
-                            <input v-model="achievementForm.organizer" type="text" class="w-full px-3 py-2 text-sm border rounded-lg" />
+                            <label for="achievement-form-organizer" class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Penyelenggara</label>
+                            <input id="achievement-form-organizer" v-model="achievementForm.organizer" type="text" class="w-full px-3 py-2 text-sm border rounded-lg" />
                         </div>
                     </div>
                     <div class="flex justify-end gap-2 pt-3 border-t">
@@ -551,16 +555,16 @@ const submitDispensation = () => {
                 </div>
                 <form @submit.prevent="submitAssistance" class="space-y-3">
                     <div>
-                        <label class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Peserta Didik *</label>
-                        <select v-model="assistanceForm.student_id" required class="w-full px-3 py-2 text-sm border rounded-lg bg-[var(--surface)]">
+                        <label for="assistance-form-student-id" class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Peserta Didik *</label>
+                        <select id="assistance-form-student-id" v-model="assistanceForm.student_id" required class="w-full px-3 py-2 text-sm border rounded-lg bg-[var(--surface)]">
                             <option value="">Pilih siswa...</option>
                             <option v-for="s in students" :key="s.id" :value="String(s.id)">{{ s.name }} (NIS: {{ s.nis }})</option>
                         </select>
                     </div>
                     <div class="grid grid-cols-2 gap-3">
                         <div>
-                            <label class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Bentuk Layanan *</label>
-                            <select v-model="assistanceForm.type" class="w-full px-3 py-2 text-sm border rounded-lg bg-[var(--surface)]">
+                            <label for="assistance-form-type" class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Bentuk Layanan *</label>
+                            <select id="assistance-form-type" v-model="assistanceForm.type" class="w-full px-3 py-2 text-sm border rounded-lg bg-[var(--surface)]">
                                 <option value="counseling">Konseling Individu</option>
                                 <option value="home_visit">Kunjungan Rumah (Home Visit)</option>
                                 <option value="parent_conference">Konferensi Orang Tua</option>
@@ -568,20 +572,20 @@ const submitDispensation = () => {
                             </select>
                         </div>
                         <div>
-                            <label class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Tingkat Akses</label>
-                            <select v-model="assistanceForm.access_level" class="w-full px-3 py-2 text-sm border rounded-lg bg-[var(--surface)]">
+                            <label for="assistance-form-access-level" class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Tingkat Akses</label>
+                            <select id="assistance-form-access-level" v-model="assistanceForm.access_level" class="w-full px-3 py-2 text-sm border rounded-lg bg-[var(--surface)]">
                                 <option value="confidential">🔒 Rahasia (Wali/BK Saja)</option>
                                 <option value="internal">Internal Dewan Guru</option>
                             </select>
                         </div>
                     </div>
                     <div>
-                        <label class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Ringkasan Pembahasan *</label>
-                        <textarea v-model="assistanceForm.summary" rows="3" required class="w-full px-3 py-2 text-sm border rounded-lg" />
+                        <label for="assistance-form-summary" class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Ringkasan Pembahasan *</label>
+                        <textarea id="assistance-form-summary" v-model="assistanceForm.summary" rows="3" required class="w-full px-3 py-2 text-sm border rounded-lg" />
                     </div>
                     <div>
-                        <label class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Kesepakatan Solusi / Tindak Lanjut</label>
-                        <input v-model="assistanceForm.agreed_solution" type="text" class="w-full px-3 py-2 text-sm border rounded-lg" />
+                        <label for="assistance-form-agreed-solution" class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Kesepakatan Solusi / Tindak Lanjut</label>
+                        <input id="assistance-form-agreed-solution" v-model="assistanceForm.agreed_solution" type="text" class="w-full px-3 py-2 text-sm border rounded-lg" />
                     </div>
                     <div class="flex justify-end gap-2 pt-3 border-t">
                         <AppButton variant="secondary" type="button" @click="showAssistanceModal = false" >Batal</AppButton>
@@ -600,26 +604,26 @@ const submitDispensation = () => {
                 </div>
                 <form @submit.prevent="submitDispensation" class="space-y-3">
                     <div>
-                        <label class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Peserta Didik *</label>
-                        <select v-model="dispensationForm.student_id" required class="w-full px-3 py-2 text-sm border rounded-lg bg-[var(--surface)]">
+                        <label for="dispensation-form-student-id" class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Peserta Didik *</label>
+                        <select id="dispensation-form-student-id" v-model="dispensationForm.student_id" required class="w-full px-3 py-2 text-sm border rounded-lg bg-[var(--surface)]">
                             <option value="">Pilih siswa...</option>
                             <option v-for="s in students" :key="s.id" :value="String(s.id)">{{ s.name }} (NIS: {{ s.nis }})</option>
                         </select>
                     </div>
                     <div class="grid grid-cols-2 gap-3">
                         <div>
-                            <label class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Tanggal Mulai *</label>
-                            <input v-model="dispensationForm.start_date" type="date" required class="w-full px-3 py-2 text-sm border rounded-lg" />
+                            <label for="dispensation-form-start-date" class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Tanggal Mulai *</label>
+                            <input id="dispensation-form-start-date" v-model="dispensationForm.start_date" type="date" required class="w-full px-3 py-2 text-sm border rounded-lg" />
                         </div>
                         <div>
-                            <label class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Tanggal Selesai *</label>
-                            <input v-model="dispensationForm.end_date" type="date" required class="w-full px-3 py-2 text-sm border rounded-lg" />
+                            <label for="dispensation-form-end-date" class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Tanggal Selesai *</label>
+                            <input id="dispensation-form-end-date" v-model="dispensationForm.end_date" type="date" required class="w-full px-3 py-2 text-sm border rounded-lg" />
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-3">
                         <div>
-                            <label class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Jenis Dispensasi *</label>
-                            <select v-model="dispensationForm.type" class="w-full px-3 py-2 text-sm border rounded-lg bg-[var(--surface)]">
+                            <label for="dispensation-form-type" class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Jenis Dispensasi *</label>
+                            <select id="dispensation-form-type" v-model="dispensationForm.type" class="w-full px-3 py-2 text-sm border rounded-lg bg-[var(--surface)]">
                                 <option value="sick">Surat Keterangan Dokter / Sakit</option>
                                 <option value="event">Dispensasi Mengikuti Lomba / Kegiatan</option>
                                 <option value="personal">Izin Kepentingan Keluarga</option>
@@ -627,13 +631,13 @@ const submitDispensation = () => {
                             </select>
                         </div>
                         <div>
-                            <label class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Keterangan / Keperluan *</label>
-                            <input v-model="dispensationForm.title" type="text" placeholder="misal: Demam Berdarah / O2SN" required class="w-full px-3 py-2 text-sm border rounded-lg" />
+                            <label for="dispensation-form-title" class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Keterangan / Keperluan *</label>
+                            <input id="dispensation-form-title" v-model="dispensationForm.title" type="text" placeholder="misal: Demam Berdarah / O2SN" required class="w-full px-3 py-2 text-sm border rounded-lg" />
                         </div>
                     </div>
                     <div>
-                        <label class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Alasan Lengkap *</label>
-                        <textarea v-model="dispensationForm.reason" rows="2" required class="w-full px-3 py-2 text-sm border rounded-lg" />
+                        <label for="dispensation-form-reason" class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Alasan Lengkap *</label>
+                        <textarea id="dispensation-form-reason" v-model="dispensationForm.reason" rows="2" required class="w-full px-3 py-2 text-sm border rounded-lg" />
                     </div>
                     <div class="flex justify-end gap-2 pt-3 border-t">
                         <AppButton variant="secondary" type="button" @click="showDispensationModal = false" >Batal</AppButton>
@@ -646,9 +650,6 @@ const submitDispensation = () => {
 </template>
 
 <style scoped>
-.discipline-header { padding: clamp(1.25rem, 2.5vw, 2rem); border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
-.discipline-header h1 { color: var(--ink); }
-.discipline-header p { max-width: 60ch; color: var(--ink-soft); line-height: 1.65; }
 .discipline-header button { min-height: 44px; background: var(--primary-action); }
 .discipline-header button:hover { background: var(--primary-action-strong); }
 .discipline-tabs { border-color: var(--line); }

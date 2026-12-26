@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { emptyText, formatDate, formatDateTime, formatMoney, formatNumber, formatTime } from '../../resources/js/lib/format.ts';
+import { emptyText, formatDate, formatDateTime, formatMoney, formatNumber, formatTime, toDateInputValue } from '../../resources/js/lib/format.ts';
 
 test('emptyText returns em-dash for null, undefined, and empty strings', () => {
     assert.equal(emptyText(null), '—');
@@ -41,4 +41,9 @@ test('formatNumber formats numbers in id-ID and falls back on empty', () => {
     assert.equal(formatNumber(1250000), '1.250.000');
     assert.equal(formatNumber(0), '0');
     assert.equal(formatNumber(null), '—');
+});
+
+test('toDateInputValue memakai tanggal perangkat, bukan tanggal UTC', () => {
+    assert.equal(toDateInputValue(new Date(2026, 11, 26, 0, 30)), '2026-12-26');
+    assert.equal(toDateInputValue(new Date(2026, 0, 5, 23, 59)), '2026-01-05');
 });

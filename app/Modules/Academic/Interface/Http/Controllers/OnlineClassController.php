@@ -106,7 +106,7 @@ class OnlineClassController extends Controller
         $this->authorizeSession($request, $onlineClassSession);
         $enrollments = Enrollment::with('student:id,nis,name')->where('term_id', $onlineClassSession->term_id)->where('class_group_id', $onlineClassSession->class_group_id)->where('status', 'active')->orderBy('roll_number')->get();
         $records = OnlineAttendanceRecord::where('online_class_session_id', $onlineClassSession->id)->get()->keyBy('enrollment_id');
-        $students = $enrollments->map(fn ($e) => ['enrollment_id' => $e->id, 'nis' => $e->student->nis, 'name' => $e->student->name, 'status' => $records->get($e->id)?->status ?? 'present', 'notes' => $records->get($e->id)?->notes]);
+        $students = $enrollments->map(fn ($e) => ['enrollment_id' => $e->id, 'nis' => $e->student->nis, 'name' => $e->student->name, 'status' => $records->get($e->id)?->status, 'notes' => $records->get($e->id)?->notes]);
 
         return Inertia::render('Academic/OnlineClasses/Attendance', ['session' => $onlineClassSession->load('classGroup:id,name'), 'students' => $students]);
     }

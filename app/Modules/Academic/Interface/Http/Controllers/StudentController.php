@@ -19,6 +19,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
@@ -36,6 +37,8 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class StudentController extends Controller
 {
+    private const STUDENTS_PER_PAGE = 40;
+
     public function __construct(
         protected AcademicImportService $importService,
         protected EnrollmentService $enrollmentService,
@@ -61,10 +64,12 @@ class StudentController extends Controller
                 ->where('academic_year_id', $activeTerm->academic_year_id)
                 ->orderBy('grade_level')
                 ->orderBy('name')
-                ->get(['id', 'name', 'grade_level'])
+                ->with('homeroomTeacher:id,name')
+                ->get(['id', 'name', 'grade_level', 'homeroom_teacher_id'])
             : collect();
 
-        $students = $this->studentQuery($request, $activeTerm)->paginate(15)->withQueryString();
+        $students = $this->studentQuery($request, $activeTerm)->paginate(self::STUDENTS_PER_PAGE)->withQueryString();
+        $groups = $this->groupsOnPage($request, $activeTerm, $classes, (int) ($students->firstItem() ?? 1) - 1, $students->count());
         $students->through(function (Student $student) use ($schoolId) {
             $account = $student->user;
             $student->setAttribute('account_status', $account === null ? 'no_account'
@@ -78,14 +83,22 @@ class StudentController extends Controller
 
         return Inertia::render('Academic/Students/Index', [
             'students' => $students,
-            'stats' => ['active' => (int) ($counts['active'] ?? 0), 'graduated' => (int) ($counts['graduated'] ?? 0), 'exited' => (int) ($counts['transferred'] ?? 0) + (int) ($counts['dropped_out'] ?? 0)],
+            'groups' => $groups,
+            'stats' => [
+                'total' => (int) $counts->sum(),
+                'active' => (int) ($counts['active'] ?? 0),
+                'unassigned' => $activeTerm ? $this->unassignedOnly(Student::where('students.school_id', $schoolId), $activeTerm)->count() : 0,
+                'exited' => (int) ($counts['transferred'] ?? 0) + (int) ($counts['dropped_out'] ?? 0),
+                'graduated' => (int) ($counts['graduated'] ?? 0),
+            ],
+            'can_view_ledger' => $request->user()->hasRole(['admin', 'operator']),
             'can_manage' => Gate::allows('create', Student::class),
             'filters' => [
                 'search' => $search,
                 'status' => $status,
                 'class_group_id' => $classGroupId,
             ],
-            'classes' => $classes,
+            'classes' => $classes->map(fn (ClassGroup $class) => $class->only(['id', 'name', 'grade_level']))->values(),
             'active_term' => $activeTerm,
         ]);
     }
@@ -313,21 +326,106 @@ class StudentController extends Controller
         return 'academic.student-import.'.hash('sha256', $token);
     }
 
+    /**
+     * Siswa menurut saringan, berurutan per rombel. Dipakai bersama oleh daftar dan ekspor.
+     *
+     * @return Builder<Student>
+     */
     private function studentQuery(Request $request, ?Term $activeTerm): Builder
     {
-        return Student::where('school_id', (int) $request->user()->school_id)
+        return $this->filteredStudents($request, $activeTerm)
+            ->select('students.*')
             ->with(['user.role', 'enrollments' => function ($query) use ($activeTerm) {
                 $query->where('term_id', $activeTerm?->id ?? 0)->with('classGroup');
             }])
+            ->orderByRaw($this->groupRankSql($activeTerm))
+            ->orderBy('class_groups.grade_level')
+            ->orderBy('class_groups.name')
+            ->orderBy('class_groups.id')
+            // Siswa yang sudah keluar berada di bawah, sisanya mengikuti urutan halaman Presensi.
+            ->orderByRaw("CASE WHEN students.status = 'active' THEN 0 ELSE 1 END")
+            ->orderBy('term_enrollments.roll_number')
+            ->orderBy('term_enrollments.id')
+            ->orderBy('students.id');
+    }
+
+    /** @return Builder<Student> */
+    private function filteredStudents(Request $request, ?Term $activeTerm): Builder
+    {
+        $status = $request->query('status');
+
+        return Student::where('students.school_id', (int) $request->user()->school_id)
+            ->leftJoin('enrollments as term_enrollments', fn ($join) => $join
+                ->on('term_enrollments.student_id', '=', 'students.id')
+                ->where('term_enrollments.term_id', $activeTerm?->id ?? 0))
+            ->leftJoin('class_groups', 'class_groups.id', '=', 'term_enrollments.class_group_id')
             ->when($request->filled('search'), function ($query) use ($request) {
                 $search = (string) $request->query('search');
-                $query->where(fn ($sub) => $sub->where('name', 'like', "%{$search}%")
-                    ->orWhere('nis', 'like', "%{$search}%")->orWhere('nisn', 'like', "%{$search}%"));
+                $query->where(fn ($sub) => $sub->where('students.name', 'like', "%{$search}%")
+                    ->orWhere('students.nis', 'like', "%{$search}%")->orWhere('students.nisn', 'like', "%{$search}%"));
             })
-            ->when($request->filled('status'), fn ($query) => $query->where('status', $request->query('status')))
-            ->when($request->filled('class_group_id'), fn ($query) => $query->whereHas('enrollments', fn ($sub) => $sub
-                ->where('term_id', $activeTerm?->id ?? 0)->where('class_group_id', $request->query('class_group_id'))))
-            ->latest('id');
+            ->when($request->filled('status'), fn ($query) => match ($status) {
+                'unassigned' => $this->unassignedOnly($query, $activeTerm),
+                'exited' => $query->whereIn('students.status', ['transferred', 'dropped_out']),
+                default => $query->where('students.status', $status),
+            })
+            ->when($request->filled('class_group_id'), fn ($query) => $query
+                ->where('term_enrollments.class_group_id', $request->query('class_group_id')));
+    }
+
+    /**
+     * @param  Builder<Student>  $query
+     * @return Builder<Student>
+     */
+    private function unassignedOnly(Builder $query, ?Term $activeTerm): Builder
+    {
+        return $query->where('students.status', 'active')
+            ->whereDoesntHave('enrollments', fn ($enrollments) => $enrollments->where('term_id', $activeTerm?->id ?? 0));
+    }
+
+    /** Siswa aktif tanpa rombel lebih dulu, lalu per rombel, lalu siswa tidak aktif tanpa rombel. */
+    private function groupRankSql(?Term $activeTerm): string
+    {
+        return $activeTerm
+            ? "CASE WHEN class_groups.id IS NOT NULL THEN 1 WHEN students.status = 'active' THEN 0 ELSE 2 END"
+            : 'CASE WHEN class_groups.id IS NOT NULL THEN 1 ELSE 0 END';
+    }
+
+    /**
+     * Kelompok yang tampil di halaman ini. `start` adalah posisi baris pertamanya di dalam kelompok.
+     *
+     * @param  Collection<int, ClassGroup>  $classes
+     * @return list<array{kind: string, name: ?string, homeroom_name: ?string, total: int, start: int, count: int}>
+     */
+    private function groupsOnPage(Request $request, ?Term $activeTerm, Collection $classes, int $offset, int $rowCount): array
+    {
+        $totals = $this->filteredStudents($request, $activeTerm)->toBase()
+            ->selectRaw($this->groupRankSql($activeTerm).' as group_rank, class_groups.id as class_id, class_groups.name as class_name, class_groups.grade_level as class_grade, COUNT(*) as total')
+            ->groupBy('group_rank', 'class_groups.id', 'class_groups.name', 'class_groups.grade_level')
+            ->orderBy('group_rank')->orderBy('class_grade')->orderBy('class_name')->orderBy('class_id')
+            ->get();
+        $kinds = [$activeTerm ? 'unassigned' : 'no_term', 'class', 'left'];
+        $groups = [];
+        $position = 0;
+
+        foreach ($totals as $row) {
+            $total = (int) $row->total;
+            $from = max($offset, $position);
+            $count = min($offset + $rowCount, $position + $total) - $from;
+            if ($count > 0) {
+                $groups[] = [
+                    'kind' => $kinds[(int) $row->group_rank],
+                    'name' => $row->class_name,
+                    'homeroom_name' => $classes->firstWhere('id', (int) $row->class_id)?->homeroomTeacher?->name,
+                    'total' => $total,
+                    'start' => $from - $position + 1,
+                    'count' => $count,
+                ];
+            }
+            $position += $total;
+        }
+
+        return $groups;
     }
 
     public function exportExcel(Request $request): StreamedResponse

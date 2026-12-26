@@ -90,10 +90,10 @@ const submitHandle = () => {
         <Head title="Antrean Satgas Aduan" />
 
         <div class="space-y-6">
-            <div class="flex flex-wrap items-center justify-between gap-3">
+            <header class="page-heading">
                 <div>
-                    <h1 class="text-xl font-bold text-[var(--ink)]">Antrean Terbatas Satgas Pengaduan</h1>
-                    <p class="text-sm text-[var(--ink-soft)]">Telaah aduan bernama/anonim, alokasi petugas, unggah bukti selesai privat, balasan tiket, serta ringkasan publik termoderasi.</p>
+                    <h1>Antrean Terbatas Satgas Pengaduan</h1>
+                    <p>Telaah aduan bernama/anonim, alokasi petugas, unggah bukti selesai privat, balasan tiket, serta ringkasan publik termoderasi.</p>
                 </div>
                 <div class="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
                     <select v-model="categoryFilter" aria-label="Filter kategori" class="rounded-lg border border-[var(--line)] px-3 py-2 text-sm" @change="applyFilters">
@@ -109,7 +109,7 @@ const submitHandle = () => {
                         <option value="rejected">Ditutup / Ditolak</option>
                     </select>
                 </div>
-            </div>
+            </header>
 
             <div class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-5">
                 <StateFeedback

@@ -5,7 +5,7 @@ import { homeItem, navEntries, visibleNavSections } from '@/lib/navigation';
 import { applyAdminBranding, type AdminTheme } from '@/lib/adminBranding';
 import { useTheme } from '@/composables/useTheme';
 import { Head, Link, router, usePage } from '@inertiajs/vue3';
-import { computed, ref, onMounted, onBeforeUnmount, watch } from 'vue';
+import { computed, nextTick, ref, onMounted, onBeforeUnmount, watch } from 'vue';
 import TopNavbar from '../components/TopNavbar.vue';
 import SidebarNavigation from '../components/SidebarNavigation.vue';
 import Breadcrumbs from '../components/Breadcrumbs.vue';
@@ -73,6 +73,7 @@ const menuEntries = computed(() => [
     ...navEntries(visibleNavSections(new Set(page.props.navigation?.visible_keys ?? []), currentRole.value), currentRole.value),
 ]);
 const sidebarOpen = ref(false);
+const menuTrigger = ref<HTMLButtonElement | null>(null);
 const sidebarCollapsed = ref(false);
 const sidebarPreferenceKey = computed(() => `school-sidebar:${page.props.auth?.user?.id ?? 'guest'}`);
 const toggleDesktopSidebar = () => {
@@ -90,6 +91,7 @@ const removeNetworkErrorListener = router.on('networkError', (event) => {
     pushToast('Koneksi terputus. Perubahan belum dikonfirmasi tersimpan. Periksa koneksi lalu coba lagi.', 'error');
 });
 const isMobileViewport = ref(false);
+const modalMenuOpen = computed(() => isMobileViewport.value && sidebarOpen.value);
 let removeNavigateListener: VoidFunction | null = null;
 let mobileMediaQuery: MediaQueryList | null = null;
 
@@ -160,12 +162,19 @@ const showFlashToast = () => {
     if (flash?.message) pushToast(flash.message, 'success');
 };
 
-const closeSidebar = () => {
+const closeSidebar = async () => {
+    if (!sidebarOpen.value) return;
     sidebarOpen.value = false;
+    await nextTick();
+    if (isMobileViewport.value) menuTrigger.value?.focus();
 };
 
-const toggleSidebar = () => {
-    sidebarOpen.value = !sidebarOpen.value;
+const toggleNavigation = () => {
+    if (!isMobileViewport.value) {
+        toggleDesktopSidebar();
+        return;
+    }
+    sidebarOpen.value = true;
 };
 
 const handleViewportMediaChange = (event: MediaQueryListEvent | MediaQueryList) => {
@@ -188,7 +197,7 @@ const closeOnEscape = (event: KeyboardEvent) => {
             return;
         }
     }
-    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+    if (!modalMenuOpen.value && (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault();
         searchFocused.value = true;
         searchInput.value?.focus();
@@ -256,56 +265,62 @@ onBeforeUnmount(() => {
         <a
             href="#main-content"
             class="skip-link"
+            :inert="modalMenuOpen"
         >
             Lewati ke konten utama
         </a>
 
-        <template v-if="isMobileViewport">
-            <div class="sidebar-backdrop" :class="{ 'is-visible': sidebarOpen }" aria-hidden="true" @click="closeSidebar" />
-            <aside id="mobile-sidebar" class="sidebar kp-mobile-sidebar" :class="{ 'is-open': sidebarOpen }" :role="sidebarOpen ? 'dialog' : undefined" :aria-modal="sidebarOpen ? true : undefined" :inert="!sidebarOpen" aria-label="Menu navigasi">
-                <div class="sidebar-header kp-sidebar-header">
-                    <Link :href="appUrl('/dashboard')" class="brand" :aria-label="`Buka beranda ${appName}`" @click="closeSidebar">
-                        <div class="brand-mark kp-brand-mark" aria-hidden="true">
-                            <img :src="adminLogoUrl" :alt="`Logo ${page.props.school?.name ?? appName}`">
-                        </div>
-                        <div class="brand-copy">
-                            <strong>{{ appName }}</strong>
-                            <small>{{ page.props.school?.name ?? 'Portal sekolah' }}</small>
-                        </div>
-                    </Link>
-                    <button type="button" class="kp-ribbon-btn sidebar-close" aria-label="Tutup menu" @click="closeSidebar">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
-                    </button>
-                </div>
-                <div class="sidebar-nav-scroll">
-                    <SidebarNavigation mode="sidebar" />
-                </div>
-            </aside>
-        </template>
+        <div v-if="isMobileViewport" class="sidebar-backdrop" :class="{ 'is-visible': sidebarOpen }" aria-hidden="true" @click="closeSidebar" />
+        <aside
+            id="panel-sidebar"
+            class="sidebar kp-sidebar"
+            :class="{ 'kp-mobile-sidebar': isMobileViewport, 'is-open': modalMenuOpen }"
+            :role="modalMenuOpen ? 'dialog' : undefined"
+            :aria-modal="modalMenuOpen || undefined"
+            :inert="isMobileViewport && !sidebarOpen"
+            aria-label="Menu navigasi"
+        >
+            <div class="sidebar-header kp-sidebar-header">
+                <Link :href="appUrl('/dashboard')" class="brand" :aria-label="`Buka beranda ${appName}`" @click="closeSidebar">
+                    <div class="brand-mark kp-brand-mark" aria-hidden="true">
+                        <img :src="adminLogoUrl" :alt="`Logo ${page.props.school?.name ?? appName}`">
+                    </div>
+                    <div class="brand-copy">
+                        <strong>{{ appName }}</strong>
+                        <small>{{ page.props.school?.name ?? 'Portal sekolah' }}</small>
+                    </div>
+                </Link>
+                <button v-if="isMobileViewport" type="button" class="kp-ribbon-btn sidebar-close" aria-label="Tutup menu" @click="closeSidebar">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
+                </button>
+            </div>
+            <div class="sidebar-nav-scroll">
+                <SidebarNavigation :collapsed="sidebarCollapsed && !isMobileViewport" />
+            </div>
+            <p v-if="isMobileViewport" class="drawer-period">
+                <span>Periode aktif</span>
+                <strong>{{ activePeriodLabel }}</strong>
+            </p>
+        </aside>
 
-        <div class="workspace kp-workspace">
+        <div class="workspace kp-workspace" :inert="modalMenuOpen">
             <header class="topbar kp-topbar">
                 <div class="topbar-main kp-topbar-ribbon">
                     <button
-                        v-if="isMobileViewport"
+                        ref="menuTrigger"
                         type="button"
                         class="kp-ribbon-btn sidebar-toggle"
-                        aria-controls="mobile-sidebar"
-                        :aria-expanded="sidebarOpen"
-                        aria-label="Buka atau tutup menu navigasi"
-                        @click="toggleSidebar()"
+                        aria-controls="panel-sidebar"
+                        :aria-expanded="isMobileViewport ? sidebarOpen : !sidebarCollapsed"
+                        :aria-label="isMobileViewport ? 'Buka menu navigasi' : sidebarCollapsed ? 'Perluas sidebar' : 'Ringkas sidebar'"
+                        :title="isMobileViewport ? 'Buka menu navigasi' : sidebarCollapsed ? 'Perluas sidebar' : 'Ringkas sidebar'"
+                        @click="toggleNavigation"
                     >
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path v-if="isMobileViewport" d="M4 6h16M4 12h16M4 18h16" />
+                            <path v-else d="M9 4v16M4 4h16v16H4z" />
+                        </svg>
                     </button>
-                    <Link :href="appUrl('/dashboard')" class="brand topbar-brand kp-brand" :aria-label="`Buka dashboard ${appName}`">
-                        <div class="brand-mark kp-brand-mark" aria-hidden="true">
-                            <img :src="adminLogoUrl" :alt="`Logo ${page.props.school?.name ?? appName}`">
-                        </div>
-                        <div class="brand-copy">
-                            <strong>{{ appName }}</strong>
-                            <small>{{ page.props.school?.name ?? 'Ruang kerja sekolah' }}</small>
-                        </div>
-                    </Link>
                     <div ref="searchRoot" class="global-search kp-search" :class="{ 'is-focused': searchFocused }">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
                         <span class="sr-only">Cari di {{ appName }}</span>
@@ -348,7 +363,6 @@ onBeforeUnmount(() => {
                     <div class="context-switcher kp-period" aria-label="Periode aktif">
                         <div><small>Tahun ajaran aktif</small><strong>{{ activePeriodLabel }}</strong></div>
                     </div>
-                    <span class="topbar-spacer" />
                     <button
                         type="button"
                         class="kp-ribbon-btn theme-toggle"
@@ -363,9 +377,6 @@ onBeforeUnmount(() => {
                         </svg>
                     </button>
                     <TopNavbar />
-                </div>
-                <div v-if="!isMobileViewport" class="topbar-navigation kp-topbar-nav">
-                    <SidebarNavigation mode="topbar" />
                 </div>
             </header>
             <main id="main-content" class="kp-main" tabindex="-1" :class="{ 'role-guru-main': isTeacherWorkspace }">
@@ -390,45 +401,38 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-.blueprint-shell { --sidebar: 280px; --topbar: 100px; }
-.blueprint-shell .kp-workspace { display: flex; flex-direction: column; min-height: 100dvh; margin-left: 0 !important; padding-top: 100px; }
-.blueprint-shell .kp-topbar {
-    position: fixed;
-    inset: 0 0 auto;
-    z-index: 60;
-    padding: 0;
-    border-bottom: 0;
-    background: transparent;
-    backdrop-filter: none;
+.blueprint-shell { --sidebar: 248px; --topbar: 60px; --workspace-inset: var(--sidebar); }
+.blueprint-shell.is-sidebar-rail { --sidebar: 72px; }
+.blueprint-shell .kp-workspace {
     display: flex;
     flex-direction: column;
+    min-height: 100dvh;
+    margin-inline-start: var(--workspace-inset);
+    padding-top: var(--topbar);
+}
+.blueprint-shell .kp-sidebar { display: flex; padding: 0 10px; }
+.blueprint-shell .kp-topbar {
+    position: fixed;
+    inset: 0 0 auto var(--workspace-inset);
+    z-index: 60;
+    padding: 0;
+    border: 0;
 }
 .kp-topbar-ribbon {
     display: flex;
     align-items: center;
-    gap: 16px;
-    min-height: 56px;
+    gap: 12px;
+    min-height: var(--topbar);
     padding: 0 24px;
-    background: var(--topbar-ribbon-bg, #053c2c);
-    color: var(--topbar-ribbon-ink, #ffffff);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    background: var(--topbar-ribbon-bg);
+    color: var(--topbar-ribbon-ink);
+    border-bottom: 1px solid var(--topbar-ribbon-border);
 }
-.kp-topbar-nav {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    padding: 0 20px;
-    background: var(--surface);
-    border-bottom: 1px solid var(--line);
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-}
-.kp-brand { text-decoration: none; color: inherit; }
 .kp-brand-mark {
     width: 34px;
     height: 34px;
     flex: 0 0 34px;
-    border-radius: 8px;
+    border-radius: var(--radius-sm);
     padding: 3px;
     background: var(--topbar-accent, #fbc128);
     overflow: hidden;
@@ -436,15 +440,14 @@ onBeforeUnmount(() => {
     place-items: center;
 }
 .kp-brand-mark img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.kp-brand .brand-copy strong { color: #ffffff; font-size: .875rem; font-weight: 700; }
-.kp-brand .brand-copy small { color: var(--topbar-ribbon-muted, rgba(255, 255, 255, 0.72)); font-size: .75rem; }
 .kp-topbar-ribbon .kp-search {
     flex: 0 1 320px;
-    min-width: 200px;
+    min-width: 0;
+    margin-inline-end: auto;
     height: var(--control-height-sm, 36px);
     background: rgba(255, 255, 255, 0.1);
     border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     color: rgba(255, 255, 255, 0.85);
 }
 .kp-topbar-ribbon .kp-search.is-focused {
@@ -456,7 +459,7 @@ onBeforeUnmount(() => {
     height: auto;
     min-height: 0;
     color-scheme: dark;
-    color: #ffffff;
+    color: var(--topbar-ribbon-ink);
     background: transparent;
     border: 0;
     box-shadow: none;
@@ -466,40 +469,39 @@ onBeforeUnmount(() => {
     background: transparent !important;
     border: 0 !important;
     padding: 0 8px !important;
-    color: #ffffff;
+    color: var(--topbar-ribbon-ink);
 }
-.kp-period small { display: block; font-size: .75rem; color: var(--topbar-ribbon-muted, rgba(255, 255, 255, 0.72)); }
-.kp-period strong { display: block; font-size: .875rem; font-weight: 600; color: #ffffff; }
+.kp-period small { display: block; font-size: var(--type-xs); color: var(--topbar-ribbon-muted, rgba(255, 255, 255, 0.72)); }
+.kp-period strong { display: block; font-size: var(--type-sm); font-weight: 600; color: var(--topbar-ribbon-ink); }
 .kp-ribbon-btn {
     display: inline-grid;
+    flex: 0 0 auto;
     place-items: center;
     width: 34px;
     height: 34px;
-    border-radius: 8px;
+    border-radius: var(--radius-sm);
     border: 1px solid rgba(255, 255, 255, 0.18);
     background: rgba(255, 255, 255, 0.1);
-    color: #ffffff;
+    color: var(--topbar-ribbon-ink);
     cursor: pointer;
     transition: background-color 140ms ease, border-color 140ms ease;
 }
 .kp-ribbon-btn:hover { background: rgba(255, 255, 255, 0.2); border-color: rgba(255, 255, 255, 0.3); }
 .kp-ribbon-btn:focus-visible { outline: 2px solid var(--topbar-accent, #fbc128); outline-offset: 2px; }
 .kp-ribbon-btn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.kp-mobile-sidebar {
-    z-index: 80 !important;
-    top: 0 !important;
-    bottom: 0 !important;
-    padding: 0 !important;
+.blueprint-shell .sidebar-toggle { display: inline-grid; }
+.kp-sidebar-header { min-height: var(--topbar); padding: 8px 2px; }
+.kp-sidebar-header .brand { border-bottom: 0; }
+.kp-sidebar .sidebar-nav-scroll { overscroll-behavior: contain; }
+.drawer-period {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    padding: 12px 4px;
+    border-top: 1px solid var(--line);
+    font-size: var(--type-sm);
 }
-.blueprint-shell .sidebar-backdrop { z-index: 75 !important; }
-.kp-sidebar-header {
-    background: var(--topbar-ribbon-bg, #053c2c);
-    color: #ffffff;
-    padding: 14px 16px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-.kp-sidebar-header .brand-copy strong { color: #ffffff; }
-.kp-sidebar-header .brand-copy small { color: var(--topbar-ribbon-muted, rgba(255, 255, 255, 0.72)); }
+.drawer-period span { color: var(--ink-soft); font-size: var(--type-xs); }
 .blueprint-shell .kp-main {
     flex: 1;
     min-width: 0;
@@ -510,10 +512,29 @@ onBeforeUnmount(() => {
 }
 .workspace-footer { display: flex; justify-content: space-between; gap: 16px; padding: 16px 24px; border-top: 1px solid var(--line); background: var(--surface); color: var(--ink-soft); font-size: var(--type-meta); }
 @media (max-width: 1023px) {
-    .blueprint-shell { --topbar: 56px; }
-    .blueprint-shell .kp-workspace { padding-top: 56px; }
-    .kp-topbar-ribbon { padding: 0 14px; gap: 10px; }
-    .kp-search, .kp-period { display: none; }
+    .blueprint-shell { --topbar: 56px; --workspace-inset: 0px; }
+    .blueprint-shell .kp-mobile-sidebar {
+        z-index: 80;
+        width: min(var(--sidebar), calc(100vw - 48px));
+        transform: translateX(-105%);
+        visibility: hidden;
+    }
+    .blueprint-shell .kp-mobile-sidebar.is-open { transform: none; visibility: visible; }
+    .blueprint-shell .sidebar-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 75;
+        visibility: hidden;
+        background: rgb(0 0 0 / 45%);
+    }
+    .blueprint-shell .sidebar-backdrop.is-visible { visibility: visible; }
+    .kp-topbar-ribbon { padding: 0 12px; gap: 8px; }
+    .kp-topbar-ribbon .kp-search { flex: 1 1 auto; }
+    .kp-topbar-ribbon .global-search-results { width: min(320px, calc(100vw - 72px)); }
+    .kp-period { display: none; }
+    .sidebar-close { color: var(--ink); background: var(--surface); border-color: var(--line); }
+    .sidebar-close:hover { background: var(--primary-soft); border-color: var(--line); }
     .blueprint-shell .kp-main { padding: 16px 16px 28px; }
     .workspace-footer { justify-content: center; padding: 14px 16px; }
     .workspace-footer > span { display: none; }
@@ -522,9 +543,7 @@ onBeforeUnmount(() => {
 .app-toast-stack .app-toast { pointer-events: auto; position: static; width: auto; }
 .connection-notice { padding: .75rem 1rem; margin: 0 0 1rem; border: 1px solid var(--gold); border-radius: var(--radius-sm); background: var(--gold-soft); color: var(--gold); }
 .brand-copy { min-width: 0; }
-.topbar-spacer { flex: 1; }
-.topbar-user { display: flex; flex: 0 0 auto; align-items: center; }
-@media (max-width: 1023px) { .topbar-user :deep(.profile-copy) { display: none; } }
+@media (max-width: 1023px) { .kp-topbar :deep(.profile-copy) { display: none; } }
 @media (max-width: 720px) { .app-toast-stack { top: auto; right: 12px; bottom: max(16px, env(safe-area-inset-bottom)); left: 12px; width: auto; } }
 </style>
 

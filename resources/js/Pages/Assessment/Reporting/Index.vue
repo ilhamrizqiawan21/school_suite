@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import AppButton from '@/components/AppButton.vue';
-import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { Head } from '@inertiajs/vue3';
 import { ref } from 'vue';
@@ -16,6 +15,10 @@ const props = defineProps<{
 
 const classId = ref(String(props.selected_class_id ?? props.classes[0]?.id ?? ''));
 const url = (type: string) => classId.value ? `/laporan/${type}?class_group_id=${classId.value}` : undefined;
+const monthFormat = new Intl.DateTimeFormat('id-ID', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const monthLabel = (value: string) => /^\d{4}-(0[1-9]|1[0-2])$/.test(value)
+    ? monthFormat.format(new Date(`${value}-01T00:00:00Z`))
+    : value;
 </script>
 <template>
     <Head title="Pusat Laporan" />
@@ -35,13 +38,6 @@ const url = (type: string) => classId.value ? `/laporan/${type}?class_group_id=$
                 </label>
             </header>
 
-            <section class="ss-summary-grid" aria-label="Ringkasan operasional">
-                <MetricSummaryCard label="Siswa aktif" :value="metrics.students" tone="blue" icon="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
-                <MetricSummaryCard label="Kehadiran" :value="`${metrics.attendance_rate}%`" tone="green" icon="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                <MetricSummaryCard label="Rerata nilai" :value="metrics.average_score" tone="amber" icon="M9 17v-2m3 2v-4m3 4v-6m4 10H5a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2v14z" />
-                <MetricSummaryCard label="Tugas selesai" :value="`${metrics.assignment_completion}%`" tone="violet" icon="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
-            </section>
-
             <section class="panel export-panel">
                 <h2>Ekspor rombel</h2>
                 <div class="exports">
@@ -52,32 +48,15 @@ const url = (type: string) => classId.value ? `/laporan/${type}?class_group_id=$
                 </div>
             </section>
 
-            <div class="content-grid two-columns">
-                <section class="panel chart">
-                    <h2>Tren kehadiran bulanan</h2>
-                    <div v-for="t in trends" :key="t.month" class="bar">
-                        <span>{{ t.month }}</span>
-                        <i><b :style="{ width: `${t.rate}%` }"></b></i>
-                        <strong>{{ t.rate }}%</strong>
-                    </div>
-                    <p v-if="!trends.length" class="empty-note">Belum ada data tren.</p>
-                </section>
-                <section class="panel coverage">
-                    <h2>Cakupan wali kelas</h2>
-                    <strong>{{ metrics.homeroom_coverage }}%</strong>
-                    <p>Persentase rombel yang telah memiliki wali kelas.</p>
-                </section>
-            </div>
-
             <section class="panel table-wrap table-scroll" tabindex="0" role="region" aria-label="Aktivitas operasional guru">
                 <div class="table-title">
                     <h2>Aktivitas operasional guru</h2>
-                    <p>Bukan ranking kinerja; angka digunakan untuk mendeteksi data yang belum lengkap.</p>
+                    <p>Periksa kelengkapan jurnal dan aktivitas pembelajaran tiap guru.</p>
                 </div>
-                <table class="app-table">
+                <table class="app-table table-lock-name">
                     <thead>
                         <tr>
-                            <th scope="col">Guru</th>
+                            <th scope="col" class="is-name">Guru</th>
                             <th scope="col" class="num-col">Penugasan</th>
                             <th scope="col" class="num-col">Sesi</th>
                             <th scope="col" class="num-col">Jurnal</th>
@@ -89,7 +68,7 @@ const url = (type: string) => classId.value ? `/laporan/${type}?class_group_id=$
                     </thead>
                     <tbody>
                         <tr v-for="t in teachers" :key="t.id">
-                            <td><strong>{{ t.name }}</strong></td>
+                            <td class="is-name"><strong>{{ t.name }}</strong></td>
                             <td class="num-col">{{ t.assignments }}</td>
                             <td class="num-col">{{ t.sessions }}</td>
                             <td class="num-col">{{ t.journals }}</td>
@@ -104,6 +83,23 @@ const url = (type: string) => classId.value ? `/laporan/${type}?class_group_id=$
                     </tbody>
                 </table>
             </section>
+            <div class="content-grid two-columns">
+                <section class="panel chart">
+                    <h2>Tren kehadiran bulanan</h2>
+                    <div v-for="t in trends" :key="t.month" class="bar">
+                        <span>{{ monthLabel(t.month) }}</span>
+                        <i><b :style="{ width: `${t.rate}%` }"></b></i>
+                        <strong>{{ t.rate }}%</strong>
+                    </div>
+                    <p v-if="!trends.length" class="empty-note">Belum ada data tren.</p>
+                </section>
+                <section class="panel coverage">
+                    <h2>Cakupan wali kelas</h2>
+                    <strong>{{ metrics.homeroom_coverage }}%</strong>
+                    <p>Persentase rombel yang telah memiliki wali kelas.</p>
+                </section>
+            </div>
+
         </div>
     </AppLayout>
 </template>

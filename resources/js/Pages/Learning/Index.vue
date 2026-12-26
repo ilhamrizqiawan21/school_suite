@@ -1,8 +1,11 @@
 <script setup lang="ts">
+import { studentTaskStatus } from './taskStatus';
+import TeacherWork from './TeacherWork.vue';
+import StudentWork from './StudentWork.vue';
+import { useShowMore } from '@/composables/useShowMore';
 import { useConfirmedDialogClose } from '@/composables/useUnsavedDialog';
 import { requestConfirmation } from '@/composables/useActionConfirmation';
 import AppButton from '@/components/AppButton.vue';
-import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
 import StateFeedback from '@/components/StateFeedback.vue';
 import { formatDate as formatDateShared, formatDateTime } from '@/lib/format';
 import { Head, Link, router, useForm, usePage } from '@inertiajs/vue3';
@@ -56,14 +59,6 @@ interface Assignment {
     submissions: Submission[];
 }
 
-interface TaskStats {
-    active_tasks: number;
-    target_classes: number;
-    submissions: number;
-    needs_grading: number;
-    overdue: number;
-}
-
 interface TaskClass {
     id: number;
     class_group?: string | null;
@@ -82,8 +77,9 @@ const props = defineProps<{
     teaching_assignments: TeachingAssignment[];
     materials: Material[];
     assignments: Assignment[];
-    task_stats?: TaskStats;
     task_classes?: TaskClass[];
+    open_tasks: { key: string; title: string; teaching_assignment_id: number; deadline: string | null; url: string; state: string }[];
+    can_grade: boolean;
     capabilities: { manage: boolean; submit: boolean };
     read_material_ids: number[];
 }>();
@@ -157,8 +153,6 @@ const gradeForm = useForm({
     review_status: 'approved' as 'approved' | 'needs_revision',
 });
 
-const pendingCount = computed(() => props.assignments.filter((assignment) => assignment.submissions.length === 0).length);
-const submissionCount = computed(() => props.assignments.reduce((total, assignment) => total + assignment.submissions.length, 0));
 const isTaskSection = computed(() => props.section === 'assignments');
 const isMaterialSection = computed(() => props.section === 'materials');
 const studentEndpoint = (path: string) => props.capabilities.submit ? `/siswa${path}` : `/pembelajaran${path}`;
@@ -187,13 +181,6 @@ const selectedStudentAssignmentId = ref<number | ''>(initialStudentAssignmentId)
 const studentSearch = ref('');
 const studentTaskFilter = ref<'all' | 'pending' | 'submitted' | 'revision' | 'overdue'>('all');
 const selectedTaskClassIds = ref<number[]>(props.teaching_assignments.length ? [props.teaching_assignments[0].id] : []);
-const taskStats = computed<TaskStats>(() => props.task_stats ?? {
-    active_tasks: props.assignments.length,
-    target_classes: new Set(props.assignments.map((assignment) => assignment.teaching_assignment.id)).size,
-    submissions: submissionCount.value,
-    needs_grading: 0,
-    overdue: 0,
-});
 const taskClasses = computed(() => props.task_classes ?? []);
 const filteredTaskClasses = computed(() => taskClasses.value.filter((item) => `${item.class_group ?? ''} ${item.subject ?? ''}`.toLowerCase().includes(classSearch.value.toLowerCase())));
 const filteredAssignments = computed(() => props.assignments.filter((assignment) => {
@@ -280,14 +267,7 @@ const toggleAllTaskClasses = () => {
 
 const formatShortDate = (value?: string | null) => formatDateShared(value, { fallback: 'Tanpa batas waktu' });
 
-const studentTaskStatus = (assignment: Assignment) => {
-    const submission = assignment.submissions[0];
-    if (submission?.review_status === 'needs_revision') return { label: 'Perlu diperbaiki', tone: 'danger' };
-    if (submission?.review_status === 'approved' || submission?.status === 'graded') return { label: 'Dinilai', tone: 'success' };
-    if (submission) return { label: 'Sudah dikumpulkan', tone: 'success' };
-    if (assignment.due_at && new Date(assignment.due_at).getTime() < Date.now()) return { label: 'Terlambat', tone: 'danger' };
-    return { label: 'Belum dikumpulkan', tone: 'warning' };
-};
+const assignmentStatus = (assignment: Assignment) => studentTaskStatus(assignment.due_at, assignment.submissions[0]);
 
 const openSubmission = (assignment: Assignment) => {
     selectedAssignment.value = assignment;
@@ -345,6 +325,9 @@ watch(() => materialForm.wasSuccessful, (success) => { if (success) materialForm
 const showInlineAssignmentEditor = ref(false);
 const requestInlineAssignmentEditorClose = useConfirmedDialogClose(assignmentForm, () => { showInlineAssignmentEditor.value = false; assignmentForm.reset(); assignmentForm.clearErrors(); });
 watch(() => assignmentForm.wasSuccessful, (success) => { if (success) assignmentForm.defaults(); });
+const materialList = useShowMore(() => props.materials);
+const assignmentList = useShowMore(() => props.assignments);
+const classMaterialList = useShowMore(() => filteredMaterials.value);
 </script>
 
 <template>
@@ -384,73 +367,8 @@ watch(() => assignmentForm.wasSuccessful, (success) => { if (success) assignment
                 <Link class="ui-tab-button workspace-tab" href="/komunikasi/chat">Diskusi Kelas</Link>
             </nav>
 
-            <section v-if="capabilities.manage && !isTaskSection && !isMaterialSection" class="ss-summary-grid" :class="{ 'ss-summary-grid--3': section === 'materials' }">
-                <MetricSummaryCard
-                    label="Kelas mapel"
-                    :value="teaching_assignments.length"
-                    note="semester aktif"
-                    tone="blue"
-                    icon="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5"
-                />
-                <MetricSummaryCard
-                    label="Materi terbit"
-                    :value="materials.length"
-                    note="bahan ajar tersedia"
-                    tone="violet"
-                    icon="M4 5.5A2.5 2.5 0 016.5 3H20v16H6.5A2.5 2.5 0 014 16.5v-11zM4 16.5A2.5 2.5 0 016.5 14H20M8 7h8M8 10h6"
-                />
-                <MetricSummaryCard
-                    v-if="section !== 'materials'"
-                    label="Tugas aktif"
-                    :value="assignments.length"
-                    :note="`${pendingCount} belum dikumpulkan`"
-                    tone="amber"
-                    icon="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
-                />
-                <MetricSummaryCard
-                    v-if="section !== 'materials'"
-                    label="Pengumpulan"
-                    :value="submissionCount"
-                    note="respons siswa tercatat"
-                    tone="green"
-                    icon="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-                />
-            </section>
-
-            <section v-if="capabilities.submit" class="ss-summary-grid ss-summary-grid--3">
-                <MetricSummaryCard
-                    v-if="activeTab === 'materials'"
-                    label="Materi tersedia"
-                    :value="studentMaterials.length"
-                    note="untuk mapel terpilih"
-                    tone="violet"
-                    icon="M4 5.5A2.5 2.5 0 016.5 3H20v16H6.5A2.5 2.5 0 014 16.5v-11zM4 16.5A2.5 2.5 0 016.5 14H20M8 7h8M8 10h6"
-                />
-                <MetricSummaryCard
-                    v-if="activeTab !== 'materials'"
-                    label="Tugas tersedia"
-                    :value="studentAssignments.length"
-                    note="di mapel terpilih"
-                    tone="blue"
-                    icon="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
-                />
-                <MetricSummaryCard
-                    v-if="activeTab !== 'materials'"
-                    label="Sudah dikumpulkan"
-                    :value="studentAssignments.filter((assignment) => assignment.submissions.length).length"
-                    note="tugas terkirim"
-                    tone="green"
-                    icon="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-                />
-                <MetricSummaryCard
-                    v-if="activeTab !== 'materials'"
-                    label="Belum dikumpulkan"
-                    :value="studentAssignments.filter((assignment) => !assignment.submissions.length).length"
-                    note="periksa tenggat"
-                    tone="amber"
-                    icon="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
-                />
-            </section>
+            <TeacherWork v-if="can_grade && !isMaterialSection" :assignments="assignments" />
+            <StudentWork v-if="capabilities.submit && activeTab === 'assignments'" :items="open_tasks" :courses="teaching_assignments" />
 
             <template v-if="isMaterialSection && capabilities.manage">
                 <section class="material-upload-panel panel">
@@ -471,23 +389,16 @@ watch(() => assignmentForm.wasSuccessful, (success) => { if (success) assignment
                 <section class="material-list-panel panel">
                     <div class="task-panel-heading material-list-heading"><div><p class="eyebrow">Daftar materi</p><h2>Materi pembelajaran</h2><p>{{ filteredMaterials.length }} materi tersedia untuk kelas yang dipilih.</p></div><div class="material-list-tools"><select v-model="materialClassId" aria-label="Pilih kelas dan mata pelajaran"><option v-for="item in teaching_assignments" :key="item.id" :value="item.id">{{ item.class_group.name }} · {{ item.subject.name }}</option></select><label class="task-search search-control-shell"><span>⌕</span><input v-model="materialSearch" type="search" placeholder="Cari materi" /></label></div></div>
                     <div v-if="filteredMaterials.length" class="material-resource-grid">
-                        <article v-for="material in filteredMaterials" :key="material.id" class="material-resource-card">
+                        <article v-for="material in classMaterialList.shown" :key="material.id" class="material-resource-card">
                             <div class="material-resource-icon">▤</div><div class="material-resource-body"><small>{{ material.teaching_assignment.class_group.name }} · {{ material.teaching_assignment.subject.name }}</small><h3>{{ material.title }}</h3><p>{{ material.description || 'Tidak ada deskripsi tambahan.' }}</p><span>{{ material.original_filename || 'Berkas materi' }} · {{ formatDate(material.published_at) }}</span></div><div class="material-resource-actions"><AppButton variant="secondary" as="a" class="material-download-button" :href="`/pembelajaran/materi/${material.id}/unduh`">Unduh</AppButton><RowActionButton v-if="capabilities.manage" action="delete" label="Hapus" :aria-label="`Hapus materi ${material.title}`" @click="removeResource(`/pembelajaran/materi/${material.id}`)" /></div>
                         </article>
+                        <AppButton v-if="classMaterialList.remaining" type="button" variant="secondary" class="show-more" @click="classMaterialList.showMore()">Tampilkan lagi ({{ classMaterialList.remaining }} materi)</AppButton>
                     </div>
                     <div v-else class="material-empty-state"><div class="material-empty-icon">▤</div><strong>Belum ada materi</strong><p>Unggah materi pertama untuk kelas dan mata pelajaran ini.</p></div>
                 </section>
             </template>
 
             <template v-else-if="isTaskSection && capabilities.manage">
-                <section v-if="!taskClassView"  class="ss-summary-grid ss-summary-grid--5" aria-label="Ringkasan tugas">
-                    <MetricSummaryCard label="Tugas aktif" :value="taskStats.active_tasks" note="tugas yang diterbitkan" tone="green" icon="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 012-2h2a2 2 0 012 2M9 14l2 2 4-4" />
-                    <MetricSummaryCard label="Penugasan" :value="taskStats.target_classes" note="kelas dan mata pelajaran" tone="blue" icon="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2m6-10a4 4 0 100-8 4 4 0 000 8z" />
-                    <MetricSummaryCard label="Pengumpulan" :value="taskStats.submissions" note="jawaban siswa" tone="violet" icon="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5zM14 3v5h5M9 13h6M9 17h6" />
-                    <MetricSummaryCard label="Perlu dinilai" :value="taskStats.needs_grading" note="menunggu pemeriksaan" tone="rose" icon="M12 9v4m0 4h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z" />
-                    <MetricSummaryCard label="Lewat batas waktu" :value="taskStats.overdue" note="perlu ditindaklanjuti" tone="amber" icon="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </section>
-
                 <section v-if="!taskClassView" class="task-create-panel panel">
                     <div class="task-panel-heading"><div><p class="eyebrow">Buat tugas baru</p><h2>Bagikan aktivitas ke kelas</h2><p>Pilih satu atau beberapa kelas tujuan. Sistem membuat satu tugas untuk setiap kelas yang dipilih.</p></div><span class="task-panel-icon">＋</span></div>
                     <AppButton variant="primary" type="button" @click="showInlineAssignmentEditor = true">Bagikan aktivitas ke kelas</AppButton>
@@ -536,7 +447,7 @@ watch(() => assignmentForm.wasSuccessful, (success) => { if (success) assignment
                             <tr v-for="assignment in filteredAssignments" :key="assignment.id">
                                 <td><strong>{{ assignment.title }}</strong><small>{{ assignment.instructions || 'Tanpa deskripsi tambahan.' }}</small></td>
                                 <td><span class="task-subject-chip">{{ assignment.teaching_assignment.class_group.name }}</span><small>{{ assignment.teaching_assignment.subject.name }}</small></td>
-                                <td><span class="task-deadline" :class="{ 'is-overdue': assignment.due_at && new Date(assignment.due_at).getTime() < Date.now() }">{{ formatShortDate(assignment.due_at) }}</span></td>
+                                <td><span class="task-deadline" :class="{ 'is-overdue': assignment.due_at && new Date(assignment.due_at).getTime() < Date.now() }">{{ formatDate(assignment.due_at) }}</span></td>
                                 <td><div class="task-progress-label"><span>{{ assignment.submissions.length }} terkumpul</span><strong>{{ assignmentProgress(assignment) }}%</strong></div><div class="task-progress-track"><i :style="{ width: `${assignmentProgress(assignment)}%` }" /></div></td>
                                 <td><div class="task-row-actions"><Link class="task-outline-button ui-button ui-button--secondary ui-button--sm" :href="`/pembelajaran/tugas/${assignment.id}/pengumpulan`">Nilai</Link><Link class="task-icon-button ui-button ui-button--secondary ui-button--sm ui-button--icon-only" :href="`/pembelajaran/tugas/${assignment.id}`" aria-label="Buka detail tugas">↗</Link><AppButton variant="danger" size="sm" icon-only icon="delete" class="task-icon-button danger" type="button" aria-label="Hapus tugas" @click="removeResource(`/pembelajaran/tugas/${assignment.id}`)">⌫</AppButton></div></td>
                             </tr>
@@ -632,11 +543,11 @@ watch(() => assignmentForm.wasSuccessful, (success) => { if (success) assignment
                             </div>
                             <div class="student-task-detail">
                                 <span>Tenggat</span>
-                                <strong class="student-task-due" :class="{ 'is-overdue': assignment.due_at && new Date(assignment.due_at).getTime() < Date.now() && !assignment.submissions.length }">{{ formatShortDate(assignment.due_at) }}</strong>
+                                <strong class="student-task-due" :class="{ 'is-overdue': assignment.due_at && new Date(assignment.due_at).getTime() < Date.now() && !assignment.submissions.length }">{{ formatDate(assignment.due_at) }}</strong>
                             </div>
                             <div class="student-task-detail">
                                 <span>Status</span>
-                                <strong class="student-status-pill" :class="`is-${studentTaskStatus(assignment).tone}`">{{ studentTaskStatus(assignment).label }}</strong>
+                                <strong class="student-status-pill" :class="`is-${assignmentStatus(assignment).tone}`">{{ assignmentStatus(assignment).label }}</strong>
                             </div>
                             <div class="student-task-detail">
                                 <span>Nilai</span>
@@ -660,7 +571,7 @@ watch(() => assignmentForm.wasSuccessful, (success) => { if (success) assignment
                 <p v-if="activeTab === 'materials'" class="material-policy">Materi menerima PDF, DOCX, JPG, JPEG, dan PNG hingga 10 MB. Berkas disimpan privat dan diunduh melalui pemeriksaan akses.</p>
 
                 <div v-if="activeTab === 'materials'" class="resource-grid">
-                    <article v-for="material in materials" :key="material.id" class="resource-card">
+                    <article v-for="material in materialList.shown" :key="material.id" class="resource-card">
                         <div class="resource-icon">M</div>
                         <div class="resource-body">
                             <p class="eyebrow">{{ material.teaching_assignment.subject.name }} · {{ material.teaching_assignment.class_group.name }}</p>
@@ -673,6 +584,7 @@ watch(() => assignmentForm.wasSuccessful, (success) => { if (success) assignment
                             <RowActionButton v-if="capabilities.manage" action="delete" label="Hapus" :aria-label="`Hapus materi ${material.title}`" @click="removeResource(`/pembelajaran/materi/${material.id}`)" />
                         </div>
                     </article>
+                    <AppButton v-if="materialList.remaining" type="button" variant="secondary" class="show-more" @click="materialList.showMore()">Tampilkan lagi ({{ materialList.remaining }} materi)</AppButton>
                     <StateFeedback
                         v-if="materials.length === 0"
                         state="empty"
@@ -682,7 +594,7 @@ watch(() => assignmentForm.wasSuccessful, (success) => { if (success) assignment
                 </div>
 
                 <div v-else class="assignment-list">
-                    <article v-for="assignment in assignments" :key="assignment.id" class="assignment-card">
+                    <article v-for="assignment in assignmentList.shown" :key="assignment.id" class="assignment-card">
                         <div class="assignment-main">
                             <p class="eyebrow">{{ assignment.teaching_assignment.subject.name }} · {{ assignment.teaching_assignment.class_group.name }}</p>
                             <h2>{{ assignment.title }}</h2>
@@ -719,6 +631,7 @@ watch(() => assignmentForm.wasSuccessful, (success) => { if (success) assignment
                             </div>
                         </div>
                     </article>
+                    <AppButton v-if="assignmentList.remaining" type="button" variant="secondary" class="show-more" @click="assignmentList.showMore()">Tampilkan lagi ({{ assignmentList.remaining }} tugas)</AppButton>
                     <StateFeedback
                         v-if="assignments.length === 0"
                         state="empty"

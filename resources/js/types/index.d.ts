@@ -45,6 +45,8 @@ export interface Student {
 }
 
 export interface Teacher {
+    teaching_subjects?: string[];
+    teaching_class_count?: number;
     account_status?: 'no_account' | 'default' | 'changed' | 'unavailable';
     id: number;
     school_id: number;
@@ -74,6 +76,8 @@ export interface ClassGroup {
     homeroom_teacher_id?: number | null;
     capacity: number;
     enrollments_count?: number;
+    subjects_count?: number;
+    scheduled_subjects_count?: number;
     homeroom_teacher?: Teacher | null;
 }
 

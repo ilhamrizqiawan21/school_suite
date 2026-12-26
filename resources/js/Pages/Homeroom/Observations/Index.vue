@@ -94,10 +94,10 @@ const requestObservationClose = useConfirmedDialogClose(form, () => { showAddMod
 
         <div class="space-y-6 observations-page">
             <!-- Header bar -->
-            <div class="observations-header flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <header class="page-heading observations-header">
                 <div>
-                    <h1 class="text-2xl font-bold tracking-tight text-[var(--ink)]">Catatan Observasi & Perkembangan Siswa</h1>
-                    <p class="text-sm text-[var(--ink-soft)] mt-1">
+                    <h1>Catatan Observasi & Perkembangan Siswa</h1>
+                    <p>
                         Dokumentasi perkembangan karakter, bimbingan, dan rekam catatan berkas rapor.
                     </p>
                 </div>
@@ -112,12 +112,13 @@ const requestObservationClose = useConfirmedDialogClose(form, () => { showAddMod
                         Tambah Catatan
                     </AppButton>
                 </div>
-            </div>
+            </header>
 
             <!-- Filters -->
             <div class="observations-filters bg-[var(--surface)] rounded-lg border border-[var(--line)] p-4 shadow-xs flex flex-col sm:flex-row gap-3">
                 <div class="flex-1">
                     <select
+                        aria-label="Filter rombel"
                         v-model="selectedClass"
                         @change="applyFilters"
                         class="w-full px-3 py-2 text-sm border border-[var(--line)] rounded-lg bg-[var(--surface)] focus:ring-2 focus:ring-indigo-500"
@@ -130,6 +131,7 @@ const requestObservationClose = useConfirmedDialogClose(form, () => { showAddMod
                 </div>
                 <div class="flex-1">
                     <select
+                        aria-label="Filter siswa"
                         v-model="selectedStudent"
                         @change="applyFilters"
                         class="w-full px-3 py-2 text-sm border border-[var(--line)] rounded-lg bg-[var(--surface)] focus:ring-2 focus:ring-indigo-500"
@@ -201,8 +203,8 @@ const requestObservationClose = useConfirmedDialogClose(form, () => { showAddMod
 
                 <form @submit.prevent="submitAdd" class="space-y-3">
                     <div>
-                        <label class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Peserta Didik *</label>
-                        <select v-model="form.student_id" required class="w-full px-3 py-2 text-sm border rounded-lg bg-[var(--surface)]">
+                        <label for="form-student-id" class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Peserta Didik *</label>
+                        <select id="form-student-id" v-model="form.student_id" required class="w-full px-3 py-2 text-sm border rounded-lg bg-[var(--surface)]">
                             <option value="">Pilih siswa...</option>
                             <option v-for="s in students" :key="s.id" :value="String(s.id)">{{ s.name }} (NIS: {{ s.nis }})</option>
                         </select>
@@ -210,8 +212,8 @@ const requestObservationClose = useConfirmedDialogClose(form, () => { showAddMod
 
                     <div class="grid grid-cols-2 gap-3">
                         <div>
-                            <label class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Kategori *</label>
-                            <select v-model="form.category" class="w-full px-3 py-2 text-sm border rounded-lg bg-[var(--surface)]">
+                            <label for="form-category" class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Kategori *</label>
+                            <select id="form-category" v-model="form.category" class="w-full px-3 py-2 text-sm border rounded-lg bg-[var(--surface)]">
                                 <option value="general">Catatan Umum</option>
                                 <option value="academic">Akademik</option>
                                 <option value="behavior">Perilaku / Karakter</option>
@@ -219,8 +221,8 @@ const requestObservationClose = useConfirmedDialogClose(form, () => { showAddMod
                             </select>
                         </div>
                         <div>
-                            <label class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Tingkat Akses *</label>
-                            <select v-model="form.access_level" class="w-full px-3 py-2 text-sm border rounded-lg bg-[var(--surface)]">
+                            <label for="form-access-level" class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Tingkat Akses *</label>
+                            <select id="form-access-level" v-model="form.access_level" class="w-full px-3 py-2 text-sm border rounded-lg bg-[var(--surface)]">
                                 <option value="internal">Internal (Dewan Guru)</option>
                                 <option value="public">Publik (Tercetak di Rapor / Wali Murid)</option>
                                 <option value="confidential">🔒 Rahasia (Wali Kelas, BK, & Pimpinan Saja)</option>
@@ -229,13 +231,13 @@ const requestObservationClose = useConfirmedDialogClose(form, () => { showAddMod
                     </div>
 
                     <div>
-                        <label class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Judul Catatan *</label>
-                        <input v-model="form.title" type="text" required placeholder="Pembinaan Kedisiplinan Seragam" class="w-full px-3 py-2 text-sm border rounded-lg" />
+                        <label for="form-title" class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Judul Catatan *</label>
+                        <input id="form-title" v-model="form.title" type="text" required placeholder="Pembinaan Kedisiplinan Seragam" class="w-full px-3 py-2 text-sm border rounded-lg" />
                     </div>
 
                     <div>
-                        <label class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Isi Observasi / Catatan *</label>
-                        <textarea v-model="form.content" rows="4" required class="w-full px-3 py-2 text-sm border rounded-lg" />
+                        <label for="form-content" class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Isi Observasi / Catatan *</label>
+                        <textarea id="form-content" v-model="form.content" rows="4" required class="w-full px-3 py-2 text-sm border rounded-lg" />
                     </div>
 
                     <div class="flex justify-end gap-2 pt-3 border-t">
@@ -253,9 +255,8 @@ const requestObservationClose = useConfirmedDialogClose(form, () => { showAddMod
 </template>
 
 <style scoped>
-.observations-header { padding: clamp(1.25rem, 2.5vw, 2rem); border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
-.observations-header h1, .observation-note h3 { color: var(--ink); }
-.observations-header p, .observation-note p { color: var(--ink-soft); line-height: 1.65; }
+.observation-note h3 { color: var(--ink); }
+.observation-note p { color: var(--ink-soft); line-height: 1.65; }
 .observations-header button, .observation-dialog button[type='submit'] { min-height: 44px; background: var(--primary-action); }
 .observations-header button:hover, .observation-dialog button[type='submit']:hover { background: var(--primary-action-strong); }
 .observations-filters, .observation-note, .observation-dialog { border-color: var(--line); background: var(--surface); }

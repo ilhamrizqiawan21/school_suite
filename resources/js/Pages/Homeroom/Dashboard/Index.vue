@@ -67,21 +67,22 @@ const changeClass = () => {
 
         <div class="view space-y-6 homeroom-page">
             <!-- Header bar -->
-            <div class="homeroom-header flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <header class="page-heading homeroom-header">
                 <div>
-                    <h1 class="text-2xl font-bold tracking-tight text-[var(--ink)]">
+                    <h1>
                         Ruang Kerja Wali Kelas
                         <span v-if="selected_class" class="text-indigo-600"> — Kelas {{ selected_class.name }}</span>
                     </h1>
-                    <p class="text-sm text-[var(--ink-soft)] mt-1">
+                    <p>
                         Monitoring perkembangan peserta didik, deteksi dini ketidakhadiran, catatan observasi, dan rekam prestasi.
                     </p>
                 </div>
 
                 <div class="flex items-center gap-3">
                     <div class="flex items-center gap-2">
-                        <label class="text-meta font-semibold text-[var(--ink-soft)]">Pilih Rombel:</label>
+                        <label for="homeroom-class" class="text-meta font-semibold text-[var(--ink-soft)]">Pilih Rombel:</label>
                         <select
+                            id="homeroom-class"
                             v-model="selectedClassId"
                             @change="changeClass"
                             class="px-3 py-1.5 text-sm border border-[var(--line)] rounded-lg bg-[var(--surface)] focus:ring-2 focus:ring-indigo-500 font-medium"
@@ -105,7 +106,7 @@ const changeClass = () => {
                         Prestasi & Tata Tertib
                     </Link>
                 </div>
-            </div>
+            </header>
 
             <!-- Metric Stats Grid -->
             <div class="homeroom-metrics">
@@ -165,12 +166,12 @@ const changeClass = () => {
                 </div>
 
                 <div class="overflow-x-auto table-scroll" tabindex="0" role="region" aria-label="Tabel data">
-                    <table class="app-table w-full text-left border-collapse text-sm">
+                    <table class="app-table table-lock-name w-full text-left border-collapse text-sm">
                         <thead class="bg-[var(--surface-subtle)] border-b border-[var(--line)] text-meta font-semibold text-[var(--ink-soft)]">
                             <tr>
                                 <th scope="col" class="px-5 py-3.5 w-16">Absen</th>
                                 <th scope="col" class="px-5 py-3.5">NIS</th>
-                                <th scope="col" class="px-5 py-3.5">Nama Peserta Didik</th>
+                                <th scope="col" class="is-name px-5 py-3.5">Nama Peserta Didik</th>
                                 <th scope="col" class="px-5 py-3.5 text-center">Hadir</th>
                                 <th scope="col" class="px-5 py-3.5 text-center">Sakit</th>
                                 <th scope="col" class="px-5 py-3.5 text-center">Izin</th>
@@ -187,7 +188,7 @@ const changeClass = () => {
                                 <td class="px-5 py-3 font-mono text-meta text-[var(--ink-soft)]">
                                     {{ s.nis }}
                                 </td>
-                                <td class="px-5 py-3 font-semibold text-[var(--ink)]">
+                                <td class="is-name px-5 py-3 font-semibold text-[var(--ink)]">
                                     {{ s.name }}
                                 </td>
                                 <td class="px-5 py-3 text-center font-bold text-emerald-600">
@@ -237,15 +238,7 @@ const changeClass = () => {
 </template>
 
 <style scoped>
-.homeroom-header {
-    padding: clamp(1.25rem, 2.5vw, 2rem);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    background: var(--surface);
-}
-.homeroom-header h1 { color: var(--ink); }
 .homeroom-header h1 span { color: var(--primary-strong); }
-.homeroom-header p { max-width: 60ch; color: var(--ink-soft); line-height: 1.65; }
 .homeroom-header select,
 .homeroom-header a { min-height: 44px; }
 .homeroom-header select { border-color: var(--line-strong); color: var(--ink); background: var(--surface); }

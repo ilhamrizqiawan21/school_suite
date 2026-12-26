@@ -1,6 +1,6 @@
 <script setup lang="ts">
+import { vTableCards } from '@/lib/tableCards';
 import AppButton from '@/components/AppButton.vue';
-import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
 import { formatDate } from '@/lib/format';
 import { Head, Link, router, useForm } from '@inertiajs/vue3';
 import { computed, ref, watch } from 'vue';
@@ -85,7 +85,9 @@ const selectedTermId = ref(
 const selectedClassId = ref(props.selected_class_id ?? '');
 type PdfScope = 'full' | 'grades' | 'identity';
 const reportMode = ref<'sas' | 'sts'>(props.report_mode ?? 'sas');
-const showReadiness = ref(false);
+const incompleteSubjects = computed(() => (props.readiness?.subjects ?? [])
+    .filter(subject => subject.scored_students < subject.total_students)
+    .sort((a, b) => (b.total_students - b.scored_students) - (a.total_students - a.scored_students)));
 const search = ref('');
 const page = ref(1);
 const selectedStudentIds = ref<number[]>([]);
@@ -342,49 +344,26 @@ const singlePdfUrl = (reportId: number, scope: PdfScope = 'full') => {
                 <Link href="/penilaian/skema">Periksa skema penilaian</Link>
             </div>
 
-            <div v-if="!is_student && readiness" class="ss-summary-grid ss-summary-grid--3" aria-label="Ringkasan kesiapan rapor">
-                <MetricSummaryCard
-                    label="Siswa di rombel"
-                    :value="readiness.total_students"
-                    tone="blue"
-                    icon="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"
-                />
-                <MetricSummaryCard
-                    :label="`Kelengkapan nilai (${reportMode.toUpperCase()})`"
-                    :value="`${readiness.overall_completion_percent}%`"
-                    :note="`${readiness.subjects.length} mata pelajaran`"
-                    tone="violet"
-                    icon="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-                />
-                <MetricSummaryCard
-                    label="Rapor siap cetak"
-                    :value="reports.length"
-                    :note="modeLabel()"
-                    tone="green"
-                    icon="M5 13l4 4L19 7"
-                />
-            </div>
-
-            <section v-if="!is_student && readiness && readiness.subjects.length" class="panel readiness-panel">
+            <section v-if="!is_student && readiness" class="panel readiness-panel" aria-labelledby="readiness-title">
                 <div class="readiness-header">
-                    <div>
-                        <h2>Kelengkapan nilai per mata pelajaran ({{ reportMode.toUpperCase() }})</h2>
-                        <p>Pastikan nilai mata pelajaran untuk {{ reportMode === 'sts' ? 'tengah semester (STS)' : 'akhir semester (SAS)' }} sudah terisi lengkap.</p>
-                    </div>
-                    <AppButton variant="secondary" type="button" class="secondary-button" @click="showReadiness = !showReadiness">
-                        {{ showReadiness ? 'Sembunyikan rincian' : `Lihat ${readiness.subjects.length} mapel` }}
-                    </AppButton>
+                    <h2 id="readiness-title">Kelengkapan nilai {{ reportMode.toUpperCase() }}</h2>
+                    <p>{{ readiness.total_students }} siswa · {{ reports.length }} rapor siap cetak</p>
                 </div>
-                <div v-if="showReadiness" class="readiness-grid">
-                    <div v-for="subj in readiness.subjects" :key="subj.teaching_assignment_id" class="readiness-item">
-                        <div class="readiness-item-top">
-                            <strong>{{ subj.subject_name }}</strong>
-                            <span :class="{ 'is-done': subj.completion_percent === 100 }">{{ subj.scored_students }}/{{ subj.total_students }} ({{ subj.completion_percent }}%)</span>
-                        </div>
-                        <small>{{ subj.teacher_name }}</small>
-                        <div class="readiness-bar"><div class="readiness-fill" :style="{ width: `${subj.completion_percent}%` }" /></div>
-                    </div>
+                <div v-if="incompleteSubjects.length" class="table-scroll" tabindex="0" role="region" aria-labelledby="readiness-title">
+                    <table class="app-table readiness-table">
+                        <thead><tr><th scope="col">Mata pelajaran</th><th scope="col">Guru</th><th scope="col">Nilai belum lengkap</th></tr></thead>
+                        <tbody>
+                            <tr v-for="subject in incompleteSubjects" :key="subject.teaching_assignment_id">
+                                <th scope="row">{{ subject.subject_name }}</th>
+                                <td>{{ subject.teacher_name || '—' }}</td>
+                                <td>{{ subject.total_students - subject.scored_students }} dari {{ subject.total_students }} siswa</td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
+                <p v-else-if="!readiness.total_students">Belum ada siswa di rombel ini.</p>
+                <p v-else-if="!readiness.subjects.length">Belum ada mata pelajaran untuk rombel ini.</p>
+                <p v-else>Nilai semua mata pelajaran sudah lengkap.</p>
             </section>
 
             <section v-if="is_student" class="student-report-card panel" aria-labelledby="student-report-title">
@@ -483,7 +462,7 @@ const singlePdfUrl = (reportId: number, scope: PdfScope = 'full') => {
                     </div>
                 </div>
                 <div class="register-scroll table-scroll" tabindex="0" role="region" aria-label="Daftar laporan">
-                    <table class="app-table report-table">
+                    <table v-table-cards class="app-table cards-inset report-table">
                         <thead>
                             <tr>
                                 <th scope="col" class="checkbox-col">
@@ -502,7 +481,7 @@ const singlePdfUrl = (reportId: number, scope: PdfScope = 'full') => {
                         </thead>
                         <tbody>
                             <tr v-for="report in visible" :key="report.id">
-                                <td class="checkbox-col">
+                                <td class="card-check checkbox-col">
                                     <input
                                         type="checkbox"
                                         :checked="report.student_id ? selectedStudentIds.includes(report.student_id) : false"
@@ -510,7 +489,7 @@ const singlePdfUrl = (reportId: number, scope: PdfScope = 'full') => {
                                         @change="toggleStudentSelection(report.student_id)"
                                     >
                                 </td>
-                                <td>
+                                <td class="card-title">
                                     <strong>{{ report.student_name }}</strong>
                                     <small>NIS {{ report.nis }} <span v-if="report.scheme_snapshot?.version">· Skema v{{ report.scheme_snapshot.version }}</span></small>
                                 </td>
@@ -519,7 +498,7 @@ const singlePdfUrl = (reportId: number, scope: PdfScope = 'full') => {
                                         {{ reportMode === 'sts' ? 'STS · Tengah Semester' : 'SAS · Akhir Semester' }}
                                     </span>
                                 </td>
-                                <td>
+                                <td class="is-actions">
                                     <div class="report-actions">
                                         <AppButton
                                             v-if="can_publish"
@@ -531,33 +510,14 @@ const singlePdfUrl = (reportId: number, scope: PdfScope = 'full') => {
                                         >
                                             Lengkapi
                                         </AppButton>
-                                        <a
-                                            :href="singlePdfUrl(report.id, 'identity')"
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            class="pdf-chip-button is-identity"
-                                            title="Cetak PDF Identitas Siswa"
-                                        >
-                                            Identitas
-                                        </a>
-                                        <a
-                                            :href="singlePdfUrl(report.id, 'grades')"
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            class="pdf-chip-button is-grades"
-                                            title="Cetak PDF Nilai Siswa"
-                                        >
-                                            Nilai
-                                        </a>
-                                        <a
-                                            :href="singlePdfUrl(report.id, 'full')"
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            class="pdf-chip-button is-report"
-                                            title="Pratinjau & Cetak PDF Rapor Siswa"
-                                        >
-                                            Rapor Siswa
-                                        </a>
+                                        <details class="report-print-options">
+                                            <summary :aria-label="`Cetak PDF untuk ${report.student_name}`">Cetak PDF</summary>
+                                            <ul>
+                                                <li><a :href="singlePdfUrl(report.id, 'full')" target="_blank" rel="noopener noreferrer">Rapor siswa</a></li>
+                                                <li><a :href="singlePdfUrl(report.id, 'identity')" target="_blank" rel="noopener noreferrer">Identitas</a></li>
+                                                <li><a :href="singlePdfUrl(report.id, 'grades')" target="_blank" rel="noopener noreferrer">Nilai</a></li>
+                                            </ul>
+                                        </details>
                                     </div>
                                 </td>
                             </tr>
@@ -685,14 +645,6 @@ const singlePdfUrl = (reportId: number, scope: PdfScope = 'full') => {
 .readiness-header{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 .readiness-header h2{margin:0;font-size:var(--type-md);font-weight:var(--weight-bold);color:var(--ink)}
 .readiness-header p{margin:.2rem 0 0;font-size:var(--type-meta);color:var(--ink-soft)}
-.readiness-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.75rem}
-.readiness-item{display:grid;gap:.25rem;padding:.75rem .9rem;border:1px solid var(--line);border-radius:8px;background:var(--surface-subtle)}
-.readiness-item-top{display:flex;justify-content:space-between;gap:.5rem;font-size:var(--type-sm);color:var(--ink)}
-.readiness-item-top span{color:var(--gold);font-weight:var(--weight-bold);font-size:var(--type-meta)}
-.readiness-item-top span.is-done{color:var(--green)}
-.readiness-item small{color:var(--ink-soft);font-size:var(--type-meta)}
-.readiness-bar{height:6px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:.2rem}
-.readiness-fill{height:100%;background:var(--primary);border-radius:999px}
 .report-register,.student-report-card{overflow:hidden}
 .student-report-card{padding:0}
 .student-filter-context{grid-template-columns:repeat(3,minmax(0,1fr)) !important}
@@ -758,4 +710,10 @@ const singlePdfUrl = (reportId: number, scope: PdfScope = 'full') => {
 .supplement-footer{display:flex;justify-content:flex-end;gap:.6rem;padding-top:.75rem;border-top:1px solid var(--line)}
 @media(max-width:960px){.register-context,.student-filter-context{grid-template-columns:1fr 1fr !important}}
 @media(max-width:720px){.reports-heading{align-items:stretch;flex-direction:column}.report-actions,.report-generate-group{justify-content:flex-start;width:100%}.register-context,.student-filter-context{grid-template-columns:1fr !important}.student-report-details,.extra-row,.supplement-grid{grid-template-columns:1fr}.register-footer{align-items:flex-start;flex-direction:column}}
+.readiness-table th[scope="row"] { text-align: start; }
+.report-print-options { color: var(--ink); font-size: var(--type-control); text-align: start; }
+.report-print-options summary { display: list-item; cursor: pointer; padding: .5rem .65rem; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.report-print-options ul { padding: .25rem .65rem; }
+.report-print-options a { display: block; padding-block: .4rem; color: var(--primary); text-decoration: underline; }
+@media (max-width: 720px) { .report-print-options summary, .report-print-options a { min-height: 44px; align-content: center; } }
 </style>

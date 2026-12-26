@@ -7,6 +7,7 @@ namespace App\Modules\Academic\Interface\Http\Controllers;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Modules\Academic\Application\Services\AcademicImportService;
+use App\Modules\Academic\Application\Services\AcademicQueryService;
 use App\Modules\Academic\Infrastructure\Models\Teacher;
 use App\Shared\Audit\AuditLogger;
 use App\Shared\Exports\SpreadsheetStyler;
@@ -34,7 +35,8 @@ class TeacherController extends Controller
 {
     public function __construct(
         protected AcademicImportService $importService,
-        protected AuditLogger $auditLogger
+        protected AuditLogger $auditLogger,
+        protected AcademicQueryService $academicQuery
     ) {}
 
     public function index(Request $request): InertiaResponse
@@ -45,7 +47,13 @@ class TeacherController extends Controller
         $search = $request->query('search');
         $status = $request->query('employment_status');
 
-        $teachers = $this->teacherQuery($request)->paginate(15)->withQueryString();
+        $term = $this->academicQuery->getActiveTerm($schoolId);
+        $defaultActive = ! $request->filled('account') && ! $request->filled('retirement') && ! $request->filled('is_active');
+        $teachers = $this->teacherQuery($request, $term?->id)
+            ->when($defaultActive, fn ($query) => $query->where('is_active', true))
+            ->with(['teachingAssignments' => fn ($query) => $query->where('term_id', $term?->id ?? 0)
+                ->with('subject:id,name')->select('id', 'teacher_id', 'subject_id', 'class_group_id')])
+            ->paginate(15)->withQueryString();
         $today = CarbonImmutable::today();
         $teachers->through(function (Teacher $teacher) use ($schoolId, $today) {
             $account = $teacher->user;
@@ -54,6 +62,9 @@ class TeacherController extends Controller
                     : ($account->must_change_password ? 'default' : 'changed')));
             $teacher->setAttribute('retirement_date', $teacher->retirementDate()?->toDateString());
             $teacher->setAttribute('retirement_status', $teacher->retirementStatus($today));
+            $teacher->setAttribute('teaching_subjects', $teacher->teachingAssignments->pluck('subject.name')->filter()->unique()->sort()->values());
+            $teacher->setAttribute('teaching_class_count', $teacher->teachingAssignments->pluck('class_group_id')->unique()->count());
+            $teacher->unsetRelation('teachingAssignments');
             $teacher->unsetRelation('user');
 
             return $teacher;
@@ -67,6 +78,8 @@ class TeacherController extends Controller
 
         return Inertia::render('Academic/Teachers/Index', [
             'teachers' => $teachers,
+            'teaching_term' => $term?->name,
+            'no_account_count' => (clone $all)->whereNull('user_id')->count(),
             'stats' => ['total' => $total, 'active' => $active, 'inactive' => $total - $active],
             'retirement_stats' => [
                 'upcoming' => (clone $activeWithBirthDate)->where('birth_date', '>', $sixtyYearsAgo)->where('birth_date', '<=', $fiftyNineYearsAgo)->count(),
@@ -79,9 +92,11 @@ class TeacherController extends Controller
             'account_candidates' => $request->user()->hasRole('admin') ? $this->teacherAccountCandidates($schoolId) : [],
             'filters' => [
                 'search' => $search,
-                'is_active' => $request->query('is_active'),
+                'is_active' => $defaultActive ? '1' : $request->query('is_active'),
                 'employment_status' => $status,
                 'retirement' => $request->query('retirement'),
+                'account' => $request->query('account'),
+                'without_assignment' => $request->boolean('without_assignment'),
             ],
         ]);
     }
@@ -264,11 +279,12 @@ class TeacherController extends Controller
         return 'academic.teacher-import.'.hash('sha256', $token);
     }
 
-    private function teacherQuery(Request $request): Builder
+    private function teacherQuery(Request $request, ?int $termId): Builder
     {
         $request->validate(['search' => ['nullable', 'string', 'max:150'],
             'employment_status' => ['nullable', 'string', 'max:50'], 'is_active' => ['nullable', 'in:0,1'],
-            'retirement' => ['nullable', 'in:missing,upcoming,reached']]);
+            'retirement' => ['nullable', 'in:missing,upcoming,reached'],
+            'account' => ['nullable', 'in:none'], 'without_assignment' => ['nullable', 'boolean']]);
 
         $today = CarbonImmutable::today();
         $sixtyYearsAgo = $today->subYears(60)->toDateString();
@@ -286,6 +302,8 @@ class TeacherController extends Controller
             ->when($request->query('retirement') === 'missing', fn ($query) => $query->whereNull('birth_date'))
             ->when($request->query('retirement') === 'reached', fn ($query) => $query->whereNotNull('birth_date')->where('birth_date', '<=', $sixtyYearsAgo))
             ->when($request->query('retirement') === 'upcoming', fn ($query) => $query->whereNotNull('birth_date')->where('birth_date', '>', $sixtyYearsAgo)->where('birth_date', '<=', $fiftyNineYearsAgo))
+            ->when($request->query('account') === 'none', fn ($query) => $query->whereNull('user_id'))
+            ->when($request->boolean('without_assignment'), fn ($query) => $query->whereDoesntHave('teachingAssignments', fn ($assignments) => $assignments->where('term_id', $termId ?? 0)))
             ->orderBy('name')->orderBy('id');
     }
 
@@ -347,7 +365,8 @@ class TeacherController extends Controller
     public function exportExcel(Request $request): StreamedResponse
     {
         Gate::authorize('viewAny', Teacher::class);
-        $teachers = $this->teacherQuery($request);
+        $term = $this->academicQuery->getActiveTerm((int) $request->user()->school_id);
+        $teachers = $this->teacherQuery($request, $term?->id);
         $rows = (function () use ($teachers) {
             yield ['NIP', 'Nama', 'L/P', 'Tanggal Lahir', 'Tanggal Pensiun', 'Status Pensiun', 'Telepon', 'Email', 'Status Kepegawaian', 'Wali Kelas', 'Status'];
             foreach ($teachers->lazy(500) as $teacher) {

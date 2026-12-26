@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { vTableCards } from '@/lib/tableCards';
 import RowActionButton from '@/components/RowActionButton.vue';
 import DateText from '@/components/DateText.vue';
 import { useConfirmedDialogClose } from '@/composables/useUnsavedDialog';
@@ -41,7 +42,7 @@ const selectedPermit = ref<PermitItem | null>(null);
 const modalMode = ref<'decide' | 'correct'>('decide');
 
 const tokenForm = useForm({
-    student_id: props.students[0]?.student_id ?? ('' as string | number),
+    student_id: '' as string | number,
     expires_in_hours: 48,
 });
 
@@ -60,7 +61,7 @@ const applyFilter = () => {
 };
 
 const issueToken = () => {
-    tokenForm.post('/wali-kelas/izin/token', { preserveScroll: true });
+    tokenForm.post('/wali-kelas/izin/token', { preserveScroll: true, onSuccess: () => tokenForm.reset('student_id') });
 };
 
 const openModal = (item: PermitItem, mode: 'decide' | 'correct') => {
@@ -114,6 +115,7 @@ watch(() => tokenForm.wasSuccessful, (success) => { if (success) tokenForm.defau
 <Teleport to="body"><div v-if="showPermitTokenEditor" class="admin-form-overlay" role="dialog" aria-modal="true" aria-label="Terbitkan token dispensasi" @click.self="requestPermitTokenEditorClose" @keydown.esc.stop.prevent="requestPermitTokenEditorClose"><div class="admin-form-dialog"><header class="admin-form-header"><h2>Terbitkan token dispensasi</h2><AppButton type="button" icon="close" icon-only aria-label="Tutup terbitkan token dispensasi" title="Tutup formulir" :disabled="tokenForm.processing" @click="requestPermitTokenEditorClose" /></header>
 <form class="inline-form" @submit.prevent="issueToken">
                     <select v-model="tokenForm.student_id" required aria-label="Pilih siswa penerima token">
+                        <option value="" disabled>Pilih siswa</option>
                         <option v-for="s in students" :key="s.student_id" :value="s.student_id">
                             {{ s.name }} ({{ s.nis }}) — {{ s.class_group_name || '-' }}
                         </option>
@@ -137,7 +139,7 @@ watch(() => tokenForm.wasSuccessful, (success) => { if (success) tokenForm.defau
                 </div>
 
                 <div v-if="permits.length" class="table-wrap">
-                    <table class="app-table">
+                    <table v-table-cards class="app-table">
                         <thead>
                             <tr>
                                 <th>Siswa &amp; Rombel</th>
@@ -150,7 +152,7 @@ watch(() => tokenForm.wasSuccessful, (success) => { if (success) tokenForm.defau
                         </thead>
                         <tbody>
                             <tr v-for="row in permits" :key="row.id">
-                                <td>
+                                <td class="card-title">
                                     <span class="cell-text" :title="`${row.student_name} · ${row.class_name} · ${row.ticket_code || '—'}`">{{ row.student_name }} · {{ row.class_name }} · {{ row.ticket_code || '—' }}</span>
                                 </td>
                                 <td>

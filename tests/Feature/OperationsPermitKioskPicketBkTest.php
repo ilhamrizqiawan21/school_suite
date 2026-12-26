@@ -415,6 +415,19 @@ class OperationsPermitKioskPicketBkTest extends TestCase
         }
     }
 
+    public function test_operations_forms_require_an_explicit_student(): void
+    {
+        foreach ([
+            [$this->homeroom7AUser, '/wali-kelas/izin/token'],
+            [$this->picketUser, '/piket/izin-keluar'],
+            [$this->counselorUser, '/bk/kasus'],
+        ] as [$user, $path]) {
+            $this->actingAs($user)->postJson($path, [])
+                ->assertUnprocessable()
+                ->assertJsonValidationErrors('student_id');
+        }
+    }
+
     public function test_single_use_permit_token_is_validated_and_consumed_atomically(): void
     {
         Carbon::setTestNow(Carbon::create(2026, 11, 20, 6, 30, 0, 'Asia/Makassar'));

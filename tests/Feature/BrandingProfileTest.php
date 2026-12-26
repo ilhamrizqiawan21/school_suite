@@ -342,4 +342,23 @@ class BrandingProfileTest extends TestCase
         $this->assertSame('#3157a4', data_get($this->school->settings, 'theme_primary'));
         $this->assertSame('editorial', data_get($this->school->settings, 'public_theme.preset'));
     }
+
+    public function test_panel_uses_the_school_base_color_even_when_legacy_admin_theme_differs(): void
+    {
+        $cases = [
+            'hanya warna dasar' => [['theme_primary' => '#277450'], '#277450'],
+            'dua warna lama berbeda' => [['theme_primary' => '#277450', 'admin_theme' => ['primary' => '#3157a4', 'accent' => '#c2410c']], '#277450'],
+            'hanya tema panel' => [['admin_theme' => ['primary' => '#244f83']], '#244f83'],
+            'warna dasar tidak sah' => [['theme_primary' => 'hijau'], '#3157a4'],
+            'tanpa pengaturan' => [[], '#3157a4'],
+        ];
+
+        foreach ($cases as $label => [$settings, $expected]) {
+            $this->school->update(['settings' => $settings]);
+
+            $this->actingAs($this->admin->fresh())->get('/dashboard')
+                ->assertInertia(fn ($page) => $page->where('school.admin_theme.primary', $expected));
+            $this->assertSame(data_get($settings, 'admin_theme.accent', '#fbc128'), $this->school->fresh()->adminTheme()['accent'], $label);
+        }
+    }
 }

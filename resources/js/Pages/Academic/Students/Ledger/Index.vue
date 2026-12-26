@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { vTableCards } from '@/lib/tableCards';
 import StatusBadge from '@/components/StatusBadge.vue';
 import RowActionButton from '@/components/RowActionButton.vue';
 import TablePagination from '@/components/TablePagination.vue';
@@ -277,7 +278,7 @@ const requestQuickClose = useConfirmedDialogClose(quickForm, () => { editingStud
                 </form>
 
                 <div class="overflow-x-auto table-scroll" tabindex="0" role="region" aria-label="Tabel data">
-                    <table class="app-table ledger-table min-w-[860px] w-full border-collapse text-left text-sm">
+                    <table v-table-cards class="app-table cards-inset ledger-table min-w-[860px] w-full border-collapse text-left text-sm">
                         <thead>
                             <tr>
                                 <th scope="col" class="px-5 py-3">Nama siswa</th>
@@ -291,7 +292,7 @@ const requestQuickClose = useConfirmedDialogClose(quickForm, () => { editingStud
                         <tbody class="divide-y divide-[var(--line)]">
                             <template v-for="student in students.data" :key="student.id">
                                 <tr>
-                                    <td class="px-5 py-3.5">
+                                    <td class="card-title px-5 py-3.5">
                                         <strong class="block font-semibold text-[var(--ink)]">{{ student.name }}</strong>
                                         <span class="mt-0.5 block text-meta text-[var(--ink-soft)]">
                                             {{ student.gender === 'L' ? 'Laki-laki' : 'Perempuan' }}
@@ -302,13 +303,13 @@ const requestQuickClose = useConfirmedDialogClose(quickForm, () => { editingStud
                                         {{ student.nis || '—' }} / {{ student.nisn || '—' }}
                                     </td>
                                     <td class="px-5 py-3.5 text-[var(--ink-soft)]">{{ student.class_name || 'Belum ada rombel aktif' }}</td>
-                                    <td class="px-5 py-3.5 text-center">
+                                    <td class="is-status px-5 py-3.5 text-center">
                                         <StatusBadge :status="student.status" :label="statusLabels[student.status] || student.status" />
                                     </td>
                                     <td class="px-5 py-3.5 text-center">
                                         <StatusBadge :status="student.completeness_status || 'empty'" :label="`${completenessLabels[student.completeness_status || 'empty']}${student.completeness_percent !== undefined ? ` (${student.completeness_percent}%)` : ''}`" />
                                     </td>
-                                    <td class="px-5 py-3.5 text-center">
+                                    <td class="is-actions px-5 py-3.5 text-center">
                                         <div class="inline-flex flex-wrap items-center justify-center gap-1.5">
                                             <RowActionButton action="view" :label="`Lihat profil ${student.name}`" :href="`/akademik/buku-induk/${student.id}`" />
                                             <RowActionButton action="edit" :label="editingStudentId === student.id ? 'Tutup isi cepat' : 'Isi cepat buku induk'" @click="toggleQuickEdit(student)" />

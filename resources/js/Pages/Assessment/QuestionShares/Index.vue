@@ -224,7 +224,7 @@ function shareName(share: any) {
 </template>
 
 <style scoped>
-.sharing-shell { max-width: 1180px; margin-inline: auto; }
+.sharing-shell { max-width: 1180px; }
 .sharing-hero { align-items: stretch; }
 .sharing-flow { display: grid; gap: .5rem; min-width: 15rem; align-content: center; padding: .85rem 1rem; border: 1px solid var(--line); border-radius: 8px; background: color-mix(in srgb, var(--surface) 80%, var(--primary-soft)); color: var(--ink-soft); font-size: var(--type-meta); font-weight: var(--weight-bold); }
 .sharing-flow span { display: flex; align-items: center; gap: .5rem; }

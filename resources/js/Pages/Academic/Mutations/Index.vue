@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { toDateInputValue } from '@/lib/format';
 import RowActionButton from '@/components/RowActionButton.vue';
 import AppButton from '@/components/AppButton.vue';
 import FormField from '@/components/FormField.vue';
@@ -40,7 +41,7 @@ const decideForm = useForm({
     decision_note: '',
     nis: '',
     target_class_group_id: '' as string | number,
-    effective_date: new Date().toISOString().slice(0, 10),
+    effective_date: toDateInputValue(),
 });
 
 const revokeForm = useForm({
@@ -58,7 +59,7 @@ const openModal = (row: MutationRow, mode: 'decide' | 'revoke') => {
     selected.value = row;
     modalMode.value = mode;
     decideForm.reset();
-    decideForm.effective_date = new Date().toISOString().slice(0, 10);
+    decideForm.effective_date = toDateInputValue();
     revokeForm.reset();
 };
 
@@ -85,18 +86,18 @@ const submitRevoke = () => {
         <Head title="Antrean Mutasi Siswa" />
 
         <div class="space-y-6">
-            <div class="flex flex-wrap items-center justify-between gap-3">
+            <header class="page-heading">
                 <div>
-                    <h1 class="text-xl font-bold text-[var(--ink)]">Antrean Mutasi Masuk &amp; Keluar Siswa</h1>
-                    <p class="text-sm text-[var(--ink-soft)]">Review permohonan mutasi, terbitkan surat resmi PDF, atau cabut persetujuan secara aman tanpa menghapus histori enrollment.</p>
+                    <h1>Antrean Mutasi Masuk &amp; Keluar Siswa</h1>
+                    <p>Review permohonan mutasi, terbitkan surat resmi PDF, atau cabut persetujuan secara aman tanpa menghapus histori enrollment.</p>
                 </div>
                 <div class="flex gap-2">
-                    <select v-model="directionFilter" class="rounded-lg border border-[var(--line)] px-3 py-2 text-sm" @change="applyFilter">
+                    <select v-model="directionFilter" aria-label="Filter jenis mutasi" class="rounded-lg border border-[var(--line)] px-3 py-2 text-sm" @change="applyFilter">
                         <option value="">Semua Jenis</option>
                         <option value="incoming">Mutasi Masuk</option>
                         <option value="outgoing">Mutasi Keluar</option>
                     </select>
-                    <select v-model="statusFilter" class="rounded-lg border border-[var(--line)] px-3 py-2 text-sm" @change="applyFilter">
+                    <select v-model="statusFilter" aria-label="Filter status" class="rounded-lg border border-[var(--line)] px-3 py-2 text-sm" @change="applyFilter">
                         <option value="">Semua Status</option>
                         <option value="submitted">Diajukan</option>
                         <option value="needs_revision">Perlu Perbaikan</option>
@@ -105,7 +106,7 @@ const submitRevoke = () => {
                         <option value="cancelled">Dicabut</option>
                     </select>
                 </div>
-            </div>
+            </header>
 
             <div class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-5">
                 <StateFeedback

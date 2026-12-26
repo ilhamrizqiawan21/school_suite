@@ -959,7 +959,7 @@ class StudentLedgerController extends Controller
             && filled($detail?->mother_name)
             && filled($detail?->previous_school);
 
-        $status = $isCoreLedgerComplete ? 'complete' : ($detail !== null ? 'partial' : 'empty');
+        $status = $isCoreLedgerComplete ? 'complete' : ($filled > 0 ? 'partial' : 'empty');
 
         return [
             'status' => $status,

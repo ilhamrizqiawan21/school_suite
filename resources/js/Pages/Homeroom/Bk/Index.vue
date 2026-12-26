@@ -1,16 +1,18 @@
 <script setup lang="ts">
+import { toDateInputValue } from '@/lib/format';
 import { appUrl } from '@/lib/appUrl';
 import RowActionButton from '@/components/RowActionButton.vue';
 import DateText from '@/components/DateText.vue';
 import { useConfirmedDialogClose } from '@/composables/useUnsavedDialog';
 import AppButton from '@/components/AppButton.vue';
-import OperationsScanner from '@/components/OperationsScanner.vue';
+import QrScanPanel from '@/components/QrScanPanel.vue';
+import { vTableCards } from '@/lib/tableCards';
 import FormField from '@/components/FormField.vue';
 import StateFeedback from '@/components/StateFeedback.vue';
 import StatusBadge from '@/components/StatusBadge.vue';
-import OperationsLayout from '@/layouts/OperationsLayout.vue';
+import AppLayout from '@/layouts/AppLayout.vue';
 import { Head, router, useForm } from '@inertiajs/vue3';
-import { computed, ref, watch } from 'vue';
+import { computed, ref } from 'vue';
 
 interface BkCaseItem {
     id: number;
@@ -55,9 +57,9 @@ const studentLookupLoading = ref(false);
 const editingCase = ref<BkCaseItem | null>(null);
 
 
-const caseForm = useForm({
-    student_id: props.students[0]?.student_id ?? ('' as string | number),
-    incident_date: new Date().toISOString().slice(0, 10),
+const blankCase = () => ({
+    student_id: '' as string | number,
+    incident_date: toDateInputValue(),
     incident_time: new Date().toTimeString().slice(0, 5),
     location: '',
     category: props.categories[0]?.value ?? 'kedisiplinan',
@@ -68,6 +70,8 @@ const caseForm = useForm({
     status: 'reported',
     evidence_files: [] as File[],
 });
+const caseForm = useForm(blankCase());
+const lookupMessage = ref('');
 
 const exportUrl = computed(() => {
     const params = new URLSearchParams();
@@ -90,6 +94,11 @@ const applyFilters = () => {
     );
 };
 
+const lookupResultMessage = (count: number): string => {
+    if (count === 0) return 'Siswa tidak ditemukan. Periksa kartu atau cari dengan nama atau NIS.';
+    return count === 1 ? '' : `${count} siswa cocok. Pilih salah satu.`;
+};
+
 const searchStudentByCodeOrName = async (queryOverride?: string) => {
     const query = (queryOverride ?? studentLookup.value).trim();
     studentLookupLoading.value = true;
@@ -100,10 +109,13 @@ const searchStudentByCodeOrName = async (queryOverride?: string) => {
         if (res.ok) {
             const payload = await res.json();
             studentOptions.value = payload.students ?? [];
-            if (studentOptions.value.length === 1) {
-                caseForm.student_id = studentOptions.value[0].student_id;
-            }
+            caseForm.student_id = studentOptions.value.length === 1 ? studentOptions.value[0].student_id : '';
+            lookupMessage.value = lookupResultMessage(studentOptions.value.length);
+        } else {
+            lookupMessage.value = 'Pencarian siswa gagal. Coba lagi.';
         }
+    } catch {
+        lookupMessage.value = 'Pencarian siswa gagal. Periksa koneksi, lalu coba lagi.';
     } finally {
         studentLookupLoading.value = false;
     }
@@ -114,52 +126,54 @@ const handleEvidenceChange = (event: Event) => {
     caseForm.evidence_files = target.files ? Array.from(target.files) : [];
 };
 
-const resetForm = () => {
-    editingCase.value = null;
+const fillForm = (values: ReturnType<typeof blankCase>) => {
+    caseForm.defaults(values);
     caseForm.reset();
-    caseForm.incident_date = new Date().toISOString().slice(0, 10);
-    caseForm.incident_time = new Date().toTimeString().slice(0, 5);
-    caseForm.category = props.categories[0]?.value ?? 'kedisiplinan';
-    caseForm.penalty_points = 5;
-    caseForm.status = 'reported';
-    caseForm.evidence_files = [];
+    caseForm.clearErrors();
+    lookupMessage.value = '';
+};
+
+const closeEditor = () => {
+    showBkCaseEditor.value = false;
+    editingCase.value = null;
+    studentLookup.value = '';
+    studentOptions.value = props.students.slice(0, 20);
+    fillForm(blankCase());
+};
+
+const startCreate = () => {
+    closeEditor();
+    showBkCaseEditor.value = true;
 };
 
 const startEdit = (item: BkCaseItem) => {
     editingCase.value = item;
-    caseForm.student_id = item.student_id;
-    caseForm.incident_date = item.incident_date;
-    caseForm.incident_time = item.incident_time ?? '';
-    caseForm.location = item.location ?? '';
-    caseForm.category = item.category;
-    caseForm.title = item.title;
-    caseForm.description = item.description;
-    caseForm.penalty_points = item.penalty_points;
-    caseForm.follow_up_action = item.follow_up_action ?? '';
-    caseForm.status = item.status;
-    caseForm.evidence_files = [];
+    fillForm({
+        student_id: item.student_id,
+        incident_date: item.incident_date,
+        incident_time: item.incident_time ?? '',
+        location: item.location ?? '',
+        // Kasus dari wali kelas memakai kategori bebas yang tidak ada di pilihan BK.
+        category: props.categories.some((option) => option.value === item.category) ? item.category : '',
+        title: item.title,
+        description: item.description,
+        penalty_points: item.penalty_points,
+        follow_up_action: item.follow_up_action ?? '',
+        status: item.status,
+        evidence_files: [],
+    });
+    showBkCaseEditor.value = true;
 };
 
 const submitCase = () => {
-    if (editingCase.value) {
-        caseForm
-            .transform((data) => ({
-                ...data,
-                _method: 'PUT',
-            }))
-            .post(`/bk/kasus/${editingCase.value.id}`, {
-                forceFormData: true,
-                preserveScroll: true,
-                onSuccess: () => resetForm(),
-            });
-        return;
-    }
-
-    caseForm.post('/bk/kasus', {
-        forceFormData: true,
-        preserveScroll: true,
-        onSuccess: () => resetForm(),
-    });
+    const editing = editingCase.value;
+    caseForm
+        .transform((data) => (editing ? { ...data, _method: 'PUT' } : data))
+        .post(editing ? `/bk/kasus/${editing.id}` : '/bk/kasus', {
+            forceFormData: true,
+            preserveScroll: true,
+            onSuccess: closeEditor,
+        });
 };
 
 const categoryLabel = (value: string): string =>
@@ -168,48 +182,37 @@ const categoryLabel = (value: string): string =>
 
 
 const showBkCaseEditor = ref(false);
-const requestBkCaseEditorClose = useConfirmedDialogClose(caseForm, () => { showBkCaseEditor.value = false; caseForm.reset(); caseForm.clearErrors(); });
-watch(() => caseForm.wasSuccessful, (success) => { if (success) caseForm.defaults(); });
+const showScanner = ref(false);
+const openFromScan = async (value: string) => {
+    showScanner.value = false;
+    startCreate();
+    studentLookup.value = value;
+    await searchStudentByCodeOrName();
+};
+const requestBkCaseEditorClose = useConfirmedDialogClose(caseForm, closeEditor);
 </script>
 
 <template>
-    <OperationsLayout mode="scan" title="Catatan Kasus BK">
-        <Head title="Catatan Kasus BK" />
-
-        <OperationsScanner v-model="studentLookup" title="Scan Kartu Pelajar" description="Lapor Pelanggaran Siswa (BK & Kedisiplinan)"
-            :busy="studentLookupLoading" @lookup="searchStudentByCodeOrName">
-            <a href="/e-layanan">Form / Beranda</a>
-            <a href="/dashboard">Pos BK / Guru</a>
-        </OperationsScanner>
-        <details class="operations-workflow" :open="studentOptions.length > 0 || !!editingCase">
-            <summary>Form Kasus & Riwayat Konseling</summary>
+    <AppLayout title="Kasus BK">
+        <Head title="Kasus BK" />
         <div class="space-y-6">
-            <header class="operations-scan-hero flex flex-wrap items-center justify-between gap-3">
+            <header class="page-heading">
                 <div>
-                    <p class="operations-scan-label">Ruang Kerja BK · Scan QR Pelanggaran</p>
-                    <h1 class="text-xl font-bold text-white">Bimbingan Konseling (BK) — Kasus Disiplin Rahasia</h1>
-                    <p class="text-sm text-emerald-100">
-                        Area tertutup khusus Guru BK dan Admin Sekolah. Eviden dan catatan kasus diaudit dan terisolasi dari daftar wali kelas biasa.
-                    </p>
+                    <h1>Kasus BK</h1>
+                    <p>Catatan rahasia. Hanya Guru BK dan admin yang dapat melihatnya.</p>
                 </div>
-                <AppButton icon="excel" as="a"
-                    :href="exportUrl"
-                    class="inline-flex items-center rounded-lg border border-[var(--line)] bg-[var(--surface)] px-3 py-2 text-sm font-semibold text-[var(--ink-soft)] hover:bg-[var(--surface-subtle)]"
-                >
-                    Ekspor CSV BK
-                </AppButton>
+                <div class="page-actions flex flex-wrap items-center gap-2">
+                    <AppButton icon="excel" keep-label as="a" :href="exportUrl">Ekspor</AppButton>
+                    <AppButton type="button" @click="showScanner = true">Pindai kartu</AppButton>
+                    <AppButton variant="primary" type="button" @click="startCreate">+ Catat kasus</AppButton>
+                </div>
             </header>
-
-            <AppButton variant="primary" type="button" @click="showBkCaseEditor = true">Catat kasus BK</AppButton>
-<Teleport to="body"><div v-if="showBkCaseEditor" class="admin-form-overlay" role="dialog" aria-modal="true" aria-label="Catat kasus BK" @click.self="requestBkCaseEditorClose" @keydown.esc.stop.prevent="requestBkCaseEditorClose"><div class="admin-form-dialog"><header class="admin-form-header"><h2>Catat kasus BK</h2><AppButton type="button" icon="close" icon-only aria-label="Tutup catat kasus bk" title="Tutup formulir" :disabled="caseForm.processing" @click="requestBkCaseEditorClose" /></header>
+<Teleport to="body"><div v-if="showScanner" class="admin-form-overlay" role="dialog" aria-modal="true" aria-label="Pindai kartu pelajar" @click.self="showScanner = false" @keydown.esc.stop.prevent="showScanner = false"><div class="admin-form-dialog scan-dialog"><header class="admin-form-header"><h2>Pindai kartu pelajar</h2><AppButton type="button" icon="close" icon-only aria-label="Tutup pemindai" @click="showScanner = false" /></header>
+<QrScanPanel @detected="openFromScan" />
+</div></div></Teleport>
+<Teleport to="body"><div v-if="showBkCaseEditor" class="admin-form-overlay" role="dialog" aria-modal="true" :aria-label="editingCase ? 'Perbarui kasus BK' : 'Catat kasus BK'" @click.self="requestBkCaseEditorClose" @keydown.esc.stop.prevent="requestBkCaseEditorClose"><div class="admin-form-dialog"><header class="admin-form-header"><h2>{{ editingCase ? 'Perbarui kasus BK' : 'Catat kasus BK' }}</h2><AppButton type="button" icon="close" icon-only aria-label="Tutup formulir kasus BK" title="Tutup formulir" :disabled="caseForm.processing" @click="requestBkCaseEditorClose" /></header>
 <form @submit.prevent="submitCase" class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-5 space-y-4">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-
-                </div>
-
-                <div v-if="!editingCase" class="operations-scan-panel">
-                </div>
-
+                <p v-if="editingCase" class="text-sm text-[var(--ink-soft)]">{{ editingCase.student_name }} · {{ editingCase.student_nis }}</p>
                 <div v-if="!editingCase" class="grid gap-3 md:grid-cols-3">
                     <div class="md:col-span-2">
                         <FormField id="bk-student-lookup" label="Cari Siswa (Nama, NIS, atau Token Kartu QR)">
@@ -226,10 +229,12 @@ watch(() => caseForm.wasSuccessful, (success) => { if (success) caseForm.default
                                     {{ studentLookupLoading ? 'Mencari...' : 'Cari' }}
                                 </AppButton>
                             </div>
+                            <p v-if="lookupMessage" role="status" class="mt-1 text-meta text-[var(--ink-soft)]">{{ lookupMessage }}</p>
                         </FormField>
                     </div>
                     <FormField id="bk-student-id" label="Siswa Terpilih" :error="caseForm.errors.student_id" required>
-                        <select id="bk-student-id" v-model="caseForm.student_id" class="w-full rounded-lg border border-[var(--line)] px-3 py-2 text-sm">
+                        <select required id="bk-student-id" v-model="caseForm.student_id" class="w-full rounded-lg border border-[var(--line)] px-3 py-2 text-sm">
+                            <option value="" disabled>Pilih siswa</option>
                             <option v-for="student in studentOptions" :key="student.student_id" :value="student.student_id">
                                 {{ student.name }} ({{ student.nis }}){{ student.class_group_name ? ` — ${student.class_group_name}` : '' }}
                             </option>
@@ -248,7 +253,8 @@ watch(() => caseForm.wasSuccessful, (success) => { if (success) caseForm.default
                         <input id="bk-location" v-model="caseForm.location" type="text" placeholder="Halaman Belakang" class="w-full rounded-lg border border-[var(--line)] px-3 py-2 text-sm" />
                     </FormField>
                     <FormField id="bk-category" label="Kategori Pelanggaran" :error="caseForm.errors.category" required>
-                        <select id="bk-category" v-model="caseForm.category" class="w-full rounded-lg border border-[var(--line)] px-3 py-2 text-sm">
+                        <select id="bk-category" v-model="caseForm.category" required class="w-full rounded-lg border border-[var(--line)] px-3 py-2 text-sm">
+                            <option value="" disabled>Pilih kategori</option>
                             <option v-for="cat in categories" :key="cat.value" :value="cat.value">{{ cat.label }}</option>
                         </select>
                     </FormField>
@@ -289,17 +295,17 @@ watch(() => caseForm.wasSuccessful, (success) => { if (success) caseForm.default
                     <AppButton type="submit" :disabled="caseForm.processing">
                         {{ caseForm.processing ? 'Menyimpan...' : editingCase ? 'Simpan Perubahan Kasus' : 'Simpan Kasus BK' }}
                     </AppButton>
-                    <AppButton v-if="editingCase" type="button" variant="secondary" @click="resetForm">
-                        Batal Edit
+                    <AppButton v-if="editingCase" type="button" variant="secondary" :disabled="caseForm.processing" @click="requestBkCaseEditorClose">
+                        Batal
                     </AppButton>
                 </div>
             </form>
 </div></div></Teleport>
 
-            <div class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-5 space-y-4">
+            <div class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-4 sm:p-5 space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-3">
                     <h2 class="text-base font-semibold text-[var(--ink)]">Daftar Kasus BK</h2>
-                    <div class="flex flex-wrap gap-2">
+                    <div class="list-filters flex flex-wrap gap-2">
                         <input
                             v-model="searchFilter"
                             type="text"
@@ -307,11 +313,11 @@ watch(() => caseForm.wasSuccessful, (success) => { if (success) caseForm.default
                             class="rounded-lg border border-[var(--line)] px-3 py-2 text-sm"
                             @keydown.enter.prevent="applyFilters"
                         />
-                        <select v-model="categoryFilter" class="rounded-lg border border-[var(--line)] px-3 py-2 text-sm" @change="applyFilters">
+                        <select v-model="categoryFilter" aria-label="Filter kategori" class="rounded-lg border border-[var(--line)] px-3 py-2 text-sm" @change="applyFilters">
                             <option value="">Semua Kategori</option>
                             <option v-for="cat in categories" :key="cat.value" :value="cat.value">{{ cat.label }}</option>
                         </select>
-                        <select v-model="statusFilter" class="rounded-lg border border-[var(--line)] px-3 py-2 text-sm" @change="applyFilters">
+                        <select v-model="statusFilter" aria-label="Filter status" class="rounded-lg border border-[var(--line)] px-3 py-2 text-sm" @change="applyFilters">
                             <option value="">Semua Status</option>
                             <option value="reported">Dilaporkan</option>
                             <option value="investigating">Dalam Penyelidikan</option>
@@ -329,7 +335,7 @@ watch(() => caseForm.wasSuccessful, (success) => { if (success) caseForm.default
                 />
 
                 <div v-else class="overflow-x-auto">
-                    <table class="app-table">
+                    <table v-table-cards class="app-table">
                         <thead class="bg-[var(--surface-subtle)] text-center text-xs font-semibold text-[var(--ink-faint)]">
                             <tr>
                                 <th class="px-3 py-2.5 text-center">Siswa</th>
@@ -344,7 +350,7 @@ watch(() => caseForm.wasSuccessful, (success) => { if (success) caseForm.default
                         </thead>
                         <tbody>
                             <tr v-for="item in cases" :key="item.id">
-                                <td class="px-3 py-3">
+                                <td class="card-title px-3 py-3">
                                     <span class="cell-text" :title="item.student_name">{{ item.student_name }}</span>
                                 </td>
                                 <td class="is-code">{{ item.student_nis || '—' }}</td>
@@ -355,7 +361,7 @@ watch(() => caseForm.wasSuccessful, (success) => { if (success) caseForm.default
                                 <td class="is-date">
                                     <DateText :value="item.incident_date" /> {{ item.incident_time || '' }}<span v-if="item.location"> · {{ item.location }}</span>
                                 </td>
-                                <td class="is-code">
+                                <td class="is-code card-wide">
                                     {{ item.penalty_points }} poin
                                     <span v-if="item.evidence_document_ids.length">
                                         <a
@@ -382,6 +388,5 @@ watch(() => caseForm.wasSuccessful, (success) => { if (success) caseForm.default
                 </div>
             </div>
         </div>
-        </details>
-    </OperationsLayout>
+    </AppLayout>
 </template>

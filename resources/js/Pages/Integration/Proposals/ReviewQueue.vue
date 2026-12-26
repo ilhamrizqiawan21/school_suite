@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import DateText from '@/components/DateText.vue';
 import { computed, ref } from 'vue';
 import { Head, Link, router } from '@inertiajs/vue3';
 import AppLayout from '@/layouts/AppLayout.vue';
@@ -79,10 +80,10 @@ const decide = (proposalId: number, decision: string) => {
 
     <AppLayout title="Telaah Proposal & LPJ">
         <div class="space-y-6">
-            <div class="flex flex-wrap items-start justify-between gap-4">
+            <header class="page-heading">
                 <div>
-                    <h1 class="text-xl font-bold text-[var(--ink)]">Antrean Telaah Proposal & LPJ</h1>
-                    <p class="mt-1 text-sm text-[var(--ink-soft)]">
+                    <h1>Antrean Telaah Proposal & LPJ</h1>
+                    <p>
                         Evaluasi usulan penugasan guru maupun kegiatan mandiri organisasi/siswa beserta penutupan LPJ pasca-kegiatan.
                     </p>
                 </div>
@@ -109,7 +110,7 @@ const decide = (proposalId: number, decision: string) => {
                         Mandiri Siswa/OSIS
                     </Link>
                 </div>
-            </div>
+            </header>
 
             <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <MetricSummaryCard label="Total Usulan" :value="metrics.total" icon="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h7l5 5v11a2 2 0 01-2 2z" tone="blue" />
@@ -146,7 +147,7 @@ const decide = (proposalId: number, decision: string) => {
                                     </div>
                                     <h3 class="mt-1 text-base font-semibold text-[var(--ink)]">{{ item.title }}</h3>
                                     <p class="text-xs text-[var(--ink-soft)]">
-                                        {{ item.activity_type_label }} · {{ item.organizer_name }} · {{ item.start_date }} · RAB: <strong>{{ formatCurrency(item.total_requested_amount) }}</strong>
+                                        {{ item.activity_type_label }} · {{ item.organizer_name }} · <DateText :value="item.start_date" /> · RAB: <strong>{{ formatCurrency(item.total_requested_amount) }}</strong>
                                     </p>
                                 </div>
                                 <div class="flex flex-wrap gap-2">

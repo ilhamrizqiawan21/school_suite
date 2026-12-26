@@ -496,7 +496,7 @@ watch([currentUrl, activeSectionKey, visibleSections], () => {
     color: var(--ink-faint);
 }
 .nav-sub-heading:first-child { margin-top: 2px; }
-:global(.is-sidebar-rail) .sidebar-workspace-label { display: none; }
+:global(.is-sidebar-rail .sidebar-workspace-label) { display: none; }
 .nav-group-trigger {
     width: 100%;
     border: 0;

@@ -2,7 +2,7 @@
 import { requestConfirmation } from '@/composables/useActionConfirmation';
 import { watchPostEffect, onUnmounted } from 'vue';
 import AppButton from '@/components/AppButton.vue';
-import { formatDate } from '@/lib/format';
+import { formatDate, toDateInputValue } from '@/lib/format';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { Head, Link, router, useForm } from '@inertiajs/vue3';
 import { computed, ref, watch } from 'vue';
@@ -54,7 +54,7 @@ const showAssetModal = ref(false);
 const showLoanModal = ref(false);
 const assetForm = useForm(blankAsset());
 const assetLevelError = computed(() => (assetForm.errors as unknown as Record<string, string>).asset ?? '');
-const loanForm = useForm({ asset_id: '', borrower_name: '', borrower_reference: '', borrowed_at: new Date().toISOString().slice(0, 10), due_at: '', notes: '' });
+const loanForm = useForm({ asset_id: '', borrower_name: '', borrower_reference: '', borrowed_at: toDateInputValue(), due_at: '', notes: '' });
 const returnForms = ref<Record<number, { return_condition: string; notes: string }>>(
     Object.fromEntries(props.loans.map((loan) => [loan.id, { return_condition: 'good', notes: '' }])) as Record<number, { return_condition: string; notes: string }>,
 );

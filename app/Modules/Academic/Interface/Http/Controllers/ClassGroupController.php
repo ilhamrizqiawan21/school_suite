@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Academic\Interface\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\Modules\Academic\Application\Services\SchoolReadinessService;
 use App\Modules\Academic\Application\Services\TeachingAssignmentService;
 use App\Modules\Academic\Infrastructure\Models\AcademicYear;
 use App\Modules\Academic\Infrastructure\Models\ClassGroup;
@@ -24,7 +25,8 @@ class ClassGroupController extends Controller
 {
     public function __construct(
         protected TeachingAssignmentService $teachingAssignmentService,
-        protected AuditLogger $auditLogger
+        protected AuditLogger $auditLogger,
+        protected SchoolReadinessService $readiness
     ) {}
 
     public function index(Request $request): InertiaResponse
@@ -52,6 +54,11 @@ class ClassGroupController extends Controller
                 ->withCount(['enrollments' => fn ($query) => $query->where('term_id', $activeTerm?->id ?? 0)->where('status', 'active')])
                 ->orderBy('grade_level')->orderBy('name')->get()
             : collect();
+        $coverage = $activeTerm ? $this->readiness->subjectCoverage($schoolId, $activeTerm) : collect();
+        foreach ($classes as $class) {
+            $class->setAttribute('subjects_count', (int) ($coverage->get($class->id)?->subjects ?? 0));
+            $class->setAttribute('scheduled_subjects_count', (int) ($coverage->get($class->id)?->scheduled ?? 0));
+        }
         $teachers = Teacher::where('school_id', $schoolId)->where('is_active', true)->orderBy('name')->get(['id', 'name', 'nip']);
 
         return Inertia::render('Academic/Classes/Index', [

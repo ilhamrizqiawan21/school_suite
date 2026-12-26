@@ -20,15 +20,15 @@ class AdmissionPeriod extends Model
     {
         return [
             'school_id' => 'integer',
-            'registration_start' => 'date',
-            'registration_end' => 'date',
-            'verification_start' => 'date',
-            'verification_end' => 'date',
-            'selection_start' => 'date',
-            'selection_end' => 'date',
-            'announcement_at' => 'date',
-            're_registration_start' => 'date',
-            're_registration_end' => 'date',
+            'registration_start' => 'date:Y-m-d',
+            'registration_end' => 'date:Y-m-d',
+            'verification_start' => 'date:Y-m-d',
+            'verification_end' => 'date:Y-m-d',
+            'selection_start' => 'date:Y-m-d',
+            'selection_end' => 'date:Y-m-d',
+            'announcement_at' => 'date:Y-m-d',
+            're_registration_start' => 'date:Y-m-d',
+            're_registration_end' => 'date:Y-m-d',
         ];
     }
 

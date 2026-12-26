@@ -13,6 +13,7 @@ import { computed, ref } from 'vue';
 interface LeaveRow {
     id: number; teacher_id: number; teacher_name: string; teacher_nip: string | null; type: string; type_label: string;
     start_date: string; end_date: string; date_range_label: string; reason: string; status: string;
+    affected_schedules: Array<{ date: string; subject: string | null; class_name: string | null; start_time: string; end_time: string }>;
     reviewed_at: string | null; duration_days: number; review_note: string | null; reviewer_name: string | null; can_cancel: boolean; can_review: boolean;
 }
 const props = defineProps<{
@@ -77,7 +78,7 @@ function setStartDate() {
     <AppLayout title="Izin & Cuti Guru">
         <Head title="Izin & Cuti Guru" />
         <main class="view leave-page space-y-6">
-            <section class="hero-card">
+            <section class="page-heading">
                 <div><h1>Izin &amp; cuti guru</h1><p>{{ can_review ? 'Tinjau pengajuan guru. Pengajuan yang disetujui akan dicatat otomatis pada absensi.' : 'Ajukan izin, sakit, cuti, atau dinas luar dan pantau keputusan sekolah.' }}</p></div>
                 <div class="flex flex-wrap gap-2"><Link class="secondary-button ui-button ui-button--secondary ui-button--md" href="/akademik/absensi-guru">Absensi guru</Link><AppButton variant="primary" :loading="form.processing" v-if="can_apply" type="button" class="primary-button" :disabled="form.processing" @click="showForm ? closeForm() : showForm = true">{{ showForm ? 'Tutup formulir' : 'Ajukan izin/cuti' }}</AppButton></div>
             </section>
@@ -85,7 +86,6 @@ function setStartDate() {
             <p v-if="message" class="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800" role="status">{{ message }}</p>
 
             <ul v-if="actionErrors.length" class="panel p-4 text-sm text-red-700" role="alert"><li v-for="error in actionErrors" :key="error">{{ error }}</li></ul>
-            <section class="leave-summary" aria-label="Ringkasan seluruh pengajuan"><div v-for="tab in statusTabs" :key="tab.value" :class="`leave-summary-${tab.value}`"><span>{{ tab.label }}</span><strong>{{ summary[tab.value] }}</strong></div></section>
 
             <div v-if="showForm && can_apply" role="dialog" aria-modal="true" aria-labelledby="leave-modal-title" class="modal-backdrop" @click.self="closeForm" @keydown.esc="closeForm">
                 <section class="modal-card p-5">
@@ -118,7 +118,7 @@ function setStartDate() {
                 <label class="leave-filter-month">Bulan izin/cuti<input v-model="month" type="month" /></label>
                 <div class="leave-filter-actions"><AppButton variant="primary" class="secondary-button" type="submit">Terapkan filter</AppButton><AppButton variant="secondary" class="secondary-button" type="button" @click="resetFilters">Reset filter</AppButton></div>
             </form>
-            <p class="leave-result-count">{{ leaves.total }} pengajuan sesuai filter. Ringkasan menampilkan seluruh pengajuan yang dapat Anda akses.</p>
+            <p class="leave-result-count">{{ leaves.total }} pengajuan sesuai filter. </p>
             <nav class="flex flex-wrap gap-2" aria-label="Filter status pengajuan">
                 <Link v-for="tab in statusTabs" :key="tab.value" class="rounded-full border px-4 py-2 text-sm font-semibold transition" :class="filter === tab.value ? 'border-[var(--primary-action)] bg-[var(--primary-action)] text-white' : 'border-[var(--line)] bg-[var(--surface)] text-[var(--ink-soft)] hover:bg-[var(--surface-subtle)]'" :href="filterUrl(tab.value)" :aria-current="filter === tab.value ? 'page' : undefined">{{ tab.label }} ({{ summary[tab.value] }})</Link>
             </nav>
@@ -128,16 +128,25 @@ function setStartDate() {
                 <div v-else class="divide-y divide-[var(--line)]">
                     <article v-for="leave in leaves.data" :key="leave.id" class="grid gap-4 p-5 lg:grid-cols-[minmax(0,1fr)_minmax(240px,360px)]">
                         <div class="min-w-0 space-y-2">
-                            <div class="flex flex-wrap items-center gap-2"><h2 class="font-semibold text-[var(--ink)]">{{ leave.type_label }}</h2><StatusBadge :status="leave.status" :label="statusLabels[leave.status] ?? leave.status" /></div>
+                            <div class="flex flex-wrap items-center gap-2"><h2 class="font-semibold text-[var(--ink)]">{{ can_review ? leave.teacher_name : leave.type_label }}</h2><StatusBadge :status="leave.status" :label="statusLabels[leave.status] ?? leave.status" /></div>
                             <p class="text-sm font-medium text-[var(--ink-soft)]"><DateText :value="leave.start_date" /> – <DateText :value="leave.end_date" /> · {{ leave.duration_days }} hari kalender</p>
-                            <p v-if="can_review" class="text-sm text-[var(--ink-soft)]">{{ leave.teacher_name }} · NIP {{ leave.teacher_nip || '—' }}</p>
+                            <p v-if="can_review" class="text-sm text-[var(--ink-soft)]">{{ leave.type_label }}<span v-if="leave.teacher_nip"> · NIP {{ leave.teacher_nip }}</span></p>
                             <p class="text-sm text-[var(--ink-soft)]">{{ leave.reason }}</p>
+                            <details class="affected-schedules">
+                                <summary>{{ leave.affected_schedules.length }} sesi terjadwal terdampak</summary>
+                                <ul v-if="leave.affected_schedules.length" class="space-y-1 text-meta">
+                                    <li v-for="(slot, index) in leave.affected_schedules" :key="index">
+                                        <DateText :value="slot.date" /> · {{ slot.start_time }}–{{ slot.end_time }} · {{ slot.subject }} · {{ slot.class_name }}
+                                    </li>
+                                </ul>
+                                <p v-else class="text-meta text-[var(--ink-soft)]">Tidak ada jadwal terbit pada hari izin.</p>
+                            </details>
                             <p v-if="leave.review_note" class="text-sm text-[var(--ink-soft)]">Catatan keputusan: {{ leave.review_note }}</p>
                         </div>
                         <div v-if="leave.reviewer_name" class="text-meta text-[var(--ink-soft)]">Diputuskan oleh {{ leave.reviewer_name }}<span v-if="leave.reviewed_at"> · <DateText :value="leave.reviewed_at" with-time /></span></div>
                         <div v-if="leave.can_review" class="flex flex-col justify-center gap-2">
                             <input v-model="reviewNotes[leave.id]" class="min-h-10 rounded-lg border border-[var(--line)] bg-[var(--surface)] px-3 text-sm" maxlength="255" placeholder="Catatan keputusan (opsional)" :aria-label="`Catatan keputusan ${leave.teacher_name}`" />
-                            <div class="flex flex-wrap justify-end gap-2"><RowActionButton action="archive" label="Tolak pengajuan izin atau cuti" :disabled="busyId !== null" @click="review(leave, 'reject')" /><RowActionButton action="edit" label="Setujui pengajuan izin atau cuti" :disabled="busyId !== null" @click="review(leave, 'approve')" /></div>
+                            <div class="flex flex-wrap justify-end gap-2"><AppButton variant="danger" type="button" :disabled="busyId !== null" @click="review(leave, 'reject')">Tolak</AppButton><AppButton variant="primary" type="button" :disabled="busyId !== null" @click="review(leave, 'approve')">Setujui</AppButton></div>
                         </div>
                         <div v-else-if="leave.can_cancel" class="flex items-center justify-end"><RowActionButton action="archive" label="Batalkan pengajuan" :disabled="busyId !== null" @click="cancel(leave)" /></div>
                     </article>
@@ -152,11 +161,6 @@ function setStartDate() {
 .leave-page { min-width: 0; }
 .leave-page input, .leave-page select { width: 100%; min-width: 0; max-width: 100%; }
 .leave-page article { overflow-wrap: anywhere; }
-.leave-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; }
-.leave-summary > div { display: grid; gap: .25rem; min-width: 0; padding: .85rem 1rem; border: 1px solid var(--line); border-top: 3px solid var(--leave-tone); border-radius: 8px; background: var(--surface); }
-.leave-summary span { color: var(--ink-soft); font-size: var(--type-meta); }
-.leave-summary strong { color: var(--leave-tone); font-size: 1.5rem; line-height: 1.1; }
-.leave-summary-all { --leave-tone: #3269bc; }.leave-summary-pending { --leave-tone: #ad7c2b; }.leave-summary-approved { --leave-tone: #32805f; }.leave-summary-rejected { --leave-tone: #bd4c4c; }
 .leave-filter-form { display: grid; grid-template-columns: minmax(220px, 1.4fr) minmax(150px, .9fr) minmax(160px, 1fr) auto; align-items: end; gap: .75rem; padding: 1rem; }
 .leave-filter-form > label { display: grid; gap: .4rem; min-width: 0; color: var(--ink-soft); font-size: var(--type-meta); font-weight: var(--weight-semibold); }
 .leave-filter-form input, .leave-filter-form select { min-height: 2.65rem; padding: .55rem .7rem; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); color: var(--ink); font-size: var(--type-control); }
@@ -165,16 +169,15 @@ function setStartDate() {
 @media (max-width: 640px) {
     .leave-page .hero-card { align-items: stretch; flex-direction: column; }
     .leave-page form:not(.leave-filter-form) > label { width: 100%; flex-basis: 100%; min-width: 0; }
-    .leave-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .leave-filter-form { grid-template-columns: minmax(0, 1fr); }
     .leave-filter-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 641px) and (max-width: 1100px) {
-    .leave-summary { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .leave-filter-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .leave-filter-search, .leave-filter-actions { grid-column: 1 / -1; }
     .leave-filter-actions { justify-content: flex-end; }
 }
 .modal-backdrop { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 1rem; background: rgb(15 23 42 / .56); backdrop-filter: blur(3px); }
 .modal-card { width: min(640px, 100%); max-height: 90dvh; overflow-y: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); box-shadow: 0 24px 80px rgb(15 23 42 / .25); }
+.affected-schedules summary { min-height: 44px; align-content: center; cursor: pointer; color: var(--primary); font-weight: var(--weight-semibold); }
 </style>

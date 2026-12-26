@@ -1,53 +1,15 @@
 <script setup lang="ts">
+import { useShowMore } from '@/composables/useShowMore';
 import RowActionButton from '@/components/RowActionButton.vue';
 import StatusBadge from '@/components/StatusBadge.vue';
 import TablePagination from '@/components/TablePagination.vue';
 import AppButton from '@/components/AppButton.vue';
-import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { Head, Link, router } from '@inertiajs/vue3';
 import { computed, reactive, ref } from 'vue';
 
-interface ProgressRow {
-    row_key: string;
-    enrollment_id: number;
-    class_group_id?: number;
-    subject_id: number;
-    nis: string;
-    student_name: string;
-    class_name: string;
-    subject_name: string;
-    materials_read: number;
-    materials_total: number;
-    assignments_submitted: number;
-    assignments_total: number;
-    late_count: number;
-    revision_count: number;
-    graded_count: number;
-    average_score: number | null;
-    completion_percentage?: number;
-    is_complete?: boolean;
-    needs_attention?: boolean;
-}
-
-interface StudentProgressGroup {
-    enrollment_id: number;
-    nis: string;
-    student_name: string;
-    class_name: string;
-    class_group_id: number;
-    subjects_count: number;
-    materials_read: number;
-    materials_total: number;
-    assignments_submitted: number;
-    assignments_total: number;
-    late_count: number;
-    revision_count: number;
-    completion_percentage: number;
-    average_score: number | null;
-    needs_attention: boolean;
-    subjects: ProgressRow[];
-}
+import ProgressTable from './ProgressTable.vue';
+import type { ProgressRow, StudentProgressGroup } from './progressTypes';
 
 const props = defineProps<{
     active_term?: { name: string } | null;
@@ -56,6 +18,7 @@ const props = defineProps<{
     classes: { id: number; name: string }[];
     subjects: { id: number; name: string }[];
     pagination: { links: { url: string | null; label: string; active: boolean }[]; from: number | null; to: number | null; total: number };
+    student_pagination: { links: { url: string | null; label: string; active: boolean }[]; from: number | null; to: number | null; total: number };
     summary: {
         students: number;
         materials_read: number;
@@ -75,15 +38,15 @@ const props = defineProps<{
     personal_attendance?: { present: number; sick: number; permitted: number; absent: number; total: number; percentage: number } | null;
 }>();
 
-const viewMode = ref<'table' | 'students'>('table');
-const expandedStudents = ref<Record<number, boolean>>({});
+const resultPage = computed(() => props.is_student ? props.pagination : props.student_pagination);
+const defaultSort = props.is_student ? 'student_asc' : 'attention_desc';
 
 const filterForm = reactive({
     class: props.filters.class ?? '',
     subject: props.filters.subject ?? '',
     search: props.filters.search ?? '',
     status: props.filters.status ?? '',
-    sort: props.filters.sort ?? 'student_asc',
+    sort: props.filters.sort ?? defaultSort,
 });
 
 const totals = computed(() => props.summary);
@@ -140,7 +103,7 @@ const hasActiveFilter = computed(() =>
         filterForm.class ||
         filterForm.subject ||
         filterForm.status ||
-        (filterForm.sort && filterForm.sort !== 'student_asc'),
+        (filterForm.sort && filterForm.sort !== defaultSort),
     ),
 );
 
@@ -152,7 +115,7 @@ const applyFilters = () => {
             subject: filterForm.subject || undefined,
             search: filterForm.search.trim() || undefined,
             status: filterForm.status || undefined,
-            sort: filterForm.sort && filterForm.sort !== 'student_asc' ? filterForm.sort : undefined,
+            sort: filterForm.sort && filterForm.sort !== defaultSort ? filterForm.sort : undefined,
         },
         { preserveState: true, preserveScroll: true, replace: true },
     );
@@ -168,15 +131,11 @@ const clearFilters = () => {
     filterForm.subject = '';
     filterForm.search = '';
     filterForm.status = '';
-    filterForm.sort = 'student_asc';
+    filterForm.sort = defaultSort;
     applyFilters();
 };
 
-const toggleStudentExpand = (enrollmentId: number) => {
-    expandedStudents.value[enrollmentId] = !expandedStudents.value[enrollmentId];
-};
-
-const studentGroupsList = computed<StudentProgressGroup[]>(() => props.student_groups ?? []);
+const rowList = useShowMore(() => props.rows);
 </script>
 
 <template>
@@ -184,7 +143,7 @@ const studentGroupsList = computed<StudentProgressGroup[]>(() => props.student_g
     <AppLayout title="Progress Belajar">
         <div class="view space-y-5 learning-progress-page" :class="{ 'student-progress-page': is_student }">
             <!-- Header Hero -->
-            <section class="hero-card compact-hero progress-hero">
+            <section class="page-heading">
                 <div class="progress-hero__copy">
                     <h1>{{ is_student ? 'Progress Belajar Saya' : 'Progress Belajar Siswa' }}</h1>
                     <p>
@@ -197,39 +156,6 @@ const studentGroupsList = computed<StudentProgressGroup[]>(() => props.student_g
                 </div>
 
                 <div class="progress-hero__actions">
-                    <!-- View Mode Switcher (Non-Student) -->
-                    <div v-if="!is_student" class="view-mode-switch" role="tablist" aria-label="Mode tampilan progress belajar">
-                        <AppButton variant="secondary"
-                            type="button"
-                            role="tab"
-                            :aria-selected="viewMode === 'table'"
-                            class="view-mode-btn"
-                            :class="{ 'is-active': viewMode === 'table' }"
-                            @click="viewMode = 'table'"
-                        ><template #icon><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h14M3 10h14M3 15h14" />
-                            </svg></template>
-
-                            <span>Tabel Analitik</span>
-                        </AppButton>
-                        <AppButton variant="secondary"
-                            type="button"
-                            role="tab"
-                            :aria-selected="viewMode === 'students'"
-                            class="view-mode-btn"
-                            :class="{ 'is-active': viewMode === 'students' }"
-                            @click="viewMode = 'students'"
-                        ><template #icon><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-                                <rect x="3" y="3.5" width="6" height="6" rx="1.2" />
-                                <rect x="11" y="3.5" width="6" height="6" rx="1.2" />
-                                <rect x="3" y="11" width="6" height="5.5" rx="1.2" />
-                                <rect x="11" y="11" width="6" height="5.5" rx="1.2" />
-                            </svg></template>
-
-                            <span>Kartu per Siswa</span>
-                        </AppButton>
-                    </div>
-
                     <Link
                         v-if="can_manage_lms ?? is_student"
                         class="secondary-button progress-back-link ui-button ui-button--secondary ui-button--md"
@@ -240,96 +166,6 @@ const studentGroupsList = computed<StudentProgressGroup[]>(() => props.student_g
                 </div>
             </section>
 
-            <!-- Summary Metric Cards (Guru / Admin / Wali Kelas / Kepsek) -->
-            <section v-if="!is_student" class="ss-summary-grid" aria-label="Ringkasan progres hasil filter">
-                <MetricSummaryCard
-                    label="Cakupan Siswa"
-                    :value="totals.students"
-                    :note="`${pagination.total} baris mapel · aktif pada hasil filter`"
-                    tone="blue"
-                    icon="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2m8-10a4 4 0 100-8 4 4 0 000 8zm10 10v-2a4 4 0 00-3-3.87m-4-12a4 4 0 010 7.75"
-                />
-                <MetricSummaryCard
-                    label="Keterbacaan Materi"
-                    :value="`${totals.materials_read} / ${totals.materials_total}`"
-                    :note="totals.materials_total ? `${ratio(totals.materials_read, totals.materials_total)}% sudah dibaca` : 'belum ada bahan ajar terbit'"
-                    tone="violet"
-                    icon="M4 5.5A2.5 2.5 0 016.5 3H20v16H6.5A2.5 2.5 0 014 16.5v-11zM4 16.5A2.5 2.5 0 016.5 14H20M8 7h8M8 10h6"
-                >
-                    <div class="mini-progress-track" aria-hidden="true">
-                        <span
-                            class="mini-progress-fill"
-                            :class="barTone(ratio(totals.materials_read, totals.materials_total))"
-                            :style="{ width: `${ratio(totals.materials_read, totals.materials_total)}%` }"
-                        />
-                    </div>
-                </MetricSummaryCard>
-                <MetricSummaryCard
-                    label="Pengumpulan Tugas"
-                    :value="`${totals.assignments_submitted} / ${totals.assignments_total}`"
-                    :note="totals.assignments_total ? `${ratio(totals.assignments_submitted, totals.assignments_total)}% sudah terkumpul` : 'belum ada yang diterbitkan'"
-                    tone="green"
-                    icon="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-                >
-                    <div class="mini-progress-track" aria-hidden="true">
-                        <span
-                            class="mini-progress-fill"
-                            :class="barTone(ratio(totals.assignments_submitted, totals.assignments_total))"
-                            :style="{ width: `${ratio(totals.assignments_submitted, totals.assignments_total)}%` }"
-                        />
-                    </div>
-                </MetricSummaryCard>
-                <MetricSummaryCard
-                    label="Perlu Tindak Lanjut"
-                    :value="`${totals.late} terlambat`"
-                    :note="`${totals.revisions} revisi · Rerata nilai kelas: ${totals.average_score === null ? '—' : `${totals.average_score}%`}`"
-                    :tone="totals.late > 0 || totals.revisions > 0 ? 'rose' : 'slate'"
-                    icon="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"
-                />
-            </section>
-
-            <!-- Summary Metric Cards (Siswa) -->
-            <section v-else class="ss-summary-grid ss-summary-grid--3" aria-label="Ringkasan progress belajar saya">
-                <MetricSummaryCard
-                    label="Materi Dipelajari"
-                    :value="`${totals.materials_read} / ${totals.materials_total}`"
-                    :note="totals.materials_total ? `${ratio(totals.materials_read, totals.materials_total)}% sudah dibaca` : 'belum ada bahan ajar terbit'"
-                    tone="violet"
-                    icon="M4 5.5A2.5 2.5 0 016.5 3H20v16H6.5A2.5 2.5 0 014 16.5v-11zM4 16.5A2.5 2.5 0 016.5 14H20M8 7h8M8 10h6"
-                >
-                    <div class="mini-progress-track" aria-hidden="true">
-                        <span
-                            class="mini-progress-fill"
-                            :class="barTone(ratio(totals.materials_read, totals.materials_total))"
-                            :style="{ width: `${ratio(totals.materials_read, totals.materials_total)}%` }"
-                        />
-                    </div>
-                </MetricSummaryCard>
-                <MetricSummaryCard
-                    label="Tugas Dikumpulkan"
-                    :value="`${totals.assignments_submitted} / ${totals.assignments_total}`"
-                    :note="totals.assignments_total ? `${ratio(totals.assignments_submitted, totals.assignments_total)}% sudah terkumpul` : 'belum ada yang diterbitkan'"
-                    tone="amber"
-                    icon="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
-                >
-                    <div class="mini-progress-track" aria-hidden="true">
-                        <span
-                            class="mini-progress-fill"
-                            :class="barTone(ratio(totals.assignments_submitted, totals.assignments_total))"
-                            :style="{ width: `${ratio(totals.assignments_submitted, totals.assignments_total)}%` }"
-                        />
-                    </div>
-                </MetricSummaryCard>
-                <MetricSummaryCard
-                    label="Rerata Nilai"
-                    :value="totals.average_score === null ? '—' : `${totals.average_score}%`"
-                    :note="totals.revisions > 0 ? `${totals.revisions} perlu revisi · berdasarkan tugas yang dinilai` : 'berdasarkan tugas yang dinilai'"
-                    :tone="totals.revisions > 0 ? 'rose' : 'blue'"
-                    icon="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"
-                />
-            </section>
-
-            <!-- Student Attendance Breakdown -->
             <section v-if="is_student && personal_attendance" class="panel personal-attendance" aria-label="Rincian kehadiran saya">
                 <div class="personal-attendance__lead">
                     <span>Rincian Kehadiran Semester Ini</span>
@@ -408,7 +244,7 @@ const studentGroupsList = computed<StudentProgressGroup[]>(() => props.student_g
                         </button>
 
                         <span class="progress-result-count">
-                            Menampilkan {{ pagination.from ?? 0 }}–{{ pagination.to ?? 0 }} dari {{ pagination.total }} baris
+                            Menampilkan {{ resultPage.from ?? 0 }}–{{ resultPage.to ?? 0 }} dari {{ resultPage.total }} {{ is_student ? 'mata pelajaran' : 'siswa' }}
                         </span>
                     </div>
 
@@ -470,7 +306,7 @@ const studentGroupsList = computed<StudentProgressGroup[]>(() => props.student_g
                 </div>
 
                 <template v-else>
-                    <div v-if="!rows.length && !hasActiveFilter" class="progress-empty" role="status">
+                    <div v-if="!(is_student ? rows.length : student_groups?.length) && !hasActiveFilter" class="progress-empty" role="status">
                         <strong>{{ is_student ? 'Belum ada aktivitas belajar' : 'Belum ada progress untuk periode ini' }}</strong>
                         <p>
                             {{
@@ -481,14 +317,14 @@ const studentGroupsList = computed<StudentProgressGroup[]>(() => props.student_g
                         </p>
                     </div>
 
-                    <div v-else-if="!rows.length" class="progress-empty" role="status">
+                    <div v-else-if="!(is_student ? rows.length : student_groups?.length)" class="progress-empty" role="status">
                         <strong>Tidak ada hasil yang cocok</strong>
                         <p>Ubah filter status, kelas, mata pelajaran, atau kata kunci pencarian Anda.</p>
                         <AppButton variant="secondary" type="button" class="secondary-button" @click="clearFilters">Tampilkan Semua Data</AppButton>
                     </div>
 
                     <!-- MODE 1: TABEL ANALITIK -->
-                    <template v-else-if="viewMode === 'table' || is_student">
+                    <template v-else-if="is_student">
                         <div class="table-wrap table-scroll progress-desktop-table" tabindex="0" role="region" aria-label="Rekap progres belajar">
                             <table class="app-table">
                                 <thead>
@@ -612,7 +448,7 @@ const studentGroupsList = computed<StudentProgressGroup[]>(() => props.student_g
                         <!-- Kartu Responsif Mobile -->
                         <div class="progress-mobile-cards">
                             <article
-                                v-for="row in rows"
+                                v-for="row in rowList.shown"
                                 :key="row.row_key"
                                 class="progress-row-card"
                                 :class="{ 'progress-row-card--attention': row.needs_attention }"
@@ -670,109 +506,14 @@ const studentGroupsList = computed<StudentProgressGroup[]>(() => props.student_g
                                     </div>
                                 </div>
                             </article>
+                            <AppButton v-if="rowList.remaining" type="button" variant="secondary" class="show-more" @click="rowList.showMore()">Tampilkan lagi ({{ rowList.remaining }} baris)</AppButton>
                         </div>
                     </template>
 
-                    <!-- MODE 2: KARTU RINGKAS PER SISWA (Non-Siswa) -->
-                    <div v-else class="student-groups-grid" role="region" aria-label="Ringkasan progres per siswa">
-                        <article
-                            v-for="student in studentGroupsList"
-                            :key="student.enrollment_id"
-                            class="student-group-card"
-                            :class="{ 'student-group-card--attention': student.needs_attention }"
-                        >
-                            <header class="student-group-card__header">
-                                <div class="student-group-card__identity">
-                                    <div class="student-group-card__title-row">
-                                        <strong>{{ student.student_name }}</strong>
-                                        <span class="class-chip">Kelas {{ student.class_name }}</span>
-                                    </div>
-                                    <small>NIS {{ student.nis }} · {{ student.subjects_count }} mata pelajaran</small>
-                                </div>
-                                <div class="student-group-card__score">
-                                    <StatusBadge :status="scoreStatus(student.average_score)" :label="student.average_score === null ? '—' : `${student.average_score}%`" />
-                                    <small>Rerata</small>
-                                </div>
-                            </header>
-
-                            <div class="student-group-card__bars">
-                                <div class="group-bar-item">
-                                    <div class="group-bar-item__label">
-                                        <span>Ketuntasan Total</span>
-                                        <strong>{{ student.completion_percentage }}%</strong>
-                                    </div>
-                                    <div class="metric-bar-track">
-                                        <span
-                                            class="metric-bar-fill"
-                                            :class="barTone(student.completion_percentage)"
-                                            :style="{ width: `${student.completion_percentage}%` }"
-                                        />
-                                    </div>
-                                </div>
-
-                                <div class="student-group-card__counters">
-                                    <div class="counter-box">
-                                        <span>Materi Dipelajari</span>
-                                        <strong>{{ student.materials_read }} / {{ student.materials_total }}</strong>
-                                    </div>
-                                    <div class="counter-box">
-                                        <span>Tugas Dikumpulkan</span>
-                                        <strong>{{ student.assignments_submitted }} / {{ student.assignments_total }}</strong>
-                                    </div>
-                                    <div class="counter-box" :class="{ 'counter-box--warn': student.late_count > 0 }">
-                                        <span>Terlambat</span>
-                                        <strong>{{ student.late_count }}</strong>
-                                    </div>
-                                    <div class="counter-box" :class="{ 'counter-box--danger': student.revision_count > 0 }">
-                                        <span>Perlu Revisi</span>
-                                        <strong>{{ student.revision_count }}</strong>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Daftar Mapel per Siswa -->
-                            <div class="student-group-card__subjects">
-                                <div
-                                    v-for="sub in (expandedStudents[student.enrollment_id] ? student.subjects : student.subjects.slice(0, 3))"
-                                    :key="sub.row_key"
-                                    class="student-subject-row"
-                                >
-                                    <div class="student-subject-row__info">
-                                        <strong>{{ sub.subject_name }}</strong>
-                                        <small>
-                                            Materi {{ sub.materials_read }}/{{ sub.materials_total }} · Tugas {{ sub.assignments_submitted }}/{{ sub.assignments_total }}
-                                            <template v-if="sub.revision_count > 0"> · <b class="text-rose">{{ sub.revision_count }} revisi</b></template>
-                                            <template v-else-if="sub.late_count > 0"> · <b class="text-amber">{{ sub.late_count }} terlambat</b></template>
-                                        </small>
-                                    </div>
-                                    <div class="student-subject-row__right">
-                                        <StatusBadge :status="scoreStatus(sub.average_score)" :label="sub.average_score === null ? '—' : `${sub.average_score}%`" />
-                                        <RowActionButton action="view" label="Buka tugas siswa"
-                                            v-if="can_manage_lms"
-                                            :href="`/pembelajaran/tugas?class=${sub.class_group_id ?? student.class_group_id}&subject=${sub.subject_id}`"
-                                        />
-                                    </div>
-                                </div>
-
-                                <AppButton variant="secondary"
-                                    v-if="student.subjects.length > 3"
-                                    type="button"
-                                    class="expand-subjects-btn"
-                                    @click="toggleStudentExpand(student.enrollment_id)"
-                                >
-                                    {{
-                                        expandedStudents[student.enrollment_id]
-                                            ? 'Sembunyikan sebagian mata pelajaran'
-                                            : `Lihat semua ${student.subjects.length} mata pelajaran`
-                                    }}
-                                </AppButton>
-                            </div>
-                        </article>
-                    </div>
+                    <ProgressTable v-else :students="student_groups ?? []" />
                 </template>
 
-                <!-- Pagination -->
-                <TablePagination v-if="viewMode === 'table'" :links="pagination.links" :total="pagination.total" />
+                <TablePagination :links="resultPage.links" :total="resultPage.total" />
             </section>
         </div>
     </AppLayout>

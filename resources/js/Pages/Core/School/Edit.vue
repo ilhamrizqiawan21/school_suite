@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { vMobileSection } from '@/lib/mobileSection';
 import AppButton from '@/components/AppButton.vue';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import { applyAdminBranding, defaultAdminTheme, type AdminTheme } from '@/lib/adminBranding';
@@ -424,7 +425,7 @@ const submit = () => {
             <form class="school-form" @submit.prevent="submit">
                 <div v-if="hasErrors" class="notice" role="alert">{{ isPublicEditor ? 'Perubahan halaman publik belum disimpan. Periksa isian yang ditandai di bawah.' : 'Profil sekolah belum disimpan. Periksa isian yang ditandai di bawah.' }}</div>
                 <fieldset :disabled="!canUpdate || form.processing">
-                    <section v-if="!isPublicEditor" class="panel settings-section">
+                    <section v-if="!isPublicEditor" v-mobile-section class="panel settings-section">
                         <div class="section-heading"><h2>Identitas resmi</h2><p>* Wajib diisi.</p></div>
                         <div class="fields">
                             <label v-for="field in fields" :key="field.key">
@@ -440,7 +441,7 @@ const submit = () => {
                             <label class="wide"><span>Alamat lengkap</span><textarea v-model="form.address" rows="3" placeholder="Jalan, kelurahan, kecamatan, kota/kabupaten, dan kode pos"></textarea><em v-if="form.errors.address">{{ form.errors.address }}</em></label>
                         </div>
                     </section>
-                    <section v-if="!isPublicEditor" class="panel settings-section">
+                    <section v-if="!isPublicEditor" v-mobile-section class="panel settings-section">
                         <div class="section-heading"><h2>Jam layanan, peta & kanal komunikasi publik</h2><p>Digunakan pada header, halaman kontak, buku tamu, dan tautan media sosial portal publik.</p></div>
                         <div class="fields">
                             <label><span>Jam layanan operasional</span><input v-model="form.service_hours" maxlength="255" placeholder="Senin – Jumat, 07.30 – 15.00 WITA" /><em v-if="form.errors.service_hours">{{ form.errors.service_hours }}</em></label>
@@ -454,7 +455,7 @@ const submit = () => {
                             <label><span>TikTok resmi (URL)</span><input v-model="form.social_tiktok" type="url" maxlength="255" placeholder="https://tiktok.com/..." /><em v-if="form.errors.social_tiktok">{{ form.errors.social_tiktok }}</em></label>
                         </div>
                     </section>
-                    <section v-if="!isPublicEditor" class="panel settings-section">
+                    <section v-if="!isPublicEditor" v-mobile-section class="panel settings-section">
                         <div class="section-heading"><h2>Wilayah & jadwal salat sekolah</h2><p>Digunakan pada widget jadwal salat publik (`/jadwal-salat` dan modal beranda) sesuai zona waktu sekolah.</p></div>
                         <div class="fields">
                             <label class="wide"><span>Lokasi jadwal salat</span><input v-model="form.prayer_location" maxlength="120" placeholder="Kota/Kabupaten, Provinsi" @input="form.prayer_city = form.prayer_location" /><em v-if="form.errors.prayer_location || form.errors.prayer_city">{{ form.errors.prayer_location || form.errors.prayer_city }}</em></label>
@@ -464,7 +465,7 @@ const submit = () => {
                             </label>
                         </div>
                     </section>
-                    <section v-if="!isPublicEditor" class="panel settings-section">
+                    <section v-if="!isPublicEditor" v-mobile-section class="panel settings-section">
                         <div class="section-heading"><h2>Status operasional katalog E-Layanan (`/e-layanan`)</h2><p>Atur status buka/pemeliharaan dan badge tiap layanan publik agar pengunjung tidak menemui layanan tertutup tanpa keterangan.</p></div>
                         <div class="fields">
                             <div v-for="(cfg, serviceKey) in form.service_catalog" :key="serviceKey" class="service-status-row">
@@ -477,7 +478,7 @@ const submit = () => {
                             </div>
                         </div>
                     </section>
-                    <section v-if="!isPublicEditor" class="panel settings-section">
+                    <section v-if="!isPublicEditor" v-mobile-section class="panel settings-section">
                         <div class="section-heading"><h2>Parameter operasional izin siswa &amp; kios presensi</h2><p>Atur batas jam pengajuan izin hari yang sama, rentang hari pengajuan terencana, dan jeda deduplikasi scan kios presensi.</p></div>
                         <div class="fields">
                             <label><span>Batas jam izin hari yang sama (JJ:MM)</span><input v-model="form.permit_same_day_cutoff" type="time" required /><em v-if="form.errors.permit_same_day_cutoff">{{ form.errors.permit_same_day_cutoff }}</em></label>
@@ -485,12 +486,12 @@ const submit = () => {
                             <label><span>Jeda deduplikasi scan kios RFID/QR (detik)</span><input v-model="form.kiosk_dedup_seconds" type="number" min="10" max="600" required /><em v-if="form.errors.kiosk_dedup_seconds">{{ form.errors.kiosk_dedup_seconds }}</em></label>
                         </div>
                     </section>
-                    <section v-if="!isPublicEditor" class="panel settings-section">
+                    <section v-if="!isPublicEditor" v-mobile-section class="panel settings-section">
                         <div class="section-heading"><h2>Konten profil sekolah</h2><p>Konten ini menjadi bahan utama halaman profil publik sekolah dan dapat disempurnakan sebelum landing page diterbitkan.</p></div>
                         <label><span>Sekilas tentang sekolah</span><textarea v-model="form.about" rows="5" maxlength="10000" placeholder="Ceritakan sejarah singkat, karakter, dan keunggulan sekolah."></textarea><em v-if="form.errors.about">{{ form.errors.about }}</em></label>
                         <label><span>Sambutan kepala sekolah</span><textarea v-model="form.principal_message" rows="5" maxlength="10000" placeholder="Tuliskan sambutan singkat kepala sekolah."></textarea><em v-if="form.errors.principal_message">{{ form.errors.principal_message }}</em></label>
                     </section>
-                    <section v-if="!isPublicEditor" class="panel settings-section">
+                    <section v-if="!isPublicEditor" v-mobile-section class="panel settings-section">
                         <div class="section-heading"><h2>Kop surat resmi</h2><p>Data ini dipakai pada PDF persuratan. Kosongkan instansi pembina bila tidak tercantum pada kop sekolah.</p></div>
                         <div class="fields">
                             <label class="wide"><span>Instansi pembina / yayasan</span><input v-model="form.letterhead_parent_institution" maxlength="255" placeholder="Pemerintah Kabupaten … / Yayasan …" /><em v-if="form.errors.letterhead_parent_institution">{{ form.errors.letterhead_parent_institution }}</em></label>
@@ -498,7 +499,7 @@ const submit = () => {
                             <label><span>Kode pos</span><input v-model="form.letterhead_postal_code" maxlength="15" inputmode="numeric" /><em v-if="form.errors.letterhead_postal_code">{{ form.errors.letterhead_postal_code }}</em></label>
                         </div>
                     </section>
-                    <section v-if="!isPublicEditor" class="panel settings-section">
+                    <section v-if="!isPublicEditor" v-mobile-section class="panel settings-section">
                         <div class="section-heading"><h2>Logo & tampilan aplikasi</h2><p>Logo digunakan sebagai identitas sekolah. Ikon tab tampil di sudut tab peramban.</p></div>
                         <div class="fields">
                             <label v-for="kind in (['logo', 'favicon'] as const)" :key="kind" class="upload-field">
@@ -527,7 +528,7 @@ const submit = () => {
                             <em v-if="form.errors.theme_primary">{{ form.errors.theme_primary }}</em>
                         </div>
                     </section>
-                    <section v-if="!isPublicEditor" class="panel settings-section">
+                    <section v-if="!isPublicEditor" v-mobile-section class="panel settings-section">
                         <div class="section-heading"><h2>Tampilan admin</h2><p>Warna dasar mengikuti konfigurasi di atas. Aksen status tetap dapat disesuaikan secara terpisah.</p></div>
                         <div class="admin-theme-preview" aria-label="Pratinjau tema admin"><strong>{{ form.application_name || 'Portal administrasi' }}</strong><span>{{ whiteTextContrastLabel(form.admin_theme.primary) }} · kontras teks putih</span><AppButton type="button" :style="{ background: form.admin_theme.primary, color: '#fff', borderRadius: `${form.admin_theme.radius}px` }">Pratinjau tombol</AppButton></div>
                         <div class="fields">
@@ -564,7 +565,7 @@ const submit = () => {
                         </div>
                         <em v-for="key in ['public_show_explore', 'public_show_news', 'public_show_gallery'] as const" :key="key">{{ form.errors[key] }}</em>
                     </section>
-                    <section v-if="!isPublicEditor" class="panel settings-section">
+                    <section v-if="!isPublicEditor" v-mobile-section class="panel settings-section">
                         <div class="section-heading"><h2>Visi & misi</h2><p>Jelaskan arah dan tujuan pendidikan sekolah.</p></div>
                         <label><span>Visi</span><textarea v-model="form.vision" rows="3" maxlength="5000"></textarea><em v-if="form.errors.vision">{{ form.errors.vision }}</em></label>
                         <label><span>Misi</span><textarea v-model="form.mission" rows="5" maxlength="10000" placeholder="Tuliskan setiap butir misi pada baris terpisah"></textarea><em v-if="form.errors.mission">{{ form.errors.mission }}</em></label>
@@ -607,7 +608,7 @@ const submit = () => {
 .settings-overview { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding: 1.25rem; }
 
 .settings-section,.save-bar{padding:1.25rem}.section-heading h2{font-weight: var(--weight-bold)}.hero-card>div{min-width:0}.notice{padding:1rem;border:1px solid #cbd5e1;border-radius:8px;font-size:var(--type-sm);line-height:1.6}.notice.success{background:#ecfdf5;color:#166534}
-.school-page,.school-form,fieldset{display:grid;gap:1.25rem;min-width:0}.school-page{max-width:1100px;margin:auto}fieldset{border:0;padding:0;margin:0}.settings-section{display:grid;gap:1.25rem;min-width:0}.section-heading h2{margin:0;font-size:var(--type-md)}.section-heading p{margin:.4rem 0 0;color:var(--ink-soft);font-size:var(--type-meta);line-height:1.6}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.settings-section label{display:grid;align-content:start;gap:.45rem;min-width:0;font-size:var(--type-meta);font-weight:var(--weight-semibold)}.settings-section input:not([type=radio]),.settings-section select,.settings-section textarea{width:100%;min-width:0;min-height:44px;padding:.7rem .8rem;border:1px solid var(--line);border-radius:8px;background: var(--surface);color:var(--ink);font:inherit;font-weight:var(--weight-regular)}.settings-section textarea{resize:vertical;line-height:1.6}.settings-section :is(input,select,textarea):focus-visible{outline:3px solid color-mix(in srgb,var(--primary) 30%,transparent);outline-offset:2px}.wide{grid-column:1/-1}.settings-section small{font-size:var(--type-meta);font-weight:var(--weight-regular);color:var(--ink-soft);line-height:1.6;overflow-wrap:anywhere}.settings-section em{font-size:var(--type-meta);font-style:normal;color:var(--red)}.image-preview{display:grid;place-items:center;height:110px;border:1px dashed var(--line);border-radius:8px;background:var(--surface-subtle)}.image-preview img{max-width:100%;max-height:90px;object-fit:contain}.color-picker{display:grid;gap:.6rem;font-size:var(--type-meta);font-weight:var(--weight-bold)}.theme-options{display:flex;flex-wrap:wrap;gap:.6rem}.settings-section .theme-choice{display:flex;align-items:center;gap:.4rem;padding:.65rem;border:1px solid var(--line);border-radius:8px;font-size:var(--type-meta)}.theme-choice i{width:1.1rem;height:1.1rem;border-radius:50%}.save-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem}.save-bar span{font-size:var(--type-meta);color:var(--ink-soft)}button{min-height:44px}.upload-field button{width:fit-content}fieldset:disabled input,fieldset:disabled select,fieldset:disabled textarea{opacity:.7}@media(max-width:640px){.fields{grid-template-columns:1fr}.save-bar{flex-direction:column;align-items:stretch}.save-bar button{width:100%}}
+.school-page,.school-form,fieldset{display:grid;gap:1.25rem;min-width:0}.school-page{max-width:1100px;margin:0}fieldset{border:0;padding:0;margin:0}.settings-section{display:grid;gap:1.25rem;min-width:0}.section-heading h2{margin:0;font-size:var(--type-md)}.section-heading p{margin:.4rem 0 0;color:var(--ink-soft);font-size:var(--type-meta);line-height:1.6}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.settings-section label{display:grid;align-content:start;gap:.45rem;min-width:0;font-size:var(--type-meta);font-weight:var(--weight-semibold)}.settings-section input:not([type=radio]),.settings-section select,.settings-section textarea{width:100%;min-width:0;min-height:44px;padding:.7rem .8rem;border:1px solid var(--line);border-radius:8px;background: var(--surface);color:var(--ink);font:inherit;font-weight:var(--weight-regular)}.settings-section textarea{resize:vertical;line-height:1.6}.settings-section :is(input,select,textarea):focus-visible{outline:3px solid color-mix(in srgb,var(--primary) 30%,transparent);outline-offset:2px}.wide{grid-column:1/-1}.settings-section small{font-size:var(--type-meta);font-weight:var(--weight-regular);color:var(--ink-soft);line-height:1.6;overflow-wrap:anywhere}.settings-section em{font-size:var(--type-meta);font-style:normal;color:var(--red)}.image-preview{display:grid;place-items:center;height:110px;border:1px dashed var(--line);border-radius:8px;background:var(--surface-subtle)}.image-preview img{max-width:100%;max-height:90px;object-fit:contain}.color-picker{display:grid;gap:.6rem;font-size:var(--type-meta);font-weight:var(--weight-bold)}.theme-options{display:flex;flex-wrap:wrap;gap:.6rem}.settings-section .theme-choice{display:flex;align-items:center;gap:.4rem;padding:.65rem;border:1px solid var(--line);border-radius:8px;font-size:var(--type-meta)}.theme-choice i{width:1.1rem;height:1.1rem;border-radius:50%}.save-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem}.save-bar span{font-size:var(--type-meta);color:var(--ink-soft)}button{min-height:44px}.upload-field button{width:fit-content}fieldset:disabled input,fieldset:disabled select,fieldset:disabled textarea{opacity:.7}@media(max-width:640px){.fields{grid-template-columns:1fr}.save-bar{flex-direction:column;align-items:stretch}.save-bar button{width:100%}}
 .section-toggles{display:flex;flex-wrap:wrap;gap:.65rem}.settings-section .section-toggles label{display:flex;align-items:center;gap:.55rem;min-height:44px;padding:.55rem .75rem;border:1px solid var(--line);border-radius:8px;font-weight:var(--weight-semibold)}.section-toggles input{width:1.1rem;height:1.1rem;accent-color:var(--primary)}
 .settings-section .section-toggles input[type=checkbox]{width:1.1rem;height:1.1rem;min-width:1.1rem;min-height:0;flex:0 0 1.1rem;padding:0;accent-color:var(--primary)}
 .school-page { width: 100%; }
@@ -618,9 +619,9 @@ const submit = () => {
 .settings-section { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: none; }
 .settings-section .section-heading { display: block; margin-bottom: .25rem; padding-bottom: .75rem; border-bottom: 1px solid var(--line); }
 .settings-section .section-heading h2 { color: var(--ink); font-size: 1rem; }
-.save-bar { position: static; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow-md); }
+.save-bar { position: sticky; bottom: .5rem; z-index: 5; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow-md); }
 .theme-choice:has(input:checked) { border-color: var(--primary); background: var(--primary-soft); }
-@media (max-width: 640px) { .save-bar { bottom: max(.5rem, env(safe-area-inset-bottom)); } .base-color-heading { flex-direction: column; } .base-color-heading button { width: 100%; } }
+@media (max-width: 640px) { .save-bar { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: .75rem; padding-block: .5rem; bottom: max(.5rem, env(safe-area-inset-bottom)); } .base-color-heading { flex-direction: column; } .base-color-heading button { width: 100%; } }
 .editor-mode-banner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.1rem; border: 1px solid color-mix(in srgb, var(--primary) 22%, var(--line)); background: color-mix(in srgb, var(--primary-soft) 56%, var(--surface)); }
 .editor-mode-banner > div { display: grid; gap: .45rem; min-width: 0; }
 .editor-mode-banner p { max-width: 720px; margin: 0; color: var(--ink-soft); font-size: .875rem; line-height: 1.5; }
@@ -648,4 +649,5 @@ const submit = () => {
     .editor-mode-banner a { width: 100%; }
     .settings-section, .save-bar { padding: .9rem; }
 }
+@media (max-width: 640px) { .school-page .save-bar { flex-wrap: nowrap; } .school-page .save-bar > span { flex: 1; min-width: 0; } .school-page .save-bar > :deep(.ui-button) { flex: 0 0 auto; width: auto; } }
 </style>

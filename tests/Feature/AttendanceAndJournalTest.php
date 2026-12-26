@@ -279,6 +279,102 @@ class AttendanceAndJournalTest extends TestCase
         ]);
     }
 
+    public function test_students_without_a_record_are_returned_as_unrecorded_instead_of_present(): void
+    {
+        $this->assignTeacherToClass();
+        $this->attendanceService->recordSessionAttendance(
+            lessonSessionId: $this->session->id,
+            records: [['enrollment_id' => $this->enrollment1->id, 'status' => 'present']],
+            actor: $this->teacherUser
+        );
+
+        $this->actingAs($this->teacherUser)->get('/akademik/presensi?month=2025-08')
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page
+                ->where('students.0.status', 'present')
+                ->where('students.1.enrollment_id', $this->enrollment2->id)
+                ->where('students.1.status', null)
+            );
+    }
+
+    public function test_attendance_page_shows_the_three_previous_meetings_of_the_same_teacher(): void
+    {
+        $this->assignTeacherToClass();
+        $otherTeacher = Teacher::create([
+            'school_id' => $this->school->id,
+            'nip' => '198505052010011005',
+            'name' => 'Guru Lain',
+            'gender' => 'P',
+        ]);
+        $oldest = $this->createSession('2025-07-18', 1);
+        $first = $this->createSession('2025-07-25', 2);
+        $second = $this->createSession('2025-08-01', 3);
+        $third = $this->createSession('2025-08-08', 4);
+        $this->createSession('2025-08-09', 5, $otherTeacher);
+        $this->createSession('2025-08-15', 6);
+        foreach ([[$oldest, 'sick'], [$first, 'absent'], [$third, 'permitted']] as [$session, $status]) {
+            $this->attendanceService->recordSessionAttendance(
+                lessonSessionId: $session->id,
+                records: [['enrollment_id' => $this->enrollment1->id, 'status' => $status]],
+                actor: $this->teacherUser
+            );
+        }
+
+        $this->actingAs($this->teacherUser)
+            ->get("/akademik/presensi?month=2025-08&session_id={$this->session->id}")
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page
+                ->where('selected_session_id', $this->session->id)
+                ->has('previous_sessions', 3)
+                ->where('previous_sessions.0.id', $first->id)
+                ->where('previous_sessions.1.id', $second->id)
+                ->where('previous_sessions.2.id', $third->id)
+                ->where('students.0.history', ['absent', null, 'permitted'])
+                ->where('students.1.history', [null, null, null])
+            );
+    }
+
+    public function test_unrecorded_status_cannot_be_submitted(): void
+    {
+        $this->actingAs($this->teacherUser)->post('/akademik/presensi', [
+            'session_id' => $this->session->id,
+            'date' => '2025-08-10',
+            'records' => [
+                ['enrollment_id' => $this->enrollment1->id, 'status' => 'present'],
+                ['enrollment_id' => $this->enrollment2->id, 'status' => null],
+            ],
+        ])->assertSessionHasErrors('records.1.status');
+
+        $this->assertDatabaseCount('attendance_records', 0);
+    }
+
+    private function assignTeacherToClass(): void
+    {
+        TeachingAssignment::create([
+            'term_id' => $this->term->id,
+            'class_group_id' => $this->class7A->id,
+            'subject_id' => $this->subject->id,
+            'teacher_id' => $this->teacher->id,
+            'hours_per_week' => 3,
+        ]);
+    }
+
+    private function createSession(string $date, int $meetingNumber, ?Teacher $teacher = null): LessonSession
+    {
+        return LessonSession::create([
+            'school_id' => $this->school->id,
+            'term_id' => $this->term->id,
+            'class_group_id' => $this->class7A->id,
+            'subject_id' => $this->subject->id,
+            'teacher_id' => ($teacher ?? $this->teacher)->id,
+            'date' => $date,
+            'start_time' => '07:30',
+            'end_time' => '09:00',
+            'meeting_number' => $meetingNumber,
+            'status' => 'completed',
+        ]);
+    }
+
     public function test_ss_f_005_attendance_correction_records_audit_event(): void
     {
         // 1. Catat presensi awal: Siswa 2 tercatat Alpa (absent)

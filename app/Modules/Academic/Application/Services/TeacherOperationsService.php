@@ -246,6 +246,51 @@ class TeacherOperationsService
         });
     }
 
+    /**
+     * @param  Collection<int, TeacherLeaveRequest>  $leaves
+     * @return array<int, list<array{date: string, subject: ?string, class_name: ?string, start_time: string, end_time: string}>>
+     */
+    public function schedulesForLeaves(int $schoolId, Collection $leaves): array
+    {
+        if ($leaves->isEmpty()) {
+            return [];
+        }
+
+        $firstDate = $leaves->min('start_date');
+        $lastDate = $leaves->max('end_date');
+        $schedules = Schedule::query()->where('school_id', $schoolId)
+            ->whereIn('teacher_id', $leaves->pluck('teacher_id')->unique())
+            ->where('status', 'published')
+            ->whereHas('term', fn ($query) => $query->whereDate('start_date', '<=', $lastDate)
+                ->whereDate('end_date', '>=', $firstDate))
+            ->with(['term:id,start_date,end_date', 'classGroup:id,name', 'subject:id,name'])
+            ->orderBy('start_time')->get()->groupBy(['teacher_id', 'day_of_week']);
+
+        $affected = [];
+        foreach ($leaves as $leave) {
+            $teacherSchedules = $schedules->get($leave->teacher_id, collect());
+            foreach (CarbonImmutable::parse($leave->start_date)->daysUntil($leave->end_date) as $day) {
+                if ($day->isSunday()) {
+                    continue;
+                }
+                foreach ($teacherSchedules->get($day->dayOfWeekIso, []) as $schedule) {
+                    if ($day->lt($schedule->term->start_date) || $day->gt($schedule->term->end_date)) {
+                        continue;
+                    }
+                    $affected[$leave->id][] = [
+                        'date' => $day->toDateString(),
+                        'subject' => $schedule->subject?->name,
+                        'class_name' => $schedule->classGroup?->name,
+                        'start_time' => substr((string) $schedule->start_time, 0, 5),
+                        'end_time' => substr((string) $schedule->end_time, 0, 5),
+                    ];
+                }
+            }
+        }
+
+        return $affected;
+    }
+
     /** @return Collection<int, Schedule> */
     public function schedulesForAttendance(TeacherAttendanceRecord $attendance): Collection
     {

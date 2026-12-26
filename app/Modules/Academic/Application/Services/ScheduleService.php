@@ -12,6 +12,7 @@ use App\Modules\Academic\Infrastructure\Models\Subject;
 use App\Modules\Academic\Infrastructure\Models\Teacher;
 use App\Modules\Academic\Infrastructure\Models\Term;
 use App\Shared\Audit\AuditLogger;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use InvalidArgumentException;
 
@@ -107,6 +108,68 @@ class ScheduleService
             'has_conflict' => ! empty($errors),
             'errors' => $errors,
         ];
+    }
+
+    /**
+     * Semua pasangan jadwal yang berbenturan dalam satu semester.
+     * Aturannya harus sama dengan detectConflicts().
+     *
+     * @return list<array{day_of_week: int, types: list<string>, sessions: list<array{id: int, class_name: string, subject_name: string}>}>
+     */
+    public function conflictsForTerm(int $termId): array
+    {
+        $conflicts = [];
+        $schedulesByDay = Schedule::where('term_id', $termId)
+            ->with(['classGroup:id,name', 'subject:id,name'])
+            ->orderBy('start_time')
+            ->orderBy('id')
+            ->get()
+            ->groupBy('day_of_week');
+
+        foreach ($schedulesByDay as $day => $schedules) {
+            foreach ($schedules->values() as $index => $schedule) {
+                foreach ($this->overlappingAfter($schedules->values(), $index) as $other) {
+                    $types = $this->sharedResources($schedule, $other);
+                    if ($types !== []) {
+                        $conflicts[] = [
+                            'day_of_week' => (int) $day,
+                            'types' => $types,
+                            'sessions' => array_map(fn (Schedule $slot): array => [
+                                'id' => $slot->id,
+                                'class_name' => $slot->classGroup->name,
+                                'subject_name' => $slot->subject->name,
+                            ], [$schedule, $other]),
+                        ];
+                    }
+                }
+            }
+        }
+
+        return $conflicts;
+    }
+
+    /**
+     * @param  Collection<int, Schedule>  $schedules  Jadwal satu hari, urut jam mulai.
+     * @return Collection<int, Schedule>
+     */
+    private function overlappingAfter(Collection $schedules, int $index): Collection
+    {
+        $endTime = substr($schedules[$index]->end_time, 0, 5);
+
+        return $schedules->slice($index + 1)
+            ->takeWhile(fn (Schedule $other): bool => substr($other->start_time, 0, 5) < $endTime);
+    }
+
+    /** @return list<string> */
+    private function sharedResources(Schedule $first, Schedule $second): array
+    {
+        $room = mb_strtolower(trim((string) $first->room));
+
+        return array_keys(array_filter([
+            'teacher' => $first->teacher_id === $second->teacher_id,
+            'class' => $first->class_group_id === $second->class_group_id,
+            'room' => $room !== '' && $room === mb_strtolower(trim((string) $second->room)),
+        ]));
     }
 
     /**

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { vTableCards } from '@/lib/tableCards';
 import AppButton from '@/components/AppButton.vue';
 import StatusBadge from '@/components/StatusBadge.vue';
 import { formatNumber } from '@/lib/format';
@@ -121,7 +122,23 @@ const weightTotals = (components: ComponentItem[]) => {
     for (const component of components) {
         totals.set(component.teaching_assignment_id, (totals.get(component.teaching_assignment_id) ?? 0) + Number(component.weight_percentage));
     }
-    return Array.from(totals, ([assignmentId, total]) => ({ assignmentId, label: assignmentLabel(assignmentId), total: Math.round(total * 100) / 100 }));
+    const groups = new Map<string, { assignmentId: number | null; label: string; total: number }[]>();
+    for (const [assignmentId, total] of totals) {
+        const assignment = props.teaching_assignments.find(item => item.id === assignmentId);
+        const subject = assignment?.subject_name ?? 'Komponen umum';
+        const rows = groups.get(subject) ?? [];
+        rows.push({
+            assignmentId,
+            label: assignment ? `${assignment.class_name} · ${assignment.term_name} ${assignment.academic_year_name}` : assignmentLabel(assignmentId),
+            total: Math.round(total * 100) / 100,
+        });
+        groups.set(subject, rows);
+    }
+
+    return [...groups].map(([subject, rows]) => ({
+        subject,
+        rows: rows.sort((a, b) => Number(a.total === 100) - Number(b.total === 100)),
+    })).sort((a, b) => Number(a.rows[0]?.total === 100) - Number(b.rows[0]?.total === 100));
 };
 const closeActiveDialog = (event: KeyboardEvent) => {
     if (event.key !== 'Escape') return;
@@ -194,20 +211,23 @@ onBeforeUnmount(() => window.removeEventListener('keydown', closeActiveDialog));
 
                     <!-- Komponen Bobot -->
                     <div class="p-5">
-                        <div class="flex items-center justify-between mb-3">
-                            <h3 class="text-meta font-semibold text-[var(--ink-soft)]">
-                                Komponen Penilaian & Bobot Persentase
-                            </h3>
-                            <div class="space-y-1 text-meta font-bold text-right">
-                                <p v-for="group in weightTotals(scheme.components)" :key="group.assignmentId ?? 'general'">
-                                    {{ group.label }}:
-                                    <span :class="Math.abs(group.total - 100) < 0.001 ? 'text-emerald-600' : 'text-amber-800'">{{ formatNumber(group.total) }}%{{ Math.abs(group.total - 100) < 0.001 ? ' · sesuai' : ' · target 100%' }}</span>
-                                </p>
+                        <h3 class="mb-3 text-sm font-semibold text-[var(--ink)]">Bobot per mata pelajaran</h3>
+                        <div v-if="scheme.components.length" class="mb-4 grid gap-3">
+                            <div v-for="group in weightTotals(scheme.components)" :key="group.subject">
+                                <h4 class="font-semibold">{{ group.subject }}</h4>
+                                <ul class="mt-1 grid gap-1 text-sm">
+                                    <li v-for="row in group.rows" :key="row.assignmentId ?? 'general'" class="flex flex-wrap justify-between gap-x-3">
+                                        <span>{{ row.label }}</span>
+                                        <strong :class="row.total === 100 ? 'text-[var(--green)]' : 'text-[var(--gold)]'">
+                                            {{ formatNumber(row.total) }}%{{ row.total === 100 ? ' · sesuai' : ' · target 100%' }}
+                                        </strong>
+                                    </li>
+                                </ul>
                             </div>
                         </div>
 
                         <div class="overflow-x-auto table-scroll" tabindex="0" role="region" aria-label="Tabel data">
-                            <table class="app-table w-full text-left text-sm text-[var(--ink-soft)]">
+                            <table v-table-cards class="app-table w-full text-left text-sm text-[var(--ink-soft)]">
                                 <thead class="bg-[var(--surface-subtle)] text-[var(--ink-soft)] text-meta font-semibold">
                                     <tr>
                                         <th scope="col" class="py-2.5 px-3 w-12 text-center">Urutan</th>
@@ -220,9 +240,9 @@ onBeforeUnmount(() => window.removeEventListener('keydown', closeActiveDialog));
                                 </thead>
                                 <tbody class="divide-y divide-[var(--line)]">
                                     <tr v-for="comp in scheme.components" :key="comp.id" class="hover:bg-[var(--surface-subtle)]">
-                                        <td class="py-2.5 px-3 text-center text-meta text-[var(--ink-soft)]">{{ comp.sequence }}</td>
+                                        <td class="card-hidden py-2.5 px-3 text-center text-meta text-[var(--ink-soft)]">{{ comp.sequence }}</td>
                                         <td class="py-2.5 px-3 font-mono text-meta text-[var(--ink-soft)] font-semibold">{{ comp.code }}</td>
-                                        <td class="py-2.5 px-4 font-medium text-[var(--ink)]">{{ comp.name }}</td>
+                                        <td class="card-title py-2.5 px-4 font-medium text-[var(--ink)]">{{ comp.name }}</td>
                                         <td class="py-2.5 px-4">
                                             <span>{{ assignmentLabel(comp.teaching_assignment_id) }}</span>
                                             <button v-if="props.can_manage && comp.teaching_assignment_id === null" type="button" class="block text-sm font-semibold text-indigo-600 hover:text-indigo-700" @click="openBinding(scheme.id, comp)">Pilih mata pelajaran</button>
@@ -268,8 +288,9 @@ onBeforeUnmount(() => window.removeEventListener('keydown', closeActiveDialog));
 
                     <form @submit.prevent="submitNewScheme" class="space-y-4">
                         <div>
-                            <label class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Nama Skema</label>
+                            <label for="scheme-form-name" class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Nama Skema</label>
                             <input
+                                id="scheme-form-name"
                                 v-model="schemeForm.name"
                                 type="text"
                                 required
@@ -280,8 +301,9 @@ onBeforeUnmount(() => window.removeEventListener('keydown', closeActiveDialog));
                         </div>
 
                         <div>
-                            <label class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Kode Skema</label>
+                            <label for="scheme-form-code" class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Kode Skema</label>
                             <input
+                                id="scheme-form-code"
                                 v-model="schemeForm.code"
                                 type="text"
                                 required
@@ -294,8 +316,9 @@ onBeforeUnmount(() => window.removeEventListener('keydown', closeActiveDialog));
 
                         <div class="grid grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Aturan Pembulatan</label>
+                                <label for="scheme-form-rounding-rule" class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Aturan Pembulatan</label>
                                 <select
+                                    id="scheme-form-rounding-rule"
                                     v-model="schemeForm.rounding_rule"
                                     class="w-full rounded-lg border-[var(--line)] text-sm focus:border-indigo-500 focus:ring-indigo-500"
                                 >
@@ -307,8 +330,9 @@ onBeforeUnmount(() => window.removeEventListener('keydown', closeActiveDialog));
                             </div>
 
                             <div>
-                                <label class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Digit Desimal</label>
+                                <label for="scheme-form-decimal-places" class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Digit Desimal</label>
                                 <input
+                                    id="scheme-form-decimal-places"
                                     v-model.number="schemeForm.decimal_places"
                                     type="number"
                                     min="0"
@@ -321,8 +345,9 @@ onBeforeUnmount(() => window.removeEventListener('keydown', closeActiveDialog));
                         </div>
 
                         <div>
-                            <label class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">KKTP Default</label>
+                            <label for="scheme-form-passing-grade-default" class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">KKTP Default</label>
                             <input
+                                id="scheme-form-passing-grade-default"
                                 v-model.number="schemeForm.passing_grade_default"
                                 type="number"
                                 min="0"
@@ -400,8 +425,9 @@ onBeforeUnmount(() => window.removeEventListener('keydown', closeActiveDialog));
                             <p v-if="componentForm.errors.teaching_assignment_id" class="mt-1 text-sm text-red-600">{{ componentForm.errors.teaching_assignment_id }}</p>
                         </div>
                         <div>
-                            <label class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Nama Komponen</label>
+                            <label for="component-form-name" class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Nama Komponen</label>
                             <input
+                                id="component-form-name"
                                 v-model="componentForm.name"
                                 type="text"
                                 required
@@ -413,8 +439,9 @@ onBeforeUnmount(() => window.removeEventListener('keydown', closeActiveDialog));
 
                         <div class="grid grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Kode Komponen</label>
+                                <label for="component-form-code" class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Kode Komponen</label>
                                 <input
+                                    id="component-form-code"
                                     v-model="componentForm.code"
                                     type="text"
                                     required
@@ -425,8 +452,9 @@ onBeforeUnmount(() => window.removeEventListener('keydown', closeActiveDialog));
                             </div>
 
                             <div>
-                                <label class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Urutan</label>
+                                <label for="component-form-sequence" class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Urutan</label>
                                 <input
+                                    id="component-form-sequence"
                                     v-model.number="componentForm.sequence"
                                     type="number"
                                     min="1"
@@ -438,8 +466,9 @@ onBeforeUnmount(() => window.removeEventListener('keydown', closeActiveDialog));
 
                         <div class="grid grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Bobot Persentase (%)</label>
+                                <label for="component-form-weight-percentage" class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Bobot Persentase (%)</label>
                                 <input
+                                    id="component-form-weight-percentage"
                                     v-model.number="componentForm.weight_percentage"
                                     type="number"
                                     min="1"
@@ -452,8 +481,9 @@ onBeforeUnmount(() => window.removeEventListener('keydown', closeActiveDialog));
                             </div>
 
                             <div>
-                                <label class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">KKTP / Batas Tuntas</label>
+                                <label for="component-form-passing-grade" class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">KKTP / Batas Tuntas</label>
                                 <input
+                                    id="component-form-passing-grade"
                                     v-model.number="componentForm.passing_grade"
                                     type="number"
                                     min="0"

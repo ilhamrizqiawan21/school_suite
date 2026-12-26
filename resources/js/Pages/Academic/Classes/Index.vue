@@ -2,7 +2,7 @@
 import { requestConfirmation } from '@/composables/useActionConfirmation';
 import { useConfirmedDialogClose } from '@/composables/useUnsavedDialog';
 import AppButton from '@/components/AppButton.vue';
-import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
+import ClassTable from './ClassTable.vue';
 import StateFeedback from '@/components/StateFeedback.vue';
 import { Head, router, useForm, usePage } from '@inertiajs/vue3';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
@@ -25,7 +25,6 @@ const props = defineProps<{
     can_manage: boolean;
     terms: Array<{ id: number; name: string; is_active: boolean }>;
     active_term?: { id: number; name: string; is_active: boolean } | null;
-    stats: { classes: number; students: number; without_homeroom: number };
 }>();
 
 const page = usePage<SharedProps>();
@@ -33,14 +32,28 @@ const search = ref('');
 const grade = ref('');
 const selectedTerm = ref(props.active_term?.id ? String(props.active_term.id) : '');
 const editingId = ref<number | null>(null);
-const visibleClasses = computed(() => props.classes.filter(cls => (!grade.value || cls.grade_level === Number(grade.value)) && cls.name.toLocaleLowerCase().includes(search.value.trim().toLocaleLowerCase())));
-const enrollmentCount = (cls: ClassGroup) => Number(cls.enrollments_count || 0);
-const capacityPercent = (cls: ClassGroup) => Math.min(100, Math.round(enrollmentCount(cls) / Math.max(1, cls.capacity) * 100));
+const condition = ref('');
+const periodLoading = ref(false);
+const periodError = ref(false);
+const visibleClasses = computed(() => {
+    const query = search.value.trim().toLocaleLowerCase('id');
+    return props.classes.filter(group =>
+        (!grade.value || group.grade_level === Number(grade.value))
+        && (!query || [group.name, group.homeroom_teacher?.name].some(value => value?.toLocaleLowerCase('id').includes(query)))
+        && (condition.value !== 'unassigned' || !group.homeroom_teacher_id)
+        && (condition.value !== 'over' || (group.enrollments_count ?? 0) > group.capacity),
+    );
+});
+const hasFilters = computed(() => Boolean(search.value || grade.value || condition.value));
+const resetFilters = () => { search.value = ''; grade.value = ''; condition.value = ''; };
 const selectedYear = ref(props.active_year?.id ? String(props.active_year.id) : '');
 
 const showAddClassModal = ref(false);
 const showAssignHomeroomModal = ref(false);
 const selectedClassForHomeroom = ref<ClassGroup | null>(null);
+const eligibleHomeroomTeachers = computed(() => props.teachers.filter(teacher => !props.classes.some(group =>
+    group.id !== selectedClassForHomeroom.value?.id && group.homeroom_teacher_id === teacher.id,
+)));
 const activeOverlay = computed(() => showAddClassModal.value || showAssignHomeroomModal.value);
 const overlayRoot = ref<HTMLElement | null>(null);
 let overlayTrigger: HTMLElement | null = null;
@@ -73,11 +86,19 @@ const handleOverlayKeydown = (event: KeyboardEvent) => {
 onMounted(() => document.addEventListener('keydown', handleOverlayKeydown));
 onBeforeUnmount(() => document.removeEventListener('keydown', handleOverlayKeydown));
 
-const changeYear = () => {
-    router.get('/akademik/kelas', { academic_year_id: selectedYear.value });
-};
-
-const changeTerm = () => router.get('/akademik/kelas', { academic_year_id: selectedYear.value, term_id: selectedTerm.value });
+function changePeriod(termId?: string) {
+    periodError.value = false;
+    router.get('/akademik/kelas', { academic_year_id: selectedYear.value, term_id: termId || undefined }, {
+        preserveScroll: true,
+        onStart: () => { periodLoading.value = true; },
+        onFinish: () => { periodLoading.value = false; },
+        onError: () => { periodError.value = true; },
+        onHttpException: () => { periodError.value = true; return false; },
+        onNetworkError: () => { periodError.value = true; return false; },
+    });
+}
+const changeYear = () => { selectedTerm.value = ''; changePeriod(); };
+const changeTerm = () => changePeriod(selectedTerm.value);
 const openAdd = () => { editingId.value = null; classForm.defaults(blankClass); classForm.reset(); classForm.clearErrors(); showAddClassModal.value = true; };
 const openEdit = (cls: ClassGroup) => {
     editingId.value = cls.id;
@@ -130,9 +151,10 @@ const openHomeroomModal = (cls: ClassGroup) => {
 };
 
 const submitAssignHomeroom = () => {
-    if (!selectedClassForHomeroom.value) return;
+    if (!selectedClassForHomeroom.value || homeroomForm.processing) return;
 
     homeroomForm.post(`/akademik/kelas/${selectedClassForHomeroom.value.id}/wali-kelas`, {
+        preserveScroll: true,
         onSuccess: () => {
             showAssignHomeroomModal.value = false;
         },
@@ -147,17 +169,21 @@ const submitAssignHomeroom = () => {
         <div class="view class-page space-y-5">
             <div class="page-heading compact-heading">
                 <div>
-                    <h1 class="class-page-title">Rombongan belajar</h1>
-                    <p class="class-page-summary">Atur rombel, kapasitas siswa, dan penetapan wali kelas untuk setiap tahun ajaran.</p>
+                    <h1 class="class-page-title">Rombel</h1>
                 </div>
 
                 <div class="class-heading-controls flex flex-wrap items-center gap-3">
+                    <AppButton variant="primary" icon="plus" v-if="can_manage" type="button" class="class-action-button class-action-add" :disabled="!selectedYear" @click="openAdd">Tambah rombel</AppButton>
+                </div>
+            </div>
+
+            <div v-if="academic_years.length" class="flex flex-wrap items-center gap-3">
                     <div class="flex items-center gap-2">
                         <label for="class-year-select" class="class-heading-label text-meta font-semibold">Tahun Ajaran:</label>
                         <select
                             id="class-year-select"
                             aria-label="Tahun ajaran"
-                            v-model="selectedYear"
+                            v-model="selectedYear" :disabled="periodLoading"
                             @change="changeYear"
                             class="class-heading-select"
                         >
@@ -166,111 +192,39 @@ const submitAssignHomeroom = () => {
                             </option>
                         </select>
                     </div>
-                    <select v-if="terms.length" v-model="selectedTerm" aria-label="Semester" class="class-heading-select" @change="changeTerm"><option v-for="term in terms" :key="term.id" :value="String(term.id)">{{ term.name }}{{ term.is_active ? ' (Aktif)' : '' }}</option></select>
-                    <AppButton variant="primary" icon="plus" v-if="can_manage" type="button" class="class-action-button class-action-add" :disabled="!selectedYear" @click="openAdd">Tambah rombel</AppButton>
-                </div>
+                    <select v-if="terms.length" v-model="selectedTerm" :disabled="periodLoading" aria-label="Semester" class="class-heading-select" @change="changeTerm"><option v-for="term in terms" :key="term.id" :value="String(term.id)">{{ term.name }}{{ term.is_active ? ' (Aktif)' : '' }}</option></select>
             </div>
-
             <div v-if="page.props.flash?.message" class="panel p-4" role="status">{{ page.props.flash.message }}</div>
             <div v-if="page.props.errors?.class_group" class="panel p-4 text-red-700" role="alert">{{ page.props.errors.class_group }}</div>
-            <div class="ss-summary-grid ss-summary-grid--3" aria-label="Ringkasan rombongan belajar">
-                <MetricSummaryCard
-                    label="Total rombel"
-                    :value="stats.classes"
-                    note="pada tahun ajaran terpilih"
-                    tone="blue"
-                    icon="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"
-                />
-                <MetricSummaryCard
-                    label="Siswa aktif semester terpilih"
-                    :value="stats.students"
-                    note="penempatan aktif di rombel"
-                    tone="green"
-                    icon="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"
-                />
-                <MetricSummaryCard
-                    label="Belum ada wali kelas"
-                    :value="stats.without_homeroom"
-                    note="perlu ditetapkan operator"
-                    tone="amber"
-                    icon="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
-                />
-            </div>
             <p v-if="!active_year" class="panel p-4">Belum ada tahun ajaran. Atur tahun ajaran melalui Pengaturan Akademik terlebih dahulu.</p>
-            <p v-else-if="!active_term" class="panel p-4">Tahun ajaran ini belum memiliki semester. Jumlah siswa ditampilkan nol sampai semester tersedia.</p>
-            <div class="panel class-filterbar">
-                <label class="class-search-field search-control-shell"><span class="sr-only">Cari nama rombel</span><input v-model="search" aria-label="Cari nama rombel" placeholder="Cari nama rombel..." type="search" /></label>
-                <select v-model="grade" aria-label="Filter tingkat" class="class-filter-select"><option value="">Semua tingkat</option><option v-for="level in 12" :key="level" :value="String(level)">Kelas {{ level }}</option></select>
-                <AppButton variant="secondary" type="button" class="secondary-button" @click="search = ''; grade = ''">Reset filter</AppButton>
-                <p class="class-filter-count" role="status">Menampilkan {{ visibleClasses.length }} dari {{ classes.length }} rombel</p>
-            </div>
-
-            <!-- Grid Rombel -->
-            <div class="class-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                <article
-                    v-for="cls in visibleClasses"
-                    :key="cls.id"
-                    class="panel class-card p-5 flex flex-col justify-between"
-                    :class="{ 'is-over-capacity': enrollmentCount(cls) > cls.capacity }"
-                >
-                    <div class="space-y-3">
-                        <div class="flex items-start justify-between gap-3">
-                            <div class="min-w-0">
-                                <span class="class-level-badge inline-block px-2 py-0.5 text-meta font-bold rounded-sm mb-1.5">
-                                    Tingkat {{ cls.grade_level }}
-                                </span>
-                                <h3 class="class-card-title text-xl font-bold">Kelas {{ cls.name }}</h3>
-                            </div>
-                            <span class="class-capacity-badge inline-flex items-center px-2.5 py-1 rounded-full text-meta font-semibold">
-                                {{ enrollmentCount(cls) }} dari {{ cls.capacity }} siswa
-                            </span>
-                        </div>
-
-                        <!-- Progress Bar Kapasitas -->
-                        <div class="class-capacity-track w-full rounded-full h-1.5 overflow-hidden" role="progressbar" :aria-valuemin="0" :aria-valuemax="cls.capacity" :aria-valuenow="Math.min(enrollmentCount(cls), cls.capacity)" :aria-valuetext="`${enrollmentCount(cls)} dari ${cls.capacity} siswa`" :aria-label="`Kapasitas kelas ${cls.name}`">
-                            <div
-                                class="class-capacity-fill h-1.5 rounded-full"
-                                :style="{ width: `${capacityPercent(cls)}%` }"
-                            />
-                        </div>
-                        <p v-if="enrollmentCount(cls) > cls.capacity" class="class-capacity-warning" role="status">Melebihi kapasitas {{ enrollmentCount(cls) - cls.capacity }} siswa</p>
-
-                        <!-- Wali Kelas -->
-                        <div class="class-homeroom-section pt-2.5 text-meta">
-                            <div class="class-homeroom-label font-medium">Wali Kelas:</div>
-                            <div v-if="cls.homeroom_teacher" class="class-homeroom-value font-semibold mt-0.5 flex items-center gap-1.5">
-                                <span class="class-dot class-dot--assigned" />
-                                {{ cls.homeroom_teacher.name }}
-                            </div>
-                            <div v-else class="class-homeroom-empty italic mt-0.5 flex items-center gap-1.5">
-                                <span class="class-dot class-dot--empty" />
-                                Belum ditetapkan
-                            </div>
-                        </div>
-                    </div>
-
-                    <div v-if="can_manage" class="class-card-footer pt-4 mt-4 flex flex-wrap gap-2.5 items-center">
-                        <AppButton variant="secondary"
-                            type="button"
-                            @click="openHomeroomModal(cls)"
-                            class="class-link-action"
-                        >
-                            {{ cls.homeroom_teacher ? 'Ubah Wali Kelas' : 'Tetapkan Wali Kelas' }}
-                        </AppButton>
-                        <AppButton variant="secondary" icon-only icon="edit" type="button" class="class-card-action class-card-action-edit" :aria-label="`Ubah rombel ${cls.name}`" :title="`Ubah rombel ${cls.name}`" @click="openEdit(cls)"></AppButton>
-                        <AppButton variant="danger" icon-only icon="delete" type="button" class="class-card-action class-card-action-danger" :aria-label="`Hapus rombel ${cls.name}`" :title="`Hapus rombel ${cls.name}`" @click="deleteClass(cls)"></AppButton>
-                    </div>
-                </article>
-
-                <StateFeedback
-                    v-if="visibleClasses.length === 0"
-                    class="col-span-full"
-                    :state="classes.length ? 'filtered-empty' : 'empty'"
-                    :title="classes.length ? 'Tidak ada rombel yang cocok' : 'Belum ada rombel'"
-                    :description="classes.length ? 'Tidak ada rombel yang sesuai dengan pencarian saat ini.' : 'Belum ada rombel pada tahun ajaran ini. Tambah rombel untuk menempatkan siswa.'"
-                    :action-label="classes.length ? 'Reset filter' : (can_manage ? 'Tambah rombel' : undefined)"
-                    @action="classes.length ? (search = '') : openAdd()"
-                />
+            <p v-else-if="!active_term" class="panel p-4">Tahun ajaran ini belum memiliki semester.</p>
+            <div v-if="active_year" class="panel">
+                <div class="flex flex-wrap items-center gap-3 p-4">
+                    <label class="class-search-field search-control-shell">
+                        <input v-model="search" aria-label="Cari rombel atau wali kelas" placeholder="Cari rombel atau wali kelas" type="search" />
+                    </label>
+                    <select v-model="grade" aria-label="Filter tingkat" class="class-heading-select">
+                        <option value="">Semua tingkat</option>
+                        <option v-for="level in [...new Set(classes.map(group => group.grade_level))]" :key="level" :value="String(level)">Tingkat {{ level }}</option>
+                    </select>
+                    <select v-model="condition" aria-label="Kondisi rombel" class="class-heading-select">
+                        <option value="">Semua rombel</option>
+                        <option value="unassigned">Tanpa wali kelas</option>
+                        <option v-if="active_term" value="over">Melebihi kapasitas</option>
+                    </select>
+                    <AppButton v-if="hasFilters" variant="ghost" type="button" @click="resetFilters">Atur ulang filter</AppButton>
+                </div>
+                <StateFeedback v-if="periodError" state="error" title="Rombel gagal dimuat" @retry="changeTerm" />
+                <StateFeedback v-else-if="periodLoading" state="loading" title="Memuat rombel" />
+                <template v-else-if="visibleClasses.length">
+                    <ClassTable :classes="visibleClasses" :can-manage="can_manage" :has-term="Boolean(active_term)"
+                        @homeroom="openHomeroomModal" @edit="openEdit" @remove="deleteClass" />
+                    <p class="class-filter-count px-4 py-3" role="status">{{ visibleClasses.length }} dari {{ classes.length }} rombel ditampilkan</p>
+                </template>
+                <StateFeedback v-else :state="hasFilters ? 'filtered-empty' : 'empty'"
+                    :title="hasFilters ? 'Tidak ada rombel yang cocok' : 'Belum ada rombel'"
+                    :action-label="hasFilters ? 'Atur ulang filter' : can_manage ? 'Tambah rombel' : undefined"
+                    @action="hasFilters ? resetFilters() : openAdd()" />
             </div>
         </div>
 
@@ -328,7 +282,7 @@ const submitAssignHomeroom = () => {
         <div v-if="can_manage && showAssignHomeroomModal && selectedClassForHomeroom" ref="overlayRoot" role="dialog" aria-modal="true" aria-labelledby="homeroom-form-title" class="class-overlay">
             <div class="class-drawer space-y-4">
                 <div class="flex items-center justify-between border-b pb-3">
-                    <h3 id="homeroom-form-title" class="text-lg font-bold text-[var(--ink)]">Tetapkan Wali Kelas {{ selectedClassForHomeroom.name }}</h3>
+                    <h3 id="homeroom-form-title" class="text-lg font-bold text-[var(--ink)]">{{ selectedClassForHomeroom.homeroom_teacher_id ? 'Ubah' : 'Tetapkan' }} wali kelas {{ selectedClassForHomeroom.name }}</h3>
                     <AppButton variant="ghost" type="button" @click="showAssignHomeroomModal = false" class="class-close" aria-label="Tutup formulir wali kelas">✕</AppButton>
                 </div>
 
@@ -337,7 +291,7 @@ const submitAssignHomeroom = () => {
                         <label for="class-homeroom-teacher" class="block text-meta font-semibold text-[var(--ink-soft)] mb-1">Pilih guru sebagai wali kelas</label>
                         <select id="class-homeroom-teacher" v-model="homeroomForm.teacher_id" class="w-full px-3 py-2 text-sm border rounded-lg bg-[var(--surface)]">
                             <option value="">Tanpa wali kelas / lepaskan penetapan</option>
-                            <option v-for="t in teachers" :key="t.id" :value="String(t.id)">{{ t.name }} ({{ t.nip || 'Non-NIP' }})</option>
+                            <option v-for="t in eligibleHomeroomTeachers" :key="t.id" :value="String(t.id)">{{ t.name }} ({{ t.nip || 'Non-NIP' }})</option>
                         </select>
                         <div v-if="homeroomForm.errors.teacher_id" class="text-meta text-red-600 mt-1">{{ homeroomForm.errors.teacher_id }}</div>
                     </div>
@@ -368,7 +322,6 @@ const submitAssignHomeroom = () => {
 .class-page select { max-width: 100%; }
 .class-page-kicker { margin: 0 0 .3rem; color: var(--primary); font-size: var(--type-meta); font-weight: var(--weight-bold); }
 .class-page-title { margin: 0; color: var(--ink); font-size: var(--type-2xl); font-weight: var(--weight-semibold); letter-spacing: -.01em; line-height: 1.333; }
-.class-page-summary { max-width: 620px; margin: .45rem 0 0; color: var(--ink-soft); font-size: var(--type-md); line-height: 1.55; }
 .class-page .page-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.25rem; }
 .class-page .page-heading > div:first-child { min-width: 0; }
 .class-page .page-heading h1 { max-width: 23ch; }
@@ -377,36 +330,12 @@ const submitAssignHomeroom = () => {
 .class-heading-select { min-height: 42px; padding: .55rem .75rem; border: 1px solid var(--line-strong); border-radius: 8px; outline: 0; background: var(--surface); color: var(--ink); font-size: var(--type-control); font-weight: var(--weight-medium); }
 .class-heading-select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 18%, transparent); }
 .class-action-button svg { margin-right: .35rem; }
-.class-filterbar { display: grid; grid-template-columns: minmax(220px, 1fr) minmax(160px, .4fr) auto; align-items: center; gap: .65rem; padding: .8rem 1rem; }
-.class-search-field input, .class-filter-select { width: 100%; min-height: 42px; padding: .62rem .72rem; border: 1px solid var(--line-strong); border-radius: 8px; outline: 0; background: var(--surface); color: var(--ink); font-size: var(--type-control); }
-.class-search-field input:focus, .class-filter-select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 18%, transparent); }
 .class-filter-count { flex: 1 0 100%; margin: 0; color: var(--ink-faint); font-size: var(--type-meta); }
-.class-page .class-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.class-card { min-width: 0; transition: border-color .16s ease, box-shadow .16s ease; }
-.class-card:hover { border-color: color-mix(in srgb, var(--primary) 35%, var(--line)); }
-.class-level-badge { background: var(--surface-subtle); border: 1px solid var(--line); color: var(--ink-soft); }
-.class-card-title { margin: 0; color: var(--ink); }
-.class-homeroom-section { border-top: 1px solid var(--line); }
 .class-homeroom-label { color: var(--ink-soft); }
 .class-homeroom-value { color: var(--ink); }
 .class-homeroom-empty { color: var(--gold); }
-.class-dot { width: 8px; height: 8px; border-radius: 999px; flex: 0 0 auto; }
-.class-dot--assigned { background: var(--green); }
-.class-dot--empty { background: var(--gold); }
-.class-card-footer { border-top: 1px solid var(--line); }
-.class-card-footer .class-link-action { margin-right: auto; }
-.class-empty-state { border-style: dashed; border-color: var(--line-strong); color: var(--ink-soft); }
-.class-capacity-badge { flex: 0 0 auto; max-width: 46%; background: var(--primary-soft); color: var(--primary); border: 1px solid color-mix(in srgb, var(--primary) 16%, var(--line)); line-height: 1.35; text-align: center; }
-.class-capacity-track { margin-top: .2rem; background: var(--surface-subtle); }
-.class-capacity-fill { max-width: 100%; background: var(--primary); }
-.class-capacity-warning { margin: -.35rem 0 0; color: var(--red); font-size: var(--type-meta); font-weight: var(--weight-bold); }
-.class-card.is-over-capacity { border-color: #e3a29c; background: color-mix(in srgb, #c2473b 3%, var(--surface)); }
-.class-card.is-over-capacity .class-capacity-badge { background: var(--red-soft); border-color: var(--delete-line); color: var(--red); }
-.class-card.is-over-capacity .class-capacity-fill { background: #c2473b; }
 @media (max-width: 1200px) { .class-page .page-heading { grid-template-columns: minmax(0, 1fr); }.class-heading-controls { justify-content: flex-start; } }
-@media (max-width: 1200px) { .class-page .class-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 820px) { .class-page .class-grid { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 760px) { .class-filterbar { grid-template-columns: minmax(0, 1fr) minmax(150px, .55fr); }.class-filterbar > .secondary-button { grid-column: 1 / -1; justify-self: start; }.class-filter-count { grid-column: 1 / -1; } }
-@media (max-width: 640px) { .class-page .page-heading { align-items: stretch; flex-direction: column; gap: 1rem; }.class-heading-controls { display: grid; grid-template-columns: minmax(0, 1fr); align-items: stretch; }.class-heading-controls > div { flex-wrap: wrap; }.class-heading-controls select { width: 100%; }.class-heading-controls .class-action-button { width: 100%; }.class-filterbar { grid-template-columns: minmax(0, 1fr); }.class-filterbar > .secondary-button { grid-column: auto; width: 100%; }.class-filter-count { grid-column: auto; } }
 @media (max-width: 600px) { .class-overlay { padding: .75rem; }.class-drawer { max-height: 92dvh; border-radius: 8px; } }
+.class-search-field { flex: 1 1 14rem; min-width: 0; }
+.class-heading-select { min-height: 44px; }
 </style>

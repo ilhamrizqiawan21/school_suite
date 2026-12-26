@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import DateText from '@/components/DateText.vue';
 import { useConfirmedDialogClose } from '@/composables/useUnsavedDialog';
 import { ref, watch } from 'vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
@@ -149,10 +150,10 @@ const requestLpjClose = useConfirmedDialogClose(lpjForm, () => { selectedLpjProp
 
     <AppLayout title="Proposal Kegiatan Guru">
         <div class="space-y-6">
-            <div class="flex flex-wrap items-start justify-between gap-4">
+            <header class="page-heading">
                 <div>
-                    <h1 class="text-xl font-bold text-[var(--ink)]">Proposal Kegiatan Guru</h1>
-                    <p class="mt-1 text-sm text-[var(--ink-soft)]">
+                    <h1>Proposal Kegiatan Guru</h1>
+                    <p>
                         Pengajuan kegiatan penugasan kerja guru lengkap dengan rincian RAB, lampiran, dan riwayat revisi versi.
                     </p>
                 </div>
@@ -171,9 +172,9 @@ const requestLpjClose = useConfirmedDialogClose(lpjForm, () => { selectedLpjProp
                         Antrean Telaah Reviewer
                     </Link>
                 </div>
-            </div>
+            </header>
 
-            <div class="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-900">
+            <div class="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-[var(--ink)]">
                 Catatan tata kelola (SS-D-009): Pengajuan ini mencakup rencana kegiatan, RAB, telaah, dan realisasi LPJ administratif; pencairan dana atau transaksi rekening perbankan tidak diproses melalui School Suite.
             </div>
 
@@ -275,7 +276,7 @@ const requestLpjClose = useConfirmedDialogClose(lpjForm, () => { selectedLpjProp
                                     </div>
                                     <h3 class="mt-1 text-base font-semibold text-[var(--ink)]">{{ item.title }}</h3>
                                     <p class="text-xs text-[var(--ink-soft)]">
-                                        {{ item.activity_type_label }} · PJ: {{ item.organizer_name }} · {{ item.start_date }} · Total RAB: {{ formatCurrency(item.total_requested_amount) }}
+                                        {{ item.activity_type_label }} · PJ: {{ item.organizer_name }} · <DateText :value="item.start_date" /> · Total RAB: {{ formatCurrency(item.total_requested_amount) }}
                                     </p>
                                 </div>
                                 <div class="flex flex-wrap gap-2">

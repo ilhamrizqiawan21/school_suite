@@ -33,7 +33,7 @@ class Teacher extends Model
     protected $casts = [
         'school_id' => 'integer',
         'user_id' => 'integer',
-        'birth_date' => 'immutable_date',
+        'birth_date' => 'immutable_date:Y-m-d',
         'is_active' => 'boolean',
     ];
 

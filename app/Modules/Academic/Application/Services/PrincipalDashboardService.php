@@ -6,10 +6,15 @@ namespace App\Modules\Academic\Application\Services;
 
 use App\Modules\Academic\Infrastructure\Models\Term;
 use Carbon\CarbonImmutable;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
 class PrincipalDashboardService
 {
+    private const ATTENDANCE_THRESHOLD = 90;
+
+    public function __construct(private readonly SchoolReadinessService $readiness) {}
+
     /** @return array<string, mixed> */
     public function overview(int $schoolId, ?Term $term, string $period = 'term'): array
     {
@@ -51,8 +56,8 @@ class PrincipalDashboardService
                 ->where('en.status', 'active')
                 ->where('st.status', 'active')
                 ->whereBetween('ar.date', [$from->toDateString(), $to->toDateString()])
-                ->selectRaw("ar.date as day, COUNT(*) as total, SUM(CASE WHEN ar.status = 'present' THEN 1 ELSE 0 END) as present")
-                ->groupBy('ar.date')
+                ->selectRaw("ar.date as day, cg.id as class_id, COUNT(*) as total, SUM(CASE WHEN ar.status = 'present' THEN 1 ELSE 0 END) as present")
+                ->groupBy('ar.date', 'cg.id')
                 ->orderBy('ar.date')
                 ->get()
             : collect();
@@ -156,19 +161,7 @@ class PrincipalDashboardService
         $journalsCompleted = $term ? (int) DB::table('teaching_journals as tj')->join('lesson_sessions as ls', 'ls.id', '=', 'tj.lesson_session_id')->where('ls.school_id', $schoolId)->where('ls.term_id', $term->id)->where('ls.date', '<=', $to->toDateString())->where('ls.status', '!=', 'cancelled')->count() : 0;
         $examsLive = $term ? (int) DB::table('exams as ex')->join('teaching_assignments as ta', 'ta.id', '=', 'ex.teaching_assignment_id')->join('class_groups as cg', 'cg.id', '=', 'ta.class_group_id')->where('ex.school_id', $schoolId)->where('cg.school_id', $schoolId)->where('cg.academic_year_id', $term->academic_year_id)->where('ta.term_id', $term->id)->where('ex.status', 'published')->where('ex.starts_at', '<=', $now)->where('ex.ends_at', '>=', $now)->count() : 0;
 
-        $attention = [];
-        if ($attendanceTotal > 0 && $this->rate($attendancePresent, $attendanceTotal) < 90) {
-            $attention[] = ['key' => 'attendance', 'title' => 'Kehadiran perlu perhatian', 'detail' => 'Kehadiran tercatat di bawah 90%.', 'href' => '/kepsek/laporan/rekap-absensi', 'level' => 'high'];
-        }
-        if ($sessionsTotal > $journalsCompleted) {
-            $attention[] = ['key' => 'journals', 'title' => 'Jurnal belum lengkap', 'detail' => ($sessionsTotal - $journalsCompleted).' sesi belum memiliki jurnal.', 'href' => '/laporan', 'level' => 'medium'];
-        }
-        if ($tasksTotal > $tasksSubmitted) {
-            $attention[] = ['key' => 'tasks', 'title' => 'Tugas belum terkumpul', 'detail' => ($tasksTotal - $tasksSubmitted).' pengumpulan belum tercatat.', 'href' => '/pembelajaran/progress', 'level' => 'medium'];
-        }
-        if ($missingHomeroom > 0) {
-            $attention[] = ['key' => 'homeroom', 'title' => 'Wali kelas belum ditetapkan', 'detail' => $missingHomeroom.' rombel belum memiliki wali kelas.', 'href' => '/akademik/kelas', 'level' => 'info'];
-        }
+        $coverage = $term ? $this->readiness->subjectCoverage($schoolId, $term) : collect();
 
         return [
             'period' => $period,
@@ -185,16 +178,40 @@ class PrincipalDashboardService
                 'students' => $students,
                 'teachers' => $teachers,
             ],
+            'attendance_threshold' => self::ATTENDANCE_THRESHOLD,
             'attendance_trend' => $trend,
+            'attendance_by_class' => $term ? $this->attendanceByClass($schoolId, $term, $attendanceDays) : [],
             'learning_by_grade' => $byGrade,
             'activity' => [
                 'admin' => ['active_classes' => $activeClasses, 'missing_homeroom' => $missingHomeroom],
+                'operator' => ['subjects_total' => (int) $coverage->sum('subjects'), 'subjects_scheduled' => (int) $coverage->sum('scheduled')],
                 'teacher' => ['sessions_total' => $sessionsTotal, 'journals_completed' => $journalsCompleted],
                 'homeroom' => ['reports_total' => $reportsTotal, 'reports_published' => $reportsPublished],
                 'student' => ['tasks_total' => $tasksTotal, 'tasks_submitted' => $tasksSubmitted],
             ],
-            'attention' => $attention,
         ];
+    }
+
+    /**
+     * Kehadiran per rombel, dari yang terendah. Rombel tanpa presensi di urutan akhir.
+     *
+     * @param  Collection<int, object>  $days
+     * @return list<array{id: int, name: string, present: int, total: int, rate: ?float}>
+     */
+    private function attendanceByClass(int $schoolId, Term $term, Collection $days): array
+    {
+        $byClass = $days->groupBy('class_id');
+
+        return DB::table('class_groups')->where('school_id', $schoolId)->where('academic_year_id', $term->academic_year_id)
+            ->orderBy('grade_level')->orderBy('name')->get(['id', 'name'])
+            ->map(function ($class) use ($byClass): array {
+                $rows = $byClass->get($class->id, collect());
+                $present = (int) $rows->sum('present');
+                $total = (int) $rows->sum('total');
+
+                return ['id' => (int) $class->id, 'name' => $class->name, 'present' => $present, 'total' => $total, 'rate' => $this->rate($present, $total)];
+            })
+            ->sortBy(fn (array $class): float => $class['rate'] ?? INF)->values()->all();
     }
 
     private function rate(int $numerator, int $denominator): ?float

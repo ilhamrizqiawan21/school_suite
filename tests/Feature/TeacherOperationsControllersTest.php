@@ -202,6 +202,25 @@ class TeacherOperationsControllersTest extends TestCase
         $this->assertSame(0, TeacherSubstituteAssignment::count(), 'A teacher with an overlapping schedule must not be assigned.');
     }
 
+    public function test_leave_queue_prioritizes_pending_and_lists_only_affected_published_sessions(): void
+    {
+        $class = ClassGroup::create(['school_id' => $this->school->id, 'academic_year_id' => $this->term->academic_year_id, 'grade_level' => 7, 'name' => 'VII-A', 'capacity' => 32]);
+        $subject = Subject::create(['school_id' => $this->school->id, 'code' => 'MTK', 'name' => 'Matematika']);
+        $this->makeSchedule($this->teacher, $class, $subject, '08:00:00', '09:00:00');
+        $this->makeSchedule($this->teacher, $class, $subject, '09:00:00', '10:00:00')->update(['status' => 'draft']);
+        $this->makeSchedule($this->homeroomTeacher, $class, $subject, '10:00:00', '11:00:00');
+        $pending = TeacherLeaveRequest::create(['school_id' => $this->school->id, 'teacher_id' => $this->teacher->id, 'type' => 'permission', 'start_date' => '2026-10-26', 'end_date' => '2026-10-26', 'reason' => 'Keperluan keluarga', 'status' => 'pending']);
+        TeacherLeaveRequest::create(['school_id' => $this->school->id, 'teacher_id' => $this->teacher->id, 'type' => 'permission', 'start_date' => '2026-10-27', 'end_date' => '2026-10-27', 'reason' => 'Keperluan keluarga', 'status' => 'approved']);
+
+        $this->actingAs($this->admin)->get('/akademik/izin-guru')->assertInertia(fn ($page) => $page
+            ->where('leaves.data.0.id', $pending->id)
+            ->has('leaves.data.0.affected_schedules', 1)
+            ->where('leaves.data.0.affected_schedules.0.date', '2026-10-26')
+            ->where('leaves.data.0.affected_schedules.0.subject', 'Matematika')
+            ->where('leaves.data.0.affected_schedules.0.class_name', 'VII-A')
+            ->has('leaves.data.1.affected_schedules', 0));
+    }
+
     public function test_admin_cannot_review_a_leave_request_from_another_school(): void
     {
         $otherSchool = School::create(['npsn' => '87654321', 'name' => 'SMP Lain', 'status' => 'active']);
@@ -300,6 +319,7 @@ class TeacherOperationsControllersTest extends TestCase
             'date' => '2026-10-26', 'status' => 'sick', 'notes' => 'Catatan lama', 'recorded_by_user_id' => $this->admin->id]);
         $this->actingAs($this->admin)->get('/akademik/absensi-guru?date=2026-10-26')->assertInertia(fn ($page) => $page
             ->where('today', '2026-10-27')->has('rows', 2)
+            ->where('summary.present', 0)->where('rows.0.status', null)
             ->where('rows.0.record_id', null)->where('rows.0.recorded_by', null)->where('rows.0.updated_at', null)
             ->where('rows.1.recorded_by', $this->admin->name)->where('rows.1.status', 'sick'));
         $this->actingAs($this->teacherUser)->get('/akademik/absensi-guru?date=2026-10-26')->assertInertia(fn ($page) => $page

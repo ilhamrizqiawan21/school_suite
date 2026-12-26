@@ -708,7 +708,7 @@ class AdmissionsController extends Controller
             'summary' => [
                 'periods' => $periods->count(),
                 'applicants' => $applicants->count(),
-                'accepted' => $applicants->where('status', 'accepted')->count(),
+                'accepted' => $applicants->whereIn('status', ['accepted', 're_registered'])->count(),
                 're_registered' => $applicants->where('status', 're_registered')->count(),
             ],
         ]);

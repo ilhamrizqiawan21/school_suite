@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { toDateInputValue } from '@/lib/format';
 import RowActionButton from '@/components/RowActionButton.vue';
 import DateText from '@/components/DateText.vue';
 import { useConfirmedDialogClose } from '@/composables/useUnsavedDialog';
@@ -54,7 +55,7 @@ const collectionForm = useForm({
 const loanForm = useForm({
     collection_id: props.collections[0]?.id ?? ('' as string | number),
     student_id: props.students[0]?.student_id ?? ('' as string | number),
-    due_at: new Date(Date.now() + 7 * 86400 * 1000).toISOString().slice(0, 10),
+    due_at: toDateInputValue(new Date(Date.now() + 7 * 86400 * 1000)),
 });
 
 const pickEbook = (event: Event) => {
@@ -99,17 +100,17 @@ watch(() => loanForm.wasSuccessful, (success) => { if (success) loanForm.default
         <Head title="Kelola Perpustakaan" />
 
         <div class="space-y-6">
-            <div class="flex flex-wrap items-center justify-between gap-3">
+            <header class="page-heading">
                 <div>
-                    <h1 class="text-xl font-bold text-[var(--ink)]">Ruang Kerja Pustakawan</h1>
-                    <p class="text-sm text-[var(--ink-soft)]">Kelola katalog buku dan e-book, peminjaman, pengembalian, serta usulan pengadaan.</p>
+                    <h1>Ruang Kerja Pustakawan</h1>
+                    <p>Kelola katalog buku dan e-book, peminjaman, pengembalian, serta usulan pengadaan.</p>
                 </div>
                 <div class="flex gap-3 text-xs font-semibold">
                     <span class="rounded-lg border bg-[var(--surface)] px-3 py-2">Koleksi: {{ stats.collections_count }}</span>
                     <span class="rounded-lg border bg-[var(--surface)] px-3 py-2">Pinjaman Aktif: {{ stats.active_loans }}</span>
                     <span class="rounded-lg border bg-[var(--surface)] px-3 py-2">Usulan Pending: {{ stats.pending_procurements }}</span>
                 </div>
-            </div>
+            </header>
 
             <div class="grid gap-6 lg:grid-cols-2">
                 <AppButton variant="primary" type="button" @click="showCollectionEditor = true">Tambah koleksi</AppButton>

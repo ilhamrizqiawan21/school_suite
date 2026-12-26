@@ -194,6 +194,9 @@ html[data-theme='dark'] .bg-white { background-color: var(--surface) !important;
 html[data-theme='dark'] .bg-slate-50,
 html[data-theme='dark'] .bg-gray-50 { background-color: var(--surface-subtle) !important; }
 html[data-theme='dark'] .bg-slate-50\/50 { background-color: var(--surface-strong) !important; }
+html[data-theme='dark'] :is([class^='bg-slate-50/'], [class*=' bg-slate-50/']) { background-color: var(--surface-strong); }
+html[data-theme='dark'] :is([class^='bg-emerald-50/'], [class*=' bg-emerald-50/']) { background-color: var(--green-soft); }
+html[data-theme='dark'] :is([class^='bg-blue-50/'], [class*=' bg-blue-50/']) { background-color: var(--primary-soft); }
 html[data-theme='dark'] .bg-slate-100,
 html[data-theme='dark'] .bg-gray-100 { background-color: var(--surface-strong) !important; }
 html[data-theme='dark'] .bg-slate-200,
@@ -330,31 +333,6 @@ html[data-theme='dark'] .page-link.active {
 }
 html[data-theme='dark'] .page-link.active:hover { background: var(--primary-action-strong) !important; }
 
-/* Scoped page styles need a small set of semantic fallbacks too. */
-html[data-theme='dark'] .dashboard-view { color: var(--ink) !important; }
-html[data-theme='dark'] .dashboard-view .intro-kicker,
-html[data-theme='dark'] .dashboard-view .intro-row p,
-html[data-theme='dark'] .dashboard-view .workflow-count,
-html[data-theme='dark'] .dashboard-view .intro-row h1,
-html[data-theme='dark'] .dashboard-view .section-heading h2,
-html[data-theme='dark'] .dashboard-view .metric-head > span:first-child,
-html[data-theme='dark'] .dashboard-view .workflow-copy strong { color: var(--ink) !important; }
-html[data-theme='dark'] .dashboard-view .insight-panel { color: var(--ink); background: var(--surface-subtle) !important; border-color: var(--line) !important; }
-html[data-theme='dark'] .dashboard-view .insight-heading h2,
-html[data-theme='dark'] .dashboard-view .signal-line strong,
-html[data-theme='dark'] .dashboard-view .insight-footer strong { color: var(--ink) !important; }
-html[data-theme='dark'] .dashboard-view .signal-line p,
-html[data-theme='dark'] .dashboard-view .insight-footer,
-html[data-theme='dark'] .dashboard-view .admin-list small,
-html[data-theme='dark'] .dashboard-view .admin-list time { color: var(--ink-faint) !important; }
-html[data-theme='dark'] .dashboard-view .workflow-list,
-html[data-theme='dark'] .dashboard-view .workflow-row,
-html[data-theme='dark'] .dashboard-view .admin-overview-card { border-color: var(--line) !important; }
-html[data-theme='dark'] .dashboard-view .workflow-row:hover { background: var(--surface-subtle) !important; }
-
-html[data-theme='dark'] .student-actions-cell { background: var(--surface) !important; }
-html[data-theme='dark'] .student-table tbody tr:hover .student-actions-cell { background: var(--surface-subtle) !important; }
-
 /* Keep primary actions readable when component or utility styles overlap. */
 
 /* Single-source cardless page header for hero-card, page-heading, compact-heading, and local variants (K1). */
@@ -432,19 +410,6 @@ html[data-theme='dark'] .student-table tbody tr:hover .student-actions-cell { ba
 
 .hero-card > div:first-child {
     min-width: 0;
-}
-
-.schedule-page .schedule-session {
-    background: color-mix(in srgb, var(--surface) 88%, var(--surface-subtle)) !important;
-    border-top-color: var(--line) !important;
-    border-right-color: var(--line) !important;
-    border-bottom-color: var(--line) !important;
-}
-
-.schedule-page .schedule-meta,
-.schedule-page .schedule-teacher,
-.schedule-page .schedule-room {
-    color: var(--ink-soft) !important;
 }
 
 .security-page table {

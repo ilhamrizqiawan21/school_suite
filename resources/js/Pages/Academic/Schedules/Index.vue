@@ -8,44 +8,15 @@ import type { SharedProps } from '../../../types';
 import RowActionButton from '@/components/RowActionButton.vue';
 import StatusBadge from '@/components/StatusBadge.vue';
 import AppLayout from '../../../layouts/AppLayout.vue';
+import RosterTable from './RosterTable.vue';
+import type { ClassItem, ScheduleConflict, ScheduleItem, SubjectItem, TeacherItem } from './types';
+import { conflictLabels } from './conflicts';
 
 interface TermItem {
     id: number;
     name: string;
+    is_active?: boolean;
     academic_year?: { name: string };
-}
-
-interface ClassItem {
-    id: number;
-    name: string;
-    grade_level: number;
-}
-
-interface TeacherItem {
-    id: number;
-    name: string;
-}
-
-interface SubjectItem {
-    id: number;
-    name: string;
-    code: string;
-}
-
-interface ScheduleItem {
-    id: number;
-    term_id: number;
-    class_group_id: number;
-    subject_id: number;
-    teacher_id: number;
-    day_of_week: number;
-    start_time: string;
-    end_time: string;
-    room?: string | null;
-    status: 'draft' | 'published';
-    class_group: ClassItem;
-    subject: SubjectItem;
-    teacher: TeacherItem;
 }
 
 const props = defineProps<{
@@ -55,6 +26,7 @@ const props = defineProps<{
     teachers: TeacherItem[];
     subjects: SubjectItem[];
     schedules: ScheduleItem[];
+    conflicts: ScheduleConflict[];
     filters: {
         class_group_id?: string;
         teacher_id?: string;
@@ -72,8 +44,9 @@ const selectedTeacher = ref(props.filters.teacher_id ? String(props.filters.teac
 const searchQuery = ref('');
 const selectedDay = ref<number | 'all'>('all');
 const statusFilter = ref<'all' | 'published' | 'draft'>('all');
-const viewMode = ref<'board' | 'table'>('board');
-const showSunday = ref(false);
+const viewMode = ref<'roster' | 'table'>('roster');
+const highlightConflicts = ref(false);
+const showFilters = ref(false);
 const showAddModal = ref(false);
 const overlayRoot = ref<HTMLElement | null>(null);
 let overlayTrigger: HTMLElement | null = null;
@@ -105,13 +78,13 @@ onMounted(() => document.addEventListener('keydown', handleOverlayKeydown));
 onBeforeUnmount(() => document.removeEventListener('keydown', handleOverlayKeydown));
 
 const days = [
-    { id: 1, name: 'Senin', short: 'Sen' },
-    { id: 2, name: 'Selasa', short: 'Sel' },
-    { id: 3, name: 'Rabu', short: 'Rab' },
-    { id: 4, name: 'Kamis', short: 'Kam' },
-    { id: 5, name: 'Jumat', short: 'Jum' },
-    { id: 6, name: 'Sabtu', short: 'Sab' },
-    { id: 7, name: 'Minggu', short: 'Min' },
+    { id: 1, name: 'Senin' },
+    { id: 2, name: 'Selasa' },
+    { id: 3, name: 'Rabu' },
+    { id: 4, name: 'Kamis' },
+    { id: 5, name: 'Jumat' },
+    { id: 6, name: 'Sabtu' },
+    { id: 7, name: 'Minggu' },
 ];
 
 const dayNameMap: Record<number, string> = {
@@ -153,25 +126,41 @@ const filteredSchedules = computed(() => {
 const publishedCount = computed(() => filteredSchedules.value.filter(slot => slot.status === 'published').length);
 const filteredDraftCount = computed(() => filteredSchedules.value.filter(slot => slot.status === 'draft').length);
 const uniqueClassCount = computed(() => new Set(filteredSchedules.value.map(slot => slot.class_group_id)).size);
-const uniqueTeacherCount = computed(() => new Set(filteredSchedules.value.map(slot => slot.teacher_id)).size);
+const conflictLabelById = computed(() => conflictLabels(props.conflicts));
 
-const schedulesForDay = (dayId: number) => filteredSchedules.value.filter(slot => slot.day_of_week === dayId);
-const totalSchedulesForDay = (dayId: number) => props.schedules.filter(slot => slot.day_of_week === dayId).length;
-const hasSundaySchedules = computed(() => totalSchedulesForDay(7) > 0);
+const rosterDays = computed(() => {
+    if (selectedDay.value !== 'all') return days.filter(day => day.id === selectedDay.value);
+    return days.filter(day => day.id <= 6 || props.schedules.some(slot => slot.day_of_week === 7));
+});
+// Saringan ini bisa menyembunyikan sesi, jadi sel kosong belum tentu benar-benar kosong.
+const isNarrowed = computed(() => Boolean(searchQuery.value.trim() || statusFilter.value !== 'all' || props.filters.teacher_id));
+const rosterClasses = computed(() => {
+    const listed = props.filters.class_group_id
+        ? props.classes.filter(item => item.id === Number(props.filters.class_group_id))
+        : [...props.classes].sort((a, b) => a.grade_level - b.grade_level || a.name.localeCompare(b.name, 'id'));
+    if (!isNarrowed.value) return listed;
+    const shown = new Set(filteredSchedules.value.map(slot => slot.class_group_id));
+    return listed.filter(item => shown.has(item.id));
+});
+const showSchedules = computed(() => filteredSchedules.value.length > 0
+    || (props.can_manage && !isNarrowed.value && viewMode.value === 'roster' && rosterClasses.value.length > 0));
 
-const visibleBoardDays = computed(() => {
-    if (selectedDay.value !== 'all') {
-        return days.filter(d => d.id === selectedDay.value);
-    }
-    return days.filter(d => d.id <= 6 || showSunday.value || hasSundaySchedules.value);
+const summary = computed(() => {
+    if (props.is_student) return [props.classes[0] ? `Kelas ${props.classes[0].name}` : 'Belum ada kelas aktif', props.active_term?.name].filter(Boolean).join(', ') + '.';
+    const published = `${publishedCount.value} sesi terbit untuk ${uniqueClassCount.value} rombel.`;
+    return `${published} ${filteredDraftCount.value ? `${filteredDraftCount.value} draf belum terbit.` : 'Tidak ada draf.'}`;
+});
+const conflictSummary = computed(() => {
+    const names: Record<string, string> = { teacher: 'guru', room: 'ruang', class: 'rombel' };
+    const kinds = Object.keys(names).filter(type => props.conflicts.some(item => (item.types as string[]).includes(type))).map(type => names[type]);
+    return `Ada ${kinds.join(', ').replace(/, ([^,]+)$/, ' dan $1')} yang dipakai dua sesi pada waktu bersamaan.`;
 });
 
 const hasActiveLocalFilters = computed(() => Boolean(
     searchQuery.value.trim() ||
     selectedDay.value !== 'all' ||
     statusFilter.value !== 'all' ||
-    selectedClass.value ||
-    selectedTeacher.value
+    (!props.is_student && (selectedClass.value || selectedTeacher.value))
 ));
 
 const applyFilters = () => {
@@ -204,7 +193,7 @@ const requestCloseForm = useConfirmedDialogClose(form, () => {
     form.clearErrors();
 });
 
-const openAdd = (defaultDay?: number) => {
+const openAdd = (defaultDay?: number, classId?: number) => {
     editingId.value = null;
     form.defaults(blankSlot);
     form.reset();
@@ -215,7 +204,9 @@ const openAdd = (defaultDay?: number) => {
     } else if (selectedDay.value !== 'all') {
         form.day_of_week = selectedDay.value;
     }
-    if (selectedClass.value) {
+    if (classId) {
+        form.class_group_id = String(classId);
+    } else if (selectedClass.value) {
         form.class_group_id = selectedClass.value;
     }
     if (selectedTeacher.value) {
@@ -282,7 +273,7 @@ const publishAll = async () => {
 
 const deleteSchedule = async (id: number) => {
     if (await requestConfirmation('Hapus slot jadwal ini? Jadwal yang sudah dipakai untuk pertemuan atau guru pengganti tidak dapat dihapus.')) {
-        router.delete(`/akademik/jadwal/${id}`, { preserveScroll: true });
+        router.delete(`/akademik/jadwal/${id}`, { preserveScroll: true, onSuccess: () => { showAddModal.value = false; } });
     }
 };
 </script>
@@ -296,9 +287,7 @@ const deleteSchedule = async (id: number) => {
             <div class="page-heading compact-heading">
                 <div>
                     <h1 class="schedule-page-title">Jadwal pelajaran</h1>
-                    <p class="schedule-page-summary">
-                        {{ is_student ? 'Jadwal pelajaran mingguan kelasmu pada periode akademik aktif.' : 'Penyusunan dan pemantauan jadwal mingguan dengan deteksi benturan guru, rombel, dan ruang kelas.' }}
-                    </p>
+                    <p class="schedule-page-summary">{{ summary }}</p>
                 </div>
 
                 <div class="schedule-heading-actions">
@@ -306,16 +295,16 @@ const deleteSchedule = async (id: number) => {
                         <button
                             type="button"
                             class="ui-tab-button schedule-view-btn"
-                            :class="{ 'is-active': viewMode === 'board' }"
-                            :aria-pressed="viewMode === 'board'"
-                            @click="viewMode = 'board'"
+                            :class="{ 'is-active': viewMode === 'roster' }"
+                            :aria-pressed="viewMode === 'roster'"
+                            @click="viewMode = 'roster'"
                         >
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
                                 <rect x="3" y="4" width="5" height="16" rx="1.5" stroke-width="1.8" />
                                 <rect x="10" y="4" width="5" height="16" rx="1.5" stroke-width="1.8" />
                                 <rect x="17" y="4" width="4" height="16" rx="1.5" stroke-width="1.8" />
                             </svg>
-                            <span>Kalender</span>
+                            <span>Roster</span>
                         </button>
                         <button
                             type="button"
@@ -347,8 +336,7 @@ const deleteSchedule = async (id: number) => {
                         @click="publishAll"
                         class="schedule-action-button schedule-action-publish"
                     >
-                        <span class="schedule-status-dot is-draft" aria-hidden="true" />
-                        Terbitkan {{ draft_count }} Draf
+                        Terbitkan {{ draft_count }} draf
                     </AppButton>
                     <AppButton variant="primary" icon="plus"
                         v-if="can_manage"
@@ -357,16 +345,12 @@ const deleteSchedule = async (id: number) => {
                         @click="openAdd()"
                         class="schedule-action-button schedule-action-add"
                     >
-
-                        Tambah Slot Jadwal
+                        Tambah sesi
                     </AppButton>
                 </div>
             </div>
 
             <!-- Notifikasi & Peringatan -->
-            <div v-if="page.props.flash?.message" class="panel p-4 schedule-alert schedule-alert--info" role="status">
-                {{ page.props.flash.message }}
-            </div>
             <div v-if="page.props.errors?.schedule || page.props.errors?.term_id" class="panel p-4 text-red-700 schedule-alert schedule-alert--error" role="alert">
                 {{ page.props.errors.schedule ?? page.props.errors.term_id }}
             </div>
@@ -374,295 +358,76 @@ const deleteSchedule = async (id: number) => {
                 Belum ada semester aktif atau terpilih. Atur periode akademik untuk menyusun jadwal.
             </p>
 
-            <!-- Ringkasan Metrik -->
-            <div class="schedule-metrics" :class="{ 'schedule-metrics-manager': can_manage }">
-                <div class="panel schedule-metric schedule-metric-slots">
-                    <div class="schedule-metric-head">
-                        <p>Slot sesuai filter</p>
-                        <span class="schedule-metric-badge">{{ uniqueClassCount }} rombel · {{ uniqueTeacherCount }} guru</span>
-                    </div>
-                    <strong>{{ filteredSchedules.length }}</strong>
-                    <span>dari {{ schedules.length }} sesi pada semester terpilih</span>
+            <section v-if="active_term" class="panel schedule-sheet" aria-label="Jadwal mingguan">
+                <div v-if="conflicts.length" class="schedule-conflict-alert">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" /></svg>
+                    <p><strong>{{ conflicts.length }} bentrokan di semester ini.</strong> {{ conflictSummary }}</p>
+                    <button type="button" :aria-pressed="highlightConflicts" @click="highlightConflicts = !highlightConflicts">Sorot yang bentrok</button>
                 </div>
-                <div class="panel schedule-metric schedule-metric-published">
-                    <div class="schedule-metric-head">
-                        <p>Jadwal terbit</p>
-                                <StatusBadge status="active" size="sm" />
-                    </div>
-                    <strong>{{ publishedCount }}</strong>
-                    <span>sesi siap digunakan presensi & jurnal</span>
-                </div>
-                <div v-if="can_manage" class="panel schedule-metric schedule-metric-drafts">
-                    <div class="schedule-metric-head">
-                        <p>Draf seluruh semester</p>
-                                <StatusBadge status="draft" :label="`${filteredDraftCount} di tampilan ini`" size="sm" />
-                    </div>
-                    <strong>{{ draft_count }}</strong>
-                    <span>{{ draft_count > 0 ? 'siap ditinjau & diterbitkan serentak' : 'seluruh jadwal telah diterbitkan' }}</span>
-                </div>
-            </div>
 
-            <!-- Konteks Siswa -->
-            <div v-if="is_student" class="schedule-student-bar panel">
-                <div class="schedule-student-context">
-                    <span>Jadwal kelas</span>
-                    <strong>{{ classes[0]?.name ? `Kelas ${classes[0].name}` : 'Belum ada kelas aktif' }}</strong>
-                    <span class="schedule-context-sep">·</span>
-                    <span>{{ active_term?.name ?? 'Periode belum tersedia' }}</span>
-                </div>
-                <label class="search-control-shell schedule-student-search">
-                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                    </svg>
-                    <input
-                        v-model="searchQuery"
-                        type="search"
-                        aria-label="Cari mata pelajaran, guru, atau ruangan"
-                        placeholder="Cari mapel, guru, atau ruang..."
-                    />
-                </label>
-            </div>
-
-            <!-- Panel Filter & Kontrol Utama (Non-Siswa) -->
-            <div v-if="!is_student" class="schedule-controls-card panel">
-                <div class="schedule-controls">
-                    <label class="schedule-term-control">
+                <button type="button" class="schedule-filter-toggle" aria-controls="schedule-filters" :aria-expanded="showFilters" @click="showFilters = !showFilters">
+                    {{ showFilters ? 'Tutup filter' : hasActiveLocalFilters ? 'Filter aktif' : 'Filter dan cari' }}
+                </button>
+                <div id="schedule-filters" class="schedule-filters" :class="{ 'is-open': showFilters }">
+                    <label v-if="!is_student" class="filter-term">
                         <span>Semester</span>
-                        <select v-model="selectedTerm" aria-label="Semester jadwal" :disabled="!terms.length" @change="changeTerm">
-                            <option v-if="!active_term" value="">Pilih semester...</option>
-                            <option v-for="term in terms" :key="term.id" :value="String(term.id)">
-                                {{ term.academic_year?.name }} — {{ term.name }}
-                            </option>
+                        <select v-model="selectedTerm" :disabled="!terms.length" @change="changeTerm">
+                            <option v-for="term in terms" :key="term.id" :value="String(term.id)">{{ term.academic_year?.name }}, {{ term.name }}</option>
                         </select>
                     </label>
-                    <label class="schedule-filter-control">
-                        <span>Rombongan belajar</span>
-                        <select aria-label="Filter kelas" v-model="selectedClass" @change="applyFilters">
-                            <option value="">Semua rombongan belajar</option>
-                            <option v-for="c in classes" :key="c.id" :value="String(c.id)">Kelas {{ c.name }}</option>
+                    <label v-if="!is_student">
+                        <span>Rombel</span>
+                        <select v-model="selectedClass" @change="applyFilters">
+                            <option value="">Semua rombel</option>
+                            <option v-for="c in classes" :key="c.id" :value="String(c.id)">{{ c.name }}</option>
                         </select>
                     </label>
-                    <label class="schedule-filter-control">
-                        <span>Guru pengajar</span>
-                        <select aria-label="Filter guru" v-model="selectedTeacher" @change="applyFilters">
-                            <option value="">Semua guru pengajar</option>
+                    <label v-if="!is_student">
+                        <span>Guru</span>
+                        <select v-model="selectedTeacher" @change="applyFilters">
+                            <option value="">Semua guru</option>
                             <option v-for="t in teachers" :key="t.id" :value="String(t.id)">{{ t.name }}</option>
                         </select>
                     </label>
-                    <label class="schedule-filter-control">
-                        <span>Cari cepat</span>
-                        <div class="search-control-shell schedule-search-input">
-                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                            </svg>
-                            <input
-                                v-model="searchQuery"
-                                type="search"
-                                aria-label="Cari mata pelajaran, kode, atau ruangan"
-                                placeholder="Mapel, kode, ruang..."
-                            />
-                        </div>
+                    <label>
+                        <span>Hari</span>
+                        <select v-model="selectedDay">
+                            <option value="all">Semua hari</option>
+                            <option v-for="d in days" :key="d.id" :value="d.id">{{ d.name }}</option>
+                        </select>
                     </label>
-                    <AppButton variant="secondary"
-                        type="button"
-                        class="secondary-button schedule-reset"
-                        :disabled="!hasActiveLocalFilters"
-                        @click="resetFilters"
-                    >
-                        Reset filter
-                    </AppButton>
-                </div>
-            </div>
-
-            <!-- Baris Filter Hari & Status -->
-            <div v-if="schedules.length" class="schedule-subbar panel">
-                <div class="schedule-day-pills" role="tablist" aria-label="Filter hari pembelajaran">
-                    <button
-                        type="button"
-                        role="tab"
-                        :aria-selected="selectedDay === 'all'"
-                        class="ui-tab-button schedule-day-pill"
-                        :class="{ 'is-active': selectedDay === 'all' }"
-                        @click="selectedDay = 'all'"
-                    >
-                        <span>Semua Hari</span>
-                        <em class="schedule-pill-count">{{ schedules.length }}</em>
-                    </button>
-                    <button
-                        v-for="d in days.filter(day => day.id <= 6 || showSunday || hasSundaySchedules)"
-                        :key="d.id"
-                        type="button"
-                        role="tab"
-                        :aria-selected="selectedDay === d.id"
-                        class="ui-tab-button schedule-day-pill"
-                        :class="{ 'is-active': selectedDay === d.id, 'is-empty': totalSchedulesForDay(d.id) === 0 }"
-                        @click="selectedDay = selectedDay === d.id ? 'all' : d.id"
-                    >
-                        <span>{{ d.name }}</span>
-                        <em class="schedule-pill-count">{{ totalSchedulesForDay(d.id) }}</em>
-                    </button>
-                </div>
-
-                <div class="schedule-subbar-right">
-                    <div v-if="!is_student" class="schedule-status-pills" role="group" aria-label="Filter status jadwal">
-                        <button
-                            type="button"
-                            class="ui-tab-button schedule-status-pill"
-                            :class="{ 'is-active': statusFilter === 'all' }"
-                            @click="statusFilter = 'all'"
-                        >
-                            Semua
-                        </button>
-                        <button
-                            type="button"
-                            class="ui-tab-button schedule-status-pill"
-                            :class="{ 'is-active': statusFilter === 'published' }"
-                            @click="statusFilter = 'published'"
-                        >
-                            Terbit
-                        </button>
-                        <button
-                            type="button"
-                            class="ui-tab-button schedule-status-pill"
-                            :class="{ 'is-active': statusFilter === 'draft' }"
-                            @click="statusFilter = 'draft'"
-                        >
-                            Draf
-                        </button>
-                    </div>
-
-                    <label v-if="viewMode === 'board' && selectedDay === 'all' && !hasSundaySchedules" class="schedule-sunday-toggle">
-                        <input v-model="showSunday" type="checkbox" />
-                        <span>Tampilkan Minggu</span>
+                    <label v-if="!is_student">
+                        <span>Status</span>
+                        <select v-model="statusFilter">
+                            <option value="all">Semua status</option>
+                            <option value="published">Terbit</option>
+                            <option value="draft">Draf</option>
+                        </select>
                     </label>
+                    <label class="filter-search">
+                        <span>Cari</span>
+                        <input v-model="searchQuery" type="search" placeholder="Mapel, guru, atau ruang" />
+                    </label>
+                    <AppButton v-if="hasActiveLocalFilters" variant="secondary" type="button" @click="resetFilters">Reset filter</AppButton>
                 </div>
-            </div>
 
-            <!-- Tampilan 1: Kalender (Board View) -->
-            <template v-if="schedules.length && filteredSchedules.length">
-                <div
-                    v-if="viewMode === 'board'"
-                    class="schedule-week-scroll"
-                    tabindex="0"
-                    aria-label="Jadwal mingguan"
-                >
-                    <div
-                        class="schedule-week-grid"
-                        :class="{
-                            'is-single-day': visibleBoardDays.length === 1,
-                            'is-seven-days': visibleBoardDays.length === 7,
-                        }"
-                    >
-                        <section
-                            v-for="d in visibleBoardDays"
-                            :key="d.id"
-                            class="schedule-day-card"
-                            :class="{ 'is-empty-day': schedulesForDay(d.id).length === 0 }"
-                            :aria-label="`${d.name}, ${schedulesForDay(d.id).length} sesi`"
-                        >
-                            <header class="schedule-day-header">
-                                <div class="schedule-day-title">
-                                    <h3>{{ d.name }}</h3>
-                                    <span class="schedule-day-count" :class="{ 'has-sessions': schedulesForDay(d.id).length > 0 }">
-                                        {{ schedulesForDay(d.id).length }} Sesi
-                                    </span>
-                                </div>
-                                <AppButton variant="secondary" icon-only
-                                    v-if="can_manage && active_term"
-                                    type="button"
-                                    class="schedule-day-add-btn"
-                                    :aria-label="`Tambah jadwal hari ${d.name}`"
-                                    :title="`Tambah jadwal hari ${d.name}`"
-                                    @click="openAdd(d.id)"
-                                ><template #icon><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v14M5 12h14" />
-                                    </svg></template>
-
-                                </AppButton>
-                            </header>
-
-                            <div class="schedule-day-body">
-                                <article
-                                    v-for="s in schedulesForDay(d.id)"
-                                    :key="s.id"
-                                    class="schedule-session"
-                                    :class="s.status === 'published' ? 'is-published' : 'is-draft'"
-                                >
-                                    <!-- Baris 1: Jam & Status -->
-                                    <div class="schedule-session-top">
-                                        <span class="schedule-time-badge">
-                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
-                                                <circle cx="12" cy="12" r="9" stroke-width="1.8" />
-                                                <path stroke-linecap="round" stroke-width="1.8" d="M12 7v5l3 2" />
-                                            </svg>
-                                            {{ formatTime(s.start_time) }} – {{ formatTime(s.end_time) }}
-                                        </span>
-                                        <StatusBadge :status="s.status" size="sm" />
-                                    </div>
-
-                                    <!-- Baris 2: Mata Pelajaran -->
-                                    <div class="schedule-session-subject">
-                                        <strong class="schedule-subject-name">{{ s.subject.name }}</strong>
-                                        <span class="schedule-subject-code">{{ s.subject.code }}</span>
-                                    </div>
-
-                                    <!-- Baris 3: Kelas & Ruangan -->
-                                    <div class="schedule-meta">
-                                        <span class="schedule-class-chip">Kelas {{ s.class_group.name }}</span>
-                                        <span v-if="s.room" class="schedule-room" :title="`Ruang: ${s.room}`">
-                                            {{ s.room }}
-                                        </span>
-                                        <span v-else class="schedule-room is-muted">Tanpa ruang</span>
-                                    </div>
-
-                                    <!-- Baris 4: Guru & Tombol Aksi -->
-                                    <div class="schedule-session-footer">
-                                        <span class="schedule-teacher" :title="s.teacher.name">
-                                            {{ s.teacher.name }}
-                                        </span>
-                                        <div v-if="can_manage" class="schedule-session-actions">
-                                            <RowActionButton icon-only
-                                                action="edit"
-                                                label="Ubah"
-                                                :aria-label="`Ubah jadwal ${s.subject.name} ${s.start_time}`"
-                                                @click="openEdit(s)"
-                                            />
-                                            <RowActionButton icon-only
-                                                action="delete"
-                                                label="Hapus"
-                                                :aria-label="`Hapus jadwal ${s.subject.name} ${s.start_time}`"
-                                                @click="deleteSchedule(s.id)"
-                                            />
-                                        </div>
-                                    </div>
-                                </article>
-
-                                <div
-                                    v-if="schedulesForDay(d.id).length === 0"
-                                    class="schedule-empty"
-                                >
-                                    <span>Tidak ada sesi terjadwal</span>
-                                    <AppButton variant="secondary" icon="plus"
-                                        v-if="can_manage && active_term"
-                                        type="button"
-                                        class="schedule-empty-add"
-                                        @click="openAdd(d.id)"
-                                    >  Tambah sesi {{ d.name }}
-                                    </AppButton>
-                                </div>
-                            </div>
-                        </section>
-                    </div>
-                </div>
+            <template v-if="showSchedules">
+                <RosterTable
+                    v-if="viewMode === 'roster'"
+                    :days="rosterDays"
+                    :classes="rosterClasses"
+                    :schedules="filteredSchedules"
+                    :conflict-labels="conflictLabelById"
+                    :highlight-conflicts="highlightConflicts && conflicts.length > 0"
+                    :can-manage="can_manage"
+                    :can-add="can_manage && !isNarrowed"
+                    :mark-today="Boolean(active_term.is_active)"
+                    @edit="openEdit"
+                    @add="(day, classId) => openAdd(day, classId)"
+                />
 
                 <!-- Tampilan 2: Tabel Terstruktur (Table View) -->
-                <div v-else class="table-card panel schedule-table-card">
-                    <div class="schedule-table-header">
-                        <div>
-                            <h2>Daftar Sesi Pembelajaran</h2>
-                            <p>Menampilkan {{ filteredSchedules.length }} sesi jadwal berurutan menurut hari dan jam mulai.</p>
-                        </div>
-                    </div>
+                <div v-else class="schedule-table-card">
                     <div class="overflow-x-auto table-scroll" tabindex="0" role="region" aria-label="Tabel jadwal pelajaran">
                         <table class="app-table schedule-table w-full text-left border-collapse text-sm">
                             <thead>
@@ -678,7 +443,7 @@ const deleteSchedule = async (id: number) => {
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr v-for="s in filteredSchedules" :key="s.id">
+                                <tr v-for="s in filteredSchedules" :key="s.id" :class="{ 'is-dimmed': highlightConflicts && conflicts.length && !conflictLabelById[s.id] }">
                                     <td class="font-semibold text-[var(--ink)] whitespace-nowrap">
                                         {{ dayNameMap[s.day_of_week] ?? `Hari ${s.day_of_week}` }}
                                     </td>
@@ -692,7 +457,7 @@ const deleteSchedule = async (id: number) => {
                                         <div class="text-meta text-[var(--ink-soft)] font-mono">{{ s.subject.code }}</div>
                                     </td>
                                     <td class="whitespace-nowrap">
-                                        <span class="schedule-class-chip">Kelas {{ s.class_group.name }}</span>
+                                        {{ s.class_group.name }}
                                     </td>
                                     <td>
                                         <span class="text-[var(--ink-soft)] font-medium">{{ s.teacher.name }}</span>
@@ -703,6 +468,7 @@ const deleteSchedule = async (id: number) => {
                                     </td>
                                     <td class="whitespace-nowrap">
                                         <StatusBadge :status="s.status" size="sm" />
+                                        <span v-if="conflictLabelById[s.id]" class="schedule-row-conflict"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" /></svg>{{ conflictLabelById[s.id] }}</span>
                                     </td>
                                     <td v-if="can_manage" class="text-right whitespace-nowrap">
                                         <div class="inline-flex items-center justify-end gap-1.5">
@@ -743,6 +509,7 @@ const deleteSchedule = async (id: number) => {
                 <strong>{{ is_student ? 'Belum ada jadwal terbit untuk kelasmu' : 'Belum ada jadwal pelajaran' }}</strong>
                 <span>{{ is_student ? 'Jadwal yang sudah diterbitkan sekolah akan muncul di sini.' : 'Tambahkan slot jadwal atau ubah filter untuk melihat jadwal.' }}</span>
             </div>
+            </section>
         </div>
 
         <!-- Modal Tambah / Ubah Slot Jadwal -->
@@ -759,11 +526,11 @@ const deleteSchedule = async (id: number) => {
             <div class="schedule-drawer space-y-4">
                 <div class="flex items-center justify-between border-b pb-3">
                     <div>
-                        <p class="text-meta font-bold text-indigo-600">
+                        <p class="text-meta font-bold text-[var(--ink-soft)]">
                             {{ active_term?.academic_year?.name }} · {{ active_term?.name }}
                         </p>
                         <h3 id="schedule-form-title" class="text-lg font-bold text-[var(--ink)]">
-                            {{ editingId ? 'Ubah Jadwal Pelajaran' : 'Tambah Slot Jadwal Pelajaran' }}
+                            {{ editingId ? 'Ubah sesi' : 'Tambah sesi' }}
                         </h3>
                     </div>
                     <AppButton variant="ghost"
@@ -779,6 +546,7 @@ const deleteSchedule = async (id: number) => {
                 <ul v-if="Object.keys(form.errors).length" role="alert" class="schedule-form-errors">
                     <li v-for="(error, field) in form.errors" :key="field">{{ error }}</li>
                 </ul>
+                <p v-if="editingId && conflictLabelById[editingId]" class="schedule-form-conflict"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" /></svg>{{ conflictLabelById[editingId] }}</p>
                 <p v-if="editingId" class="schedule-form-notice">
                     Perubahan disimpan sebagai draf dan perlu diterbitkan kembali. Jadwal dengan riwayat pertemuan atau guru pengganti tidak dapat diubah.
                 </p>
@@ -833,6 +601,7 @@ const deleteSchedule = async (id: number) => {
                     </div>
 
                     <div class="flex justify-end gap-2 pt-3 border-t">
+                        <AppButton v-if="editingId" variant="danger" keep-label icon="delete" type="button" class="schedule-form-delete" @click="deleteSchedule(editingId)">Hapus</AppButton>
                         <AppButton variant="secondary" type="button" @click="requestCloseForm" >
                             Batal
                         </AppButton>
@@ -855,14 +624,15 @@ const deleteSchedule = async (id: number) => {
 .schedule-drawer .text-slate-600, .schedule-drawer .text-slate-500, .schedule-drawer .text-slate-400 { color: var(--ink-soft); }
 .schedule-drawer button:focus-visible, .schedule-drawer input:focus-visible, .schedule-drawer select:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
 .schedule-close { flex: 0 0 auto; }
-.schedule-form-errors { margin: 0; padding: .75rem 1rem; list-style: disc inside; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--red) 30%, var(--line)); background: var(--red-soft); color: var(--red); font-size: var(--type-sm); font-weight: var(--weight-semibold); }
-.schedule-form-notice { margin: 0; padding: .65rem .85rem; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--gold) 30%, var(--line)); background: var(--gold-soft); color: var(--ink-soft); font-size: var(--type-meta); line-height: 1.45; }
+.schedule-form-delete { margin-right: auto; }
+.schedule-form-conflict { display: flex; align-items: center; gap: 8px; margin: 0 0 16px; color: var(--destructive); font-size: var(--type-sm); font-weight: var(--weight-medium); }
+.schedule-form-errors { margin: 0 0 16px; padding: .75rem 1rem; list-style: disc inside; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--red) 30%, var(--line)); background: var(--red-soft); color: var(--red); font-size: var(--type-sm); font-weight: var(--weight-semibold); }
+.schedule-form-notice { margin: 0 0 16px; padding: .65rem .85rem; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--gold) 30%, var(--line)); background: var(--gold-soft); color: var(--ink-soft); font-size: var(--type-meta); line-height: 1.45; }
 
 /* Page Header & Actions */
 .schedule-page { min-width: 0; }
 .schedule-page :deep(.page-heading) { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.25rem; align-items: center; }
 .schedule-page :deep(.page-heading > div:first-child) { min-width: 0; }
-.schedule-page-kicker { margin: 0 0 .3rem; color: var(--primary); font-size: var(--type-meta); font-weight: var(--weight-bold); }
 .schedule-page-title { margin: 0; color: var(--ink); font-size: var(--type-2xl); font-weight: var(--weight-semibold); letter-spacing: -.01em; line-height: 1.333; }
 .schedule-page-summary { max-width: 65ch; margin: .4rem 0 0; color: var(--ink-soft); font-size: var(--type-sm); line-height: 1.55; }
 .schedule-heading-actions { display: flex; align-items: center; justify-content: flex-end; gap: .55rem; flex-wrap: wrap; }
@@ -874,103 +644,29 @@ const deleteSchedule = async (id: number) => {
 .schedule-view-btn:hover { color: var(--ink); }
 .schedule-view-btn.is-active { background: var(--surface); color: var(--primary); box-shadow: var(--shadow-sm); }
 
-/* Action Buttons */
-.schedule-status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
-
-/* Metrics Strip */
-.schedule-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
-.schedule-metrics-manager { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.schedule-metric { display: grid; gap: .25rem; min-width: 0; padding: .95rem 1.15rem; border-top: 3px solid var(--metric-tone); background: var(--surface); }
-.schedule-metric-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
-.schedule-metric p { margin: 0; color: var(--ink-soft); font-size: var(--type-meta); font-weight: var(--weight-bold); }
-.schedule-metric-badge { display: inline-flex; align-items: center; padding: .15rem .5rem; border-radius: 999px; background: var(--surface-subtle); border: 1px solid var(--line); color: var(--ink-soft); font-size: var(--type-meta); font-weight: var(--weight-semibold); white-space: nowrap; }
-.schedule-metric strong { color: var(--ink); font-size: 1.5rem; font-weight: var(--weight-bold); line-height: 1.15; font-variant-numeric: tabular-nums; }
-.schedule-metric span { color: var(--ink-faint); font-size: var(--type-meta); line-height: 1.4; }
-.schedule-metric-slots { --metric-tone: var(--primary); }
-.schedule-metric-published { --metric-tone: var(--green); }
-.schedule-metric-drafts { --metric-tone: var(--gold); }
-
-/* Student Context Bar */
-.schedule-student-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .75rem 1rem; flex-wrap: wrap; }
-.schedule-student-context { display: flex; align-items: center; gap: .5rem; color: var(--ink-soft); font-size: var(--type-sm); font-weight: var(--weight-semibold); flex-wrap: wrap; }
-.schedule-student-context strong { color: var(--ink); font-weight: var(--weight-bold); }
-.schedule-student-context::before { content: ''; width: .55rem; height: .55rem; flex: 0 0 auto; border-radius: 50%; background: var(--primary); box-shadow: 0 0 0 4px var(--primary-soft); }
-.schedule-context-sep { color: var(--line-strong); }
-.schedule-student-search { flex: 0 1 280px; min-width: 220px; }
-
-/* Filter Controls (Non-Student) */
-.schedule-controls-card { padding: 1rem 1.15rem; }
-.schedule-controls { display: grid; grid-template-columns: minmax(190px, 1.15fr) minmax(160px, 1fr) minmax(160px, 1fr) minmax(180px, 1.1fr) auto; align-items: end; gap: .75rem; }
-.schedule-term-control, .schedule-filter-control { display: grid; gap: .35rem; min-width: 0; color: var(--ink-soft); font-size: var(--type-meta); font-weight: var(--weight-bold); }
-.schedule-term-control select, .schedule-filter-control select { display: block; width: 100%; max-width: 100%; min-width: 0; height: var(--control-height, 40px); padding: 0 .75rem; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); color: var(--ink); font-size: var(--type-control); font-weight: var(--weight-medium); }
-.schedule-term-control select:disabled { cursor: not-allowed; opacity: .65; }
-.schedule-search-input { width: 100%; }
-
-/* Subbar: Day Pills & Status Toggle */
-.schedule-subbar { display: flex; align-items: center; justify-content: space-between; gap: .85rem; padding: .6rem .85rem; flex-wrap: wrap; }
-.schedule-day-pills { display: flex; flex-wrap: wrap; }
-.schedule-day-pill { display: inline-flex; border: 1px solid transparent; background: transparent; color: var(--ink-soft); transition: background-color .15s ease, color .15s ease, border-color .15s ease; }
-.schedule-day-pill:hover { color: var(--ink); background: var(--surface-subtle); border-color: var(--line); }
-.schedule-day-pill.is-active { color: var(--primary-strong); background: var(--primary-soft); border-color: color-mix(in srgb, var(--primary) 30%, var(--line)); }
-.schedule-day-pill.is-empty:not(.is-active) { opacity: .65; }
-.schedule-pill-count { display: inline-grid; place-items: center; min-width: 20px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--surface-strong); color: var(--ink-soft); font-style: normal; font-size: var(--type-meta); font-weight: var(--weight-bold); font-variant-numeric: tabular-nums; }
-.schedule-day-pill.is-active .schedule-pill-count { background: var(--primary-action); color: #fff; }
-
-.schedule-subbar-right { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; margin-left: auto; }
-.schedule-status-pills { display: inline-flex; background: var(--surface-subtle); border: 1px solid var(--line); }
-.schedule-status-pill { border: 0; background: transparent; color: var(--ink-soft); transition: background-color .15s ease, color .15s ease; }
-.schedule-status-pill.is-active { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm); }
-.schedule-sunday-toggle { display: inline-flex; align-items: center; gap: .4rem; color: var(--ink-soft); font-size: var(--type-meta); font-weight: var(--weight-semibold); cursor: pointer; user-select: none; }
-
-/* Weekly Timetable Grid */
-.schedule-week-scroll { min-width: 0; width: 100%; max-width: 100%; overflow-x: auto; padding-bottom: .25rem; scrollbar-color: var(--line-strong) transparent; }
-.schedule-week-grid { display: grid; width: 100%; grid-template-columns: repeat(3, minmax(240px, 1fr)); align-items: stretch; gap: .9rem; }
-.schedule-week-grid.is-single-day { grid-template-columns: minmax(0, 1fr); }
-.schedule-week-grid.is-single-day .schedule-day-body { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: .75rem; }
-
-/* Day Column Card */
-.schedule-day-card { min-width: 0; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow-sm); overflow: hidden; }
-.schedule-day-header { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .75rem .9rem; background: var(--surface-subtle); border-bottom: 1px solid var(--line); }
-.schedule-day-title { display: flex; align-items: center; gap: .5rem; min-width: 0; }
-.schedule-day-title h3 { margin: 0; color: var(--ink); font-size: var(--type-md); font-weight: var(--weight-bold); letter-spacing: -.01em; }
-.schedule-day-count { display: inline-flex; align-items: center; padding: .15rem .5rem; border-radius: 999px; background: var(--surface-strong); color: var(--ink-soft); font-size: var(--type-meta); font-weight: var(--weight-bold); font-variant-numeric: tabular-nums; }
-.schedule-day-count.has-sessions { color: var(--primary-strong); background: var(--primary-soft); }
-
-/* Session Card inside Day Column */
-.schedule-day-body { padding: .7rem; display: flex; flex-direction: column; gap: .6rem; flex: 1; }
-.schedule-session { display: flex; flex-direction: column; gap: .45rem; min-width: 0; padding: .75rem; border-radius: 8px; border: 1px solid var(--line); border-left: 3px solid var(--primary); background: var(--surface-subtle); transition: border-color .16s ease, box-shadow .16s ease, background-color .16s ease; }
-.schedule-session.is-draft { border-left-color: var(--gold); }
-.schedule-session:hover { background: var(--surface); border-color: color-mix(in srgb, var(--primary) 35%, var(--line)); box-shadow: var(--shadow-sm); }
-
-.schedule-session-top { display: flex; align-items: center; justify-content: space-between; gap: .4rem; flex-wrap: wrap; }
-.schedule-time-badge { display: inline-flex; align-items: center; gap: .3rem; padding: .2rem .5rem; border-radius: .4rem; background: var(--primary-soft); color: var(--primary-strong); font-size: var(--type-meta); font-weight: var(--weight-bold); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.schedule-time-badge svg { width: 12px; height: 12px; flex: 0 0 12px; }
-
-.schedule-session-subject { display: flex; flex-direction: column; gap: .1rem; min-width: 0; margin-top: .1rem; }
-.schedule-subject-name { color: var(--ink); font-size: var(--type-sm); font-weight: var(--weight-bold); line-height: 1.3; overflow-wrap: anywhere; }
-.schedule-subject-code { color: var(--ink-faint); font-family: var(--font-mono); font-size: var(--type-meta); font-weight: var(--weight-semibold); }
-
-.schedule-meta { display: flex; align-items: center; justify-content: space-between; gap: .4rem; flex-wrap: wrap; margin-top: .1rem; padding-top: .4rem; border-top: 1px dashed var(--line); font-size: var(--type-meta); }
-.schedule-class-chip { display: inline-flex; align-items: center; padding: .15rem .45rem; border-radius: .35rem; background: var(--surface); border: 1px solid var(--line); color: var(--ink); font-size: var(--type-meta); font-weight: var(--weight-bold); white-space: nowrap; }
-.schedule-room { color: var(--ink-soft); font-family: var(--font-mono); font-size: var(--type-meta); font-weight: var(--weight-semibold); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 120px; }
-.schedule-room.is-muted { color: var(--ink-faint); font-family: var(--font-sans); font-weight: var(--weight-regular); font-style: italic; }
-
-.schedule-session-footer { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-top: .1rem; }
-.schedule-teacher { min-width: 0; flex: 1; color: var(--ink-soft); font-size: var(--type-meta); font-weight: var(--weight-semibold); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.schedule-session-actions { display: inline-flex; align-items: center; gap: .25rem; flex: 0 0 auto; }
-.schedule-session :deep(.row-action-button span) { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-
-/* Empty Day State */
-.schedule-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .45rem; flex: 1; min-height: 110px; padding: 1rem .5rem; border: 1px dashed var(--line); border-radius: 8px; color: var(--ink-faint); text-align: center; font-size: var(--type-meta); }
+/* Lembar jadwal */
+.schedule-sheet { overflow: hidden; padding: 0; }
+.schedule-conflict-alert { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 16px; color: var(--ink); background: var(--destructive-soft); border-bottom: 1px solid var(--line); font-size: var(--type-sm); }
+.schedule-conflict-alert p { flex: 1 1 240px; margin: 0; }
+.schedule-conflict-alert strong { font-weight: var(--weight-semibold); }
+.schedule-conflict-alert button { min-height: 36px; padding: 0 12px; color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); font-size: var(--type-sm); font-weight: var(--weight-medium); cursor: pointer; }
+.schedule-conflict-alert button[aria-pressed='true'] { color: var(--surface); background: var(--destructive); border-color: var(--destructive); }
+.schedule-conflict-alert button:focus-visible, .schedule-filters :is(select, input):focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+.schedule-conflict-alert > svg, .schedule-row-conflict svg, .schedule-form-conflict svg { width: 16px; height: 16px; flex: 0 0 16px; color: var(--destructive); }
+.schedule-filter-toggle { display: none; }
+.schedule-filters { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.schedule-filters label { display: grid; gap: 4px; min-width: 0; color: var(--ink-soft); font-size: var(--type-meta); }
+.schedule-filters :is(select, input) { width: 100%; height: 36px; min-height: 36px; padding-block: 0; padding-left: 10px; color: var(--ink); background-color: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); font-size: var(--type-sm); }
+.schedule-filters select { max-width: 220px; padding-right: 32px; text-overflow: ellipsis; }
+.schedule-filters .filter-search { flex: 1 1 180px; max-width: 300px; }
 
 /* Table View */
-.schedule-table-card { overflow: hidden; }
-.schedule-table-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.25rem; border-bottom: 1px solid var(--line); }
-.schedule-table-header h2 { margin: 0; color: var(--ink); font-size: var(--type-md); font-weight: var(--weight-bold); }
-.schedule-table-header p { margin: .15rem 0 0; color: var(--ink-soft); font-size: var(--type-meta); }
+.schedule-time-badge { font-variant-numeric: tabular-nums; }
+.schedule-row-conflict { display: flex; align-items: center; gap: 4px; margin-top: 4px; color: var(--destructive); font-size: var(--type-meta); font-weight: var(--weight-medium); }
+.schedule-table .is-dimmed { opacity: .35; }
 
 /* Empty All State */
-.schedule-no-results { display: grid; gap: .35rem; padding: 2.25rem 1.5rem; border: 1px dashed var(--line-strong); border-radius: 8px; background: var(--surface); color: var(--ink-soft); text-align: center; }
+.schedule-no-results { display: grid; gap: .35rem; padding: 2.25rem 1.5rem; color: var(--ink-soft); text-align: center; }
 .schedule-no-results strong { color: var(--ink); font-size: var(--type-md); }
 .schedule-no-results span { font-size: var(--type-sm); line-height: 1.5; }
 
@@ -978,23 +674,20 @@ const deleteSchedule = async (id: number) => {
 @media (max-width: 1180px) {
     .schedule-page :deep(.page-heading) { grid-template-columns: minmax(0, 1fr); }
     .schedule-heading-actions { justify-content: flex-start; }
-    .schedule-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .schedule-reset { grid-column: 1 / -1; justify-self: end; }
-    .schedule-week-grid { grid-template-columns: repeat(2, minmax(240px, 1fr)); }
 }
 
 @media (max-width: 720px) {
     .schedule-heading-actions { width: 100%; }
     .schedule-view-toggle { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
     .schedule-action-button { flex: 1 1 auto; }
-    .schedule-controls, .schedule-metrics, .schedule-metrics-manager { grid-template-columns: minmax(0, 1fr); }
-    .schedule-reset { width: 100%; justify-self: stretch; }
-    .schedule-week-grid { grid-template-columns: minmax(0, 1fr); }
-    .schedule-day-pills { overflow-x: auto; flex-wrap: nowrap; width: 100%; scrollbar-width: none; }
-    .schedule-day-pills::-webkit-scrollbar { display: none; }
-    .schedule-day-pill { flex: 0 0 auto; }
-    .schedule-subbar-right { width: 100%; justify-content: space-between; }
-    .schedule-student-search { flex: 1 1 100%; }
+    .schedule-filter-toggle { display: block; width: 100%; min-height: 44px; color: var(--ink); background: var(--surface); border: 0; border-bottom: 1px solid var(--line); font-size: var(--type-sm); font-weight: var(--weight-medium); cursor: pointer; }
+    .schedule-filter-toggle:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+    .schedule-filters { display: none; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .schedule-filters.is-open { display: grid; }
+    .schedule-filters .filter-term, .schedule-filters .filter-search { grid-column: 1 / -1; max-width: none; }
+    .schedule-filters select { max-width: none; }
+    .schedule-filters :is(select, input), .schedule-conflict-alert button { height: 44px; min-height: 44px; }
+    .schedule-conflict-alert button { width: 100%; }
 }
 
 @media (max-width: 600px) {
@@ -1003,5 +696,3 @@ const deleteSchedule = async (id: number) => {
     .schedule-drawer .grid-cols-2, .schedule-drawer .grid-cols-3 { grid-template-columns: 1fr; }
 }
 </style>
-
-

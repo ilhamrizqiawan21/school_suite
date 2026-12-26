@@ -55,12 +55,16 @@ Tulis ulang sesuai aturan 11:
 - Peta kategori tetap dan dicatat di `projects/school_suite/theme.md` di repo standar: siswa = biru, guru = hijau, kelas = amber, mata pelajaran = ungu, peringatan/perlu tindakan = amber, galat = merah. Dua kartu bersebelahan tidak boleh sama warna kecuali sama makna. Ganti hex `#2563eb/#16a34a/#d97706/#7c3aed/#e11d48/#475569` dengan `--chart-1..6` + `--tint-*`.
 - Angka nol/tidak tersedia tampil "—". Kartu yang punya `href` mendapat hover naik 1–2 px dan bayangan lembut; kartu non-klik tanpa hover.
 - Maks 4 kartu per baris desktop, 2 di tablet/ponsel.
+- **Pengecualian (26 Des 2026, disetujui User): halaman bergaya buku kerja tidak memakai kartu ringkasan.** Angkanya ditulis sebagai satu kalimat di bawah judul, dan yang ditandai hanya hal yang perlu tindakan. Sudah berlaku di `Academic/Attendance/Index.vue`, `Academic/Schedules/Index.vue`, Beranda guru serta wali kelas (`Dashboard/TeacherHome.vue`), Data siswa (`Academic/Students/Index.vue`, angkanya menjadi tab penyaring), dan semua beranda peran lain (`Pages/Dashboard/`).
 
 ### K3. Dasbor (`Pages/Dashboard.vue`, 1.227 baris)
 - Salam: satu baris `text-2xl`; tanggal sebagai teks biasa di kanan (bukan kapsul).
 - **Hapus bagian "Akses cepat"** (mengulang menu). "Mulai dari sini" diubah menjadi daftar tugas per peran dengan data nyata (jumlah yang perlu tindakan, link ke daftar terfilter); bila tidak ada data, tampilkan empty state yang menyebut sebabnya dan satu aksi.
 - Ganti glif "→" dengan ikon Lucide `chevron-right` 16 px.
 - "Kabar sekolah": tampilkan hanya data nyata; hentikan teks "demo".
+- **Beranda guru dan wali kelas (26 Des 2026, disetujui User):** `Dashboard/TeacherHome.vue` membuka dengan agenda pekan, dan hari ini satu-satunya bidang berwarna penuh. Daftar "Belum tuntas" hanya memuat pekerjaan yang jumlahnya lebih dari 0, berurutan: presensi, jurnal, tugas, nilai, jadwal bentrok. Nilai dihitung hanya pada komponen milik penugasan guru yang sudah mulai diisi. Tidak ada pintasan menu, kartu angka, atau grafik.
+- **Beranda peran lain (26 Des 2026, disetujui User):** satu komponen per peran di `Pages/Dashboard/`, sengaja tidak diseragamkan. Kepala sekolah: kehadiran dan kemajuan semester beserta penanggung jawabnya. Admin: daftar yang belum lengkap dan login gagal. Operator: tabel kelengkapan rombel, dan hanya isian yang kurang yang menjadi tautan. Siswa: pelajaran terdekat, lalu tugas dan ujian yang masih bisa dikerjakan. Peran layanan: antreannya, lalu halaman kerja yang diizinkan. Bingkai bersama ada di `dashboard-workspace.css`; paling banyak satu bidang berwarna penuh (`.home-lead`) per beranda.
+- Tombol di beranda harus membuka halaman yang bisa menyelesaikan pekerjaan itu. Jumlah akun siswa di beranda operator hanya informasi karena panel belum bisa menautkan akun ke siswa.
 - Maksimal satu area bergradien (topbar). Panel daftar memakai kepala tint lembut yang sama dengan header tabel.
 
 ### K4. Tabel (`.app-table`, `.table-card table`, tabel per halaman)
@@ -71,6 +75,7 @@ Tulis ulang sesuai aturan 11:
 - Sel kosong selalu "—". Teks panjang dipotong dengan elipsis + tooltip.
 - URL/ID teknis boleh monospace `text-xs`, tidak lebih.
 - Aksi: kolom paling kanan, tombol ikon persegi 32×32 seragam; Lihat/Ubah netral, Hapus destruktif; tooltip + `aria-label` + konfirmasi hapus. Ikon "kunci" pada Data siswa harus punya tooltip yang menyebut aksinya.
+- **Data siswa (26 Des 2026, disetujui User):** baris dikelompokkan per rombel lewat baris kepala kelompok (`scope="rowgroup"`), urutannya dari server, dan siswa aktif tanpa rombel di paling atas. Kelompok yang bersambung ke halaman berikutnya diberi kepala lagi dengan kata "lanjutan". `StatusBadge` di tabel ini tampil sebagai ikon dan teks tanpa kapsul (pengecualian K5).
 
 ### K5. Lencana status (`StatusBadge.vue` + badge lokal)
 - Satu bentuk: tinggi 22 px, `text-xs` 500, latar tint status, teks kontras ≥4,5:1, radius pil. Hanya status nyata (aktif, draft, gagal, pemeliharaan); tidak ada lencana dekoratif. Peta kata→warna dibuat sekali.

@@ -31,6 +31,7 @@ use App\Modules\Assessment\Infrastructure\Models\Score;
 use App\Modules\Assessment\Infrastructure\Models\StudentAttitude;
 use App\Modules\Core\Infrastructure\Models\Role;
 use App\Modules\Core\Infrastructure\Models\School;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Cache;
@@ -245,6 +246,32 @@ class AssessmentControllersTest extends TestCase
             'subject_id' => $subject->id,
             'class_group_id' => $this->classGroup->id,
         ]);
+    }
+
+    public function test_reporting_attendance_counts_only_active_students_within_the_term(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2027-01-03'));
+        $this->otherStudent->update(['status' => 'transferred']);
+        foreach ([
+            [$this->enrollment->id, '2026-07-14', 'absent'],
+            [$this->enrollment->id, '2026-07-15', 'present'],
+            [$this->enrollment->id, '2026-12-20', 'present'],
+            [$this->enrollment->id, '2026-12-21', 'absent'],
+            [$this->otherEnrollment->id, '2026-07-15', 'absent'],
+        ] as [$enrollment, $date, $status]) {
+            DB::table('attendance_records')->insert([
+                'school_id' => $this->school->id,
+                'enrollment_id' => $enrollment,
+                'date' => $date,
+                'type' => 'daily',
+                'status' => $status,
+            ]);
+        }
+
+        $this->actingAs($this->adminUser)->get('/laporan')->assertOk()
+            ->assertInertia(fn ($page) => $page
+                ->where('metrics.attendance_rate', 100)
+                ->has('trends', 2));
     }
 
     public function test_guest_is_redirected_to_login(): void
@@ -1095,6 +1122,11 @@ class AssessmentControllersTest extends TestCase
 
     public function test_class_ledger_view_returns_matrix_data_and_json(): void
     {
+        $this->actingAs($this->teacherUser)->post(route('assessment.scores.store'), [
+            'component_id' => $this->component->id,
+            'scores' => [['enrollment_id' => $this->enrollment->id, 'raw_score' => 0]],
+        ])->assertRedirect()->assertSessionHasNoErrors();
+
         $response = $this->actingAs($this->homeroomUser)
             ->get(route('assessment.reports.ledger', [
                 'class_group_id' => $this->classGroup->id,
@@ -1116,6 +1148,13 @@ class AssessmentControllersTest extends TestCase
             ]));
 
         $jsonResponse->assertOk();
+        $subjectId = $jsonResponse->json('subjects.0.id');
+        $rows = collect($jsonResponse->json('students'))->keyBy('enrollment_id');
+        $this->assertEquals(0, $rows[$this->enrollment->id]['grades'][$subjectId]);
+        $this->assertSame(false, $rows[$this->enrollment->id]['grade_pass_status'][$subjectId]);
+        $this->assertArrayNotHasKey($subjectId, $rows[$this->otherEnrollment->id]['grades']);
+        $this->assertArrayNotHasKey($subjectId, $rows[$this->otherEnrollment->id]['grade_pass_status']);
+
         $jsonResponse->assertJsonStructure([
             'class_group',
             'term',

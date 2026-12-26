@@ -185,10 +185,10 @@ const retryBatch = (logId: number) => {
 
     <AppLayout title="Integrasi & Kanal Eksternal">
         <div class="space-y-6">
-            <div class="flex flex-wrap items-start justify-between gap-4">
+            <header class="page-heading">
                 <div>
-                    <h1 class="text-xl font-bold text-[var(--ink)]">Integrasi Sistem & Kanal Eksternal</h1>
-                    <p class="mt-1 text-sm text-[var(--ink-soft)]">
+                    <h1>Integrasi Sistem & Kanal Eksternal</h1>
+                    <p>
                         Pengaturan konektivitas EMIS, RDM, SLiMS, rekonsiliasi berkas CSV/JSON, serta konfigurasi aman penyedia kanal eksternal.
                     </p>
                 </div>
@@ -211,7 +211,7 @@ const retryBatch = (logId: number) => {
                         Kanal Eksternal & Perangkat
                     </button>
                 </div>
-            </div>
+            </header>
 
             <div v-if="healthResult" class="rounded-lg border px-4 py-3 text-xs" :class="healthResult.fallback_active ? 'border-amber-200 bg-amber-50 text-amber-950' : 'border-emerald-200 bg-emerald-50 text-emerald-950'">
                 <strong>{{ healthResult.system_key.toUpperCase() }} ({{ configurationLabels[healthResult.status] ?? healthResult.status }}):</strong> {{ healthResult.message }}
@@ -285,7 +285,7 @@ const retryBatch = (logId: number) => {
                                 <h2 class="text-base font-semibold text-[var(--ink)]">Validasi Berkas untuk Rekonsiliasi</h2>
                                 <p class="text-xs text-[var(--ink-faint)]">Periksa validitas baris dan simpan hasil rekonsiliasi. Data tujuan tetap memerlukan proses impor terpisah.</p>
                             </div>
-                            <select v-model="selectedSystem" class="rounded-lg border border-[var(--line)] px-3 py-1.5 text-sm">
+                            <select v-model="selectedSystem" aria-label="Pilih sistem akademik" class="rounded-lg border border-[var(--line)] px-3 py-1.5 text-sm">
                                 <option v-for="sys in workspace.academic_systems" :key="sys.system_key" :value="sys.system_key">{{ sys.label }}</option>
                             </select>
                         </div>

@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import AppButton from '@/components/AppButton.vue';
-import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
 import { Head, router, useForm } from '@inertiajs/vue3';
 import { computed, ref, watch } from 'vue';
 import AppLayout from '../../../layouts/AppLayout.vue';
@@ -353,37 +352,6 @@ const printScores = () => window.print();
                 </div>
             </section>
 
-            <div class="ss-summary-grid">
-                <MetricSummaryCard
-                    label="Jumlah siswa"
-                    :value="localRows.length"
-                    note="pada rombel terpilih"
-                    tone="blue"
-                    icon="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"
-                />
-                <MetricSummaryCard
-                    label="Sudah dinilai"
-                    :value="`${gradedCount}/${localRows.length}`"
-                    :note="`${localRows.length - gradedCount} siswa belum diisi`"
-                    tone="green"
-                    icon="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-                />
-                <MetricSummaryCard
-                    label="Di bawah KKTP"
-                    :value="belowPassingCount"
-                    note="berdasarkan nilai akhir saat ini"
-                    tone="rose"
-                    icon="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                />
-                <MetricSummaryCard
-                    label="Aturan remedial"
-                    :value="`Maks. ${passingGrade}`"
-                    note="dibatasi maksimal KKTP"
-                    tone="amber"
-                    icon="M12 3l8 3v5c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6l8-3z"
-                />
-            </div>
-
             <!-- Filter Rombel & Komponen -->
             <div class="toolbar panel grade-toolbar">
                 <div class="score-filter-field">
@@ -436,7 +404,8 @@ const printScores = () => window.print();
                     <div>
                         <p class="eyebrow">{{ selectedCourse?.subject_name ?? 'Penilaian kelas' }} · {{ selectedCourse?.class_name ?? selectedClass?.name ?? 'Rombel' }}</p>
                         <h2>Lembar nilai kelas</h2>
-                        <p>Isi nilai pada setiap komponen. Nilai akhir dan rata-rata berbobot dihitung otomatis sesuai KKTP.</p>
+                        <p v-if="localRows.length">{{ gradedCount }} dari {{ localRows.length }} nilai {{ currentComponent?.name ?? 'komponen' }} terisi · {{ belowPassingCount }} siswa dengan nilai akhir di bawah KKTP.</p>
+                        <p v-if="components.length">Nilai remedial dibatasi sampai KKTP komponen ({{ passingGrade }}).</p>
                     </div>
                     <div class="score-table-tools">
                         <label class="student-search search-control-shell">
@@ -448,12 +417,12 @@ const printScores = () => window.print();
                 </div>
 
                 <div class="table-scroll" tabindex="0" role="region" aria-label="Tabel data">
-                        <table class="app-table grade-table score-input-table">
+                        <table class="app-table table-lock-name grade-table score-input-table">
                         <thead>
                             <tr>
                                 <th scope="col" rowspan="2" class="score-index-col">No</th>
                                 <th scope="col" rowspan="2" class="score-nis-col">NIS</th>
-                                <th scope="col" rowspan="2" class="score-name-col">Nama siswa</th>
+                                <th scope="col" rowspan="2" class="score-name-col is-name">Nama siswa</th>
                                 <th scope="colgroup" :colspan="Math.max(components.length, 1)" class="score-group-heading">Komponen penilaian</th>
                                 <th scope="col" rowspan="2" class="score-average-col">Rata-rata akhir</th>
                                 <th scope="col" rowspan="2" class="score-notes-col">Catatan guru</th>
@@ -478,7 +447,7 @@ const printScores = () => window.print();
                                 <td class="score-nis-cell">
                                     {{ row.nis }}
                                 </td>
-                                <td class="score-name-cell">
+                                <td class="score-name-cell is-name">
                                     {{ row.name }}
                                 </td>
                                 <td v-for="component in components" :key="component.id" class="score-component-cell" :class="{ 'is-active-component': String(component.id) === String(selectedComponentId) }">
@@ -525,7 +494,7 @@ const printScores = () => window.print();
 </template>
 
 <style scoped>
-.score-page { max-width: 1280px; margin: 0 auto; }
+.score-page { max-width: 1280px; margin: 0; }
 .score-hero { align-items: center; }
 .score-hero-actions { display: flex; align-items: center; justify-content: flex-end; gap: .5rem; flex-wrap: wrap; }
 .score-hero-context { display: grid; gap: .2rem; padding: .85rem 1rem; color: var(--ink-soft); background: var(--primary-soft); border: 1px solid color-mix(in srgb, var(--primary) 18%, var(--line)); border-radius: var(--radius-md); }
@@ -548,7 +517,7 @@ const printScores = () => window.print();
 .course-card-body { display: grid; min-width: 0; gap: .12rem; }
 .course-card-body strong, .course-card-body small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .course-card-body strong { color: var(--ink); font-size: var(--type-sm); }
-.course-card-body small { color: var(--ink-faint); font-size: var(--type-meta); }
+.course-card-body small { color: var(--ink-soft); font-size: var(--type-meta); }
 .course-card-mark { margin-left: auto; color: var(--primary); font-size: 1rem; font-weight: var(--weight-bold); }
 .score-summary { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .score-summary-card { min-width: 0; padding: 1rem; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--primary); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); }
@@ -616,7 +585,7 @@ const printScores = () => window.print();
 }
 @media (max-width: 900px) { .score-hero { align-items: stretch; flex-direction: column; } .score-hero-actions { justify-content: flex-start; } .score-hero-context { width: 100%; } .grade-toolbar { grid-template-columns: 1fr 1fr; } .score-toolbar-actions { grid-column: 1 / -1; justify-content: space-between; } .score-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .score-summary { grid-template-columns: 1fr 1fr; gap: .55rem; } .score-summary-card { padding: .75rem; } .score-summary-card strong { font-size: 1.25rem; } .grade-toolbar { grid-template-columns: 1fr; } .score-toolbar-actions { grid-column: auto; align-items: stretch; flex-direction: column; } .score-filter-context { text-align: left; } .score-table-heading { align-items: flex-start; flex-direction: column; } .score-table-tools { width: 100%; justify-content: space-between; } .student-search { width: min(100%, 240px); } .workspace-tabs { margin-inline: -.15rem; } }
-.score-hero{align-items:center;margin-bottom:0;padding:1.25rem 1.5rem}
+.score-hero{margin-bottom:1rem;padding:0}
 .score-hero .eyebrow{margin:0 0 .25rem}
 .score-hero h1{margin:0;font-size: var(--type-2xl);font-weight: var(--weight-semibold);letter-spacing:-.035em;line-height:1.15}
 .score-hero>div>p:last-child{max-width:62ch;color:var(--ink-soft);font-size:var(--type-sm);line-height:1.55}

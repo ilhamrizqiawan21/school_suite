@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useShowMore } from '@/composables/useShowMore';
 import { useConfirmedDialogClose } from '@/composables/useUnsavedDialog';
 import { requestConfirmation } from '@/composables/useActionConfirmation';
 import AppButton from '@/components/AppButton.vue';
@@ -113,6 +114,9 @@ const markRead = (notification: NotificationItem) => {
 };
 const requestAnnouncementClose = useConfirmedDialogClose(announcementForm, () => { showAnnouncementForm.value = false; announcementForm.reset(); announcementForm.clearErrors(); });
 const requestEventClose = useConfirmedDialogClose(eventForm, () => { showEventForm.value = false; eventForm.reset(); eventForm.clearErrors(); });
+const announcementList = useShowMore(() => props.announcements);
+const eventList = useShowMore(() => props.events);
+const notificationList = useShowMore(() => props.notifications);
 </script>
 
 <template>
@@ -162,7 +166,7 @@ const requestEventClose = useConfirmedDialogClose(eventForm, () => { showEventFo
 
                 <div v-if="tab === 'announcements'" class="comm-list">
                     <div class="list-heading"><div><h2>Pengumuman sekolah</h2><p>Informasi yang masih berlaku untuk Anda dan pengumuman yang Anda buat.</p></div><AppButton variant="primary" v-if="can_manage" type="button" class="primary-button" @click="showAnnouncementForm = true">Buat pengumuman</AppButton></div>
-                    <article v-for="item in announcements" :key="item.id" class="announcement-card">
+                    <article v-for="item in announcementList.shown" :key="item.id" class="announcement-card">
                         <div class="announcement-date"><template v-if="item.published_at"><strong>{{ new Date(item.published_at).getDate() }}</strong><span>{{ formatDateShared(item.published_at).split(' ')[1] ?? '—' }}</span></template><span v-else>—</span></div>
                         <div class="comm-body">
                             <p class="eyebrow">{{ audienceLabel(item.audience_role, item.class_group) }}</p>
@@ -175,12 +179,13 @@ const requestEventClose = useConfirmedDialogClose(eventForm, () => { showEventFo
                             <RowActionButton v-if="can_manage" action="delete" label="Hapus" :aria-label="`Hapus pengumuman ${item.title}`" @click="remove(`/komunikasi/pengumuman/${item.id}`, `pengumuman “${item.title}”`)" />
                         </div>
                     </article>
+                    <AppButton v-if="announcementList.remaining" type="button" variant="secondary" class="show-more" @click="announcementList.showMore()">Tampilkan lagi ({{ announcementList.remaining }} pengumuman)</AppButton>
                     <div v-if="!announcements.length" class="empty-state"><strong>Belum ada pengumuman</strong><p>Informasi terbaru sekolah akan tampil di sini.</p></div>
                 </div>
 
                 <div v-else-if="tab === 'calendar'" class="comm-list timeline-list">
                     <div class="list-heading"><div><h2>Agenda sekolah</h2><p>Kegiatan mulai dari satu bulan terakhir, diurutkan menurut waktu mulai.</p></div><AppButton variant="primary" icon="plus" v-if="can_manage" type="button" class="primary-button" @click="showEventForm = true">Tambah agenda</AppButton></div>
-                    <article v-for="event in events" :key="event.id" class="timeline-event">
+                    <article v-for="event in eventList.shown" :key="event.id" class="timeline-event">
                         <div class="timeline-dot" :data-type="event.event_type"></div>
                         <div class="comm-body">
                             <p class="eyebrow">{{ eventTypeLabel(event.event_type) }} · {{ audienceLabel(event.audience_role, event.class_group) }}</p>
@@ -190,15 +195,17 @@ const requestEventClose = useConfirmedDialogClose(eventForm, () => { showEventFo
                         </div>
                         <RowActionButton v-if="can_manage" action="delete" label="Hapus" :aria-label="`Hapus agenda ${event.title}`" @click="remove(`/komunikasi/kalender/${event.id}`, `agenda “${event.title}”`)" />
                     </article>
+                    <AppButton v-if="eventList.remaining" type="button" variant="secondary" class="show-more" @click="eventList.showMore()">Tampilkan lagi ({{ eventList.remaining }} agenda)</AppButton>
                     <div v-if="!events.length" class="empty-state"><strong>Belum ada agenda</strong><p>Agenda akademik akan tampil secara kronologis.</p></div>
                 </div>
 
                 <div v-else class="comm-list">
                     <div class="list-heading"><div><h2>Notifikasi Anda</h2><p>Pilih notifikasi untuk menandainya telah dibaca.</p></div></div>
                     <div class="notification-toolbar"><span>{{ unreadCount }} belum dibaca</span><AppButton variant="ghost" size="sm" v-if="unreadCount" type="button" class="text-button" @click="router.post(`${communicationBase}/notifikasi/baca-semua`)">Tandai semua dibaca</AppButton></div>
-                    <button v-for="item in notifications" :key="item.id" type="button" class="notification-item" :class="{ unread: !item.read_at }" @click="markRead(item)">
+                    <button v-for="item in notificationList.shown" :key="item.id" type="button" class="notification-item" :class="{ unread: !item.read_at }" @click="markRead(item)">
                         <span class="notification-dot"></span><span><strong>{{ item.title }}</strong><small>{{ item.body }} · {{ formatDate(item.created_at) }}</small></span>
                     </button>
+                    <AppButton v-if="notificationList.remaining" type="button" variant="secondary" class="show-more" @click="notificationList.showMore()">Tampilkan lagi ({{ notificationList.remaining }} notifikasi)</AppButton>
                     <div v-if="!notifications.length" class="empty-state"><strong>Belum ada notifikasi</strong><p>Pemberitahuan pribadi akan tampil di sini.</p></div>
                 </div>
             </section>
@@ -238,7 +245,7 @@ const requestEventClose = useConfirmedDialogClose(eventForm, () => { showEventFo
 .comm-notice { padding: .9rem 1rem; border: 1px solid var(--line); border-radius: 8px; background: var(--green-soft); color: var(--ink); font-size: var(--type-sm); }
 .comm-tabs { flex-wrap: wrap; }
 .comm-tabs button { min-height: 44px; }
-.comm-tabs b { margin-left: .25rem; color: var(--ink-faint); font-weight: var(--weight-bold); }
+.comm-tabs b { margin-left: .25rem; color: var(--ink-soft); font-weight: var(--weight-bold); }
 .list-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .15rem 0 .4rem; }
 .list-heading h2 { color: var(--ink); font-size: var(--type-md); font-weight: var(--weight-bold); }
 .list-heading p, .modal-heading p:not(.eyebrow), .form-hint { margin-top: .3rem; color: var(--ink-soft); font-size: var(--type-meta); line-height: 1.5; }

@@ -200,6 +200,7 @@ class ReportGeneratorService
 
             $subjectScores = [];
             $gradeMap = [];
+            $gradePassStatus = [];
             $totalFinalScore = 0.0;
             $subjectCount = 0;
 
@@ -221,6 +222,7 @@ class ReportGeneratorService
                         $scoreVal = round((float) $grade['final_score'], 2);
                         $subjectScores[$grade['subject_name']] = $scoreVal;
                         $gradeMap[(int) $grade['subject_id']] = $scoreVal;
+                        $gradePassStatus[(int) $grade['subject_id']] = $grade['is_passed'] ?? $grade['is_passing'] ?? null;
                         $totalFinalScore += $scoreVal;
                         $subjectCount++;
                     }
@@ -258,6 +260,7 @@ class ReportGeneratorService
                         $scoreVal = round((float) $calc['final_score'], 2);
                         $subjectScores[$ta->subject_name] = $scoreVal;
                         $gradeMap[(int) $ta->subject_id] = $scoreVal;
+                        $gradePassStatus[(int) $ta->subject_id] = $calc['is_passed'];
                         $totalFinalScore += $scoreVal;
                         $subjectCount++;
                     }
@@ -283,6 +286,7 @@ class ReportGeneratorService
                 'name' => $enr->name,
                 'roll_number' => $enr->roll_number,
                 'grades' => $gradeMap,
+                'grade_pass_status' => $gradePassStatus,
                 'subject_scores' => $subjectScores,
                 'total_score' => $totalScore,
                 'average' => $averageScore,

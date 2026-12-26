@@ -187,7 +187,7 @@ watch(() => configurePinForm.wasSuccessful, (success) => { if (success) configur
                     <div class="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
                         <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 7v6c0 5 3.4 9.4 8 10 4.6-.6 8-5 8-10V7l-8-4Z"/><path d="m9.5 12 1.7 1.7 3.8-3.8"/></svg>
                     </div>
-                    <h2 class="text-lg font-bold text-[var(--ink)] ">AKSES POS JAGA</h2>
+                    <h1 class="text-2xl font-semibold text-[var(--ink)]">Akses pos jaga</h1>
                     <p class="text-xs font-semibold text-[var(--ink-faint)]">Scan Kartu Izin Siswa di Gerbang</p>
                     <p class="text-xs text-[var(--ink-faint)]">Masukkan PIN Keamanan Satpam</p>
                 </div>

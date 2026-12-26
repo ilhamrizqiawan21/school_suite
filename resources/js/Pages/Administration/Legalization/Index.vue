@@ -89,12 +89,12 @@ const approve = (id: number) => {
         <Head title="Register Legalisir Ijazah" />
 
         <div class="space-y-6">
-            <div class="flex flex-wrap items-center justify-between gap-3">
+            <header class="page-heading">
                 <div>
-                    <h1 class="text-xl font-bold text-[var(--ink)]">Register &amp; Pengesahan Legalisir Tata Usaha</h1>
-                    <p class="text-sm text-[var(--ink-soft)]">Catat verifikasi berkas asli, sahkan PDF ber-QR verifikasi, dan catat serah terima pengambilan langsung maupun kuasa.</p>
+                    <h1>Register &amp; Pengesahan Legalisir Tata Usaha</h1>
+                    <p>Catat verifikasi berkas asli, sahkan PDF ber-QR verifikasi, dan catat serah terima pengambilan langsung maupun kuasa.</p>
                 </div>
-                <select v-model="statusFilter" class="rounded-lg border border-[var(--line)] px-3 py-2 text-sm" @change="applyFilter">
+                <select v-model="statusFilter" aria-label="Filter status" class="rounded-lg border border-[var(--line)] px-3 py-2 text-sm" @change="applyFilter">
                     <option value="">Semua Status</option>
                     <option value="submitted">Diajukan</option>
                     <option value="verified_original">Asli Terverifikasi</option>
@@ -102,7 +102,7 @@ const approve = (id: number) => {
                     <option value="completed">Sudah Diambil</option>
                     <option value="rejected">Ditolak</option>
                 </select>
-            </div>
+            </header>
 
             <div class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-5">
                 <StateFeedback

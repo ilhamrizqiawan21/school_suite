@@ -90,6 +90,7 @@ class ScheduleController extends Controller
             'teachers' => $teachers,
             'subjects' => $subjects,
             'schedules' => $schedules,
+            'conflicts' => $activeTerm && ! $isStudent ? $this->scheduleService->conflictsForTerm($activeTerm->id) : [],
             'can_manage' => Gate::allows('create', Schedule::class),
             'filters' => [
                 'class_group_id' => $isStudent ? $studentClassId : $classGroupId,

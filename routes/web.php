@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 use App\Http\Controllers\HealthCheckController;
 use App\Models\User;
+use App\Modules\Academic\Application\Services\AcademicQueryService;
 use App\Modules\Academic\Application\Services\PrincipalDashboardService;
+use App\Modules\Academic\Application\Services\SchoolReadinessService;
+use App\Modules\Academic\Application\Services\StudentDashboardService;
+use App\Modules\Academic\Application\Services\TeacherDashboardService;
 use App\Modules\Academic\Infrastructure\Models\AttendanceRecord;
 use App\Modules\Academic\Infrastructure\Models\ClassGroup;
-use App\Modules\Academic\Infrastructure\Models\LessonSession;
-use App\Modules\Academic\Infrastructure\Models\Schedule;
 use App\Modules\Academic\Infrastructure\Models\Student;
 use App\Modules\Academic\Infrastructure\Models\Subject;
 use App\Modules\Academic\Infrastructure\Models\Teacher;
@@ -16,12 +18,17 @@ use App\Modules\Academic\Infrastructure\Models\TeacherAttendanceRecord;
 use App\Modules\Academic\Infrastructure\Models\TeachingAssignment;
 use App\Modules\Academic\Infrastructure\Models\Term;
 use App\Modules\Administration\Infrastructure\Models\Announcement;
+use App\Modules\Admissions\Application\Services\AdmissionQueueService;
+use App\Modules\Assessment\Application\Services\ScoreService;
+use App\Modules\Assessment\Application\Services\StudentExamService;
 use App\Modules\Assessment\Infrastructure\Models\Exam;
 use App\Modules\Assessment\Infrastructure\Models\ExamAttempt;
 use App\Modules\Assessment\Infrastructure\Models\ExamQuestion;
 use App\Modules\Assessment\Infrastructure\Models\Score;
 use App\Modules\Core\Infrastructure\Models\LoginAttemptLog;
 use App\Modules\Core\Interface\Http\Controllers\SchoolProfileController;
+use App\Modules\Homeroom\Application\Services\HomeroomAttendanceService;
+use App\Modules\Learning\Application\Services\StudentAssignmentService;
 use App\Modules\Learning\Infrastructure\Models\AssignmentSubmission;
 use App\Modules\Learning\Infrastructure\Models\LearningAssignment;
 use App\Shared\Http\Controllers\PrivateFileController;
@@ -31,7 +38,18 @@ use Inertia\Inertia;
 
 Route::get('/', [SchoolProfileController::class, 'home'])->name('public.home');
 
-Route::get('/dashboard', function (PrincipalDashboardService $principalDashboard) {
+Route::get('/dashboard', function (
+    PrincipalDashboardService $principalDashboard,
+    TeacherDashboardService $teacherDashboard,
+    HomeroomAttendanceService $homeroomAttendance,
+    AcademicQueryService $academicQuery,
+    ScoreService $scoreService,
+    SchoolReadinessService $readiness,
+    AdmissionQueueService $admissionQueue,
+    StudentDashboardService $studentDashboard,
+    StudentAssignmentService $studentAssignments,
+    StudentExamService $studentExams,
+) {
     $user = request()->user();
     $schoolId = (int) $user->school_id;
 
@@ -40,6 +58,8 @@ Route::get('/dashboard', function (PrincipalDashboardService $principalDashboard
         ->whereHas('academicYear', fn ($query) => $query->where('school_id', $schoolId))
         ->with('academicYear')
         ->first();
+
+    $schoolNow = now('Asia/Jakarta')->toImmutable();
 
     $stats = [
         'modules_ready' => 9,
@@ -50,7 +70,6 @@ Route::get('/dashboard', function (PrincipalDashboardService $principalDashboard
         'role_metrics' => [],
         'latest_announcements' => [],
         'latest_login_logs' => [],
-        'attendance_trend' => [],
     ];
 
     if ($user->hasRole(['admin', 'operator', 'principal'])) {
@@ -84,107 +103,134 @@ Route::get('/dashboard', function (PrincipalDashboardService $principalDashboard
                 'published_at' => $announcement->published_at?->toIso8601String(),
             ])->values()->all();
         if ($user->hasRole('admin')) {
-            $stats['latest_login_logs'] = LoginAttemptLog::with('user:id,name')
-                ->where(fn ($query) => $query->whereNull('school_id')->orWhere('school_id', $schoolId))
-                ->latest('created_at')
-                ->limit(10)
-                ->get(['id', 'user_id', 'status', 'reason', 'ip_address', 'created_at'])
-                ->map(fn (LoginAttemptLog $log) => [
-                    'id' => $log->id,
-                    'user_name' => $log->user?->name ?? 'Tidak dikenal',
-                    'status' => $log->status,
-                    'reason' => $log->reason,
-                    'ip_address' => $log->ip_address,
-                    'created_at' => $log->created_at?->toIso8601String(),
-                ])->values()->all();
+            $classes = $readiness->classes($schoolId, $activeTerm);
+            $recentLogins = LoginAttemptLog::where(fn ($query) => $query->whereNull('school_id')->orWhere('school_id', $schoolId))
+                ->where('created_at', '>=', now()->subDay());
+            $stats['admin_overview'] = [
+                'term_notice' => $teacherDashboard->termNotice($activeTerm, $schoolNow),
+                // Urutan dari yang paling menghambat.
+                'todos' => array_values(array_filter([
+                    $readiness->unassignedStudents($schoolId, $activeTerm),
+                    $readiness->classesWithoutHomeroom($classes),
+                    $readiness->unscheduledSubjects($classes),
+                    $admissionQueue->waitingApplicants($schoolId),
+                ])),
+                'logins' => [
+                    'failed' => (clone $recentLogins)->where('status', 'failed')->count(),
+                    'succeeded' => (clone $recentLogins)->where('status', 'success')->count(),
+                    'items' => (clone $recentLogins)->where('status', 'failed')->with('user:id,name')->latest('created_at')->limit(5)
+                        ->get(['id', 'user_id', 'reason', 'ip_address', 'created_at'])
+                        ->map(fn (LoginAttemptLog $log) => [
+                            'id' => $log->id,
+                            'user_name' => $log->user?->name,
+                            'reason' => $log->reason,
+                            'ip_address' => $log->ip_address,
+                            'created_at' => $log->created_at?->toIso8601String(),
+                        ])->values()->all(),
+                ],
+            ];
+        }
+        if ($user->hasRole('operator')) {
+            $stats['operator_overview'] = [
+                'term_notice' => $teacherDashboard->termNotice($activeTerm, $schoolNow),
+                'classes' => $readiness->classes($schoolId, $activeTerm),
+                'todos' => array_values(array_filter([
+                    $readiness->unrecordedTeachers($schoolId, $activeTerm, $schoolNow),
+                    $readiness->unassignedStudents($schoolId, $activeTerm),
+                ])),
+            ];
         }
         if ($principalOverview !== null) {
-            $stats['principal_overview'] = $principalOverview;
+            $stats['principal_overview'] = [...$principalOverview, 'term_notice' => $teacherDashboard->termNotice($activeTerm, $schoolNow)];
         }
     } elseif ($user->hasRole(['teacher', 'homeroom'])) {
-        $activeTermId = $activeTerm?->id;
-        $stats['role_metrics'] = [
-            'teaching_assignments' => TeachingAssignment::where('term_id', $activeTermId)->whereHas('teacher', fn ($query) => $query->where('user_id', $user->id))->count(),
-            'active_questions' => ExamQuestion::where('school_id', $schoolId)->where('owner_id', $user->id)->where('is_active', true)->count(),
-            'upcoming_exams' => Exam::where('school_id', $schoolId)->where('created_by', $user->id)->where('starts_at', '>=', now())->whereIn('status', ['draft', 'published'])->count(),
-            'recorded_scores' => Score::where('school_id', $schoolId)->where('recorded_by_user_id', $user->id)->count(),
-        ];
-
+        $today = $schoolNow->toDateString();
         $teacherId = Teacher::where('school_id', $schoolId)
             ->where('user_id', $user->id)
             ->where('is_active', true)
             ->value('id');
+        $assignments = $activeTerm && $teacherId
+            ? TeachingAssignment::query()->where('term_id', $activeTerm->id)->where('teacher_id', $teacherId)
+                ->with(['classGroup:id,name', 'subject:id,name'])->get()
+            : collect();
+        $stats['role_metrics'] = [
+            'teaching_assignments' => $assignments->count(),
+            'classes_count' => $assignments->pluck('class_group_id')->unique()->count(),
+            'active_questions' => ExamQuestion::where('school_id', $schoolId)->where('owner_id', $user->id)->where('is_active', true)->count(),
+        ];
 
-        if ($user->hasRole('teacher')) {
-            $assignments = TeachingAssignment::query()->where('term_id', $activeTermId)->where('teacher_id', $teacherId ?? 0);
-            $schoolNow = now('Asia/Jakarta');
-            $today = $schoolNow->toDateString();
-            $teacherAttendance = $teacherId
-                ? TeacherAttendanceRecord::query()->where('school_id', $schoolId)->where('teacher_id', $teacherId)->whereDate('date', $today)->first()
-                : null;
-            $todaySchedules = Schedule::query()->where('school_id', $schoolId)->where('teacher_id', $teacherId ?? 0)
-                ->where('term_id', $activeTermId)->where('status', 'published')->where('day_of_week', $schoolNow->dayOfWeekIso)
-                ->when(! $activeTerm || $activeTerm->start_date->toDateString() > $today || $activeTerm->end_date->toDateString() < $today, fn ($query) => $query->whereRaw('1 = 0'));
-            $stats['role_metrics']['classes_count'] = (clone $assignments)->distinct()->count('class_group_id');
-            $stats['teacher_overview'] = [
-                'date' => $today,
-                'teacher_id' => $teacherId,
-                'has_teacher_profile' => $teacherId !== null,
-                'has_active_term' => $activeTerm !== null,
-                'attendance_status' => $teacherAttendance?->status,
-                'attendance_recorded_at' => $teacherAttendance?->updated_at?->toIso8601String(),
-                'today_total' => (clone $todaySchedules)->count(),
-                'today_schedule' => $todaySchedules->with(['classGroup:id,name', 'subject:id,name'])->orderBy('start_time')->limit(5)->get()->map(fn (Schedule $schedule) => [
-                    'id' => $schedule->id, 'class_name' => $schedule->classGroup?->name, 'subject_name' => $schedule->subject?->name,
-                    'start_time' => substr($schedule->start_time, 0, 5), 'end_time' => substr($schedule->end_time, 0, 5), 'room' => $schedule->room,
-                ])->values(),
-                'pending_journals' => LessonSession::query()->where('school_id', $schoolId)->where('teacher_id', $teacherId ?? 0)
-                    ->where('term_id', $activeTermId)->where('status', '!=', 'cancelled')->whereDate('date', '<=', $today)->whereDoesntHave('journal')->count(),
-                'pending_reviews' => AssignmentSubmission::query()->where('review_status', 'pending')->whereNotNull('submitted_at')
-                    ->whereHas('assignment', fn ($query) => $query->where('school_id', $schoolId)
-                        ->whereHas('teachingAssignment', fn ($query) => $query->where('term_id', $activeTermId)->where('teacher_id', $teacherId ?? 0)))->count(),
-            ];
+        $canRecordAttendance = $user->hasRole('teacher') && $teacherId !== null;
+        $teacherAttendance = $canRecordAttendance
+            ? TeacherAttendanceRecord::query()->where('school_id', $schoolId)->where('teacher_id', $teacherId)->whereDate('date', $today)->first()
+            : null;
+        $week = $teacherDashboard->week($schoolId, $activeTerm, $teacherId, $schoolNow);
+        $todayLessons = collect($week)->firstWhere('is_today', true)['lessons'];
+        $work = $teacherDashboard->unfinishedWork($schoolId, $activeTerm, $teacherId, $schoolNow);
+
+        $pendingReviews = $assignments->isEmpty() ? 0 : AssignmentSubmission::query()
+            ->where('review_status', 'pending')->whereNotNull('submitted_at')
+            ->whereHas('assignment', fn ($query) => $query->where('school_id', $schoolId)->whereIn('teaching_assignment_id', $assignments->pluck('id')))
+            ->count();
+        $reviews = $pendingReviews > 0
+            ? ['key' => 'reviews', 'count' => $pendingReviews, 'detail' => 'Dari kelas dan mapel yang Anda ampu', 'url' => '/pembelajaran/tugas']
+            : null;
+
+        $scores = null;
+        if ($assignments->isNotEmpty()) {
+            $enrollmentIds = $teacherDashboard->activeEnrollmentIds($activeTerm->id, $assignments->pluck('class_group_id'));
+            $incomplete = $scoreService->incompleteComponents($schoolId, $assignments
+                ->mapWithKeys(fn (TeachingAssignment $item) => [$item->id => $enrollmentIds[$item->class_group_id] ?? []])->all());
+            if ($incomplete !== []) {
+                $assignment = $assignments->firstWhere('id', $incomplete[0]['teaching_assignment_id']);
+                $label = "{$incomplete[0]['component_name']}, {$assignment->subject?->name} {$assignment->classGroup?->name}";
+                $scores = [
+                    'key' => 'scores',
+                    'count' => array_sum(array_column($incomplete, 'missing')),
+                    'detail' => count($incomplete) > 1 ? $label.', dan '.(count($incomplete) - 1).' komponen lain' : $label,
+                    'url' => '/penilaian/skor?'.http_build_query([
+                        'class_group_id' => $assignment->class_group_id,
+                        'teaching_assignment_id' => $assignment->id,
+                        'component_id' => $incomplete[0]['component_id'],
+                    ]),
+                ];
+            }
         }
 
-        if ($teacherId && $activeTerm) {
-            $monthlyAttendance = DB::table('attendance_records')
-                ->join('lesson_sessions', 'lesson_sessions.id', '=', 'attendance_records.lesson_session_id')
-                ->where('attendance_records.school_id', $schoolId)
-                ->where('lesson_sessions.teacher_id', $teacherId)
-                ->where('lesson_sessions.term_id', $activeTerm->id)
-                ->whereBetween('attendance_records.date', [
-                    $activeTerm->start_date->toDateString(),
-                    $activeTerm->end_date->toDateString(),
-                ])
-                ->selectRaw("SUBSTR(attendance_records.date, 1, 7) as month_key, COUNT(*) as total, SUM(CASE WHEN attendance_records.status = 'present' THEN 1 ELSE 0 END) as present")
-                ->groupByRaw('SUBSTR(attendance_records.date, 1, 7)')
-                ->get()
-                ->keyBy('month_key')
-                ->map(fn ($record) => [
-                    'total' => (int) $record->total,
-                    'present' => (int) $record->present,
-                ]);
+        $stats['teacher_overview'] = [
+            'date' => $today,
+            'teacher_id' => $teacherId,
+            'has_teacher_profile' => $teacherId !== null,
+            'has_active_term' => $activeTerm !== null,
+            'term_notice' => $teacherDashboard->termNotice($activeTerm, $schoolNow),
+            'can_record_attendance' => $canRecordAttendance,
+            'attendance_status' => $teacherAttendance?->status,
+            'attendance_recorded_at' => $teacherAttendance?->updated_at?->toIso8601String(),
+            'week' => $week,
+            'today_total' => count($todayLessons),
+            'today_schedule' => $todayLessons,
+            'pending_journals' => $work['journals']['count'] ?? 0,
+            'pending_reviews' => $pendingReviews,
+            // Urutan dari yang paling mendesak.
+            'todos' => array_values(array_filter([$work['attendance'], $work['journals'], $reviews, $scores, $work['conflicts']])),
+        ];
 
-            $month = $activeTerm->start_date->copy()->startOfMonth();
-            $lastMonth = $activeTerm->end_date->copy()->startOfMonth();
-            $monthLabels = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
-
-            while ($month->lte($lastMonth)) {
-                $monthKey = $month->format('Y-m');
-                $aggregate = $monthlyAttendance->get($monthKey);
-                $total = (int) ($aggregate['total'] ?? 0);
-                $present = (int) ($aggregate['present'] ?? 0);
-
-                $stats['attendance_trend'][] = [
-                    'month_key' => $monthKey,
-                    'label' => $monthLabels[(int) $month->format('n') - 1],
-                    'rate' => $total > 0 ? round(($present / $total) * 100, 1) : 0,
-                    'present' => $present,
-                    'total' => $total,
-                ];
-
-                $month->addMonth();
-            }
+        $homeroomClass = $user->hasRole('homeroom') && $teacherId && $activeTerm
+            ? $academicQuery->getHomeroomClassGroup($schoolId, $teacherId, $activeTerm->academic_year_id)
+            : null;
+        if ($homeroomClass) {
+            $summary = $homeroomAttendance->getClassAttendanceSummary($activeTerm->id, $homeroomClass->id);
+            $hasRecords = collect($summary['students'])->sum('total_recorded') > 0;
+            $stats['homeroom_overview'] = [
+                'class_name' => $homeroomClass->name,
+                'attendance_percentage' => $hasRecords ? $summary['average_attendance_percentage'] : null,
+                'students' => array_map(fn (array $student) => [
+                    'id' => $student['enrollment_id'],
+                    'roll_number' => $student['roll_number'],
+                    'name' => $student['name'],
+                    'needs_attention' => $student['needs_attention'],
+                    'attention_reason' => $student['attention_reason'],
+                ], $summary['students']),
+            ];
         }
     } elseif ($user->hasRole('student')) {
         $student = Student::where('school_id', $schoolId)->where('user_id', $user->id)->first();
@@ -224,6 +270,35 @@ Route::get('/dashboard', function (PrincipalDashboardService $principalDashboard
             'assignments_total' => $learningAssignments->count(),
             'assignments_submitted' => $submittedAssignments,
             'assignments_pending' => max(0, $learningAssignments->count() - $submittedAssignments),
+        ];
+
+        $enrollment = $activeTerm ? $academicQuery->getStudentEnrollmentForTerm((int) $user->id, $activeTerm->id) : null;
+        $subjects = $enrollment ? $studentDashboard->subjectsByAssignment($enrollment) : [];
+        $assignmentWork = $enrollment
+            ? $studentAssignments->pendingWork($schoolId, array_keys($subjects), $enrollment->id)
+            : ['open' => [], 'awaiting_review' => 0];
+        $examWork = $enrollment ? $studentExams->pendingExams($schoolId, array_keys($subjects), $enrollment->id) : [];
+        $workRank = ['exam_running' => 0, 'exam_upcoming' => 2];
+        $stats['student_overview'] = [
+            'class_name' => $enrollment?->classGroup?->name,
+            'term_notice' => $teacherDashboard->termNotice($activeTerm, $schoolNow),
+            'days' => $enrollment ? $studentDashboard->upcomingDays($activeTerm, $enrollment->class_group_id, $schoolNow) : [],
+            // Ujian yang sedang dikerjakan, lalu menurut tenggat, lalu ujian yang belum dibuka.
+            'work' => collect([...$examWork, ...$assignmentWork['open']])
+                ->sortBy([
+                    fn (array $a, array $b) => ($workRank[$a['state']] ?? 1) <=> ($workRank[$b['state']] ?? 1),
+                    fn (array $a, array $b) => ($a['deadline'] ?? '9999') <=> ($b['deadline'] ?? '9999'),
+                ])
+                ->map(fn (array $item) => [
+                    'key' => $item['key'],
+                    'state' => $item['state'],
+                    'title' => $item['title'],
+                    'subject_name' => $subjects[$item['teaching_assignment_id']] ?? null,
+                    'deadline' => $item['deadline'],
+                    'url' => $item['url'],
+                ])->values()->all(),
+            'awaiting_review' => $assignmentWork['awaiting_review'],
+            'attendance' => $enrollment ? $studentDashboard->attendance($enrollment) : ['present' => 0, 'total' => 0, 'recent' => []],
         ];
 
         $stats['latest_announcements'] = Announcement::with('author:id,name')

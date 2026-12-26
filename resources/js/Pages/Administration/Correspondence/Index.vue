@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { vTableCards } from '@/lib/tableCards';
 import StatusBadge from '@/components/StatusBadge.vue';
 import DateText from '@/components/DateText.vue';
 import RowActionButton from '@/components/RowActionButton.vue';
@@ -660,7 +661,7 @@ onUnmounted(() => document.removeEventListener('keydown', trapDialogFocus));
                     </label>
                 </div>
                 <div v-if="visibleRecords.length" class="table-scroll" tabindex="0" role="region" aria-label="Daftar surat tersimpan">
-                    <table class="app-table correspondence-table">
+                    <table v-table-cards class="app-table correspondence-table">
                         <thead>
                             <tr>
                                 <th scope="col">Surat</th>
@@ -686,18 +687,18 @@ onUnmounted(() => document.removeEventListener('keydown', trapDialogFocus));
                                     </span>
                                 </div>
                             </td>
-                            <td data-label="Perihal & ringkasan" class="col-subject">
+                            <td data-label="Perihal & ringkasan" class="col-subject card-title">
                                 <strong class="subject-title">{{ record.subject }}</strong>
                                 <p v-if="record.summary" class="subject-summary" :title="record.summary">{{ record.summary }}</p>
                                 <p v-if="record.disposition" class="subject-disposition"><span>Disposisi:</span> {{ record.disposition }}</p>
                             </td>
-                            <td data-label="Status" class="col-status">
+                            <td data-label="Status" class="col-status is-status">
                                 <StatusBadge :status="record.status" :label="labelForStatus(record)" />
                                 <small v-if="record.signature_verified" class="signature-verified-note">TTE terverifikasi<span v-if="record.signature_signed_at"> · <DateText :value="record.signature_signed_at" with-time /></span></small>
                                 <small v-else-if="record.signature_method === 'bsre' && ['pending', 'processing'].includes(record.signature_status || '')" class="signature-pending-note">Diproses BSrE…</small>
                                 <small v-if="record.signature_error_message" class="signature-error-note">{{ record.signature_error_message }}</small>
                             </td>
-                            <td data-label="Aksi & tindak lanjut" class="action-cell">
+                            <td data-label="Aksi & tindak lanjut" class="action-cell card-actions">
                                 <form v-if="can_manage && nextStatuses(record).length" class="action-stack" @submit.prevent="updateStatus(record)">
                                     <input
                                         v-if="expandedActions[record.id] && record.letter_type === 'incoming' && (targets[record.id] || nextStatuses(record)[0]?.value) === 'disposition'"
@@ -1218,7 +1219,7 @@ onUnmounted(() => document.removeEventListener('keydown', trapDialogFocus));
 .row-action-button { text-align: center; }
 .empty-state { padding: 1.25rem 0; color: var(--ink-soft); }
 @media (max-width: 1100px) { .queue-grid { grid-template-columns: repeat(3, 1fr); } .template-choices { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 800px) { .correspondence-heading { flex-direction: column; align-items: stretch; } .workflow-pipelines { grid-template-columns: 1fr; } .dashboard-filter-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); } .queue-grid { grid-template-columns: repeat(2, 1fr); } .stepper small { display: none; } .wizard-grid, .signature-options, .review-card, .signatory-form { grid-template-columns: 1fr; } .wizard-grid .wide, .signatory-form .wide { grid-column: auto; } .correspondence-form { grid-template-columns: 1fr; } .correspondence-wide { grid-column: auto; } .correspondence-footer { align-items: stretch; flex-direction: column; } .status-update-form { justify-content: stretch; } .status-update-form select, .status-update-form input, .status-update-form button { width: 100%; } .correspondence-card-heading { align-items: start; } .correspondence-table { min-width: 0; } .correspondence-table thead { display: none; } .correspondence-table tr { display: grid; border-bottom: 1px solid var(--line); padding: .75rem; } .correspondence-table tr:last-child { border-bottom: 0; } .correspondence-table td { display: grid; grid-template-columns: 7.5rem minmax(0,1fr); width: 100% !important; border: 0; padding: .35rem 0; } .correspondence-table td::before { color: var(--ink-soft); content: attr(data-label); font-size: var(--type-meta); } .action-cell { min-width: 0; } .action-cell .record-actions, .action-cell > .status-update-form, .action-cell > .field-error, .action-cell > .archived-note { grid-column: 1 / -1; } .action-cell .record-actions { padding-top: .35rem; } .incoming-flow-list, .outgoing-flow-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 800px) { .correspondence-heading { flex-direction: column; align-items: stretch; } .workflow-pipelines { grid-template-columns: 1fr; } .dashboard-filter-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); } .queue-grid { grid-template-columns: repeat(2, 1fr); } .stepper small { display: none; } .wizard-grid, .signature-options, .review-card, .signatory-form { grid-template-columns: 1fr; } .wizard-grid .wide, .signatory-form .wide { grid-column: auto; } .correspondence-form { grid-template-columns: 1fr; } .correspondence-wide { grid-column: auto; } .correspondence-footer { align-items: stretch; flex-direction: column; } .status-update-form { justify-content: stretch; } .status-update-form select, .status-update-form input, .status-update-form button { width: 100%; } .correspondence-card-heading { align-items: start; } .incoming-flow-list, .outgoing-flow-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .dashboard-filter-bar { grid-template-columns: 1fr; } .incoming-flow-list, .outgoing-flow-list { grid-template-columns: 1fr; } .correspondence-page .workflow-actions { align-items: stretch; flex-direction: column; width: 100%; } .correspondence-page .workflow-actions > * { width: 100%; } }
 .incoming-review-note, .tte-readiness-panel { border-color: color-mix(in srgb, var(--primary) 25%, var(--line)); background: var(--primary-soft); }
 .signatory-form, .review-card { border-color: var(--line); background: var(--surface-subtle); }

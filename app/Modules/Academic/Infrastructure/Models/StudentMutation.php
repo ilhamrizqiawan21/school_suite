@@ -53,7 +53,7 @@ class StudentMutation extends Model
             'submitted_by_user_id' => 'integer',
             'official_letter_document_id' => 'integer',
             'decided_by_user_id' => 'integer',
-            'birth_date' => 'date',
+            'birth_date' => 'date:Y-m-d',
             'attachment_document_ids' => 'array',
             'decided_at' => 'datetime',
             'revoked_at' => 'datetime',

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { vTableCards } from '@/lib/tableCards';
 import RowActionButton from '@/components/RowActionButton.vue';
 import AppButton from '@/components/AppButton.vue';
 import StateFeedback from '@/components/StateFeedback.vue';
@@ -62,10 +63,12 @@ const submitReject = () => {
         <Head title="Moderasi Alumni &amp; Tracer" />
 
         <div class="space-y-6">
-            <div>
-                <h1 class="text-xl font-bold text-[var(--ink)]">Moderasi Profil Alumni, Tracer &amp; E-KTA</h1>
-                <p class="text-sm text-[var(--ink-soft)]">Setujui publikasi profil alumni ke direktori dan terbitkan Kartu Alumni Elektronik (E-KTA).</p>
-            </div>
+            <header class="page-heading">
+                <div>
+                    <h1>Moderasi Profil Alumni, Tracer &amp; E-KTA</h1>
+                    <p>Setujui publikasi profil alumni ke direktori dan terbitkan Kartu Alumni Elektronik (E-KTA).</p>
+                </div>
+            </header>
 
             <div class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-5">
                 <StateFeedback
@@ -76,7 +79,7 @@ const submitReject = () => {
                 />
 
                 <div v-else class="overflow-x-auto">
-                    <table class="app-table">
+                    <table v-table-cards class="app-table">
                         <thead class="bg-[var(--surface-subtle)] text-center text-xs font-semibold text-[var(--ink-faint)]">
                             <tr>
                                 <th class="px-3 py-2.5 text-center">Alumni</th>
@@ -88,13 +91,13 @@ const submitReject = () => {
                         </thead>
                         <tbody>
                             <tr v-for="p in profiles" :key="p.id">
-                                <td class="px-3 py-3">
+                                <td class="card-title px-3 py-3">
                                     <span class="cell-text" :title="`${p.full_name} · Angkatan ${p.graduation_year} · E-KTA: ${p.ekta_number || '—'}`">{{ p.full_name }} · Angkatan {{ p.graduation_year }} · E-KTA: {{ p.ekta_number || '—' }}</span>
                                 </td>
                                 <td class="px-3 py-3 text-xs">
                                     <span class="cell-text" :title="`${statusLabels[p.current_status] || p.current_status} · ${p.institution_or_company || '—'}`">{{ statusLabels[p.current_status] || p.current_status }} · {{ p.institution_or_company || '—' }}</span>
                                 </td>
-                                <td class="is-code">
+                                <td class="card-wide is-code">
                                     {{ p.opt_in_directory ? 'Opt-In Publikasi' : 'Privat' }}
                                 </td>
                                 <td class="is-status">

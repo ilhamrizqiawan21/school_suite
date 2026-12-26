@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import AppButton from '@/components/AppButton.vue';
-import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
 import { formatNumber } from '@/lib/format';
 import { Head, Link, router, usePage } from '@inertiajs/vue3';
 import { computed, ref, watch } from 'vue';
@@ -18,6 +17,7 @@ interface StudentLedgerRow {
     nis: string;
     name: string;
     grades: Record<number, number | null>;
+    grade_pass_status?: Record<number, boolean | null>;
     total_score?: number;
     average: number | null;
     average_score?: number;
@@ -171,7 +171,7 @@ const pdfPreviewUrl = computed(() => exportQuery.value ? `/penilaian/ledger/pdf?
                     <h1>Buku Ledger Nilai — {{ props.ledger.class_group?.name ?? 'Pilih Rombel' }}</h1>
                     <p>
                         {{ props.ledger.term?.academic_year_name ?? 'Tahun Pelajaran' }}
-                        · Semester {{ props.ledger.term?.name ?? '—' }}
+                        · {{ props.ledger.term?.name ?? '—' }}
                         · {{ reportMode === 'sts' ? 'Tengah Semester (STS)' : 'Akhir Semester (SAS)' }}
                     </p>
                 </div>
@@ -204,36 +204,9 @@ const pdfPreviewUrl = computed(() => exportQuery.value ? `/penilaian/ledger/pdf?
                 </div>
             </header>
 
-            <div class="ss-summary-grid ss-summary-grid--4" aria-label="Ringkasan ledger kelas">
-                <MetricSummaryCard
-                    label="Peserta didik"
-                    :value="props.ledger.students.length"
-                    :note="props.ledger.class_group?.name ?? 'Rombel'"
-                    tone="blue"
-                    icon="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"
-                />
-                <MetricSummaryCard
-                    label="Mata pelajaran"
-                    :value="props.ledger.subjects.length"
-                    note="terjadwal di rombel"
-                    tone="violet"
-                    icon="M4 5.5A2.5 2.5 0 016.5 3H20v16H6.5A2.5 2.5 0 014 16.5v-11z"
-                />
-                <MetricSummaryCard
-                    label="Rerata kelas"
-                    :value="classAverage"
-                    :note="`Mode ${reportMode.toUpperCase()}`"
-                    tone="green"
-                    icon="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-                />
-                <MetricSummaryCard
-                    label="Jenis rapor"
-                    :value="reportMode.toUpperCase()"
-                    :note="`${props.ledger.term?.name ?? '—'} · ${props.ledger.term?.academic_year_name ?? ''}`"
-                    tone="amber"
-                    icon="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
-                />
-            </div>
+            <p v-if="props.ledger.students.length" class="text-sm text-[var(--ink-soft)]">
+                {{ props.ledger.students.length }} siswa · {{ props.ledger.subjects.length }} mata pelajaran · Rerata kelas {{ classAverage }}
+            </p>
 
             <section class="panel ledger-panel">
                 <div class="ledger-filters">
@@ -279,12 +252,12 @@ const pdfPreviewUrl = computed(() => exportQuery.value ? `/penilaian/ledger/pdf?
                 </div>
 
                 <div class="table-scroll ledger-scroll" tabindex="0" role="region" aria-label="Tabel matriks ledger nilai">
-                    <table class="app-table ledger-table">
+                    <table class="app-table table-lock-name ledger-table">
                         <thead>
                             <tr>
                                 <th scope="col" rowspan="2" class="col-center col-no">No</th>
+                                <th scope="col" rowspan="2" class="col-name is-name">Nama Peserta Didik</th>
                                 <th scope="col" rowspan="2" class="col-nis">NIS</th>
-                                <th scope="col" rowspan="2" class="col-name">Nama Peserta Didik</th>
                                 <th
                                     v-if="props.ledger.subjects.length"
                                     :colspan="props.ledger.subjects.length"
@@ -314,8 +287,8 @@ const pdfPreviewUrl = computed(() => exportQuery.value ? `/penilaian/ledger/pdf?
                         <tbody>
                             <tr v-for="(stu, idx) in filteredStudents" :key="stu.student_id">
                                 <td class="col-center">{{ idx + 1 }}</td>
+                                <td class="is-name"><strong>{{ stu.name }}</strong></td>
                                 <td class="col-mono">{{ stu.nis }}</td>
-                                <td><strong>{{ stu.name }}</strong></td>
                                 <td
                                     v-for="sub in props.ledger.subjects"
                                     :key="sub.id"
@@ -324,10 +297,11 @@ const pdfPreviewUrl = computed(() => exportQuery.value ? `/penilaian/ledger/pdf?
                                     <span v-if="stu.grades[sub.id] !== undefined && stu.grades[sub.id] !== null">
                                         {{ stu.grades[sub.id] }}
                                     </span>
-                                    <span v-else class="text-muted">—</span>
+                                    <span v-else aria-label="Nilai belum terisi" class="text-muted">—</span>
+                                    <small v-if="stu.grade_pass_status?.[sub.id] === false" class="ledger-below">Di bawah KKTP</small>
                                 </td>
                                 <td class="col-center col-mono col-bold">
-                                    {{ stu.total_score ? stu.total_score : '—' }}
+                                    {{ stu.total_score != null ? stu.total_score : '—' }}
                                 </td>
                                 <td class="col-center col-mono col-bold col-highlight">
                                     {{ stu.average !== null && stu.average !== undefined ? stu.average : '—' }}
@@ -393,4 +367,7 @@ const pdfPreviewUrl = computed(() => exportQuery.value ? `/penilaian/ledger/pdf?
 .ledger-empty p{margin-top:.35rem;font-size:var(--type-meta)}
 @media(max-width:1024px){.ledger-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.ledger-filters{grid-template-columns:1fr}.ledger-heading{flex-direction:column;align-items:stretch}}
+.ledger-table .is-name { position: sticky; left: 0; z-index: 1; background: var(--surface); box-shadow: 1px 0 0 var(--line); }
+.ledger-table thead .is-name { z-index: 3; background: color-mix(in srgb, var(--primary) 8%, var(--surface)); }
+.ledger-below { display: block; color: var(--gold); font-size: var(--type-caption); white-space: nowrap; }
 </style>

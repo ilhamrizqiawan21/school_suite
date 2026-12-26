@@ -39,6 +39,7 @@ class LearningProgressController extends Controller
                 'student_groups' => [],
                 'classes' => [],
                 'subjects' => [],
+                'student_pagination' => ['links' => [], 'from' => null, 'to' => null, 'total' => 0],
                 'pagination' => ['links' => [], 'from' => null, 'to' => null, 'total' => 0],
                 'summary' => [
                     'students' => 0, 'materials_read' => 0, 'materials_total' => 0,
@@ -164,17 +165,25 @@ class LearningProgressController extends Controller
             }));
         }
 
-        $sortBy = (string) ($filters['sort'] ?? 'student_asc');
-        usort($rows, function (array $a, array $b) use ($sortBy): int {
-            return match ($sortBy) {
+        $sortBy = (string) ($filters['sort'] ?? ($user->hasRole('student') ? 'student_asc' : 'attention_desc'));
+        $compareProgress = static function (array $a, array $b) use ($sortBy): int {
+            $order = match ($sortBy) {
                 'score_desc' => ($b['average_score'] ?? -1) <=> ($a['average_score'] ?? -1),
                 'score_asc' => ($a['average_score'] ?? 999) <=> ($b['average_score'] ?? 999),
                 'completion_asc' => $a['completion_percentage'] <=> $b['completion_percentage'],
                 'completion_desc' => $b['completion_percentage'] <=> $a['completion_percentage'],
-                'attention_desc' => (($b['revision_count'] * 10 + $b['late_count'] * 5 + (100 - $b['completion_percentage'])) <=> ($a['revision_count'] * 10 + $a['late_count'] * 5 + (100 - $a['completion_percentage']))),
-                default => strcmp($a['student_name'].' '.$a['subject_name'], $b['student_name'].' '.$b['subject_name']),
+                'attention_desc' => ($b['needs_attention'] <=> $a['needs_attention'])
+                    ?: ($b['revision_count'] <=> $a['revision_count'])
+                    ?: ($b['late_count'] <=> $a['late_count'])
+                    ?: ($a['completion_percentage'] <=> $b['completion_percentage']),
+                default => 0,
             };
-        });
+
+            return $order ?: strcmp($a['student_name'], $b['student_name'])
+                ?: ($a['enrollment_id'] <=> $b['enrollment_id'])
+                ?: strcmp($a['subject_name'] ?? '', $b['subject_name'] ?? '');
+        };
+        usort($rows, $compareProgress);
 
         $summary = [
             'students' => count(array_unique(array_column($rows, 'enrollment_id'))),
@@ -230,7 +239,16 @@ class LearningProgressController extends Controller
             }
         }
 
+        usort($studentGroups, $compareProgress);
         $perPage = 15;
+        $studentPage = min(max(1, (int) ceil(count($studentGroups) / $perPage)), (int) ($filters['page'] ?? 1));
+        $studentPaginator = new LengthAwarePaginator(
+            array_slice($studentGroups, ($studentPage - 1) * $perPage, $perPage),
+            count($studentGroups),
+            $perPage,
+            $studentPage,
+            ['path' => $request->url(), 'query' => $request->query()],
+        );
         $lastPage = max(1, (int) ceil(count($rows) / $perPage));
         $currentPage = min($lastPage, max(1, (int) ($filters['page'] ?? 1)));
         $paginator = new LengthAwarePaginator(
@@ -254,7 +272,13 @@ class LearningProgressController extends Controller
         return Inertia::render('Learning/Progress', [
             'active_term' => $term,
             'rows' => $paginator->items(),
-            'student_groups' => array_slice($studentGroups, 0, 30),
+            'student_groups' => $studentPaginator->items(),
+            'student_pagination' => [
+                'links' => $studentPaginator->linkCollection(),
+                'from' => $studentPaginator->firstItem(),
+                'to' => $studentPaginator->lastItem(),
+                'total' => $studentPaginator->total(),
+            ],
             'classes' => $classes,
             'subjects' => $subjects,
             'pagination' => [

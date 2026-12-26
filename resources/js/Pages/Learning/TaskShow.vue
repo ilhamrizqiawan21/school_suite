@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { studentTaskStatus } from './taskStatus';
 import { useConfirmedDialogClose } from '@/composables/useUnsavedDialog';
 import { requestConfirmation } from '@/composables/useActionConfirmation';
 import AppButton from '@/components/AppButton.vue';
@@ -35,13 +36,7 @@ const props = defineProps<{
 
 const form = useForm({ content: props.submission?.content ?? '', files: [] as File[] });
 const fileInputKey = ref(0);
-const taskStatus = computed(() => {
-    if (props.submission?.review_status === 'needs_revision') return { status: 'needs_revision', label: 'Perlu diperbaiki' };
-    if (props.submission?.review_status === 'approved' || props.submission?.status === 'graded') return { status: 'completed', label: 'Dinilai' };
-    if (props.submission) return { status: 'submitted', label: 'Sudah dikumpulkan' };
-    if (props.assignment.due_at && new Date(props.assignment.due_at).getTime() < Date.now()) return { status: 'overdue', label: 'Terlambat' };
-    return { status: 'pending', label: 'Belum dikumpulkan' };
-});
+const taskStatus = computed(() => studentTaskStatus(props.assignment.due_at, props.submission));
 
 const handleFiles = (event: Event) => {
     form.files = Array.from((event.target as HTMLInputElement).files ?? []);

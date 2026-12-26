@@ -3,14 +3,14 @@ import { requestConfirmation } from '@/composables/useActionConfirmation';
 import { useConfirmedDialogClose } from '@/composables/useUnsavedDialog';
 import AppButton from '@/components/AppButton.vue';
 import FormField from '@/components/FormField.vue';
-import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
 import StateFeedback from '@/components/StateFeedback.vue';
-import StatusBadge from '@/components/StatusBadge.vue';
 import TablePagination from '@/components/TablePagination.vue';
 import { Head, router, useForm, usePage } from '@inertiajs/vue3';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import AppLayout from '../../../layouts/AppLayout.vue';
 import type { SharedProps, Student } from '../../../types';
+import StudentTable from './StudentTable.vue';
+import type { StudentGroup } from './types';
 
 interface ClassItem {
     id: number;
@@ -38,7 +38,9 @@ const props = defineProps<{
     classes: ClassItem[];
     active_term?: TermItem | null;
     can_manage: boolean;
-    stats: { active: number; graduated: number; exited: number };
+    can_view_ledger: boolean;
+    groups: StudentGroup[];
+    stats: { total: number; active: number; unassigned: number; exited: number; graduated: number };
 }>();
 
 const page = usePage<SharedProps>();
@@ -84,15 +86,20 @@ const closeOverlayOnEscape = (event: KeyboardEvent) => {
         else void requestCloseAdd();
     }
 };
-onMounted(() => document.addEventListener('keydown', closeOverlayOnEscape));
+onMounted(() => {
+    document.addEventListener('keydown', closeOverlayOnEscape);
+    // Beranda operator membuka formulir langsung lewat ?aksi=tambah atau ?aksi=impor.
+    const url = new URL(window.location.href);
+    const action = url.searchParams.get('aksi');
+    if (!action) return;
+    if (props.can_manage) {
+        showAddModal.value = action === 'tambah';
+        showImportModal.value = action === 'impor';
+    }
+    url.searchParams.delete('aksi');
+    window.history.replaceState(window.history.state, '', url);
+});
 onBeforeUnmount(() => document.removeEventListener('keydown', closeOverlayOnEscape));
-const statusLabels: Record<string, string> = {
-    active: 'Aktif',
-    graduated: 'Lulus',
-    transferred: 'Pindah',
-    dropped_out: 'Keluar',
-};
-
 const applyFilters = () => {
     router.get(
         '/akademik/siswa',
@@ -101,8 +108,28 @@ const applyFilters = () => {
             status: selectedStatus.value || undefined,
             class_group_id: selectedClass.value || undefined,
         },
-        { preserveState: true, replace: true }
+        { preserveState: true, preserveScroll: true, replace: true }
     );
+};
+
+const statusTabs = computed(() => [
+    { value: '', label: 'Semua', count: props.stats.total },
+    { value: 'active', label: 'Aktif', count: props.stats.active },
+    { value: 'unassigned', label: 'Belum ada rombel', count: props.stats.unassigned },
+    { value: 'exited', label: 'Keluar atau pindah', count: props.stats.exited },
+    { value: 'graduated', label: 'Lulus', count: props.stats.graduated },
+]);
+const hasFilters = computed(() => Boolean(props.filters.search || props.filters.status || props.filters.class_group_id));
+
+// "Belum ada rombel" dan pilihan rombel saling meniadakan, jadi yang terakhir dipilih yang berlaku.
+const selectStatus = (status: string) => {
+    selectedStatus.value = status;
+    if (status === 'unassigned') selectedClass.value = '';
+    applyFilters();
+};
+const selectClass = () => {
+    if (selectedClass.value && selectedStatus.value === 'unassigned') selectedStatus.value = '';
+    applyFilters();
 };
 
 const resetFilters = () => {
@@ -110,13 +137,6 @@ const resetFilters = () => {
     selectedStatus.value = '';
     selectedClass.value = '';
     applyFilters();
-};
-
-const accountStatusLabels: Record<string, string> = {
-    no_account: 'Belum ada akun',
-    default: 'Perlu ganti sandi',
-    changed: 'Sudah diganti',
-    unavailable: 'Tidak tersedia',
 };
 
 const form = useForm({
@@ -260,10 +280,7 @@ const deleteStudent = async (student: Student) => {
             <div class="page-heading compact-heading">
                 <div>
                     <h1 class="student-page-title">Data siswa</h1>
-                    <p class="student-page-summary">
-                        {{ can_manage ? 'Kelola data induk siswa, penempatan rombel semester aktif, dan impor massal.' : 'Lihat data induk siswa dan penempatan rombel semester aktif.' }}
-                    </p>
-                    <p class="student-mobile-count">{{ stats.active }} siswa aktif · {{ classes.length }} rombel</p>
+                    <p class="student-page-summary">Buku induk siswa, dikelompokkan menurut rombel semester aktif.</p>
                 </div>
                 <div class="student-header-actions">
                     <AppButton variant="primary" icon="plus" v-if="can_manage" type="button" mobile-icon-only class="student-action-button student-action-add" aria-label="Tambah siswa" title="Tambah siswa" @click="showAddModal = true">
@@ -294,7 +311,7 @@ const deleteStudent = async (student: Student) => {
                 </div>
             </div>
 
-            <div v-if="temporaryCredential && !hideTemporaryCredential" class="student-notice border-amber-200 bg-amber-50 text-amber-950" role="alert">
+            <div v-if="temporaryCredential && !hideTemporaryCredential" class="student-notice student-notice-warning" role="alert">
                 <div class="flex items-start justify-between gap-4">
                     <div>
                         <strong>Sandi sementara untuk {{ temporaryCredential.subject }}</strong>
@@ -306,194 +323,44 @@ const deleteStudent = async (student: Student) => {
             </div>
             <div v-if="page.props.errors?.student" class="student-notice student-notice-error" role="alert">{{ page.props.errors.student }}</div>
 
-            <div class="ss-summary-grid ss-summary-grid--3 student-summary-grid" aria-label="Ringkasan siswa seluruh sekolah">
-                <MetricSummaryCard
-                    label="Siswa aktif"
-                    :value="stats.active"
-                    note="terdaftar pada data sekolah"
-                    tone="blue"
-                    icon="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"
-                />
-                <MetricSummaryCard
-                    label="Lulus"
-                    :value="stats.graduated"
-                    note="riwayat siswa selesai"
-                    tone="green"
-                    icon="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"
-                />
-                <MetricSummaryCard
-                    label="Keluar / pindah"
-                    :value="stats.exited"
-                    note="perlu ditinjau bila diperlukan"
-                    tone="amber"
-                    icon="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
-                />
-            </div>
+            <section class="student-sheet" aria-label="Daftar siswa">
+                <div class="student-tabs" role="group" aria-label="Saring menurut status">
+                    <button v-for="tab in statusTabs" :key="tab.value" type="button" :aria-pressed="selectedStatus === tab.value" @click="selectStatus(tab.value)">
+                        {{ tab.label }} <b>{{ tab.count }}</b>
+                    </button>
+                </div>
 
-            <!-- Filters -->
-            <div class="toolbar panel student-filterbar">
-                <label class="table-search search-control-shell">
-                    <input
-                        v-model="search"
-                        @keyup.enter="applyFilters"
-                        type="search"
-                        placeholder="Cari nama, NIS, atau NISN... (tekan enter)"
-                        class="w-full"
-                        aria-label="Cari nama, NIS, atau NISN"
-                    />
-                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                    </svg>
-                </label>
-
-                <div class="student-filter-controls">
-                    <select
-                        aria-label="Filter rombel"
-                        v-model="selectedClass"
-                        @change="applyFilters"
-                        class="student-filter-select"
-                    >
-                        <option value="">Semua Rombel</option>
-                        <option v-for="cls in classes" :key="cls.id" :value="String(cls.id)">
-                            Kelas {{ cls.name }}
-                        </option>
+                <form class="student-filters" role="search" @submit.prevent="applyFilters">
+                    <input v-model="search" type="search" placeholder="Nama, NIS, atau NISN" aria-label="Cari nama, NIS, atau NISN lalu tekan Enter" enterkeyhint="search" />
+                    <select v-model="selectedClass" aria-label="Rombel" @change="selectClass">
+                        <option value="">Semua rombel</option>
+                        <option v-for="cls in classes" :key="cls.id" :value="String(cls.id)">{{ cls.name }}</option>
                     </select>
+                    <AppButton v-if="hasFilters" variant="secondary" type="button" @click="resetFilters">Reset</AppButton>
+                </form>
 
-                    <select
-                        aria-label="Filter status siswa"
-                        v-model="selectedStatus"
-                        @change="applyFilters"
-                        class="student-filter-select"
-                    >
-                        <option value="">Semua Status</option>
-                        <option value="active">Aktif</option>
-                        <option value="graduated">Lulus</option>
-                        <option value="transferred">Pindah</option>
-                        <option value="dropped_out">Keluar</option>
-                    </select>
+                <StudentTable
+                    v-if="students.data.length"
+                    :students="students.data"
+                    :groups="groups"
+                    :can-manage="can_manage"
+                    :can-view-ledger="can_view_ledger"
+                    :searching="Boolean(filters.search)"
+                    @edit="openEdit"
+                    @reset-password="resetPassword"
+                    @remove="deleteStudent"
+                />
+                <StateFeedback
+                    v-else
+                    :state="hasFilters ? 'filtered-empty' : 'empty'"
+                    :title="hasFilters ? 'Tidak ada data siswa yang cocok' : 'Belum ada data siswa'"
+                    :description="hasFilters ? 'Tidak ada data siswa yang sesuai dengan pencarian atau filter saat ini.' : 'Belum ada data siswa yang terdaftar di sekolah ini.'"
+                    :action-label="hasFilters ? 'Reset filter' : (can_manage ? 'Tambah siswa' : undefined)"
+                    @action="hasFilters ? resetFilters() : (showAddModal = true)"
+                />
 
-                    <AppButton variant="secondary"
-                        type="button"
-                        @click="applyFilters"
-                        class="secondary-button"
-                    >
-                        Filter
-                    </AppButton>
-                    <AppButton variant="secondary" type="button" class="secondary-button" @click="resetFilters">Reset filter</AppButton>
-                </div>
-            </div>
-
-            <!-- Table -->
-            <div class="table-card panel student-table-card">
-                <div class="student-list-heading"><h2>Daftar peserta didik</h2><span>{{ students.total }} siswa</span></div>
-                <div class="table-scroll" tabindex="0" role="region" aria-label="Tabel data">
-                    <table class="app-table student-table w-full text-left border-collapse text-sm">
-                        <thead>
-                            <tr>
-                                <th scope="col" class="px-5 py-3.5">NIS / NISN</th>
-                                <th scope="col" class="px-5 py-3.5">Nama Lengkap</th>
-                                <th scope="col" class="px-5 py-3.5">L/P</th>
-                                <th scope="col" class="px-5 py-3.5">Rombel Aktif</th>
-                                <th scope="col" class="px-5 py-3.5">Kontak Ortu</th>
-                                <th scope="col" class="px-5 py-3.5">Status</th>
-                                <th scope="col" v-if="can_manage" class="px-5 py-3.5">Status sandi</th>
-                                <th scope="col" v-if="can_manage" class="student-actions-heading px-5 py-3.5 text-center">Aksi</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-[var(--line)] text-[var(--ink-soft)]">
-                            <tr v-for="s in students.data" :key="s.id" class="student-data-row">
-                                <td class="text-center font-medium text-[var(--ink)] whitespace-nowrap">
-                                    {{ s.nisn ? `${s.nis} / ${s.nisn}` : s.nis }}
-                                </td>
-                                <td class="font-medium text-[var(--ink)] max-w-[220px] truncate" :title="s.name">
-                                    {{ s.name }}
-                                </td>
-                                <td class="text-center">
-                                    {{ s.gender }}
-                                </td>
-                                <td class="is-status">
-                                    <span v-if="s.enrollments && s.enrollments.length > 0 && s.enrollments[0].class_group" class="font-medium text-[var(--ink)]">
-                                        {{ s.enrollments[0].class_group.name }}
-                                    </span>
-                                    <StatusBadge v-else status="unassigned" label="Belum Ada Rombel" />
-                                </td>
-                                <td class="text-meta text-[var(--ink-soft)]">
-                                    <span class="block truncate max-w-[200px]" :title="s.parent_name || undefined">{{ s.parent_name || '—' }}</span>
-                                    <span v-if="s.parent_phone" class="block text-[var(--ink-faint)]">{{ s.parent_phone }}</span>
-                                </td>
-                                <td class="is-status">
-                                    <StatusBadge :status="s.status" :label="statusLabels[s.status] ?? s.status" />
-                                </td>
-                                <td v-if="can_manage" class="is-status">
-                                    <StatusBadge :status="s.account_status ?? 'unavailable'" :label="accountStatusLabels[s.account_status ?? 'unavailable']" />
-                                </td>
-                                <td v-if="can_manage" class="student-actions-cell is-actions">
-                                    <div class="row-actions-group">
-                                        <AppButton variant="secondary" size="sm" icon-only icon="edit" v-if="can_manage" type="button" class="student-row-action student-row-action-edit" :aria-label="`Ubah data ${s.name}`" :title="`Ubah data ${s.name}`" @click="openEdit(s)">
-                                            <span class="sr-only">Ubah</span>
-                                        </AppButton>
-                                        <span class="inline-flex" :title="s.user_id ? `Reset kata sandi akun ${s.name}` : `${s.name} belum memiliki akun — tidak dapat reset sandi`">
-                                            <AppButton variant="secondary" size="sm" icon-only v-if="can_manage" type="button" class="student-row-action student-row-action-reset" :disabled="!s.user_id || !['default', 'changed'].includes(s.account_status ?? '')" :aria-label="s.user_id ? `Reset kata sandi akun ${s.name}` : `${s.name} belum memiliki akun`" :title="s.user_id ? `Reset kata sandi akun ${s.name}` : `${s.name} belum memiliki akun`" @click="resetPassword(s)"><template #icon><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
-                                                    <rect x="5" y="10" width="14" height="10" rx="2" stroke-width="2" />
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10V7a4 4 0 118 0v3" />
-                                                </svg></template>
-                                                <span class="sr-only">Reset kata sandi</span>
-                                            </AppButton>
-                                        </span>
-                                        <AppButton variant="danger" size="sm" icon-only icon="delete" v-if="can_manage" type="button" class="student-row-action student-row-action-delete" :aria-label="`Hapus data ${s.name}`" :title="`Hapus data ${s.name}`" @click="deleteStudent(s)">
-                                            <span class="sr-only">Hapus</span>
-                                        </AppButton>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr v-if="students.data.length === 0">
-                                <td :colspan="can_manage ? 8 : 6" class="p-4">
-                                    <StateFeedback
-                                        :state="(filters.search || filters.status || filters.class_group_id) ? 'filtered-empty' : 'empty'"
-                                        :title="(filters.search || filters.status || filters.class_group_id) ? 'Tidak ada data siswa yang cocok' : 'Belum ada data siswa'"
-                                        :description="(filters.search || filters.status || filters.class_group_id) ? 'Tidak ada data siswa yang sesuai dengan pencarian atau filter saat ini.' : 'Belum ada data siswa yang terdaftar di sekolah ini.'"
-                                        :action-label="(filters.search || filters.status || filters.class_group_id) ? 'Reset filter' : (can_manage ? 'Tambah siswa' : undefined)"
-                                        @action="(filters.search || filters.status || filters.class_group_id) ? resetFilters() : (showAddModal = true)"
-                                    />
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-
-                <div class="student-mobile-list" aria-label="Daftar siswa">
-                    <article v-for="s in students.data" :key="s.id" class="student-mobile-card">
-                        <div class="student-mobile-top">
-                            <div>
-                                <h2>{{ s.name }}</h2>
-                                <p>NIS {{ s.nis }} · {{ s.enrollments?.[0]?.class_group?.name ?? 'Belum ada rombel' }}</p>
-                            </div>
-                        </div>
-                        <div class="student-mobile-details">
-                            <span v-if="s.nisn">NISN {{ s.nisn }}</span>
-                            <span>{{ s.gender === 'L' ? 'Laki-laki' : 'Perempuan' }}</span>
-                            <span v-if="s.parent_name || s.parent_phone">Wali: {{ s.parent_name || '—' }}<span v-if="s.parent_phone"> · {{ s.parent_phone }}</span></span>
-                        </div>
-                        <p v-if="can_manage" class="student-mobile-password">Status sandi: <span class="student-account-status" :class="`is-${s.account_status ?? 'unavailable'}`">{{ accountStatusLabels[s.account_status ?? 'unavailable'] }}</span></p>
-                        <div class="student-mobile-card-footer"><span class="student-mobile-status" :class="s.status === 'active' ? 'is-active' : ''">{{ statusLabels[s.status] ?? s.status }}</span><div v-if="can_manage" class="student-mobile-actions">
-                            <AppButton variant="secondary" size="sm" icon-only icon="edit" type="button" class="student-row-action-edit" :aria-label="`Edit data ${s.name}`" :title="`Edit data ${s.name}`" @click="openEdit(s)"></AppButton>
-                            <AppButton variant="secondary" size="sm" icon-only type="button" class="student-row-action-reset" :disabled="!s.user_id || !['default', 'changed'].includes(s.account_status ?? '')" :aria-label="s.user_id ? `Reset password ${s.name}` : `${s.name} belum memiliki akun`" :title="`Reset sandi ${s.name}`" @click="resetPassword(s)"><template #icon><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" stroke-width="2" /><path stroke-width="2" stroke-linecap="round" d="M8 10V7a4 4 0 0 1 8 0v3" /></svg></template></AppButton>
-                            <AppButton variant="danger" icon-only icon="delete" type="button" class="student-mobile-delete" :aria-label="`Hapus data ${s.name}`" :title="`Hapus data ${s.name}`" @click="deleteStudent(s)"></AppButton>
-                        </div></div>
-                    </article>
-                    <StateFeedback
-                        v-if="students.data.length === 0"
-                        :state="(filters.search || filters.status || filters.class_group_id) ? 'filtered-empty' : 'empty'"
-                        :title="(filters.search || filters.status || filters.class_group_id) ? 'Tidak ada data siswa yang cocok' : 'Belum ada data siswa'"
-                        :description="(filters.search || filters.status || filters.class_group_id) ? 'Tidak ada data siswa yang sesuai dengan pencarian atau filter saat ini.' : 'Belum ada data siswa yang terdaftar di sekolah ini.'"
-                        :action-label="(filters.search || filters.status || filters.class_group_id) ? 'Reset filter' : (can_manage ? 'Tambah siswa' : undefined)"
-                        @action="(filters.search || filters.status || filters.class_group_id) ? resetFilters() : (showAddModal = true)"
-                    />
-                </div>
-
-                <!-- Pagination footer -->
                 <TablePagination :links="students.links" :summary="`Total ${students.total} siswa`" />
-            </div>
+            </section>
         </div>
 
         <!-- Modal Tambah Siswa -->
@@ -705,64 +572,35 @@ const deleteStudent = async (student: Student) => {
 .student-notice-success { color: var(--green); background: var(--green-soft); }
 .student-notice-error { color: var(--red); background: var(--red-soft); }
 .student-edit-context { margin: .3rem 0 0; color: var(--ink-soft); font-size: var(--type-meta); }
-.student-mobile-count { display: none; }
-.student-page-kicker { margin: 0 0 .3rem; color: var(--primary); font-size: var(--type-meta); font-weight: var(--weight-bold); }
-.student-stat { display: grid; gap: .3rem; min-width: 0; padding: 1rem 1.2rem; border-top: 3px solid transparent; }
-.student-stat span { color: var(--ink-soft); font-size: var(--type-sm); font-weight: var(--weight-semibold); }
-.student-stat strong { color: var(--ink); font-size: var(--type-2xl); font-weight: var(--weight-bold); line-height: 1.1; }
-.student-stat small { color: var(--ink-faint); font-size: var(--type-meta); line-height: 1.4; }
-.student-stat-active { border-top-color: #3269bc; background: color-mix(in srgb, #3269bc 7%, var(--surface)); }
-.student-stat-graduated { border-top-color: #3d9b78; background: color-mix(in srgb, #3d9b78 7%, var(--surface)); }
-.student-stat-exited { border-top-color: #ad7c2b; background: color-mix(in srgb, #ad7c2b 7%, var(--surface)); }
-.student-account-status { display: inline-block; padding: .25rem .55rem; border-radius: 999px; color: var(--ink-soft); background: var(--surface-strong); font-size: var(--type-meta); white-space: nowrap; }
-.student-account-status.is-changed { color: var(--green); background: var(--green-soft); }
-.student-account-status.is-default { color: var(--gold); background: var(--gold-soft); }
-.student-mobile-password { margin-top: .75rem; color: var(--ink-soft); font-size: var(--type-meta); }
+.student-notice-warning { color: var(--ink); background: var(--warning-soft); }
 
-.student-header-actions { display: flex; align-items: center; justify-content: flex-end; gap: .5rem; flex-wrap: wrap; }
-.student-page :deep(.toolbar) { gap: .75rem; }
+.student-page-title { margin: 0; color: var(--ink); font-size: var(--type-2xl); font-weight: var(--weight-semibold); line-height: 1.333; }
+.student-page-summary { margin: 4px 0 0; color: var(--ink-soft); font-size: var(--type-sm); }
+.student-header-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
 .modal-close-button { flex: 0 0 auto; }
-.student-table { min-width: 920px; }
-.student-list-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.15rem 1.25rem; border-bottom: 1px solid var(--line); }
-.student-list-heading h2 { margin: 0; color: var(--ink); font-size: var(--type-md); font-weight: var(--weight-bold); }
-.student-list-heading span { padding: .25rem .65rem; color: var(--primary); background: var(--primary-soft); border-radius: 8px; font-size: var(--type-meta); white-space: nowrap; }
-.student-table thead { background: var(--surface-subtle); color: var(--ink-faint); }
-.student-table thead th { border-bottom: 1px solid var(--line); font-size: var(--type-meta); font-weight: var(--weight-bold); line-height: 1.3; white-space: nowrap; }
-.student-table tbody tr { background: var(--surface); border-bottom: 1px solid var(--line); transition: background-color .18s ease, box-shadow .18s ease; }.student-table tbody tr:hover { background: color-mix(in srgb, var(--primary-soft) 48%, var(--surface)); box-shadow: inset 3px 0 0 var(--primary); }.student-table td { vertical-align: middle; }
-.student-data-row:hover .student-gender-badge, .student-data-row:hover .student-enrollment-badge { box-shadow: 0 0 0 2px color-mix(in srgb, var(--surface) 72%, transparent); }
-.student-actions-heading, .student-actions-cell { position: sticky; right: 0; width: 150px; min-width: 150px; }
-.student-actions-heading { z-index: 3; color: var(--ink-faint); text-align: center; background: var(--surface-subtle); box-shadow: -8px 0 14px rgba(17, 38, 64, .12); }
-.student-actions-cell { z-index: 2; background: var(--surface); box-shadow: -8px 0 14px rgba(24, 48, 78, .08); }
-.student-table tbody tr:hover .student-actions-cell { background: var(--surface-subtle) !important; }
-.student-mobile-list { display: none; }
+
+/* overflow: clip menjaga sudut lembar tanpa mematikan kepala tabel yang melekat. */
+.student-sheet { overflow: clip; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); }
+.student-tabs { display: flex; gap: 4px; padding: 0 12px; overflow-x: auto; border-bottom: 1px solid var(--line); }
+.student-tabs button { flex: none; min-height: 44px; padding: 10px 10px 8px; color: var(--ink-soft); background: none; border: 0; border-bottom: 2px solid transparent; font-size: var(--type-sm); font-weight: var(--weight-medium); white-space: nowrap; cursor: pointer; }
+.student-tabs button:hover { background: var(--surface-subtle); }
+.student-tabs b { margin-left: 4px; color: var(--ink); font-weight: var(--weight-bold); font-variant-numeric: tabular-nums; }
+.student-tabs [aria-pressed='true'] { color: var(--ink); border-color: var(--primary); }
+.student-tabs button:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+.student-filters { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+.student-filters :is(input, select) { height: 36px; min-height: 36px; padding: 0 10px; color: var(--ink); background-color: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); font-size: var(--type-sm); }
+.student-filters input { flex: 0 1 300px; min-width: 0; }
+.student-filters select { padding-right: 34px; }
+.student-filters :is(input, select):focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+
 @media (max-width: 720px) {
-    .student-page-kicker, .student-page-summary, .student-summary-grid { display: none; }
-    .student-mobile-count { display: block; margin: .4rem 0 0; color: var(--ink-soft); font-size: var(--type-meta); }
-    .student-header-actions { display: flex; justify-content: flex-start; width: 100%; }
-    .student-header-actions .student-action-button span { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    .student-header-actions { justify-content: flex-start; width: 100%; }
     .student-action-add { order: 4; margin-left: auto; }
     .student-action-import { order: 3; }
-    .student-action-file.file-action-button--excel { order: 1; }
-    .student-action-file.file-action-button--pdf { order: 2; }
-    .table-scroll { display: none; }
-    .student-list-heading { display: none; }
-    .student-table-card { background: transparent; border: 0; box-shadow: none; }
-    .student-mobile-list { display: grid; gap: 12px; }
-    .student-mobile-card { padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
-    .student-mobile-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-    .student-mobile-top h2 { margin: 0; color: var(--ink); font-size: var(--type-md); font-weight: var(--weight-bold); line-height: 1.35; }
-    .student-mobile-top p { margin: 4px 0 0; color: var(--ink-soft); font-size: var(--type-meta); line-height: 1.45; }
-    .student-mobile-status { flex: 0 0 auto; padding: 4px 8px; color: var(--ink-soft); background: var(--surface-strong); border-radius: 999px; font-size: var(--type-meta); font-weight: var(--weight-semibold); }
-    .student-mobile-status.is-active { color: var(--green); background: var(--green-soft); }
-    .student-mobile-details { display: flex; flex-wrap: wrap; gap: 5px 10px; margin-top: 8px; color: var(--ink-soft); font-size: var(--type-meta); line-height: 1.45; }
-    .student-mobile-details > span:nth-child(3) { flex-basis: 100%; }
-    .student-mobile-card-footer { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin-top: 14px; }
-    .student-mobile-actions { display: flex; gap: 8px; margin-top: 0; }
-    .student-mobile-empty { padding: 24px 16px; color: var(--ink-soft); font-size: var(--type-sm); text-align: center; }
-    .student-page :deep(.table-footer) { align-items: flex-start; flex-direction: column; gap: 10px; }
+    .student-filters { --control-height-sm: 44px; }
+    .student-filters input { flex: 1 0 100%; }
+    .student-filters select { flex: 1 1 0; }
+    .student-filters :is(input, select) { height: 44px; min-height: 44px; font-size: var(--type-md); }
+    .student-sheet :deep(.ss-page-btn) { min-width: 44px; height: 44px; }
 }
-/* Center compact status and action columns while preserving readable identity text. */
-.student-table th:nth-child(n+6), .student-table td:nth-child(n+6) { text-align: center; }
-.student-table td:nth-child(n+6) > span { margin-inline: auto; }
-.student-table td:nth-child(n+6) > .student-row-actions { margin-inline: auto; }
 </style>

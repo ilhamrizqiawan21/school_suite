@@ -36,7 +36,7 @@ class Student extends Model
     protected $casts = [
         'school_id' => 'integer',
         'user_id' => 'integer',
-        'birth_date' => 'date',
+        'birth_date' => 'date:Y-m-d',
     ];
 
     /**

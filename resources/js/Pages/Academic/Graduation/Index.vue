@@ -125,10 +125,12 @@ watch(() => studentForm.wasSuccessful, (success) => { if (success) studentForm.d
         <Head title="Kelulusan &amp; SKL" />
 
         <div class="space-y-6">
-            <div>
-                <h1 class="text-xl font-bold text-[var(--ink)]">Pengelolaan Kelulusan &amp; SKL</h1>
-                <p class="text-sm text-[var(--ink-soft)]">Siapkan daftar lulusan, atur jadwal rilis pengumuman, sahkan pejabat penandatangan, terbitkan ulang SKL, dan catat pengambilan asli.</p>
-            </div>
+            <header class="page-heading">
+                <div>
+                    <h1>Pengelolaan Kelulusan &amp; SKL</h1>
+                    <p>Siapkan daftar lulusan, atur jadwal rilis pengumuman, sahkan pejabat penandatangan, terbitkan ulang SKL, dan catat pengambilan asli.</p>
+                </div>
+            </header>
 
             <div v-if="issuedPin" class="rounded-lg border border-indigo-200 bg-indigo-50 p-4 text-sm text-indigo-950">
                 PIN Akses Kelulusan untuk Siswa #{{ issuedPin.student_id }}: <strong class="font-mono">{{ issuedPin.pin }}</strong>

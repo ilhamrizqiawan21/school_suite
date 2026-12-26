@@ -6,6 +6,7 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use App\Modules\Academic\Infrastructure\Models\AcademicYear;
+use App\Modules\Academic\Infrastructure\Models\AttendanceRecord;
 use App\Modules\Academic\Infrastructure\Models\ClassGroup;
 use App\Modules\Academic\Infrastructure\Models\Enrollment;
 use App\Modules\Academic\Infrastructure\Models\LessonSession;
@@ -17,7 +18,10 @@ use App\Modules\Academic\Infrastructure\Models\TeacherAttendanceRecord;
 use App\Modules\Academic\Infrastructure\Models\TeachingAssignment;
 use App\Modules\Academic\Infrastructure\Models\Term;
 use App\Modules\Administration\Infrastructure\Models\Announcement;
+use App\Modules\Assessment\Infrastructure\Models\AssessmentComponent;
+use App\Modules\Assessment\Infrastructure\Models\AssessmentScheme;
 use App\Modules\Assessment\Infrastructure\Models\ExamQuestion;
+use App\Modules\Assessment\Infrastructure\Models\Score;
 use App\Modules\Core\Domain\RoleEnum;
 use App\Modules\Core\Infrastructure\Models\Role;
 use App\Modules\Core\Infrastructure\Models\School;
@@ -25,6 +29,7 @@ use App\Modules\Learning\Infrastructure\Models\AssignmentSubmission;
 use App\Modules\Learning\Infrastructure\Models\LearningAssignment;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Collection;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
@@ -491,5 +496,140 @@ class DashboardAccessTest extends TestCase
                 ->where('stats.role_metrics.teaching_assignments', 1)
                 ->where('stats.role_metrics.active_questions', 1)
             );
+    }
+
+    /** @return array{user: User, teacher: Teacher, class: ClassGroup, subject: Subject, assignment: TeachingAssignment, enrollments: Collection<int, Enrollment>} */
+    private function createTeachingWeek(Role $role): array
+    {
+        $this->travelTo(Carbon::parse('2026-10-27 08:00:00', 'Asia/Jakarta'));
+        $user = User::create(['school_id' => $this->school->id, 'role_id' => $role->id, 'name' => 'Budi Guru', 'username' => 'guru.budi',
+            'email' => 'budi@school.test', 'password' => 'secret123', 'is_active' => true]);
+        $teacher = Teacher::create(['school_id' => $this->school->id, 'user_id' => $user->id, 'name' => 'Budi Guru', 'is_active' => true]);
+        $class = ClassGroup::create(['school_id' => $this->school->id, 'academic_year_id' => $this->academicYear->id, 'name' => 'X-A',
+            'grade_level' => 10, 'homeroom_teacher_id' => $teacher->id]);
+        $subject = Subject::create(['school_id' => $this->school->id, 'name' => 'Matematika', 'code' => 'MTK']);
+        $assignment = TeachingAssignment::create(['teacher_id' => $teacher->id, 'subject_id' => $subject->id, 'class_group_id' => $class->id, 'term_id' => $this->activeTerm->id]);
+        $enrollments = collect([1, 2, 3])->map(function (int $number) use ($class): Enrollment {
+            $student = Student::create(['school_id' => $this->school->id, 'name' => "Siswa {$number}", 'nis' => "PEKAN-{$number}", 'status' => 'active']);
+
+            return Enrollment::create(['student_id' => $student->id, 'class_group_id' => $class->id, 'term_id' => $this->activeTerm->id, 'roll_number' => $number, 'status' => 'active']);
+        });
+
+        return compact('user', 'teacher', 'class', 'subject', 'assignment', 'enrollments');
+    }
+
+    /** @param array<string, mixed> $context */
+    private function createLesson(array $context, string $date, ?Schedule $schedule = null): LessonSession
+    {
+        return LessonSession::create(['school_id' => $this->school->id, 'schedule_id' => $schedule?->id, 'teacher_id' => $context['teacher']->id, 'term_id' => $this->activeTerm->id,
+            'class_group_id' => $context['class']->id, 'subject_id' => $context['subject']->id, 'date' => $date,
+            'start_time' => '08:00', 'end_time' => '09:00', 'meeting_number' => 4, 'status' => 'scheduled']);
+    }
+
+    /** @param array<string, mixed> $context */
+    private function createWeeklySchedule(array $context, int $day, array $overrides = []): Schedule
+    {
+        return Schedule::create([...['school_id' => $this->school->id, 'teacher_id' => $context['teacher']->id, 'term_id' => $this->activeTerm->id,
+            'class_group_id' => $context['class']->id, 'subject_id' => $context['subject']->id, 'day_of_week' => $day,
+            'start_time' => '08:00', 'end_time' => '09:00', 'room' => 'Ruang 1', 'status' => 'published'], ...$overrides]);
+    }
+
+    private function recordPresence(LessonSession $session, Enrollment $enrollment): void
+    {
+        AttendanceRecord::create(['school_id' => $this->school->id, 'enrollment_id' => $enrollment->id, 'lesson_session_id' => $session->id,
+            'date' => $session->date, 'type' => 'session', 'status' => 'present']);
+    }
+
+    public function test_homeroom_dashboard_shows_the_teaching_week_with_attendance_progress(): void
+    {
+        $context = $this->createTeachingWeek($this->homeroomRole);
+        $today = $this->createWeeklySchedule($context, 2);
+        $this->createWeeklySchedule($context, 4);
+        $session = $this->createLesson($context, '2026-10-27', $today);
+        $this->recordPresence($session, $context['enrollments'][0]);
+
+        $this->actingAs($context['user'])->get('/dashboard')->assertInertia(fn (Assert $page) => $page
+            ->has('stats.teacher_overview.week', 7)
+            ->where('stats.teacher_overview.week.0.date', '2026-10-26')
+            ->where('stats.teacher_overview.week.1.is_today', true)
+            ->has('stats.teacher_overview.week.1.lessons', 1)
+            ->where('stats.teacher_overview.week.1.lessons.0.session_id', $session->id)
+            ->where('stats.teacher_overview.week.1.lessons.0.recorded', 1)
+            ->where('stats.teacher_overview.week.1.lessons.0.total', 3)
+            ->has('stats.teacher_overview.week.3.lessons', 1)
+            ->where('stats.teacher_overview.week.3.lessons.0.session_id', null)
+            ->where('stats.teacher_overview.term_notice', null)
+            ->where('stats.teacher_overview.can_record_attendance', false)
+            ->where('stats.homeroom_overview.class_name', 'X-A')
+            ->has('stats.homeroom_overview.students', 3));
+    }
+
+    public function test_teacher_dashboard_lists_only_own_unfinished_work_in_order_of_urgency(): void
+    {
+        $context = $this->createTeachingWeek($this->teacherRole);
+        $session = $this->createLesson($context, '2026-10-27');
+        $this->recordPresence($session, $context['enrollments'][0]);
+        $scheme = AssessmentScheme::create(['school_id' => $this->school->id, 'name' => 'Skema', 'code' => 'SKM', 'is_active' => true]);
+        $otherTeacher = Teacher::create(['school_id' => $this->school->id, 'name' => 'Guru lain', 'is_active' => true]);
+        $otherSubject = Subject::create(['school_id' => $this->school->id, 'name' => 'IPA', 'code' => 'IPA']);
+        $foreign = TeachingAssignment::create(['teacher_id' => $otherTeacher->id, 'subject_id' => $otherSubject->id, 'class_group_id' => $context['class']->id, 'term_id' => $this->activeTerm->id]);
+        $components = collect([['Tugas 1', $context['assignment']->id], ['Belum dimulai', $context['assignment']->id], ['Milik guru lain', $foreign->id]])
+            ->map(fn (array $item): AssessmentComponent => AssessmentComponent::create(['scheme_id' => $scheme->id, 'teaching_assignment_id' => $item[1],
+                'name' => $item[0], 'code' => $item[0], 'weight_percentage' => 10]));
+        foreach ([$components[0], $components[2]] as $component) {
+            Score::create(['school_id' => $this->school->id, 'enrollment_id' => $context['enrollments'][0]->id, 'assessment_component_id' => $component->id,
+                'raw_score' => 80, 'final_score' => 80, 'recorded_by_user_id' => $context['user']->id]);
+        }
+
+        $this->actingAs($context['user'])->get('/dashboard')->assertInertia(fn (Assert $page) => $page
+            ->has('stats.teacher_overview.todos', 3)
+            ->where('stats.teacher_overview.todos.0.key', 'attendance')
+            ->where('stats.teacher_overview.todos.0.count', 2)
+            ->where('stats.teacher_overview.todos.1.key', 'journals')
+            ->where('stats.teacher_overview.todos.2.key', 'scores')
+            ->where('stats.teacher_overview.todos.2.count', 2)
+            ->where('stats.teacher_overview.can_record_attendance', true)
+            ->missing('stats.homeroom_overview'));
+    }
+
+    public function test_past_meetings_need_attendance_only_when_nothing_was_recorded(): void
+    {
+        $context = $this->createTeachingWeek($this->teacherRole);
+        $this->recordPresence($this->createLesson($context, '2026-10-20'), $context['enrollments'][0]);
+        $this->createLesson($context, '2026-10-21');
+        $this->createLesson($context, '2026-10-28');
+
+        $this->actingAs($context['user'])->get('/dashboard')->assertInertia(fn (Assert $page) => $page
+            ->where('stats.teacher_overview.todos.0.key', 'attendance')
+            ->where('stats.teacher_overview.todos.0.count', 3));
+    }
+
+    public function test_teacher_dashboard_reports_own_schedule_clash_but_not_those_of_others(): void
+    {
+        $context = $this->createTeachingWeek($this->teacherRole);
+        $otherTeacher = Teacher::create(['school_id' => $this->school->id, 'name' => 'Guru lain', 'is_active' => true]);
+        $otherClass = ClassGroup::create(['school_id' => $this->school->id, 'academic_year_id' => $this->academicYear->id, 'name' => 'X-B', 'grade_level' => 10]);
+        $this->createWeeklySchedule($context, 5);
+        $this->createWeeklySchedule($context, 5, ['class_group_id' => $otherClass->id, 'teacher_id' => $otherTeacher->id]);
+        $this->createWeeklySchedule($context, 6, ['teacher_id' => $otherTeacher->id]);
+        $this->createWeeklySchedule($context, 6, ['teacher_id' => $otherTeacher->id, 'class_group_id' => $otherClass->id]);
+
+        $this->actingAs($context['user'])->get('/dashboard')->assertInertia(fn (Assert $page) => $page
+            ->has('stats.teacher_overview.todos', 1)
+            ->where('stats.teacher_overview.todos.0.key', 'conflicts')
+            ->where('stats.teacher_overview.todos.0.count', 1));
+    }
+
+    public function test_teacher_dashboard_explains_an_ended_term_and_keeps_recorded_meetings(): void
+    {
+        $context = $this->createTeachingWeek($this->teacherRole);
+        $this->activeTerm->update(['end_date' => '2026-10-20']);
+        $this->createWeeklySchedule($context, 4);
+        $session = $this->createLesson($context, '2026-10-27');
+
+        $this->actingAs($context['user'])->get('/dashboard')->assertInertia(fn (Assert $page) => $page
+            ->where('stats.teacher_overview.term_notice', ['state' => 'ended', 'date' => '2026-10-20'])
+            ->where('stats.teacher_overview.week.1.lessons.0.session_id', $session->id)
+            ->has('stats.teacher_overview.week.3.lessons', 0));
     }
 }

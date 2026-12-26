@@ -59,23 +59,45 @@ class AdmissionsControllersTest extends TestCase
             'nisn' => '0098765432',
             'gender' => 'P',
             'parent_name' => 'Orang Tua Calon',
+            'birth_date' => '2014-12-15',
         ])->assertRedirect()->assertSessionHasNoErrors();
 
         $applicant = AdmissionApplicant::firstOrFail();
+        $this->get(route('admissions.index'))->assertInertia(fn ($page) => $page
+            ->where('applicants.0.birth_date', '2014-12-15'));
         $this->actingAs($this->teacher)
             ->put(route('admissions.applicants.update', $applicant), [
                 'status' => 'documents_verified',
                 'notes' => 'Berkas sudah diperiksa.',
+                'birth_date' => $applicant->toArray()['birth_date'],
             ])
             ->assertRedirect()
             ->assertSessionHasNoErrors();
 
+        $this->assertSame('2014-12-15', $applicant->fresh()->birth_date->toDateString());
         $this->assertDatabaseHas('admission_applicants', [
             'id' => $applicant->id,
             'school_id' => $this->teacher->school_id,
             'status' => 'documents_verified',
             'notes' => 'Berkas sudah diperiksa.',
         ]);
+    }
+
+    public function test_accepted_summary_includes_students_who_re_registered(): void
+    {
+        foreach (['accepted', 're_registered', 'waitlisted'] as $status) {
+            AdmissionApplicant::create([
+                'school_id' => $this->admin->school_id,
+                'name' => 'Pendaftar '.$status,
+                'registration_no' => 'QA-'.$status,
+                'gender' => 'P',
+                'status' => $status,
+            ]);
+        }
+
+        $this->actingAs($this->admin)->get(route('admissions.index'))->assertOk()
+            ->assertInertia(fn ($page) => $page
+                ->where('summary.accepted', 2)->where('summary.re_registered', 1));
     }
 
     public function test_dedicated_committee_role_requires_assignment_and_loses_access_after_revocation(): void

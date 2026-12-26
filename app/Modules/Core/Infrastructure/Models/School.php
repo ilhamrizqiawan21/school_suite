@@ -105,11 +105,21 @@ class School extends Model
     /** @return array<string, mixed> */
     public function adminTheme(): array
     {
-        return array_replace([
+        $theme = array_replace([
             'primary' => '#3157a4', 'accent' => '#fbc128', 'success' => '#047857',
             'warning' => '#b45309', 'danger' => '#b91c1c',
             'font' => 'system', 'radius' => 8, 'density' => 'comfortable', 'navigation_default' => 'active',
         ], is_array(data_get($this->settings, 'admin_theme')) ? $this->settings['admin_theme'] : []);
+
+        return [...$theme, 'primary' => $this->baseColor() ?? $theme['primary']];
+    }
+
+    /** Warna dasar sekolah: satu sumber untuk portal, login, dan panel. */
+    private function baseColor(): ?string
+    {
+        $color = data_get($this->settings, 'theme_primary');
+
+        return is_string($color) && preg_match('/^#[0-9a-fA-F]{6}$/', $color) === 1 ? $color : null;
     }
 
     public function publicTheme(): array
@@ -121,12 +131,9 @@ class School extends Model
             ? $selectedPreset
             : 'editorial';
         $presetConfig = self::PUBLIC_THEME_PRESETS[$preset];
-        $legacyPrimary = data_get($settings, 'theme_primary');
 
         // Satu sumber warna: primary dari Warna dasar sekolah, accent dari admin_theme.accent.
-        $primary = is_string($legacyPrimary) && preg_match('/^#[0-9a-fA-F]{6}$/', $legacyPrimary) === 1
-            ? $legacyPrimary
-            : '#3157a4';
+        $primary = $this->baseColor() ?? '#3157a4';
 
         $adminTheme = $this->adminTheme();
         $accent = is_string($adminTheme['accent'] ?? null) && preg_match('/^#[0-9a-fA-F]{6}$/', $adminTheme['accent']) === 1

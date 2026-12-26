@@ -5,15 +5,18 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use App\Models\User;
+use App\Modules\Academic\Application\Services\ScheduleService;
 use App\Modules\Academic\Infrastructure\Models\AcademicYear;
 use App\Modules\Academic\Infrastructure\Models\AttendanceRecord;
 use App\Modules\Academic\Infrastructure\Models\ClassGroup;
 use App\Modules\Academic\Infrastructure\Models\Enrollment;
 use App\Modules\Academic\Infrastructure\Models\LessonSession;
+use App\Modules\Academic\Infrastructure\Models\OnlineClassSession;
 use App\Modules\Academic\Infrastructure\Models\Schedule;
 use App\Modules\Academic\Infrastructure\Models\Student;
 use App\Modules\Academic\Infrastructure\Models\Subject;
 use App\Modules\Academic\Infrastructure\Models\Teacher;
+use App\Modules\Academic\Infrastructure\Models\TeachingAssignment;
 use App\Modules\Academic\Infrastructure\Models\Term;
 use App\Modules\Core\Infrastructure\Models\Role;
 use App\Modules\Core\Infrastructure\Models\School;
@@ -253,6 +256,37 @@ class DailyOperationsControllersTest extends TestCase
         $this->assertEquals('sick', $record->fresh()->status);
     }
 
+    public function test_online_attendance_stays_blank_until_an_explicit_status_is_saved(): void
+    {
+        $teacher = $this->teacherUser;
+        $assignment = TeachingAssignment::create([
+            'term_id' => $this->term->id,
+            'class_group_id' => $this->class7A->id,
+            'subject_id' => $this->subject->id,
+            'teacher_id' => $this->teacher->id,
+        ]);
+        $session = OnlineClassSession::create([
+            'school_id' => $this->school->id,
+            'term_id' => $this->term->id,
+            'class_group_id' => $this->class7A->id,
+            'teaching_assignment_id' => $assignment->id,
+            'title' => 'Matematika daring',
+            'provider' => 'other',
+            'meeting_url' => 'https://example.test/kelas',
+            'starts_at' => now(),
+            'status' => 'scheduled',
+            'created_by' => $teacher->id,
+        ]);
+        $path = "/akademik/kelas-daring/{$session->id}/presensi";
+
+        $this->actingAs($teacher)->get($path)->assertOk()->assertInertia(fn ($page) => $page
+            ->has('students', 1)->where('students.0.status', null));
+        $this->put($path, ['records' => [
+            ['enrollment_id' => $this->enrollment->id, 'status' => 'late'],
+        ]])->assertSessionHasNoErrors();
+        $this->get($path)->assertOk()->assertInertia(fn ($page) => $page->where('students.0.status', 'late'));
+    }
+
     public function test_teacher_can_save_journal(): void
     {
         $response = $this->actingAs($this->teacherUser)->post('/akademik/jurnal', [
@@ -468,6 +502,72 @@ class DailyOperationsControllersTest extends TestCase
         $this->actingAs($this->admin)->post('/akademik/jadwal/terbitkan', ['term_id' => $this->term->id])->assertSessionHasErrors('schedule');
         $this->assertSame(2, Schedule::where('status', 'draft')->count());
         $this->assertSame(0, Schedule::where('status', 'published')->count());
+    }
+
+    /** @return array{0: Schedule, 1: Schedule} */
+    private function createClashingSchedules(): array
+    {
+        $otherClass = ClassGroup::create(['school_id' => $this->school->id, 'academic_year_id' => $this->term->academic_year_id, 'grade_level' => 7, 'name' => '7B']);
+        $first = Schedule::create($this->scheduleData(['school_id' => $this->school->id, 'status' => 'published', 'room' => 'Lab IPA']));
+        $second = Schedule::create($this->scheduleData(['school_id' => $this->school->id, 'status' => 'published', 'room' => ' lab ipa ',
+            'class_group_id' => $otherClass->id, 'start_time' => '08:30', 'end_time' => '10:00']));
+
+        return [$first, $second];
+    }
+
+    public function test_schedule_page_reports_teacher_and_room_clashes_even_when_the_other_class_is_filtered_out(): void
+    {
+        [$first, $second] = $this->createClashingSchedules();
+
+        $this->actingAs($this->admin)->get('/akademik/jadwal?class_group_id='.$this->class7A->id)->assertInertia(fn ($page) => $page
+            ->has('schedules', 1)
+            ->has('conflicts', 1)
+            ->where('conflicts.0.types', ['teacher', 'room'])
+            ->where('conflicts.0.sessions.0.id', $first->id)
+            ->where('conflicts.0.sessions.1.id', $second->id)
+            ->where('conflicts.0.sessions.1.class_name', '7B'));
+    }
+
+    public function test_schedule_page_reports_a_class_clash_without_teacher_or_room(): void
+    {
+        $otherTeacher = Teacher::create(['school_id' => $this->school->id, 'name' => 'Guru Kedua', 'gender' => 'L']);
+        Schedule::create($this->scheduleData(['school_id' => $this->school->id, 'room' => null]));
+        Schedule::create($this->scheduleData(['school_id' => $this->school->id, 'room' => null, 'teacher_id' => $otherTeacher->id]));
+
+        $this->actingAs($this->admin)->get('/akademik/jadwal')->assertInertia(fn ($page) => $page
+            ->has('conflicts', 1)->where('conflicts.0.types', ['class']));
+    }
+
+    public function test_schedule_page_ignores_adjacent_sessions_other_days_and_other_terms(): void
+    {
+        $otherTerm = Term::create(['academic_year_id' => $this->term->academic_year_id, 'name' => 'Genap', 'semester_type' => 'even', 'start_date' => '2026-01-01', 'end_date' => '2026-06-30']);
+        foreach ([[], ['start_time' => '09:00:00', 'end_time' => '10:00:00'], ['day_of_week' => 6], ['term_id' => $otherTerm->id]] as $slot) {
+            Schedule::create($this->scheduleData(['school_id' => $this->school->id, ...$slot]));
+        }
+
+        $this->actingAs($this->admin)->get('/akademik/jadwal?term_id='.$this->term->id)->assertInertia(fn ($page) => $page
+            ->has('schedules', 3)->has('conflicts', 0));
+    }
+
+    public function test_schedule_clash_markers_match_the_check_used_when_saving(): void
+    {
+        $this->createClashingSchedules();
+        Schedule::create($this->scheduleData(['school_id' => $this->school->id, 'day_of_week' => 5]));
+        $service = app(ScheduleService::class);
+        $marked = collect($service->conflictsForTerm($this->term->id))->flatMap(fn (array $conflict): array => array_column($conflict['sessions'], 'id'));
+
+        foreach (Schedule::all() as $slot) {
+            $check = $service->detectConflicts($slot->term_id, $slot->day_of_week, $slot->start_time, $slot->end_time, $slot->teacher_id, $slot->class_group_id, $slot->room, $slot->id);
+            $this->assertSame($check['has_conflict'], $marked->contains($slot->id));
+        }
+    }
+
+    public function test_schedule_clashes_are_not_shared_with_students(): void
+    {
+        $this->createClashingSchedules();
+
+        $this->actingAs($this->studentUser)->get('/akademik/jadwal')->assertInertia(fn ($page) => $page
+            ->has('schedules', 1)->has('conflicts', 0));
     }
 
     public function test_schedule_export_pdf_downloads_and_respects_role_isolation(): void

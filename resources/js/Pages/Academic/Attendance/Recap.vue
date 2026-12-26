@@ -60,11 +60,11 @@ const exportUrl = () => `/akademik/presensi/rekap/export?class_group_id=${c.valu
                 <AppButton variant="secondary" type="button" class="secondary-button" @click="apply">Terapkan</AppButton>
             </section>
             <section class="panel table-scroll" tabindex="0" role="region" aria-label="Rekap absensi siswa">
-                <table class="app-table recap-table">
+                <table class="app-table table-lock-name recap-table">
                     <thead>
                         <tr>
                             <th scope="col">NIS</th>
-                            <th scope="col">Nama</th>
+                            <th scope="col" class="is-name">Nama</th>
                             <th scope="col" class="num-col">Hadir</th>
                             <th scope="col" class="num-col">Sakit</th>
                             <th scope="col" class="num-col">Izin</th>
@@ -76,7 +76,7 @@ const exportUrl = () => `/akademik/presensi/rekap/export?class_group_id=${c.valu
                     <tbody>
                         <tr v-for="r in rows" :key="r.nis">
                             <td>{{ r.nis }}</td>
-                            <td><strong>{{ r.name }}</strong></td>
+                            <td class="is-name"><strong>{{ r.name }}</strong></td>
                             <td class="num-col">{{ r.present }}</td>
                             <td class="num-col">{{ r.sick }}</td>
                             <td class="num-col">{{ r.permitted }}</td>

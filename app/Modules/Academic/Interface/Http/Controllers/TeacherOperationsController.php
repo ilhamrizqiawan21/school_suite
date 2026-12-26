@@ -55,7 +55,7 @@ class TeacherOperationsController extends Controller
                 'record_id' => $record?->id,
                 'updated_at' => $record?->updated_at?->toIso8601String(),
                 'recorded_by' => $record?->recordedBy?->name,
-                'status' => $record?->status ?? 'present',
+                'status' => $record?->status,
                 'notes' => $record?->notes ?? '',
                 'substitute_url' => $record && $record->status !== 'present' ? "/akademik/absensi-guru/{$record->id}/pengganti" : null,
             ];
@@ -151,27 +151,30 @@ class TeacherOperationsController extends Controller
                 $query->where(fn ($sub) => $sub->where('reason', 'like', $search)->orWhereHas('teacher', fn ($teacherQuery) => $teacherQuery->where('name', 'like', $search)->orWhere('nip', 'like', $search)));
             })
             ->with(['teacher:id,name,nip', 'reviewedBy:id,name'])
+            ->orderByRaw("CASE WHEN status = 'pending' THEN 0 ELSE 1 END")
             ->orderByDesc('start_date')->orderByDesc('id')
-            ->paginate(15)->withQueryString()
-            ->through(fn (TeacherLeaveRequest $leave): array => [
-                'id' => $leave->id,
-                'teacher_id' => $leave->teacher_id,
-                'teacher_name' => $leave->teacher?->name,
-                'teacher_nip' => $leave->teacher?->nip,
-                'type' => $leave->type,
-                'type_label' => $leave->label(),
-                'start_date' => $leave->start_date->toDateString(),
-                'end_date' => $leave->end_date->toDateString(),
-                'date_range_label' => $leave->dateRangeLabel(),
-                'reason' => $leave->reason,
-                'status' => $leave->status,
-                'review_note' => $leave->review_note,
-                'reviewed_at' => $leave->reviewed_at?->toIso8601String(),
-                'duration_days' => (int) $leave->start_date->diffInDays($leave->end_date) + 1,
-                'reviewer_name' => $leave->reviewedBy?->name,
-                'can_cancel' => $teacher && (int) $leave->teacher_id === (int) $teacher->id && $leave->status === 'pending',
-                'can_review' => $actor->hasRole(['admin', 'operator']) && $leave->status === 'pending',
-            ]);
+            ->paginate(15)->withQueryString();
+        $affectedSchedules = $this->operations->schedulesForLeaves((int) $actor->school_id, $leaves->getCollection());
+        $leaves->through(fn (TeacherLeaveRequest $leave): array => [
+            'id' => $leave->id,
+            'teacher_id' => $leave->teacher_id,
+            'teacher_name' => $leave->teacher?->name,
+            'teacher_nip' => $leave->teacher?->nip,
+            'type' => $leave->type,
+            'type_label' => $leave->label(),
+            'start_date' => $leave->start_date->toDateString(),
+            'end_date' => $leave->end_date->toDateString(),
+            'date_range_label' => $leave->dateRangeLabel(),
+            'reason' => $leave->reason,
+            'affected_schedules' => $affectedSchedules[$leave->id] ?? [],
+            'status' => $leave->status,
+            'review_note' => $leave->review_note,
+            'reviewed_at' => $leave->reviewed_at?->toIso8601String(),
+            'duration_days' => (int) $leave->start_date->diffInDays($leave->end_date) + 1,
+            'reviewer_name' => $leave->reviewedBy?->name,
+            'can_cancel' => $teacher && (int) $leave->teacher_id === (int) $teacher->id && $leave->status === 'pending',
+            'can_review' => $actor->hasRole(['admin', 'operator']) && $leave->status === 'pending',
+        ]);
 
         return Inertia::render('Academic/TeacherOperations/Leave', [
             'leaves' => $leaves,

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { vTableCards } from '@/lib/tableCards';
 import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
 import AppButton from '@/components/AppButton.vue';
 import StateFeedback from '@/components/StateFeedback.vue';
@@ -78,7 +79,7 @@ const formatDate = (iso: string | null) => {
                 </div>
 
                 <div v-if="filteredPages.length" class="table-scroll">
-                    <table class="app-table admin-table">
+                    <table v-table-cards class="app-table admin-table">
                         <thead>
                             <tr>
                                 <th class="text-center">Halaman</th>
@@ -91,7 +92,7 @@ const formatDate = (iso: string | null) => {
                         </thead>
                         <tbody>
                             <tr v-for="item in filteredPages" :key="item.slug">
-                                <td class="text-left">
+                                <td class="card-title text-left">
                                     <strong>{{ item.label }}</strong>
                                     <div class="text-xs text-[var(--ink-soft)]">{{ item.has_seo ? 'Konten + SEO' : item.source_summary }}</div>
                                 </td>

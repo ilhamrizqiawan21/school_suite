@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { toDateInputValue } from '@/lib/format';
 import { usePublicContentText } from '@/composables/usePublicContentText';
 import AppButton from '@/components/AppButton.vue';
 import FormField from '@/components/FormField.vue';
@@ -125,7 +126,7 @@ const form = useForm({
     reporter_role: 'siswa',
     title: '',
     description: '',
-    incident_date: new Date().toISOString().slice(0, 10),
+    incident_date: toDateInputValue(),
     location: '',
     idempotency_key: `adu-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
     evidence_files: [] as File[],

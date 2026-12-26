@@ -256,7 +256,7 @@ const confirmDelete = () => {
 .instrument-editor { display: grid; gap: 1rem; padding: 1rem; border: 1px solid var(--line); border-radius: 8px; }
 .instrument-question { display: grid; gap: .75rem; padding: 1rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
 .instrument-editor legend { font-weight: 600; padding-inline: .5rem; }
-.integrity-admin-page { display: grid; gap: 1.25rem; max-width: 1100px; margin: auto; }
+.integrity-admin-page { display: grid; gap: 1.25rem; max-width: 1100px; margin: 0; }
 .integrity-panel { padding: 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
 .hero-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
 .metrics-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }

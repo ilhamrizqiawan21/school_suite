@@ -6,6 +6,7 @@ namespace App\Modules\Learning\Interface\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Modules\Academic\Application\Services\AcademicQueryService;
+use App\Modules\Learning\Application\Services\StudentAssignmentService;
 use App\Modules\Learning\Infrastructure\Models\AssignmentSubmission;
 use App\Modules\Learning\Infrastructure\Models\AssignmentSubmissionFile;
 use App\Modules\Learning\Infrastructure\Models\LearningAssignment;
@@ -23,7 +24,10 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class LearningController extends Controller
 {
-    public function __construct(private readonly AcademicQueryService $academicQuery) {}
+    public function __construct(
+        private readonly AcademicQueryService $academicQuery,
+        private readonly StudentAssignmentService $studentAssignments,
+    ) {}
 
     public function index(Request $request): Response
     {
@@ -126,6 +130,10 @@ class LearningController extends Controller
             'assignments' => $assignments,
             'task_stats' => $taskStats,
             'task_classes' => $taskClasses,
+            'open_tasks' => $enrollment && $section !== 'materials'
+                ? $this->studentAssignments->pendingWork($schoolId, $assignmentIds->all(), (int) $enrollment->id)['open']
+                : [],
+            'can_grade' => $user->hasRole(['teacher', 'homeroom']),
             'read_material_ids' => $enrollment ? LearningMaterialRead::where('enrollment_id', $enrollment->id)->pluck('learning_material_id') : [],
             'capabilities' => [
                 'manage' => $user->hasRole(['admin', 'operator', 'teacher', 'homeroom']),

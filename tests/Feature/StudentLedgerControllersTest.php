@@ -374,6 +374,7 @@ class StudentLedgerControllersTest extends TestCase
             ->assertInertia(fn ($page) => $page
                 ->has('students.data', 1)
                 ->where('students.data.0.id', $studentB->id)
+                ->where('students.data.0.completeness_status', 'partial')
             );
     }
 

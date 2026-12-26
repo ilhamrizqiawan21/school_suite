@@ -15,6 +15,7 @@ use App\Modules\Academic\Infrastructure\Models\Teacher;
 use App\Modules\Academic\Infrastructure\Models\Term;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
@@ -26,6 +27,8 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class AttendanceController extends Controller
 {
+    private const PREVIOUS_SESSION_LIMIT = 3;
+
     public function __construct(
         protected AttendanceService $attendanceService
     ) {}
@@ -70,6 +73,7 @@ class AttendanceController extends Controller
         $studentsWithAttendance = [];
         $sessions = collect();
         $selectedSession = null;
+        $previousSessions = collect();
 
         if ($selectedClass && $activeTerm) {
             $sessions = $selectedSubject
@@ -98,14 +102,25 @@ class AttendanceController extends Controller
                     ->whereIn('enrollment_id', $enrollments->pluck('id'))
                     ->get()->keyBy('enrollment_id');
 
+                $previousSessions = $this->previousSessions($selectedSession);
+                $previousStatuses = AttendanceRecord::where('school_id', $schoolId)
+                    ->whereIn('lesson_session_id', $previousSessions->pluck('id'))
+                    ->whereIn('enrollment_id', $enrollments->pluck('id'))
+                    ->get(['enrollment_id', 'lesson_session_id', 'status'])
+                    ->groupBy('enrollment_id')
+                    ->map(fn (Collection $records) => $records->pluck('status', 'lesson_session_id'));
+
                 foreach ($enrollments as $enr) {
                     $att = $attendances->get($enr->id);
                     $studentsWithAttendance[] = [
                         'enrollment_id' => $enr->id, 'student_id' => $enr->student_id,
                         'nis' => $enr->student->nis, 'name' => $enr->student->name,
                         'gender' => $enr->student->gender, 'roll_number' => $enr->roll_number,
-                        'status' => $att?->status ?? 'present', 'notes' => $att?->notes ?? '',
+                        'status' => $att?->status, 'notes' => $att?->notes ?? '',
                         'attendance_id' => $att?->id,
+                        'history' => $previousSessions
+                            ->map(fn (LessonSession $session) => $previousStatuses->get($enr->id)?->get($session->id))
+                            ->all(),
                     ];
                 }
             }
@@ -131,8 +146,38 @@ class AttendanceController extends Controller
                 'student_count' => $studentCount,
             ])->values(),
             'selected_session_id' => $selectedSession?->id,
+            'previous_sessions' => $previousSessions->map(fn (LessonSession $session) => [
+                'id' => $session->id, 'date' => $session->date->toDateString(),
+                'meeting_number' => $session->meeting_number,
+            ])->all(),
             'active_term' => $activeTerm,
         ]);
+    }
+
+    /**
+     * Pertemuan sebelum sesi terpilih untuk guru, kelas, dan mapel yang sama, urut dari yang terlama.
+     *
+     * @return Collection<int, LessonSession>
+     */
+    private function previousSessions(LessonSession $selected): Collection
+    {
+        $date = $selected->date->toDateString();
+
+        return LessonSession::where('school_id', $selected->school_id)
+            ->where('term_id', $selected->term_id)
+            ->where('teacher_id', $selected->teacher_id)
+            ->where('class_group_id', $selected->class_group_id)
+            ->where('subject_id', $selected->subject_id)
+            ->where(fn ($query) => $query
+                ->whereDate('date', '<', $date)
+                ->orWhere(fn ($sameDay) => $sameDay
+                    ->whereDate('date', $date)
+                    ->where('start_time', '<', $selected->start_time)))
+            ->orderByDesc('date')->orderByDesc('start_time')
+            ->limit(self::PREVIOUS_SESSION_LIMIT)
+            ->get()
+            ->reverse()
+            ->values();
     }
 
     public function record(Request $request): RedirectResponse

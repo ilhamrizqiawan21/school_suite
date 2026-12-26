@@ -4,11 +4,6 @@
     padding-bottom: 1.5rem;
 }
 
-.role-guru-shell .schedule-session > div:first-child button {
-    opacity: 1;
-    color: var(--red) !important;
-}
-
 .role-guru-shell .bg-indigo-600, .role-guru-shell .bg-blue-600, .role-guru-shell .bg-emerald-600 {
     color: #fff !important;
     border-color: var(--primary-action);

@@ -8,9 +8,13 @@ use App\Models\User;
 use App\Modules\Academic\Application\Services\AcademicImportService;
 use App\Modules\Academic\Infrastructure\Models\AcademicYear;
 use App\Modules\Academic\Infrastructure\Models\ClassGroup;
+use App\Modules\Academic\Infrastructure\Models\Schedule;
 use App\Modules\Academic\Infrastructure\Models\Student;
+use App\Modules\Academic\Infrastructure\Models\Subject;
 use App\Modules\Academic\Infrastructure\Models\Teacher;
+use App\Modules\Academic\Infrastructure\Models\TeachingAssignment;
 use App\Modules\Academic\Infrastructure\Models\Term;
+use App\Modules\Core\Infrastructure\Models\AuditEvent;
 use App\Modules\Core\Infrastructure\Models\Role;
 use App\Modules\Core\Infrastructure\Models\School;
 use App\Shared\Navigation\SidebarNavigationService;
@@ -98,11 +102,13 @@ class AcademicControllersTest extends TestCase
 
     public function test_admin_can_view_students_list(): void
     {
-        Student::create([
+        $this->withoutVite();
+        $student = Student::create([
             'school_id' => $this->school->id,
             'nis' => '1001',
             'name' => 'Aditya Pratama',
             'gender' => 'L',
+            'birth_date' => '2014-12-15',
         ]);
 
         $response = $this->actingAs($this->admin)->get('/akademik/siswa');
@@ -111,7 +117,34 @@ class AcademicControllersTest extends TestCase
         $response->assertInertia(fn ($page) => $page
             ->component('Academic/Students/Index')
             ->has('students.data', 1)
+            ->where('students.data.0.birth_date', '2014-12-15')
         );
+        $row = $response->viewData('page')['props']['students']['data'][0];
+        $this->put('/akademik/siswa/'.$student->id, $row)->assertRedirect()->assertSessionHasNoErrors();
+        $this->assertSame('2014-12-15', $student->fresh()->birth_date->toDateString());
+    }
+
+    public function test_birth_date_audit_reports_legacy_shifts_without_exposing_dates(): void
+    {
+        $log = [
+            'school_id' => $this->school->id,
+            'target_type' => 'student',
+            'event_type' => 'academic.student.updated',
+            'target_id' => '1001',
+        ];
+        $event = AuditEvent::create($log + [
+            'old_values' => ['birth_date' => '2014-12-14T17:00:00.000000Z'],
+            'new_values' => ['birth_date' => '2014-12-14'],
+        ]);
+        AuditEvent::create($log + [
+            'old_values' => ['birth_date' => '[REDACTED]'],
+            'new_values' => ['birth_date' => '[REDACTED]'],
+        ]);
+        $this->artisan('school:audit-student-birth-dates', ['school' => $this->school->id])
+            ->expectsOutput("Siswa 1001 · audit {$event->id}")
+            ->expectsOutput('Jumlah peristiwa yang perlu diperiksa: 1')
+            ->expectsOutput('Peristiwa dengan tanggal disamarkan: 1')
+            ->assertSuccessful();
     }
 
     public function test_admin_can_download_student_pdf_with_active_filters_applied(): void
@@ -467,6 +500,81 @@ class AcademicControllersTest extends TestCase
         $this->get('/akademik/siswa?search=Siswa+Dua&status=graduated')->assertInertia(fn ($page) => $page->has('students.data', 1)->where('students.data.0.id', $second->id));
     }
 
+    private function createListedStudent(string $nis, ?ClassGroup $class = null, string $status = 'active', ?int $rollNumber = null): Student
+    {
+        $student = Student::create(['school_id' => $this->school->id, 'nis' => $nis, 'name' => "Siswa {$nis}", 'gender' => 'L', 'status' => $status]);
+        if ($class) {
+            $student->enrollments()->create(['term_id' => $this->term->id, 'class_group_id' => $class->id, 'roll_number' => $rollNumber,
+                'status' => $status === 'active' ? 'active' : 'withdrawn']);
+        }
+
+        return $student;
+    }
+
+    public function test_student_list_is_grouped_by_class_with_unassigned_students_first(): void
+    {
+        $homeroom = Teacher::create(['school_id' => $this->school->id, 'name' => 'Bu Wali', 'is_active' => true]);
+        $classB = ClassGroup::create(['school_id' => $this->school->id, 'academic_year_id' => $this->academicYear->id, 'name' => '8A', 'grade_level' => 8]);
+        $classA = ClassGroup::create(['school_id' => $this->school->id, 'academic_year_id' => $this->academicYear->id, 'name' => '7A', 'grade_level' => 7, 'homeroom_teacher_id' => $homeroom->id]);
+        $this->createListedStudent('8001', $classB);
+        $this->createListedStudent('7099', $classA, 'dropped_out', 1);
+        $this->createListedStudent('7002', $classA, 'active', 2);
+        $this->createListedStudent('7001', $classA, 'active', 1);
+        $this->createListedStudent('6001', null, 'graduated');
+        $this->createListedStudent('9001');
+
+        $this->actingAs($this->admin)->get('/akademik/siswa')->assertInertia(fn ($page) => $page
+            ->where('students.data', fn ($rows) => collect($rows)->pluck('nis')->all() === ['9001', '7001', '7002', '7099', '8001', '6001'])
+            ->where('groups', [
+                ['kind' => 'unassigned', 'name' => null, 'homeroom_name' => null, 'total' => 1, 'start' => 1, 'count' => 1],
+                ['kind' => 'class', 'name' => '7A', 'homeroom_name' => 'Bu Wali', 'total' => 3, 'start' => 1, 'count' => 3],
+                ['kind' => 'class', 'name' => '8A', 'homeroom_name' => null, 'total' => 1, 'start' => 1, 'count' => 1],
+                ['kind' => 'left', 'name' => null, 'homeroom_name' => null, 'total' => 1, 'start' => 1, 'count' => 1],
+            ])
+            ->where('stats', ['total' => 6, 'active' => 4, 'unassigned' => 1, 'exited' => 1, 'graduated' => 1]));
+    }
+
+    public function test_student_group_continues_with_its_position_on_the_next_page(): void
+    {
+        $class = ClassGroup::create(['school_id' => $this->school->id, 'academic_year_id' => $this->academicYear->id, 'name' => '7A', 'grade_level' => 7]);
+        $this->createListedStudent('9001');
+        foreach (range(1, 42) as $number) {
+            $this->createListedStudent((string) (7000 + $number), $class, 'active', $number);
+        }
+
+        $this->actingAs($this->admin)->get('/akademik/siswa')->assertInertia(fn ($page) => $page
+            ->has('students.data', 40)->where('groups.1.start', 1)->where('groups.1.count', 39)->where('groups.1.total', 42));
+        $this->get('/akademik/siswa?page=2')->assertInertia(fn ($page) => $page
+            ->has('students.data', 3)->has('groups', 1)
+            ->where('students.data.0.nis', '7040')
+            ->where('groups.0.start', 40)->where('groups.0.count', 3)->where('groups.0.total', 42));
+    }
+
+    public function test_student_list_filters_unassigned_and_exited_within_the_school(): void
+    {
+        $class = ClassGroup::create(['school_id' => $this->school->id, 'academic_year_id' => $this->academicYear->id, 'name' => '7A', 'grade_level' => 7]);
+        $this->createListedStudent('7001', $class);
+        $this->createListedStudent('9001');
+        $this->createListedStudent('5001', $class, 'transferred');
+        $this->createListedStudent('5002', $class, 'dropped_out');
+        $this->createListedStudent('6001', null, 'graduated');
+        $otherSchool = School::create(['npsn' => '87654321', 'name' => 'SMP Lain', 'status' => 'active']);
+        Student::create(['school_id' => $otherSchool->id, 'nis' => '9002', 'name' => 'Siswa sekolah lain', 'gender' => 'L']);
+
+        $this->actingAs($this->admin)->get('/akademik/siswa?status=unassigned')->assertInertia(fn ($page) => $page
+            ->has('students.data', 1)->where('students.data.0.nis', '9001')->where('stats.unassigned', 1));
+        $this->get('/akademik/siswa?status=exited')->assertInertia(fn ($page) => $page
+            ->where('students.data', fn ($rows) => collect($rows)->pluck('nis')->sort()->values()->all() === ['5001', '5002']));
+        $this->get('/akademik/siswa?status=exited&search=5002')->assertInertia(fn ($page) => $page
+            ->has('students.data', 1)->where('groups.0.total', 1));
+    }
+
+    public function test_only_ledger_managers_get_the_student_ledger_link(): void
+    {
+        $this->actingAs($this->admin)->get('/akademik/siswa')->assertInertia(fn ($page) => $page->where('can_view_ledger', true));
+        $this->actingAs($this->teacherUser)->get('/akademik/siswa')->assertInertia(fn ($page) => $page->where('can_view_ledger', false));
+    }
+
     public function test_student_reset_issues_temporary_password_and_audits_without_secret(): void
     {
         $role = Role::create(['name' => 'student', 'label' => 'Siswa', 'is_system' => true]);
@@ -582,6 +690,29 @@ class AcademicControllersTest extends TestCase
         $this->get('/akademik/guru?search=Guru+Aktif')->assertInertia(fn ($page) => $page->has('teachers.data.0.homeroom_class_groups', 0));
     }
 
+    public function test_teacher_assignment_summary_and_filters_use_the_active_term(): void
+    {
+        $assigned = Teacher::create(['school_id' => $this->school->id, 'name' => 'Guru IPA', 'gender' => 'P', 'user_id' => $this->teacherUser->id]);
+        $unassigned = Teacher::create(['school_id' => $this->school->id, 'name' => 'Guru Baru', 'gender' => 'L']);
+        Teacher::create(['school_id' => $this->school->id, 'name' => 'Guru Purna', 'gender' => 'L', 'is_active' => false]);
+        $class = ClassGroup::create(['school_id' => $this->school->id, 'academic_year_id' => $this->academicYear->id, 'name' => 'VII-A', 'grade_level' => 7]);
+        $second = Term::create(['academic_year_id' => $this->academicYear->id, 'name' => 'Genap', 'semester_type' => 'even', 'start_date' => '2026-01-01', 'end_date' => '2026-06-20']);
+        foreach ([[$this->term, $assigned, 'IPA'], [$this->term, $assigned, 'Matematika'], [$second, $unassigned, 'IPS']] as [$term, $teacher, $name]) {
+            $subject = Subject::create(['school_id' => $this->school->id, 'name' => $name, 'code' => $name]);
+            TeachingAssignment::create(['term_id' => $term->id, 'class_group_id' => $class->id, 'teacher_id' => $teacher->id, 'subject_id' => $subject->id]);
+        }
+
+        $this->actingAs($this->admin)->get('/akademik/guru')->assertInertia(fn ($page) => $page
+            ->has('teachers.data', 2)
+            ->where('teachers.data.1.teaching_subjects', ['IPA', 'Matematika'])
+            ->where('teachers.data.1.teaching_class_count', 1)
+            ->where('no_account_count', 2));
+        $this->get('/akademik/guru?without_assignment=1')->assertInertia(fn ($page) => $page
+            ->has('teachers.data', 1)->where('teachers.data.0.id', $unassigned->id));
+        $this->get('/akademik/guru?account=none')->assertInertia(fn ($page) => $page
+            ->has('teachers.data', 2)->where('teachers.data.0.id', $unassigned->id));
+    }
+
     public function test_teacher_update_and_delete_preserve_assignments_and_accounts(): void
     {
         $teacher = Teacher::create(['school_id' => $this->school->id, 'user_id' => $this->teacherUser->id, 'name' => 'Guru Uji', 'gender' => 'L']);
@@ -695,6 +826,26 @@ class AcademicControllersTest extends TestCase
         $this->get('/akademik/kelas?term_id='.$second->id)->assertInertia(fn ($page) => $page->where('active_term.id', $second->id)->where('classes.0.enrollments_count', 1));
         $student->enrollments()->where('term_id', $second->id)->update(['status' => 'withdrawn']);
         $this->get('/akademik/kelas?term_id='.$second->id)->assertInertia(fn ($page) => $page->where('classes.0.enrollments_count', 0));
+    }
+
+    public function test_class_schedule_coverage_counts_unique_published_subjects_for_the_selected_term(): void
+    {
+        $group = ClassGroup::create(['school_id' => $this->school->id, 'academic_year_id' => $this->academicYear->id, 'name' => 'VII-A', 'grade_level' => 7]);
+        $teacher = Teacher::create(['school_id' => $this->school->id, 'name' => 'Guru IPA', 'gender' => 'P']);
+        $second = Term::create(['academic_year_id' => $this->academicYear->id, 'name' => 'Genap', 'semester_type' => 'even', 'start_date' => '2026-01-01', 'end_date' => '2026-06-20']);
+        foreach (['IPA' => ['published', 'published'], 'IPS' => ['draft']] as $name => $statuses) {
+            $subject = Subject::create(['school_id' => $this->school->id, 'name' => $name, 'code' => $name]);
+            $assignment = ['term_id' => $this->term->id, 'class_group_id' => $group->id, 'teacher_id' => $teacher->id, 'subject_id' => $subject->id];
+            TeachingAssignment::create($assignment);
+            foreach ($statuses as $day => $status) {
+                Schedule::create($assignment + ['school_id' => $this->school->id, 'day_of_week' => $day + 1, 'start_time' => '08:00', 'end_time' => '09:00', 'status' => $status]);
+            }
+        }
+
+        $this->actingAs($this->admin)->get('/akademik/kelas')->assertInertia(fn ($page) => $page
+            ->where('classes.0.subjects_count', 2)->where('classes.0.scheduled_subjects_count', 1));
+        $this->get('/akademik/kelas?term_id='.$second->id)->assertInertia(fn ($page) => $page
+            ->where('classes.0.subjects_count', 0)->where('classes.0.scheduled_subjects_count', 0));
     }
 
     public function test_class_update_checks_capacity_per_semester_and_preserves_grade_history(): void

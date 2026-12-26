@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { vTableCards } from '@/lib/tableCards';
 import AppButton from '@/components/AppButton.vue';
 import { formatDateTime as formatDateTimeShared } from '@/lib/format';
 import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
@@ -155,16 +156,16 @@ const filteredStudentSessions = computed(() => {
             <section v-else class="panel online-table-wrap">
                 <div class="online-list-heading"><h2>Daftar pertemuan</h2><span>{{ sessions.length }} sesi</span></div>
                 <div class="table-scroll" tabindex="0" role="region" aria-label="Tabel data">
-                    <table class="app-table">
+                    <table v-table-cards class="app-table cards-inset">
                         <thead><tr><th scope="col">Pertemuan</th><th scope="col">Kelas</th><th scope="col">Waktu</th><th scope="col">Status</th><th scope="col">Presensi</th><th scope="col">Aksi</th></tr></thead>
                         <tbody>
                             <tr v-for="item in sessions" :key="item.id">
-                                <td><strong>{{ item.title }}</strong><br><a :href="item.meeting_url" target="_blank" rel="noopener noreferrer">Buka tautan</a></td>
+                                <td class="card-title"><strong>{{ item.title }}</strong><br><a :href="item.meeting_url" target="_blank" rel="noopener noreferrer">Buka tautan</a></td>
                                 <td>{{ item.class_group?.name }}</td>
                                 <td>{{ formatDateTime(item.starts_at) }}</td>
                                 <td><select :value="item.status" aria-label="Ubah status pertemuan" @change="setStatus(item.id, ($event.target as HTMLSelectElement).value)"><option value="scheduled">Terjadwal</option><option value="live">Berlangsung</option><option value="completed">Selesai</option><option value="cancelled">Dibatalkan</option></select></td>
                                 <td>{{ item.attendances_count }} tercatat</td>
-                                <td><Link class="secondary-button ui-button ui-button--secondary ui-button--md" :href="`/akademik/kelas-daring/${item.id}/presensi`">Isi presensi</Link></td>
+                                <td class="is-actions"><Link class="secondary-button ui-button ui-button--secondary ui-button--md" :href="`/akademik/kelas-daring/${item.id}/presensi`">Isi presensi</Link></td>
                             </tr>
                             <tr v-if="sessions.length === 0"><td colspan="6" class="empty-state">Belum ada pertemuan daring.</td></tr>
                         </tbody>
@@ -193,12 +194,13 @@ const filteredStudentSessions = computed(() => {
 </template>
 
 <style scoped>
-.online-hero { min-height: 0; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; padding: 1.35rem 1.5rem; color: var(--ink); }
+.online-hero { min-height: 0; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; padding: 0; color: var(--ink); }
 .online-hero > div { flex: 1 1 20rem; min-width: 0; }
 .online-hero h1 { color: var(--ink); font-size: var(--type-2xl); overflow-wrap: anywhere; }
 .online-hero p { color: var(--ink-soft); }
 .online-hero .eyebrow { color: var(--primary); font-size: var(--type-meta); font-weight: var(--weight-semibold); text-transform: none; }
-@media (max-width: 560px) { .online-hero { padding: 1.2rem; } .online-hero .primary-button { max-width: 100%; } }
+@media (max-width: 760px) { .online-hero > div { flex: 0 0 auto; } }
+@media (max-width: 560px) { .online-hero .primary-button { max-width: 100%; } }
 .online-list-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.15rem 1.25rem; border-bottom: 1px solid var(--line); }
 .online-list-heading h2 { margin: 0; color: var(--ink); font-size: var(--type-md); }
 .online-list-heading span { padding: .25rem .65rem; color: var(--primary); background: var(--primary-soft); border-radius: 8px; font-size: var(--type-meta); }

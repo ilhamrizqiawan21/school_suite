@@ -39,7 +39,7 @@ class ReportingController extends Controller
         $classIds = $classes->pluck('id');
         $enrollments = $term ? DB::table('enrollments')->where('term_id', $term->id)->whereIn('class_group_id', $classIds)->where('status', 'active')->get() : collect();
         $enrollmentIds = $enrollments->pluck('id');
-        $attendance = DB::table('attendance_records')->where('school_id', $schoolId)->whereIn('enrollment_id', $enrollmentIds)->get(['date', 'status']);
+        $attendance = $term ? $this->academicQuery->getActiveStudentAttendanceForTerm($schoolId, $term) : collect();
         $present = $attendance->where('status', 'present')->count();
         $attendanceRate = $attendance->count() ? round($present / $attendance->count() * 100, 1) : 0;
         $averageScore = (float) (DB::table('scores')->where('school_id', $schoolId)->whereIn('enrollment_id', $enrollmentIds)->avg('final_score') ?? 0);

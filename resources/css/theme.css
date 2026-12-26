@@ -32,7 +32,7 @@ html[data-admin-branding] {
     --primary-soft: color-mix(in srgb, var(--admin-primary) 10%, var(--surface));
     --violet-soft: color-mix(in srgb, var(--violet) 10%, var(--surface));
     --green-soft: color-mix(in srgb, var(--green) 10%, var(--surface));
-    --gold-soft: color-mix(in srgb, var(--gold) 10%, var(--surface));
+    --gold-soft: color-mix(in srgb, var(--gold) 7%, var(--surface));
     --red-soft: color-mix(in srgb, var(--red) 10%, var(--surface));
     --delete-soft: var(--red-soft);
     --delete-line: color-mix(in srgb, var(--delete) 35%, var(--line));

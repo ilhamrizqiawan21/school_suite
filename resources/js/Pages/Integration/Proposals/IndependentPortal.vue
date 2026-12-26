@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import DateText from '@/components/DateText.vue';
 import { useConfirmedDialogClose } from '@/composables/useUnsavedDialog';
 import { ref, watch } from 'vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
@@ -177,10 +178,10 @@ const requestLpjClose = useConfirmedDialogClose(lpjForm, () => { selectedLpjProp
 
     <AppLayout title="Portal Proposal & LPJ Mandiri">
         <div class="space-y-6">
-            <div class="flex flex-wrap items-start justify-between gap-4">
+            <header class="page-heading">
                 <div>
-                    <h1 class="text-xl font-bold text-[var(--ink)]">Portal Proposal & LPJ Mandiri</h1>
-                    <p class="mt-1 text-sm text-[var(--ink-soft)]">
+                    <h1>Portal Proposal & LPJ Mandiri</h1>
+                    <p>
                         Pengajuan kegiatan mandiri siswa, OSIS/MPK, atau organisasi dengan editor RAB dinamis, susunan panitia, dan pelaporan bukti LPJ.
                     </p>
                 </div>
@@ -196,7 +197,7 @@ const requestLpjClose = useConfirmedDialogClose(lpjForm, () => { selectedLpjProp
                         Antrean Telaah Reviewer
                     </Link>
                 </div>
-            </div>
+            </header>
 
             <div class="rounded-lg border border-sky-200 bg-sky-50 px-4 py-3 text-xs text-sky-900">
                 Portal ini berfokus pada telaah proposal, susunan panitia, anggaran terhitung, dan verifikasi LPJ. Tidak memproses pencairan dana/rekening bank (SS-D-009).
@@ -302,7 +303,7 @@ const requestLpjClose = useConfirmedDialogClose(lpjForm, () => { selectedLpjProp
                                     </div>
                                     <h3 class="mt-1 text-base font-semibold text-[var(--ink)]">{{ item.title }}</h3>
                                     <p class="text-xs text-[var(--ink-soft)]">
-                                        {{ item.organizer_name }} · {{ item.start_date }} · RAB Diajukan: {{ formatCurrency(item.total_requested_amount) }}
+                                        {{ item.organizer_name }} · <DateText :value="item.start_date" /> · RAB Diajukan: {{ formatCurrency(item.total_requested_amount) }}
                                         <template v-if="item.lpj_realization_amount !== null && item.lpj_realization_amount !== undefined">
                                             · Realisasi LPJ: <strong>{{ formatCurrency(item.lpj_realization_amount) }}</strong>
                                         </template>

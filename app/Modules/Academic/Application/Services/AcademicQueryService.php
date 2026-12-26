@@ -252,6 +252,26 @@ class AcademicQueryService
             ->get();
     }
 
+    public function getActiveStudentAttendanceForTerm(int $schoolId, Term $term): BaseCollection
+    {
+        return DB::table('attendance_records as attendance')
+            ->join('enrollments as enrollment', 'enrollment.id', '=', 'attendance.enrollment_id')
+            ->join('students as student', 'student.id', '=', 'enrollment.student_id')
+            ->join('class_groups as class_group', 'class_group.id', '=', 'enrollment.class_group_id')
+            ->where('attendance.school_id', $schoolId)
+            ->where('student.school_id', $schoolId)
+            ->where('class_group.school_id', $schoolId)
+            ->where('class_group.academic_year_id', $term->academic_year_id)
+            ->where('enrollment.term_id', $term->id)
+            ->where('enrollment.status', 'active')
+            ->where('student.status', 'active')
+            ->whereBetween('attendance.date', [
+                $term->start_date->toDateString(),
+                min($term->end_date->toDateString(), today()->toDateString()),
+            ])
+            ->get(['attendance.date', 'attendance.status']);
+    }
+
     /**
      * Ambil rekap status presensi berdasarkan ID enrollment.
      *

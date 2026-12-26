@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { requestConfirmation } from '@/composables/useActionConfirmation';
 import AppButton from '@/components/AppButton.vue';
-import MetricSummaryCard from '@/components/MetricSummaryCard.vue';
 import { formatDate as formatDateShared, formatDateTime } from '@/lib/format';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { Head, Link, router, useForm, usePage } from '@inertiajs/vue3';
@@ -14,7 +13,7 @@ interface AttendanceRow {
     name: string;
     nip: string | null;
     record_id: number | null;
-    status: AttendanceStatus;
+    status: AttendanceStatus | null;
     notes: string;
     substitute_url: string | null;
     updated_at: string | null;
@@ -29,7 +28,7 @@ const props = defineProps<{
 }>();
 const statuses: Array<{ value: AttendanceStatus; label: string }> = [
     { value: 'present', label: 'Hadir' }, { value: 'permitted', label: 'Izin' },
-    { value: 'sick', label: 'Sakit' }, { value: 'absent', label: 'Alpha' },
+    { value: 'sick', label: 'Sakit' }, { value: 'absent', label: 'Alpa' },
 ];
 const page = usePage<SharedProps>();
 const message = computed(() => page.props.flash?.message);
@@ -46,9 +45,8 @@ const submittedIndices = ref<number[]>([]);
 const initialRecords = () => props.rows.map(row => ({ teacher_id: row.teacher_id, status: row.status, notes: row.notes }));
 const form = useForm({ date: props.date, records: initialRecords() });
 const isChanged = (index: number) => form.records[index].status !== props.rows[index].status || form.records[index].notes !== props.rows[index].notes;
-const pendingIndices = computed(() => props.rows.flatMap((row, index) => row.record_id === null || isChanged(index) ? [index] : []));
+const pendingIndices = computed(() => props.rows.flatMap((row, index) => form.records[index].status && isChanged(index) ? [index] : []));
 const changedCount = computed(() => props.rows.filter((_, index) => isChanged(index)).length);
-const unrecordedCount = computed(() => props.rows.filter(row => row.record_id === null).length);
 const busy = computed(() => form.processing || loadingDate.value);
 const visibleRows = computed(() => props.rows.map((row, index) => ({ row, index })).filter(({ row, index }) => {
     const needle = search.value.trim().toLocaleLowerCase();
@@ -64,7 +62,7 @@ const bulkIndices = computed(() => props.can_manage_all ? props.rows.flatMap((ro
         || (bulkScope.value === 'filtered' && visibleRows.value.some(item => item.index === index));
     return include ? [index] : [];
 }) : []);
-const attendanceSummary = computed(() => Object.fromEntries(statuses.map(status => [status.value, form.records.filter(row => row.status === status.value).length])));
+const attendanceSummary = computed(() => Object.fromEntries(statuses.map(status => [status.value, props.rows.filter(row => row.status === status.value).length])));
 
 watch(() => [props.date, props.rows] as const, () => {
     selectedDate.value = props.date;
@@ -89,17 +87,25 @@ function shiftDate(days: number) {
     const target = `${value.getFullYear()}-${String(value.getMonth() + 1).padStart(2, '0')}-${String(value.getDate()).padStart(2, '0')}`;
     showDate(target);
 }
+async function openSubstitute(url: string) {
+    if (busy.value || (changedCount.value && !await requestConfirmation('Buka guru pengganti dan tinggalkan perubahan presensi yang belum disimpan?'))) return;
+    router.visit(url);
+}
 function save() {
     if (busy.value || !pendingIndices.value.length) return;
     submittedIndices.value = [...pendingIndices.value];
     form.transform(data => ({ date: props.date, records: submittedIndices.value.map(index => data.records[index]) }))
         .post('/akademik/absensi-guru', { preserveScroll: true });
 }
+const remaining = computed(() => form.records.filter(record => record.status === null).length);
+function markRemainingPresent() {
+    form.records.forEach(record => { if (record.status === null) record.status = 'present'; });
+}
 function applyBulkStatus() {
     if (!props.can_manage_all || busy.value || !bulkIndices.value.length) return;
     const indices = [...bulkIndices.value];
     indices.forEach(index => { form.records[index].status = bulkStatus.value; });
-    bulkMessage.value = `${indices.length} guru ditandai ${statuses.find(status => status.value === bulkStatus.value)?.label}. Periksa lalu klik Simpan absensi.`;
+    bulkMessage.value = `${indices.length} guru ditandai ${statuses.find(status => status.value === bulkStatus.value)?.label}. Periksa lalu klik Simpan presensi.`;
 }
 async function resetChanges() {
     if (busy.value || !changedCount.value || !await requestConfirmation('Batalkan perubahan absensi yang belum disimpan?')) return;
@@ -143,50 +149,22 @@ onBeforeUnmount(() => { window.removeEventListener('beforeunload', warnBeforeUnl
     <AppLayout title="Absensi Guru">
         <Head title="Absensi Guru" />
         <main class="view attendance-page space-y-5">
-            <section class="hero-card attendance-hero">
+            <header class="page-heading attendance-hero">
                 <div class="attendance-heading"><h1>Presensi guru</h1><p>{{ can_manage_all ? 'Catat kehadiran harian, periksa izin, dan atur guru pengganti.' : 'Catat kehadiran harian dan periksa riwayat presensi Anda.' }}</p></div>
-                <div class="attendance-heading-actions"><Link class="secondary-button ui-button ui-button--secondary ui-button--md" href="/akademik/absensi-guru/rekap">Rekap bulanan</Link><Link class="secondary-button ui-button ui-button--secondary ui-button--md" href="/akademik/izin-guru">Izin &amp; cuti</Link></div>
-            </section>
-            <p v-if="message" class="panel p-4" role="status">{{ message }}</p>
-            <section class="ss-summary-grid" aria-label="Ringkasan isian absensi">
-                <MetricSummaryCard
-                    label="Guru aktif"
-                    :value="rows.length"
-                    tone="blue"
-                    icon="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"
-                />
-                <MetricSummaryCard
-                    label="Sudah dicatat"
-                    :value="rows.length - unrecordedCount"
-                    tone="green"
-                    icon="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-                />
-                <MetricSummaryCard
-                    label="Belum dicatat"
-                    :value="unrecordedCount"
-                    tone="amber"
-                    icon="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
-                />
-                <MetricSummaryCard
-                    label="Perubahan"
-                    :value="changedCount"
-                    tone="violet"
-                    icon="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
-                />
-            </section>
-            <section class="panel p-5">
-                <form class="flex flex-wrap items-end gap-3" @submit.prevent="showDate()">
+                <form class="attendance-date-controls flex flex-wrap items-end gap-2" @submit.prevent="showDate()">
                     <label class="grid gap-1 text-sm font-medium">Tanggal<input v-model="selectedDate" type="date" :max="today" required :disabled="busy" class="min-h-10 rounded-lg border px-3" /></label>
                     <AppButton variant="primary" class="secondary-button" :disabled="busy" type="submit">{{ loadingDate ? 'Memuat…' : 'Tampilkan' }}</AppButton>
                     <AppButton variant="secondary" class="secondary-button" :disabled="busy" type="button" @click="shiftDate(-1)">Hari sebelumnya</AppButton>
                     <AppButton variant="secondary" type="button" class="secondary-button" :disabled="busy || date >= today" @click="shiftDate(1)">Hari berikutnya</AppButton>
                     <AppButton variant="secondary" class="secondary-button" :disabled="busy || date === today" type="button" @click="showDate(today)">Hari ini</AppButton>
                 </form>
-                <p class="mt-3 text-sm text-[var(--ink-soft)]">{{ can_manage_all ? 'Kelola seluruh guru aktif di sekolah.' : 'Anda hanya dapat mengisi absensi sendiri.' }}</p>
-                <p v-if="page.props.errors?.date" class="mt-2 text-sm text-red-700" role="alert">{{ page.props.errors.date }}</p>
-            </section>
+                <div class="attendance-heading-actions"><Link class="secondary-button ui-button ui-button--secondary ui-button--md" href="/akademik/absensi-guru/rekap">Rekap bulanan</Link><Link class="secondary-button ui-button ui-button--secondary ui-button--md" href="/akademik/izin-guru">Izin &amp; cuti</Link></div>
+            </header>
+            <p v-if="message" class="panel p-4" role="status">{{ message }}</p>
+
+            <p v-if="page.props.errors?.date" role="alert">{{ page.props.errors.date }}</p>
             <section class="panel attendance-list-panel overflow-hidden">
-                <header class="flex flex-wrap items-center justify-between gap-3 border-b px-5 py-4"><div><h2 class="text-base font-semibold">{{ formatDate(date) }}</h2><p class="mt-1 text-sm text-[var(--ink-soft)]">Isian awal Hadir adalah usulan, belum tercatat sampai disimpan.</p></div><span class="text-sm text-[var(--ink-soft)]">{{ visibleRows.length }} dari {{ rows.length }} guru</span></header>
+                <header class="flex flex-wrap items-center justify-between gap-3 border-b px-5 py-4"><div><h2 class="text-base font-semibold">{{ formatDate(date) }}</h2></div><span class="text-sm text-[var(--ink-soft)]">{{ visibleRows.length }} dari {{ rows.length }} guru</span></header>
                 <div v-if="!rows.length" class="px-6 py-14 text-center text-sm text-[var(--ink-soft)]">{{ can_manage_all ? 'Belum ada guru aktif untuk dicatat.' : 'Data guru aktif Anda belum tersedia.' }}</div>
                 <form v-else @submit.prevent="save">
                     <div v-if="can_manage_all" class="space-y-4 border-b px-5 py-4">
@@ -197,16 +175,18 @@ onBeforeUnmount(() => { window.removeEventListener('beforeunload', warnBeforeUnl
                             <AppButton variant="secondary" type="button" class="secondary-button" @click="search = ''; statusFilter = ''; recordingFilter = ''">Reset filter</AppButton>
                         </div>
                         <div class="bulk-controls">
+                            <AppButton variant="secondary" type="button" :disabled="busy || !remaining" @click="markRemainingPresent">Tandai sisanya hadir</AppButton>
+                            <details class="bulk-details"><summary>Aksi massal lainnya</summary><div class="bulk-controls">
                             <label>Status massal<select v-model="bulkStatus" aria-label="Status massal" :disabled="busy"><option v-for="status in statuses" :key="status.value" :value="status.value">{{ status.label }}</option></select></label>
                             <label>Terapkan pada<select v-model="bulkScope" aria-label="Sasaran aksi massal" :disabled="busy"><option value="unrecorded">Guru belum dicatat</option><option value="selected">Guru dipilih ({{ selectedIds.length }})</option><option value="filtered">Hasil filter ({{ visibleRows.length }})</option><option value="all">Semua guru ({{ rows.length }})</option></select></label>
                             <AppButton variant="secondary" type="button" class="secondary-button" :disabled="busy || !bulkIndices.length" @click="applyBulkStatus">Terapkan ke {{ bulkIndices.length }} guru</AppButton>
-                            <AppButton variant="secondary" v-if="selectedIds.length" type="button" class="secondary-button" :disabled="busy" @click="selectedIds = []">Batalkan pilihan</AppButton>
+                            <AppButton variant="secondary" v-if="selectedIds.length" type="button" class="secondary-button" :disabled="busy" @click="selectedIds = []">Batalkan pilihan</AppButton></div></details>
                         </div>
-                        <p class="text-meta text-[var(--ink-soft)]">Aksi massal hanya mengubah status; keterangan dipertahankan. Pilihan guru tetap berlaku saat filter berubah. Perubahan menunggu tombol Simpan absensi.</p>
+                        <p class="text-meta text-[var(--ink-soft)]">H Hadir · I Izin · S Sakit · A Alpa</p>
                     </div>
                     <p v-if="bulkMessage" class="px-5 py-3 text-sm text-blue-700" role="status">{{ bulkMessage }}</p>
                     <ul v-if="Object.keys(form.errors).length" class="px-5 py-3 text-sm text-red-700" role="alert"><li v-for="(error, field) in form.errors" :key="field">{{ error }}</li></ul>
-                    <div class="flex flex-wrap gap-4 border-b px-5 py-3 text-meta text-[var(--ink-soft)]" aria-label="Ringkasan status isian"><span v-for="status in statuses" :key="status.value">{{ status.label }}: {{ attendanceSummary[status.value] }}</span><span>Termasuk usulan yang belum disimpan</span></div>
+                    <div class="flex flex-wrap gap-4 border-b px-5 py-3 text-meta text-[var(--ink-soft)]" aria-label="Ringkasan presensi tersimpan"><span v-for="status in statuses" :key="status.value">{{ status.label }}: {{ attendanceSummary[status.value] }}</span></div>
                     <div class="overflow-x-auto table-scroll" tabindex="0" role="region" aria-label="Tabel data">
                         <table class="app-table attendance-table w-full text-left text-sm">
                             <thead><tr><th scope="col" v-if="can_manage_all"><input type="checkbox" :checked="allVisibleSelected" :indeterminate="someVisibleSelected && !allVisibleSelected" :disabled="busy || !visibleRows.length" aria-label="Pilih semua guru hasil filter" @change="toggleVisible(($event.target as HTMLInputElement).checked)" /></th><th scope="col">Guru</th><th scope="col">Status</th><th scope="col">Keterangan</th><th scope="col">Pencatatan &amp; pengganti</th></tr></thead>
@@ -214,9 +194,14 @@ onBeforeUnmount(() => { window.removeEventListener('beforeunload', warnBeforeUnl
                                 <tr v-for="{ row, index } in visibleRows" :key="row.teacher_id">
                                     <td v-if="can_manage_all" data-label="Pilih"><input v-model="selectedIds" type="checkbox" :value="row.teacher_id" :disabled="busy" :aria-label="`Pilih ${row.name}`" /></td>
                                     <td data-label="Guru"><strong class="block">{{ row.name }}</strong><small class="text-[var(--ink-soft)]">NIP {{ row.nip || '—' }}</small><span v-if="isChanged(index)" class="attendance-badge is-pending">Diubah</span></td>
-                                    <td data-label="Status"><select v-model="form.records[index].status" :disabled="busy" :aria-label="`Status ${row.name}`"><option v-for="status in statuses" :key="status.value" :value="status.value">{{ status.label }}</option></select><small v-if="recordError(index, 'status')" class="block text-red-700">{{ recordError(index, 'status') }}</small></td>
+                                    <td data-label="Status"><fieldset class="status-options"><legend class="sr-only">Status {{ row.name }}</legend>
+                                        <label v-for="(status, position) in statuses" :key="status.value">
+                                            <input v-model="form.records[index].status" type="radio" :name="`status-${row.teacher_id}`" :value="status.value" :disabled="busy" :aria-label="status.label" />
+                                            <span>{{ ['H', 'I', 'S', 'A'][position] }}</span>
+                                        </label>
+                                    </fieldset><small v-if="recordError(index, 'status')" class="block text-red-700">{{ recordError(index, 'status') }}</small></td>
                                     <td data-label="Keterangan"><input v-model="form.records[index].notes" :disabled="busy" :aria-label="`Keterangan ${row.name}`" maxlength="255" placeholder="Keterangan opsional" /><small v-if="recordError(index, 'notes')" class="block text-red-700">{{ recordError(index, 'notes') }}</small></td>
-                                    <td data-label="Pencatatan"><span class="attendance-badge" :class="row.record_id ? 'is-saved' : 'is-pending'">{{ row.record_id ? 'Tercatat' : 'Belum dicatat' }}</span><small v-if="row.updated_at" class="mt-1 block text-[var(--ink-soft)]">{{ formatUpdated(row.updated_at) }}{{ row.recorded_by ? ` · ${row.recorded_by}` : '' }}</small><Link v-if="row.substitute_url && !isChanged(index)" class="mt-2 block text-sm font-semibold text-blue-700" :href="row.substitute_url">Atur pengganti</Link><small v-else-if="form.records[index].status !== 'present'" class="mt-2 block text-[var(--ink-soft)]">{{ isChanged(index) || !row.record_id ? 'Simpan untuk mengatur pengganti.' : '' }}</small></td>
+                                    <td data-label="Pencatatan"><span class="attendance-badge" :class="row.record_id ? 'is-saved' : 'is-pending'">{{ row.record_id ? 'Tercatat' : 'Belum dicatat' }}</span><small v-if="row.updated_at" class="mt-1 block text-[var(--ink-soft)]">{{ formatUpdated(row.updated_at) }}{{ row.recorded_by ? ` · ${row.recorded_by}` : '' }}</small><div v-if="row.substitute_url && !isChanged(index)" class="mt-1"><AppButton variant="secondary" size="sm" type="button" class="substitute-action" @click="openSubstitute(row.substitute_url)">Atur pengganti</AppButton></div><small v-else-if="form.records[index].status && form.records[index].status !== 'present'" class="mt-2 block text-[var(--ink-soft)]">{{ isChanged(index) || !row.record_id ? 'Simpan untuk mengatur pengganti.' : '' }}</small></td>
                                 </tr>
                                 <tr v-if="!visibleRows.length"><td :colspan="can_manage_all ? 5 : 4" class="py-10 text-center text-[var(--ink-soft)]">Tidak ada guru sesuai filter. <button class="font-semibold underline" type="button" @click="search = ''; statusFilter = ''; recordingFilter = ''">Reset filter</button></td></tr>
                             </tbody>
@@ -224,7 +209,7 @@ onBeforeUnmount(() => { window.removeEventListener('beforeunload', warnBeforeUnl
                     </div>
                     <footer class="attendance-save-bar">
                         <div><strong>{{ pendingIndices.length }} catatan perlu disimpan</strong><p class="mt-1 text-meta text-[var(--ink-soft)]">Mencakup guru baru dan perubahan, termasuk yang tidak terlihat karena filter.</p></div>
-                        <div class="flex flex-wrap gap-2"><AppButton variant="secondary" type="button" class="secondary-button" :disabled="busy || !changedCount" @click="resetChanges">Batalkan perubahan</AppButton><AppButton variant="primary" type="submit" class="primary-button" :disabled="busy || !pendingIndices.length">{{ form.processing ? 'Menyimpan…' : 'Simpan absensi' }}</AppButton></div>
+                        <div class="flex flex-wrap gap-2"><AppButton variant="secondary" type="button" class="secondary-button" :disabled="busy || !changedCount" @click="resetChanges">Batalkan perubahan</AppButton><AppButton variant="primary" type="submit" class="primary-button" :disabled="busy || !pendingIndices.length">{{ form.processing ? 'Menyimpan…' : 'Simpan presensi' }}</AppButton></div>
                     </footer>
                 </form>
             </section>
@@ -234,7 +219,7 @@ onBeforeUnmount(() => { window.removeEventListener('beforeunload', warnBeforeUnl
 
 <style scoped>
 .attendance-page { min-width: 0; }
-.attendance-hero { min-height: 0; padding: .5rem 1.25rem 1.25rem; color: var(--ink); background: transparent; border: 0; border-radius: 0; box-shadow: none; }
+.attendance-hero { min-height: 0; padding: 0; color: var(--ink); background: transparent; border: 0; border-radius: 0; box-shadow: none; }
 .attendance-hero h1 { color: var(--ink); font-size: var(--type-2xl); }
 .attendance-hero p { color: var(--ink-soft); }
 .attendance-hero .eyebrow { color: var(--primary); font-size: var(--type-meta); font-weight: var(--weight-semibold); text-transform: none; }
@@ -273,17 +258,18 @@ onBeforeUnmount(() => { window.removeEventListener('beforeunload', warnBeforeUnl
 .attendance-table td[data-label="Status"], .attendance-table td[data-label="Pencatatan"] { text-align: center; }
 .attendance-table td[data-label="Status"] select { text-align: center; text-align-last: center; }
 .attendance-table td[data-label="Pencatatan"] > span, .attendance-table td[data-label="Pencatatan"] > a { margin-inline: auto; }
-</style>
-
-<style scoped>
-/* Summary metrics share the same quiet card treatment across menus. */
-.grade-summary { gap: .75rem; overflow: visible; background: transparent; border: 0; box-shadow: none; }
-.grade-summary > div, .grade-summary > article { display: grid; align-content: center; gap: .25rem; min-width: 0; text-align: center; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid #3157a4; border-radius: 8px; box-shadow: none; }
-.grade-summary > div:nth-child(2), .grade-summary > article:nth-child(2) { border-top-color: #7952a3; }
-.grade-summary > div:nth-child(3), .grade-summary > article:nth-child(3) { border-top-color: #138a62; }
-.grade-summary > div:nth-child(4), .grade-summary > article:nth-child(4) { border-top-color: #168782; }
-.grade-summary > div::before, .grade-summary > article::before { content: none; }
-.grade-summary > .score-summary-green { border-top-color: #138a62; }
-.grade-summary > .score-summary-red { border-top-color: #b42318; }
-.grade-summary > .score-summary-gold { border-top-color: #c28a27; }
+ .status-options { display: flex; flex-wrap: wrap; gap: .25rem; min-width: 0; border: 0; margin: 0; padding: 0; }
+.status-options label { position: relative; cursor: pointer; }
+.status-options input[type='radio'] { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; min-height: 0; padding: 0; margin: 0; }
+.status-options span { display: grid; place-items: center; min-width: 2rem; min-height: 2rem; border: 1px solid var(--line-strong); border-radius: var(--radius-md); }
+.status-options input:checked + span { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); font-weight: var(--weight-bold); }
+.status-options input:focus-visible + span { outline: 2px solid var(--primary); outline-offset: 2px; }
+.bulk-details summary { cursor: pointer; padding-block: .65rem; }
+.substitute-action { width: fit-content; min-height: 2rem; padding-inline: .5rem; font-size: var(--type-meta); }
+.attendance-table td > div { grid-column: 2; justify-self: start; }
+@media (max-width: 700px) {
+    .status-options span { min-height: 44px; min-width: 44px; }
+    .substitute-action { min-height: 44px; }
+    .attendance-table td[data-label='Status'] { grid-template-columns: minmax(0, 1fr); }
+}
 </style>

@@ -4,13 +4,14 @@ import RowActionButton from '@/components/RowActionButton.vue';
 import DateText from '@/components/DateText.vue';
 import { useConfirmedDialogClose } from '@/composables/useUnsavedDialog';
 import AppButton from '@/components/AppButton.vue';
-import OperationsScanner from '@/components/OperationsScanner.vue';
+import QrScanPanel from '@/components/QrScanPanel.vue';
+import { vTableCards } from '@/lib/tableCards';
 import FormField from '@/components/FormField.vue';
 import StateFeedback from '@/components/StateFeedback.vue';
 import StatusBadge from '@/components/StatusBadge.vue';
-import OperationsLayout from '@/layouts/OperationsLayout.vue';
+import AppLayout from '@/layouts/AppLayout.vue';
 import { Head, router, useForm } from '@inertiajs/vue3';
-import { ref, watch } from 'vue';
+import { ref } from 'vue';
 
 interface GatePassItem {
     id: number;
@@ -63,14 +64,16 @@ const searchResults = ref<StudentOption[]>(props.students.slice(0, 15));
 const searchLoading = ref(false);
 const cancellingPass = ref<GatePassItem | null>(null);
 
-const issueForm = useForm({
-    student_id: props.students[0]?.student_id ?? ('' as string | number),
+const blankPass = () => ({
+    student_id: '' as string | number,
     exit_type: 'temporary_out',
     reason: '',
     destination: '',
     valid_from: nowIsoLocal(),
     valid_until: plusHoursIsoLocal(2),
 });
+const issueForm = useForm(blankPass());
+const lookupMessage = ref('');
 
 const cancelForm = useForm({
     reason: '',
@@ -78,6 +81,11 @@ const cancelForm = useForm({
 
 const applyFilter = () => {
     router.get('/piket/izin-keluar', { status: statusFilter.value || undefined }, { preserveState: true, replace: true });
+};
+
+const lookupResultMessage = (count: number): string => {
+    if (count === 0) return 'Siswa tidak ditemukan. Periksa kartu atau cari dengan nama atau NIS.';
+    return count === 1 ? '' : `${count} siswa cocok. Pilih salah satu.`;
 };
 
 const lookupStudent = async () => {
@@ -89,23 +97,35 @@ const lookupStudent = async () => {
         if (res.ok) {
             const payload = await res.json();
             searchResults.value = payload.students ?? [];
-            if (searchResults.value.length === 1) {
-                issueForm.student_id = searchResults.value[0].student_id;
-            }
+            issueForm.student_id = searchResults.value.length === 1 ? searchResults.value[0].student_id : '';
+            lookupMessage.value = lookupResultMessage(searchResults.value.length);
+        } else {
+            lookupMessage.value = 'Pencarian siswa gagal. Coba lagi.';
         }
+    } catch {
+        lookupMessage.value = 'Pencarian siswa gagal. Periksa koneksi, lalu coba lagi.';
     } finally {
         searchLoading.value = false;
     }
 };
 
+const closeEditor = () => {
+    showPicketPassEditor.value = false;
+    searchQuery.value = '';
+    searchResults.value = props.students.slice(0, 15);
+    lookupMessage.value = '';
+    issueForm.defaults(blankPass());
+    issueForm.reset();
+    issueForm.clearErrors();
+};
+
+const startIssue = () => {
+    closeEditor();
+    showPicketPassEditor.value = true;
+};
+
 const submitIssue = () => {
-    issueForm.post('/piket/izin-keluar', {
-        preserveScroll: true,
-        onSuccess: () => {
-            issueForm.reason = '';
-            issueForm.destination = '';
-        },
-    });
+    issueForm.post('/piket/izin-keluar', { preserveScroll: true, onSuccess: closeEditor });
 };
 
 const openCancelModal = (pass: GatePassItem) => {
@@ -131,46 +151,41 @@ const exitTypeLabel = (type: string): string => {
 };
 
 const showPicketPassEditor = ref(false);
-const requestPicketPassEditorClose = useConfirmedDialogClose(issueForm, () => { showPicketPassEditor.value = false; issueForm.reset(); issueForm.clearErrors(); });
-watch(() => issueForm.wasSuccessful, (success) => { if (success) issueForm.defaults(); });
+const showScanner = ref(false);
+const openFromScan = async (value: string) => {
+    showScanner.value = false;
+    startIssue();
+    searchQuery.value = value;
+    await lookupStudent();
+};
+const requestPicketPassEditorClose = useConfirmedDialogClose(issueForm, closeEditor);
 </script>
 
 <template>
-    <OperationsLayout mode="scan" title="Piket Izin Keluar">
-        <Head title="Piket Izin Keluar" />
-
-        <OperationsScanner v-model="searchQuery" title="Scan Kartu Pelajar" description="Izin Keluar-Masuk Siswa (Piket & Satpam)"
-            :busy="searchLoading" @lookup="lookupStudent">
-            <a href="/e-layanan">Form / Beranda →</a>
-            <a href="/pos-jaga">Pos Satpam →</a>
-        </OperationsScanner>
-        <details class="operations-workflow" :open="searchResults.length > 0">
-            <summary>Form Izin & Riwayat Surat Jalan</summary>
+    <AppLayout title="Izin keluar siswa">
+        <Head title="Izin keluar siswa" />
         <div class="space-y-6">
-            <header class="operations-scan-hero flex flex-wrap items-center justify-between gap-3">
+            <header class="page-heading">
                 <div>
-                    <p class="operations-scan-label">Piket Sekolah · Scan Kartu Pelajar</p>
-                    <h1 class="text-xl font-bold text-white">Piket Sekolah — Surat Jalan &amp; Izin Keluar</h1>
-                    <p class="text-sm text-emerald-100">
-                        Terbitkan pass keluar sementara, pulang lebih awal, atau tugas sekolah untuk divalidasi di Pos Jaga ({{ timezone }}).
-                    </p>
+                    <h1>Izin keluar siswa</h1>
+                    <p>Terbitkan izin keluar, lalu petugas memeriksanya di pos jaga.</p>
                 </div>
-                <a
-                    href="/pos-jaga"
-                    class="inline-flex items-center rounded-lg border border-[var(--line)] bg-[var(--surface)] px-3 py-2 text-sm font-semibold text-[var(--ink-soft)] hover:bg-[var(--surface-subtle)]"
-                >
-                    Buka Layar Pos Jaga
-                </a>
+                <div class="page-actions flex flex-wrap items-center gap-2">
+                    <AppButton as="a" href="/pos-jaga">Buka pos jaga</AppButton>
+                    <AppButton type="button" @click="startIssue">+ Tulis manual</AppButton>
+                    <AppButton variant="primary" type="button" @click="showScanner = true">Pindai kartu</AppButton>
+                </div>
             </header>
-
-            <AppButton variant="primary" type="button" @click="showPicketPassEditor = true">Terbitkan izin keluar</AppButton>
+<Teleport to="body"><div v-if="showScanner" class="admin-form-overlay" role="dialog" aria-modal="true" aria-label="Pindai kartu pelajar" @click.self="showScanner = false" @keydown.esc.stop.prevent="showScanner = false"><div class="admin-form-dialog scan-dialog"><header class="admin-form-header"><h2>Pindai kartu pelajar</h2><AppButton type="button" icon="close" icon-only aria-label="Tutup pemindai" @click="showScanner = false" /></header>
+<QrScanPanel @detected="openFromScan" />
+</div></div></Teleport>
 <Teleport to="body"><div v-if="showPicketPassEditor" class="admin-form-overlay" role="dialog" aria-modal="true" aria-label="Terbitkan izin keluar" @click.self="requestPicketPassEditorClose" @keydown.esc.stop.prevent="requestPicketPassEditorClose"><div class="admin-form-dialog"><header class="admin-form-header"><h2>Terbitkan izin keluar</h2><AppButton type="button" icon="close" icon-only aria-label="Tutup terbitkan izin keluar" title="Tutup formulir" :disabled="issueForm.processing" @click="requestPicketPassEditorClose" /></header>
 <form @submit.prevent="submitIssue" class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-5 space-y-4">
 
 
                 <div class="grid gap-3 md:grid-cols-3">
                     <div class="operations-scan-panel md:col-span-2">
-                        <p>Pindai kartu atau cari siswa sebelum menerbitkan pass izin keluar.</p>
+                        <p>Cari siswa sebelum menerbitkan izin keluar.</p>
                         <FormField id="picket-search-student" label="Cari Siswa (Nama, NIS, atau Scan Kartu)">
                             <div class="flex gap-2">
                                 <input
@@ -185,10 +200,12 @@ watch(() => issueForm.wasSuccessful, (success) => { if (success) issueForm.defau
                                     {{ searchLoading ? 'Mencari...' : 'Cari' }}
                                 </AppButton>
                             </div>
+                            <p v-if="lookupMessage" role="status" class="mt-1 text-meta text-[var(--ink-soft)]">{{ lookupMessage }}</p>
                         </FormField>
                     </div>
                     <FormField id="picket-student-id" label="Pilih Siswa" :error="issueForm.errors.student_id" required>
-                        <select id="picket-student-id" v-model="issueForm.student_id" class="w-full rounded-lg border border-[var(--line)] px-3 py-2 text-sm">
+                        <select required id="picket-student-id" v-model="issueForm.student_id" class="w-full rounded-lg border border-[var(--line)] px-3 py-2 text-sm">
+                            <option value="" disabled>Pilih siswa</option>
                             <option v-for="student in searchResults" :key="student.student_id" :value="student.student_id">
                                 {{ student.name }} ({{ student.nis }}){{ student.class_group_name ? ` — ${student.class_group_name}` : '' }}
                             </option>
@@ -235,17 +252,17 @@ watch(() => issueForm.wasSuccessful, (success) => { if (success) issueForm.defau
 
                 <div>
                     <AppButton type="submit" :disabled="issueForm.processing">
-                        {{ issueForm.processing ? 'Menerbitkan...' : 'Terbitkan Pass Keluar' }}
+                        {{ issueForm.processing ? 'Menerbitkan...' : 'Terbitkan izin' }}
                     </AppButton>
                 </div>
             </form>
 </div></div></Teleport>
 
-            <div class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-5 space-y-4">
+            <div class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-4 sm:p-5 space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-3">
-                    <h2 class="text-base font-semibold text-[var(--ink)]">Daftar Pass Izin Keluar</h2>
+                    <h2 class="text-base font-semibold text-[var(--ink)]">Daftar izin keluar</h2>
                     <div class="flex items-center gap-2">
-                        <select v-model="statusFilter" class="rounded-lg border border-[var(--line)] px-3 py-2 text-sm" @change="applyFilter">
+                        <select v-model="statusFilter" aria-label="Filter status" class="rounded-lg border border-[var(--line)] px-3 py-2 text-sm" @change="applyFilter">
                             <option value="">Semua Status</option>
                             <option value="active">Aktif / Diterbitkan</option>
                             <option value="out">Di Luar Sekolah</option>
@@ -259,12 +276,12 @@ watch(() => issueForm.wasSuccessful, (success) => { if (success) issueForm.defau
                 <StateFeedback
                     v-if="passes.length === 0"
                     state="empty"
-                    title="Belum ada pass izin keluar"
-                    description="Pass izin keluar yang diterbitkan oleh guru piket akan tampil di sini beserta kode pass untuk Pos Jaga."
+                    title="Belum ada izin keluar"
+                    description="Izin yang diterbitkan guru piket tampil di sini beserta kodenya untuk pos jaga."
                 />
 
                 <div v-else class="overflow-x-auto">
-                    <table class="app-table">
+                    <table v-table-cards class="app-table">
                         <thead class="bg-[var(--surface-subtle)] text-center text-xs font-semibold text-[var(--ink-faint)]">
                             <tr>
                                 <th class="px-3 py-2.5">Kode Pass</th>
@@ -280,7 +297,7 @@ watch(() => issueForm.wasSuccessful, (success) => { if (success) issueForm.defau
                         <tbody>
                             <tr v-for="pass in passes" :key="pass.id">
                                 <td class="px-3 py-3 font-mono text-xs font-bold text-[var(--ink)]">{{ pass.pass_code }}</td>
-                                <td class="px-3 py-3">
+                                <td class="card-title px-3 py-3">
                                     <span class="cell-text" :title="pass.student_name">{{ pass.student_name }}</span>
                                 </td>
                                 <td class="is-code">{{ pass.student_nis || '—' }}</td>
@@ -312,7 +329,7 @@ watch(() => issueForm.wasSuccessful, (success) => { if (success) issueForm.defau
 
         <div v-if="cancellingPass" role="dialog" aria-modal="true" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4" @click.self="cancellingPass = null" @keydown.esc="cancellingPass = null">
             <div class="w-full max-w-md rounded-lg bg-[var(--surface)] p-5 shadow-xl space-y-4">
-                <h3 class="text-base font-semibold text-[var(--ink)]">Batalkan Pass {{ cancellingPass.pass_code }}</h3>
+                <h3 class="text-base font-semibold text-[var(--ink)]">Batalkan izin {{ cancellingPass.pass_code }}</h3>
                 <p class="text-sm text-[var(--ink-soft)]">{{ cancellingPass.student_name }} — {{ cancellingPass.reason }}</p>
                 <FormField id="picket-cancel-reason" label="Alasan Pembatalan" :error="cancelForm.errors.reason" required>
                     <textarea id="picket-cancel-reason" v-model="cancelForm.reason" rows="3" class="w-full rounded-lg border border-[var(--line)] px-3 py-2 text-sm" />
@@ -325,6 +342,5 @@ watch(() => issueForm.wasSuccessful, (success) => { if (success) issueForm.defau
                 </div>
             </div>
         </div>
-        </details>
-    </OperationsLayout>
+    </AppLayout>
 </template>

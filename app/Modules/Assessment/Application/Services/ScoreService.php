@@ -137,4 +137,45 @@ class ScoreService
             ];
         });
     }
+
+    /**
+     * Komponen milik penugasan yang sudah mulai dinilai, tetapi belum lengkap untuk semua siswa.
+     *
+     * @param  array<int, list<int>>  $enrollmentIdsByAssignment
+     * @return list<array{component_id: int, component_name: string, teaching_assignment_id: int, missing: int}>
+     */
+    public function incompleteComponents(int $schoolId, array $enrollmentIdsByAssignment): array
+    {
+        $enrollmentIdsByAssignment = array_filter($enrollmentIdsByAssignment);
+        if ($enrollmentIdsByAssignment === []) {
+            return [];
+        }
+
+        return AssessmentComponent::query()
+            ->join('assessment_schemes', 'assessment_schemes.id', '=', 'assessment_components.scheme_id')
+            ->join('scores', 'scores.assessment_component_id', '=', 'assessment_components.id')
+            ->where('assessment_schemes.school_id', $schoolId)
+            ->where('assessment_schemes.is_active', true)
+            ->whereNotNull('scores.final_score')
+            ->where(function ($query) use ($enrollmentIdsByAssignment): void {
+                foreach ($enrollmentIdsByAssignment as $assignmentId => $enrollmentIds) {
+                    $query->orWhere(fn ($scope) => $scope
+                        ->where('assessment_components.teaching_assignment_id', $assignmentId)
+                        ->whereIn('scores.enrollment_id', $enrollmentIds));
+                }
+            })
+            ->groupBy('assessment_components.id', 'assessment_components.name', 'assessment_components.teaching_assignment_id')
+            ->orderBy('assessment_components.id')
+            ->toBase()
+            ->selectRaw('assessment_components.id, assessment_components.name, assessment_components.teaching_assignment_id, COUNT(scores.id) as filled')
+            ->get()
+            ->map(fn (object $row): array => [
+                'component_id' => (int) $row->id,
+                'component_name' => (string) $row->name,
+                'teaching_assignment_id' => (int) $row->teaching_assignment_id,
+                'missing' => count($enrollmentIdsByAssignment[(int) $row->teaching_assignment_id]) - (int) $row->filled,
+            ])
+            ->filter(fn (array $item): bool => $item['missing'] > 0)
+            ->values()->all();
+    }
 }

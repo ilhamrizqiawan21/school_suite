@@ -6,6 +6,35 @@
 
 **Aturan sesi dari pengguna.** Setiap tahap atau pengerjaan diakhiri dengan pergantian sesi. Sebelum menutup sesi, perbarui status di bagian ini dan tambahkan catatan hasil di bawahnya. Cantumkan lingkup, berkas atau tautan desain, keputusan, verifikasi aktual, bukti, risiko, cara meninjau dan membatalkan perubahan, serta langkah pertama sesi berikutnya. Pertahankan riwayat. Berhenti di batas pekerjaan yang diminta. Jika pekerjaan baru sebagian, tandai bagian yang tersisa agar sesi berikutnya dapat melanjutkannya.
 
+### Paket 2 · Operasional guru
+
+- **Presensi guru** memakai pilihan H/I/S/A per baris dan tanggal di header. “Atur pengganti” memakai tombol 32 px pada desktop dan target sentuh 44 px pada ponsel.
+- **Rekap** mengurutkan kehadiran terendah dan menyebut jumlah hari tercatat. **Izin guru** mendahulukan pengajuan menunggu dan menampilkan sesi jadwal terbit terdampak. **Guru pengganti** memisahkan sesi yang masih perlu pengganti dan sesi yang sudah ditetapkan.
+- **Verifikasi.** 51 tes PHP terarah, 10 tes UI, build, typecheck, dan Pint lulus. Suite serial 698 lulus, 1 kegagalan lama pada seeder guru pengganti, 2 dilewati. Browser menyimpan presensi sintetis dan membuka detail penetapan pengganti. Empat halaman diperiksa pada 390 dan 1280 px tanpa luapan halaman.
+- **Tinjau** pada server sintetis `127.0.0.11:8766`. Presensi tanggal 20 Desember 2026 memiliki tombol pengganti untuk Dewi. Empat tab sudah terbuka. Paket 3 menunggu arahan pengguna.
+
+### Paket 2 · Data Guru dan Rombel
+
+- **Lingkup.** Dua halaman dari [rancangan yang disetujui](audit-panel/mockup/paket-2-guru-rombel.html) sudah diterapkan. Presensi guru, rekap, izin, dan guru pengganti menjadi lingkup tinjauan berikutnya.
+- **Data Guru.** Empat tab menggantikan kartu jumlah. Kolom Mengajar memakai mapel unik dan jumlah rombel unik dari semester aktif. Filter Tanpa penugasan dan Tanpa akun berjalan di server dan ikut diterapkan saat ekspor Excel dari halaman.
+- **Rombel.** Satu tabel dikelompokkan berdasarkan tingkat. Cakupan jadwal memakai hitungan mapel yang ditugaskan dan yang memiliki jadwal terbit lewat `SchoolReadinessService`. Penetapan wali kelas memakai endpoint dan otorisasi yang sudah ada.
+- **Verifikasi.** `AcademicControllersTest` 41 lulus. Browser pada 390, 1024, dan 1280 px tanpa luapan halaman. Alur browser menambah guru sintetis Arif Pradana, menemukan guru melalui filter Tanpa penugasan, membuat VII-C, menemukan rombel melalui filter Tanpa wali kelas, lalu menyimpan penetapan Arif untuk VII-C pada 390 px.
+- **Tinjau.** Kedua tab admin terbuka pada server QA sintetis `127.0.0.11:8766`, di `/akademik/guru` dan `/akademik/kelas`. Arif dan VII-C tersedia di basis data QA. Pembatalan perubahan kode dilakukan dengan memisahkan patch dua halaman ini dari perubahan lokal lain.
+
+### Paket 1 · Perbaikan data panel
+
+**Status.** Keempat sub-tahap di [rencana audit](audit-panel/RENCANA-PAKET-1-6.md) diimplementasikan dan siap ditinjau.
+
+- **1.1 Tanggal:** atribut tanggal kalender model terkait memakai format `Y-m-d`. Kalender akademik dan daftar proposal memakai `DateText`. Tes siswa mereproduksi pergeseran 15 Desember ke 14 Desember UTC sebelum perbaikan, lalu membuktikan simpan ulang mempertahankan tanggal. Tes SPMB juga mencakup simpan ulang.
+- **1.2 Pemilihan siswa:** formulir BK, piket, dan token izin wajib memilih siswa. Pilihan direset setelah simpan. Tes server menolak kiriman tanpa siswa.
+- **1.3 Presensi:** catatan guru dan kelas daring yang belum ada berstatus kosong. Aksi “Tandai sisanya hadir” mengisi status yang kosong. Formulir mengirim perubahan yang berstatus valid. Ringkasan guru memakai data tersimpan.
+- **1.4 Konsistensi angka:** Ringkasan pelaporan dibatasi semester dan siswa aktif, hitungan diterima SPMB mencakup daftar ulang, label verifikasi menyebut satuan pendaftar atau berkas, dan buku induk berisi sebagian data diberi status “Sebagian” meski baris pelengkap belum ada. Kriteria “Lengkap” tetap memakai isian inti sesuai tes filter yang sudah ada.
+- **Audit tanggal historis:** `php artisan school:audit-student-birth-dates <id-sekolah>` menampilkan ID siswa dan audit untuk entri historis yang menyimpan kedua tanggal. Logger menyamarkan tanggal lahir, sehingga perintah melaporkan jumlah entri tersamarkan secara terpisah. Diuji dengan data sintetis.
+- **Verifikasi:** 165 tes PHP terarah, build, typecheck, Pint berkas PHP yang berubah, tes UI, tes JS, dan perintah audit UI lulus. Suite serial sebelum tes tambahan perintah audit menghasilkan 694 lulus, 1 gagal yang sudah tercatat pada seeder guru pengganti, dan 2 dilewati. ParaTest belum terpasang.
+- **Bukti:** tangkapan peramban sintetis di `storage/framework/testing/audit-panel-paket-1/` pada 390, 1024, dan 1280 px, tema terang dan gelap. Perbandingan kueri sebelum dan sesudah, pengukuran kontras, dan matriks aksi untuk semua peran masih terbuka.
+- **Tinjau:** server proyek di `http://127.0.0.1:8765`. Buka Data Siswa untuk simpan ulang tanggal, lalu Presensi Guru untuk melihat baris yang belum dicatat. Jika perlu membatalkan, pisahkan perubahan Paket 1 dari perubahan lokal yang sudah ada terlebih dahulu.
+- **Langkah berikutnya:** Paket 2 dimulai dengan riset UI dan rancangan Guru/Rombel untuk disetujui sebelum mengubah kode.
+
 ### Audit lanjutan · 26 Desember 2026
 
 [Laporan](audit-panel/AUDIT-2026-12-26.md) menguji tautan menu 17 peran, dialog, keyboard, tema gelap, dan waktu server. Saat audit ditulis belum ada perubahan kode. Enam temuan P1 (paket A): pintasan dasbor 403 pada 11 peran, pencarian menu, formulir tertutup tanpa konfirmasi saat Esc, batas permintaan kios, luapan ponsel, dan lambatnya progress belajar.
@@ -22,6 +51,35 @@
 - **Risiko:** batas 300/menit adalah perkiraan; sesuaikan bila satu akun dipakai di banyak gerbang. Pindaian yang ditolak saat dikirim ulang tidak ditampilkan ke petugas.
 - **Membatalkan:** `git revert` commit paket A ini. Tidak ada migrasi.
 - **Langkah pertama berikutnya:** tinjau gambar `sesudah-*`, lalu lanjut ke P2.
+
+#### P2 tahap 1 selesai dikerjakan · 26 Desember 2026
+
+- **Lingkup:** temuan 7, 8, 10, 11, 14, dan 15. Belum di-commit.
+- **Warna sekolah:** `School::adminTheme()` kini mengambil `theme_primary` yang sah lebih dulu, lalu `admin_theme.primary` lama, lalu bawaan. Data tersimpan tidak diubah. Sekolah dengan dua warna lama yang berbeda akan melihat panel mengikuti warna dasar.
+- **Judul:** halaman ber-AppLayout yang diukur memakai `.page-heading`, 24 px berat 600, kiri 24 px di desktop dan 16 px di ponsel. Halaman berlebar maksimum kini rata kiri. Pos jaga punya judul halaman saat terkunci. BK dan piket (18 px) masuk tahap 2.
+- **SPMB:** "+ Tambah pendaftar" langsung membuka dialog; tombol kedua dihapus.
+- **Label dan kontras:** filter dan formulir di mutasi, integrasi, BK, wali kelas, piket, legalisir, dan skema penilaian berlabel. `--gold-soft` 10% menjadi 7% (4,38 menjadi 4,57:1 di atas kartu putih). Tema gelap `/guru/proposal` terbaca.
+- **Verifikasi (salinan terisolasi, data demo):** typecheck, build, Pint, dan `ui:audit` lulus; tes JS 11 dan `test:ui` 10 lulus; suite PHP 666 tes, 14 gagal, sama dengan 14 kegagalan lama. axe (kontras, label, nama select) bersih di halaman yang diukur kecuali `/bk/kasus` dan `/piket/izin-keluar`. E2E Playwright bawaan repo tidak dijalankan.
+- **Bukti:** `storage/framework/testing/panel-20261226/p2/` (diabaikan Git).
+- **Dua bug lama ikut diperbaiki:** tanggal di empat tab Kedisiplinan memakai `DateText` (sebelumnya nilai UTC mentah yang terbaca satu hari lebih awal); tombol hari sebelumnya/berikutnya di Jurnal memakai ikon (`chevron-left` ditambahkan ke `ButtonIcon`). Diuji di peramban.
+- **Ditemukan, belum dikerjakan:** isian tanggal bawaan di formulir Kedisiplinan memakai tanggal UTC (`toISOString()`), sehingga antara 00.00 dan 07.00 WIB terisi tanggal kemarin.
+- **Membatalkan:** kembalikan berkas yang berubah ke `c251f3b`. Tidak ada migrasi.
+- **Langkah pertama berikutnya:** tinjau gambar, lalu P2 tahap 2 (temuan 9, 12, 13) dimulai dengan riset desain singkat dan contoh tampilan untuk disetujui.
+
+#### P2 tahap 2 selesai dikerjakan · 26 Desember 2026
+
+- **Lingkup:** temuan 9, 12, 13, judul BK/piket, dan tanggal bawaan formulir. Belum di-commit, menumpuk di atas tahap 1.
+- **BK dan piket:** memakai `AppLayout`; daftar langsung tampil. Pindai kartu lewat dialog. Kartu yang tidak dikenal atau cocok dengan beberapa siswa mengosongkan pilihan siswa dan menampilkan pesan. Dialog tertutup setelah simpan. Tombol edit BK membuka formulir terisi; kasus dengan kategori bebas dari wali kelas meminta kategori BK dipilih sebelum disimpan. Pos jaga dan kios tetap layar khusus.
+- **Tabel di ponsel (≤640 px):** tabel catatan menjadi kartu lewat `v-table-cards` (`resources/js/lib/tableCards.ts`), sepuluh baris dulu lalu "Tampilkan lagi". Tabel angka (skor, leger, rekap absensi, rekap wali kelas, laporan guru) tetap tabel dengan kolom nama terkunci (`.table-lock-name`, `.is-name`). Kartu surat lama yang isinya bertumpuk ikut diganti.
+- **Halaman panjang di ponsel:** profil sekolah dan filter bank soal dibuka-tutup (`v-mobile-section`, `lib/mobileSection.ts`); bagian terbuka sendiri bila ada kolom yang ditolak. Pembelajaran, progres, dan pengumuman memakai `useShowMore`; jadwal dipotong per hari utuh. Presensi menyembunyikan kolom catatan kosong di balik "+ Catatan".
+- **Tanggal:** `toDateInputValue()` di `lib/format.ts` memakai tanggal perangkat. Dipakai di Jurnal, Kedisiplinan, BK, Mutasi, peminjaman sarana, peminjaman perpustakaan, dan aduan publik. Enam yang terakhir diuji di peramban pada pukul 00.30 WIB.
+- **Ikut diperbaiki:** pilihan filter bank soal yang tampil kosong, teks pilihan yang terpotong di ponsel, ruang kosong di judul Kelas Daring pada ponsel, dan kontras di jadwal, pengumuman, dan tombol presensi.
+- **Tinggi ponsel (px, sebelum → sesudah):** presensi 8770 → 6223, profil sekolah 7726 → 1300, pembelajaran 8499 → 5220, progres 6091 → 4639, pengumuman 5876 → 4845, jadwal guru 4796 → 3425, bank soal 5046 → 3855. Beberapa halaman kartu menjadi lebih panjang daripada tabel lamanya, misalnya buku induk 3268 → 3830.
+- **Verifikasi (salinan terisolasi, data demo):** typecheck, build, Pint, dan `ui:audit` lulus; tes JS 12 dan `test:ui` 10 lulus; suite PHP 666 tes, 14 gagal, sama dengan 14 kegagalan lama. 35 halaman pada 360 px tanpa luapan halaman; axe WCAG A/AA bersih di tema terang dan gelap (satu pengukuran BK gelap gagal memuat isi, 4 ulangan bersih). Simpan, edit, Esc, Enter, dan pindai BK/piket diuji di peramban dengan kamera tiruan. Kamera nyata, pembaca layar, dan E2E Playwright bawaan repo belum diuji.
+- **Bukti:** `storage/framework/testing/panel-20261226/p2-tahap2/hasil/` (diabaikan Git).
+- **Ditemukan, belum dikerjakan:** formulir BK dan piket memilih siswa pertama secara bawaan. `OperationsScanner.vue` tidak lagi dipakai.
+- **Membatalkan:** kembalikan berkas yang berubah ke `c251f3b` (membatalkan tahap 1 juga) dan hapus `tableCards.ts`, `mobileSection.ts`, `useShowMore.ts`. Tidak ada migrasi.
+- **Langkah pertama berikutnya:** tinjau gambar, commit, lalu putuskan temuan P3.
 
 ### Sesi berikutnya · Tinjauan Tahap 1
 

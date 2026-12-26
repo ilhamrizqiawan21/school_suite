@@ -189,42 +189,6 @@ input[type='file']:not(.sr-only):not(.sr-only-file-input):not(.document-file-inp
     transition: border-color .16s var(--ease), box-shadow .16s var(--ease), background-color .16s var(--ease);
 }
 
-/* Dashboard: preserve the role-specific compositions while reducing visual noise. */
-
-.dashboard-intro {
-    padding-top: 4px;
-}
-
-.intro-kicker {
-    color: var(--primary);
-    font-size: var(--type-meta);
-}
-
-.focus-panel {
-    border-radius: var(--card-radius-featured);
-    box-shadow: 0 16px 34px rgba(24, 48, 78, .13);
-}
-
-.insight-panel {
-    border-radius: var(--card-radius-featured);
-    background: var(--surface);
-}
-
-.metric-item,
-.principal-chart-panel,
-.principal-grade-panel,
-.principal-news,
-.principal-activity-grid,
-.student-overview-card,
-.admin-overview-card,
-.attendance-chart-card {
-    border-radius: var(--card-radius);
-}
-
-.metric-item {
-    min-height: 112px;
-}
-
 /* Assessment workbench: keep the scoring grid dense, but make its context and
  * save action easier to scan before the user edits any cell. */
 .score-page {
@@ -258,38 +222,10 @@ input[type='file']:not(.sr-only):not(.sr-only-file-input):not(.document-file-inp
     z-index: 2;
 }
 
-/* Schedule: the week grid is the primary object, so each day gets a quiet
- * container and the session cards carry the status contrast. */
 .schedule-page {
     max-width: 1370px;
     margin-right: auto;
     margin-left: auto;
-}
-
-.schedule-page .schedule-controls,
-.schedule-page .schedule-day-card,
-.schedule-page .schedule-student-context,
-.schedule-page .schedule-no-results {
-    border-radius: 8px;
-}
-
-.schedule-page .schedule-day-card {
-    border-color: var(--line) !important;
-    background: var(--surface) !important;
-    box-shadow: var(--shadow-sm) !important;
-}
-
-.schedule-page .schedule-day-header {
-    color: var(--ink);
-    background: var(--surface-subtle) !important;
-    border-color: var(--line) !important;
-}
-
-.schedule-page .schedule-session {
-    border-top-color: var(--line) !important;
-    border-right-color: var(--line) !important;
-    border-bottom-color: var(--line) !important;
-    background: var(--surface-subtle) !important;
 }
 
 /* Attendance: make the selected session, status legend, and save bar read as
@@ -299,7 +235,6 @@ input[type='file']:not(.sr-only):not(.sr-only-file-input):not(.document-file-inp
 }
 
 .attendance-page [aria-label='Filter presensi'],
-.attendance-page [aria-label='Legenda status'],
 .attendance-page form,
 .attendance-page aside,
 .attendance-page section > div > div {
@@ -554,119 +489,6 @@ input[type='file']:not(.sr-only):not(.sr-only-file-input):not(.document-file-inp
 @media (max-width: 600px) {
     .homeroom-page .homeroom-metrics {
         grid-template-columns: 1fr;
-    }
-}
-
-/* Data Siswa: compact operational list with the same visual grammar as the mockup. */
-.student-page-summary {
-    margin-top: 4px;
-    color: var(--ink-soft);
-    font-size: var(--type-sm);
-    line-height: 1.55;
-}
-
-.student-summary-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-}
-
-.student-stat {
-    position: relative;
-    min-height: 92px;
-    padding: 15px 17px;
-    overflow: hidden;
-    background: var(--surface);
-}
-
-.student-stat::before {
-    position: absolute;
-    inset: 0 auto 0 0;
-    width: 4px;
-    content: '';
-    background: var(--primary);
-}
-
-.student-stat:nth-child(2)::before { background: var(--green); }
-.student-stat:nth-child(3)::before { background: var(--gold); }
-
-.student-stat span {
-    font-size: var(--type-meta);
-}
-
-.student-stat strong {
-    margin-top: .45rem;
-    font-size: 1.875rem;
-    letter-spacing: -.045em;
-}
-
-.student-filterbar {
-    align-items: center;
-    min-height: 62px;
-    margin-bottom: 12px;
-    padding: 10px 12px;
-}
-
-.student-filter-controls {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-.student-filter-select {
-    min-height: var(--control-height);
-    padding: 0 2.1rem 0 .75rem;
-    color: var(--ink-soft);
-    background: var(--surface);
-    border: 1px solid var(--line-strong);
-    font-size: var(--type-control);
-}
-
-.student-table-card {
-    overflow: hidden;
-}
-
-.student-table thead,
-.student-table thead th {
-    color: var(--ink-faint);
-    background: var(--surface-subtle);
-}
-
-.student-table thead th {
-    height: 45px;
-    font-size: var(--type-sm);
-    letter-spacing: 0;
-    text-transform: none;
-}
-
-.student-table tbody tr:hover {
-    box-shadow: inset 3px 0 0 var(--primary);
-}
-
-.student-actions-heading {
-    background: var(--surface-subtle);
-}
-
-.student-actions-cell {
-    background: var(--surface);
-}
-
-@media (max-width: 720px) {
-    .student-summary-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .student-filterbar {
-        align-items: stretch;
-    }
-
-    .student-filter-controls {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .student-filter-controls > * {
-        width: 100%;
     }
 }
 

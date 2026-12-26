@@ -132,3 +132,8 @@ export function formatDateTimeInput(value: DateInput, timeZone = DEFAULT_TIME_ZO
     );
     return `${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}`;
 }
+
+/** Tanggal menurut jam perangkat untuk input type="date"; toISOString() memakai UTC dan bisa mundur sehari. */
+export function toDateInputValue(date = new Date()): string {
+    return [date.getFullYear(), String(date.getMonth() + 1).padStart(2, '0'), String(date.getDate()).padStart(2, '0')].join('-');
+}
