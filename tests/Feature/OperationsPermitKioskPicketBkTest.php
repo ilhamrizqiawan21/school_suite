@@ -39,12 +39,12 @@ class OperationsPermitKioskPicketBkTest extends TestCase
         Carbon::setTestNow(Carbon::create(2026, 11, 20, 7, 0, 0, 'Asia/Makassar'));
         Storage::fake('local');
         try {
-            $this->postJson('/layanan/izin-siswa/cari-siswa', ['query' => $this->studentB1->name])->assertNotFound();
-            $this->postJson('/layanan/izin-siswa/cari-siswa', ['query' => $this->studentA1->name])
+            $this->postJson('/layanan/izin-siswa/cari-siswa', ['nisn' => $this->studentB1->nisn, 'name' => $this->studentB1->name])->assertNotFound();
+            $this->postJson('/layanan/izin-siswa/cari-siswa', ['nisn' => $this->studentA1->nisn, 'name' => $this->studentA1->name])
                 ->assertOk()->assertJsonPath('student.student_id', $this->studentA1->id)
-                ->assertJsonMissingPath('student.phone')->assertJsonMissingPath('student.address');
+                ->assertJsonMissingPath('student.nisn')->assertJsonMissingPath('student.phone')->assertJsonMissingPath('student.address');
             $payload = [
-                'student_query' => $this->studentA1->name, 'type' => 'sick',
+                'student_nisn' => $this->studentA1->nisn, 'student_name' => $this->studentA1->name, 'type' => 'sick',
                 'start_date' => '2026-11-20', 'end_date' => '2026-11-20',
                 'title' => 'Sakit', 'reason' => 'Demam', 'contact_name' => 'Wali Siswa',
                 'contact_phone' => '081234567890', 'contact_relationship' => 'father',
@@ -52,7 +52,7 @@ class OperationsPermitKioskPicketBkTest extends TestCase
             ];
             $this->post('/layanan/izin-siswa', $payload)->assertSessionHasNoErrors()->assertRedirect('/layanan/izin-siswa');
             $permit = AttendanceDispensation::query()->where('student_id', $this->studentA1->id)->firstOrFail();
-            $this->postJson('/layanan/izin-siswa/cek-status', ['query' => $this->studentA1->name])
+            $this->postJson('/layanan/izin-siswa/cek-status', ['query' => $this->studentA1->nisn, 'name' => $this->studentA1->name])
                 ->assertOk()->assertJsonCount(1, 'permits')->assertJsonPath('permits.0.status', 'pending')
                 ->assertJsonMissingPath('permits.0.reason')->assertJsonMissingPath('permits.0.contact_phone')
                 ->assertJsonMissingPath('permits.0.signature_data');
@@ -70,14 +70,14 @@ class OperationsPermitKioskPicketBkTest extends TestCase
         try {
             $this->postJson('/layanan/izin-siswa/cek-token', ['token' => 'invalid'])->assertForbidden();
             $payload = [
-                'student_query' => $this->studentA1->name, 'type' => 'sick',
+                'student_nisn' => $this->studentA1->nisn, 'student_name' => $this->studentA1->name, 'type' => 'sick',
                 'start_date' => '2026-11-20', 'end_date' => '2026-11-20',
                 'title' => 'Sakit', 'reason' => 'Demam', 'contact_name' => 'Wali Siswa',
                 'contact_phone' => '081234567890', 'contact_relationship' => 'father',
                 'signature_data' => 'data:image/png;base64,iVBORw0KGgo=',
             ];
-            $this->post('/layanan/izin-siswa', $payload)->assertSessionHasErrors('student_query');
-            $this->postJson('/layanan/izin-siswa/cari-siswa', ['query' => $this->studentA1->name])->assertOk();
+            $this->post('/layanan/izin-siswa', $payload)->assertSessionHasErrors('student_nisn');
+            $this->postJson('/layanan/izin-siswa/cari-siswa', ['nisn' => $this->studentA1->nisn, 'name' => $this->studentA1->name])->assertOk();
             $this->post('/layanan/izin-siswa', $payload)->assertSessionHasErrors('one_time_token');
             $payload['end_date'] = '2026-11-22';
             $this->post('/layanan/izin-siswa', $payload)->assertSessionHasErrors('attachment');
@@ -95,16 +95,30 @@ class OperationsPermitKioskPicketBkTest extends TestCase
         }
     }
 
-    public function test_permit_student_resolution_requires_an_exact_unique_active_match_in_the_school(): void
+    public function test_public_permit_lookup_does_not_open_student_data_with_a_name_or_nisn_alone(): void
+    {
+        $nisn = (string) $this->studentA1->nisn;
+        $this->postJson('/layanan/izin-siswa/cari-siswa', ['query' => $this->studentA1->name])->assertUnprocessable();
+        $this->postJson('/layanan/izin-siswa/cari-siswa', ['nisn' => $nisn])->assertUnprocessable();
+        $wrongName = $this->postJson('/layanan/izin-siswa/cari-siswa', ['nisn' => $nisn, 'name' => 'Bukan Namanya'])->assertNotFound()->json('message');
+        $wrongNisn = $this->postJson('/layanan/izin-siswa/cari-siswa', ['nisn' => '0000000000', 'name' => $this->studentA1->name])->assertNotFound()->json('message');
+        $this->assertSame($wrongName, $wrongNisn, 'Pesan tidak boleh membocorkan bagian mana yang benar.');
+
+        foreach ([['query' => $this->studentA1->name], ['query' => $nisn], ['query' => $nisn, 'name' => 'Bukan Namanya']] as $payload) {
+            $this->postJson('/layanan/izin-siswa/cek-status', $payload)->assertOk()->assertJsonCount(0, 'permits');
+        }
+    }
+
+    public function test_permit_student_resolution_requires_nisn_and_name_of_an_active_student_in_the_school(): void
     {
         $query = app(AcademicQueryService::class);
-        $this->assertSame($this->studentA1->id, $query->resolveActivePermitStudentId($this->schoolA->id, mb_strtolower($this->studentA1->name)));
-        $this->assertNull($query->resolveActivePermitStudentId($this->schoolB->id, $this->studentA1->name));
-        $this->assertNull($query->resolveActivePermitStudentId($this->schoolA->id, ''));
-        $this->studentA2->update(['name' => $this->studentA1->name]);
-        $this->assertNull($query->resolveActivePermitStudentId($this->schoolA->id, $this->studentA1->name));
-        $this->studentA2->update(['status' => 'transferred']);
-        $this->assertSame($this->studentA1->id, $query->resolveActivePermitStudentId($this->schoolA->id, $this->studentA1->name));
+        $nisn = (string) $this->studentA1->nisn;
+        $this->assertSame($this->studentA1->id, $query->resolveActivePermitStudentId($this->schoolA->id, ' '.$nisn.' ', mb_strtoupper($this->studentA1->name)));
+        $this->assertNull($query->resolveActivePermitStudentId($this->schoolB->id, $nisn, $this->studentA1->name));
+        $this->assertNull($query->resolveActivePermitStudentId($this->schoolA->id, '', $this->studentA1->name));
+        $this->assertNull($query->resolveActivePermitStudentId($this->schoolA->id, $nisn, 'a'));
+        $this->studentA1->update(['status' => 'transferred']);
+        $this->assertNull($query->resolveActivePermitStudentId($this->schoolA->id, $nisn, $this->studentA1->name));
     }
 
     private School $schoolA;

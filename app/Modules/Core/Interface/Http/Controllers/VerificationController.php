@@ -6,12 +6,15 @@ namespace App\Modules\Core\Interface\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Modules\Academic\Application\Services\AcademicQueryService;
+use App\Modules\Core\Application\Services\PortalPageService;
+use App\Modules\Core\Application\Services\PortalServicePageService;
 use App\Modules\Core\Application\Services\SchoolScopeService;
 use App\Modules\Core\Application\Services\ServiceDocumentService;
 use App\Modules\Core\Infrastructure\Models\School;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
+use Symfony\Component\HttpFoundation\Response as HttpResponse;
 
 class VerificationController extends Controller
 {
@@ -19,15 +22,21 @@ class VerificationController extends Controller
         private readonly SchoolScopeService $schoolScope,
         private readonly ServiceDocumentService $documentService,
         private readonly AcademicQueryService $academicQuery,
+        private readonly PortalPageService $portalPages,
+        private readonly PortalServicePageService $portalServices,
     ) {}
 
-    public function index(Request $request): Response
+    public function index(Request $request): Response|HttpResponse
     {
         $school = $this->schoolScope->getPrimaryPublicSnapshot();
         $schoolId = (int) $school['id'];
 
         $token = trim((string) ($request->query('code') ?: $request->query('kode', '')));
         $docResult = $token !== '' ? $this->documentService->verifyPublicDocument($schoolId, $token) : null;
+
+        if ($this->portalPages->enabled()) {
+            return $this->portalPages->render($request, School::query()->findOrFail($schoolId), 'verification', $this->portalServices->verification($token, $docResult, null));
+        }
 
         return Inertia::render('Public/Verification/Index', [
             'school' => [
@@ -42,7 +51,7 @@ class VerificationController extends Controller
         ]);
     }
 
-    public function verify(Request $request): Response
+    public function verify(Request $request): Response|HttpResponse
     {
         $school = $this->schoolScope->getPrimaryPublicSnapshot();
         $schoolId = (int) $school['id'];
@@ -63,6 +72,10 @@ class VerificationController extends Controller
                 'code' => ['required', 'string', 'max:100'],
             ]);
             $docResult = $this->documentService->verifyPublicDocument($schoolId, $validated['code']);
+        }
+
+        if ($this->portalPages->enabled()) {
+            return $this->portalPages->render($request, School::query()->findOrFail($schoolId), 'verification', $this->portalServices->verification((string) $request->input('code', ''), $docResult, $studentResult));
         }
 
         return Inertia::render('Public/Verification/Index', [

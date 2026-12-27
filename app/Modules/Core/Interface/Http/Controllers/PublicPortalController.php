@@ -7,6 +7,7 @@ namespace App\Modules\Core\Interface\Http\Controllers;
 use App\Http\Controllers\Controller;
 use App\Modules\Academic\Application\Services\AcademicQueryService;
 use App\Modules\Core\Application\Services\PortalPageService;
+use App\Modules\Core\Application\Services\PortalServicePageService;
 use App\Modules\Core\Application\Services\PublicPortalService;
 use App\Modules\Core\Application\Services\SchoolScopeService;
 use App\Modules\Core\Infrastructure\Models\PublicDownload;
@@ -27,11 +28,16 @@ class PublicPortalController extends Controller
         private readonly PrivateStorageService $storage,
         private readonly SchoolScopeService $schoolScope,
         private readonly PortalPageService $portalPages,
+        private readonly PortalServicePageService $portalServices,
     ) {}
 
-    public function services(Request $request): Response
+    public function services(Request $request): Response|HttpResponse
     {
         $school = School::query()->firstOrFail();
+
+        if ($this->portalPages->enabled()) {
+            return $this->portalPages->render($request, $school, 'services', $this->portalServices->catalog($school, (string) $request->query('q', '')));
+        }
 
         return Inertia::render('Public/Services/Index', [
             'school' => $this->schoolPayload($school),

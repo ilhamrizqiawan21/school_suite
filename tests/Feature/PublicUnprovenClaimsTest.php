@@ -42,7 +42,7 @@ class PublicUnprovenClaimsTest extends TestCase
     /** @return array<string, array{string|null}> */
     public static function themes(): array
     {
-        return ['tema madrasah' => ['madrasah'], 'tampilan bawaan' => [null]];
+        return ['tema madrasah' => ['madrasah'], 'tema portal' => ['portal'], 'tampilan bawaan' => [null]];
     }
 
     #[DataProvider('themes')]
@@ -55,7 +55,7 @@ class PublicUnprovenClaimsTest extends TestCase
 
         $found = [];
         foreach (self::PATHS as $path) {
-            if ($theme === null && $path === '/galeri/video') {
+            if ($theme !== 'madrasah' && $path === '/galeri/video') {
                 continue; // Halaman video hanya ada di tema madrasah.
             }
             $html = (string) $this->get($path)->assertOk()->getContent();

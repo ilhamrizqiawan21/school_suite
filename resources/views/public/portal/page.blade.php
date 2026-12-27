@@ -1,4 +1,4 @@
-{{-- Kerangka halaman dalam. Isi: title, heading, body; variabel: section, mapView. --}}
+{{-- Kerangka halaman dalam. Isi: title, heading, body; variabel: section (boleh kosong), mapView. --}}
 <!doctype html>
 <html lang="id">
 <head>
@@ -19,13 +19,15 @@
         <header class="pt-place-head">
             <div class="pt-wrap">
                 <h1>@yield('heading')</h1>
-                <nav aria-label="Halaman terkait">
-                    <ul class="pt-tabs">
-                        @foreach ($sections[$section] as $label => $link)
-                            <li><a href="{{ $link['href'] }}" @if ($link['current']) aria-current="page" @endif>{{ $label }}</a></li>
-                        @endforeach
-                    </ul>
-                </nav>
+                @isset($section)
+                    <nav aria-label="Halaman terkait">
+                        <ul class="pt-tabs">
+                            @foreach ($sections[$section] as $label => $link)
+                                <li><a href="{{ $link['href'] }}" @if ($link['current']) aria-current="page" @endif>{{ $label }}</a></li>
+                            @endforeach
+                        </ul>
+                    </nav>
+                @endisset
             </div>
             @include('public.portal.map')
         </header>

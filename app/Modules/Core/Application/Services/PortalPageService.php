@@ -15,7 +15,7 @@ use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Symfony\Component\HttpFoundation\Response;
 
-/** Halaman profil dan kabar untuk tema publik `portal`. Data yang kosong dibiarkan kosong. */
+/** Halaman dalam untuk tema publik `portal`. Data yang kosong dibiarkan kosong. */
 class PortalPageService
 {
     public const NEWS_PER_PAGE = 20;
@@ -29,6 +29,7 @@ class PortalPageService
     private const SECTIONS = [
         'profil' => ['Tentang sekolah' => '/profil-sekolah', 'Struktur organisasi' => '/struktur-organisasi', 'Guru dan staf' => '/direktori-gtk'],
         'kabar' => ['Berita' => '/berita', 'Galeri' => '/galeri'],
+        'layanan' => ['Semua layanan' => '/e-layanan', 'Izin siswa' => '/layanan/izin-siswa', 'Lacak berkas' => '/lacak', 'Verifikasi' => '/verifikasi'],
     ];
 
     public function __construct(
@@ -51,23 +52,22 @@ class PortalPageService
         }
 
         $isDraftPreview = $this->portalService->isDraftPreviewRequested($request, $school);
-        $sections = array_map(
-            static fn (array $links): array => array_map(static fn (string $href): array => [
-                'href' => SafePublicUrl::forApplication($href),
-                'current' => $request->is(ltrim($href, '/')),
-            ], $links),
-            self::SECTIONS,
-        );
 
         return $this->portalService->applyPreviewResponseHeaders(
             response()->view('public.portal.'.$view, [
                 ...$this->theme->shellData($school),
                 'isDraftPreview' => $isDraftPreview,
-                'sections' => $sections,
+                'sections' => array_map(static fn (array $links): array => self::links($request, $links), self::SECTIONS),
                 ...$data,
             ]),
             $isDraftPreview,
         );
+    }
+
+    /** @return array<string, array{href: string, current: bool}> Tab untuk halaman Vue. */
+    public function tabs(Request $request, string $section): array
+    {
+        return self::links($request, self::SECTIONS[$section]);
     }
 
     /** @return array<string, mixed> */
@@ -240,5 +240,17 @@ class PortalPageService
     private static function text(mixed $value): ?string
     {
         return is_string($value) && trim($value) !== '' ? Str::squish($value) : null;
+    }
+
+    /**
+     * @param  array<string, string>  $links
+     * @return array<string, array{href: string, current: bool}>
+     */
+    private static function links(Request $request, array $links): array
+    {
+        return array_map(static fn (string $href): array => [
+            'href' => SafePublicUrl::forApplication($href),
+            'current' => $request->is(ltrim($href, '/')),
+        ], $links);
     }
 }

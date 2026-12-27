@@ -1,39 +1,15 @@
 <script setup lang="ts">
-import { appUrl } from '@/lib/appUrl';
 import { usePublicContentText } from '@/composables/usePublicContentText';
-import { useForm, usePage } from '@inertiajs/vue3';
+import { usePage } from '@inertiajs/vue3';
 import Head from '@/components/PublicHead.vue';
-import { computed, onBeforeUnmount, ref, watch } from 'vue';
+import { computed, ref, watch } from 'vue';
 import FormField from '@/components/FormField.vue';
 import PublicHeader from '@/components/PublicHeader.vue';
 import PublicPageHeader from '@/components/PublicPageHeader.vue';
 import StatusBadge from '@/components/StatusBadge.vue';
+import { useStudentPermit, type PermitRow, type StudentOption } from '@/composables/useStudentPermit';
 import { publicThemeStyle } from '@/composables/publicTheme';
 const publicText = usePublicContentText();
-
-interface StudentOption {
-    student_id: number;
-    nis: string;
-    nisn?: string | null;
-    name: string;
-    class_group_name?: string | null;
-}
-
-interface PermitRow {
-    id: number;
-    student_name: string;
-    class_name: string;
-    ticket_code?: string | null;
-    type_label: string;
-    title: string;
-    reason: string;
-    start_date: string;
-    end_date: string;
-    status: string;
-    status_label: string;
-    decision_note?: string | null;
-    attachment_document_id?: number | null;
-}
 
 const props = defineProps<{
     school: { name: string; logo_url?: string | null; theme?: { primary?: string | null } };
@@ -51,230 +27,68 @@ const props = defineProps<{
 const page = usePage();
 const flashMessage = computed(() => (page.props.flash as { message?: string } | undefined)?.message);
 const themeStyle = computed(() => publicThemeStyle(props.school.theme));
-const revisingPermit = ref<PermitRow | null>(null);
 const activeTab = ref<'form' | 'status' | 'rules'>(props.issuedReceipt ? 'status' : 'form');
 watch(() => props.issuedReceipt, (receipt) => {
     if (receipt) activeTab.value = 'status';
 });
-const studentQuery = ref('');
-const studentLookupMessage = ref('');
-type PublicPermit = Pick<PermitRow, 'ticket_code' | 'type_label' | 'start_date' | 'end_date' | 'status' | 'status_label'>;
-const selectedStudent = ref<StudentOption | null>(null);
-const activePermits = ref<PublicPermit[]>([]);
-const lookupBusy = ref(false);
-const statusQuery = ref('');
-const statusBusy = ref(false);
-const statusMessage = ref('');
-const statusResults = ref<PublicPermit[]>([]);
-const tokenVerified = ref(false);
-const tokenMessage = ref('');
-const tokenBusy = ref(false);
-const homeroomContact = ref<{ name: string; whatsapp_url: string | null } | null>(null);
-const permitKind = ref('sick');
-const otherKind = ref('');
 const permitKinds = [
     { value: 'sick', type: 'sick', label: publicText("copy.vue_services_studentpermit", "text_12001", "Sakit (Disarankan melampirkan Surat Dokter / Keterangan Faskes)") },
     { value: 'personal', type: 'personal', label: publicText("copy.vue_services_studentpermit", "text_12002", "Izin Kepentingan Keluarga / Urusan Penting") },
     { value: 'bereavement', type: 'personal', label: publicText("copy.vue_services_studentpermit", "text_12003", "Kedukaan / Musibah Keluarga") },
     { value: 'medical', type: 'sick', label: publicText("copy.vue_services_studentpermit", "text_12004", "Pemeriksaan Medis / Rawat Jalan / Kontrol Dokter") },
     { value: 'event', type: 'event', label: publicText("copy.vue_services_studentpermit", "text_12005", "Dispensasi (Tugas Sekolah / Lomba / Kegiatan Organisasi)") },
-    { value: 'religious', type: 'event', label: publicText("copy.vue_services_studentpermit", "text_12006", "Kegiatn Keagamaan") },
+    { value: 'religious', type: 'event', label: publicText("copy.vue_services_studentpermit", "text_12006", "Kegiatan Keagamaan") },
     { value: 'special', type: 'other', label: publicText("copy.vue_services_studentpermit", "text_12007", "Keperluan Khusus (Tes Masuk PTN / Administrasi Resmi)") },
     { value: 'other', type: 'other', label: publicText("copy.vue_services_studentpermit", "text_12008", "Lainnya (Isi Keterangan)") },
 ];
-async function permitRequest(path: string, payload: Record<string, string>) {
-    const response = await fetch(appUrl(`/layanan/izin-siswa/${path}`), {
-        method: 'POST', credentials: 'same-origin',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-CSRF-TOKEN': document.querySelector<HTMLMetaElement>('meta[name="csrf-token"]')?.content ?? '' },
-        body: JSON.stringify(payload),
-    });
-    const data = await response.json();
-    if (!response.ok) throw new Error(Object.values(data.errors ?? {}).flat()[0] as string || data.message || 'Permintaan gagal. Silakan coba kembali.');
-    return data;
-}
-const selectStudent = async () => {
-    if (lookupBusy.value) return;
-    lookupBusy.value = true;
-    studentLookupMessage.value = '';
-    const query = studentQuery.value.trim();
-    try {
-        const data = await permitRequest('cari-siswa', { query });
-        if (query !== studentQuery.value.trim()) return;
-        selectedStudent.value = data.student;
-        homeroomContact.value = data.homeroom_contact;
-        form.student_id = data.student.student_id;
-        activePermits.value = data.permits.filter((permit: PublicPermit) => ['pending', 'needs_revision', 'approved'].includes(permit.status));
-    } catch (error) { studentLookupMessage.value = error instanceof Error ? error.message : 'Gagal memuat data siswa.'; }
-    finally { lookupBusy.value = false; }
+const openStatus = () => {
+    activeTab.value = 'status';
+    statusQuery.value = studentNisn.value;
+    statusName.value = studentName.value;
+    void lookupStatus();
 };
-const lookupStatus = async () => {
-    if (statusBusy.value) return;
-    statusBusy.value = true;
-    statusMessage.value = '';
-    statusResults.value = [];
-    try {
-        const data = await permitRequest('cek-status', { query: statusQuery.value.trim() });
-        statusResults.value = data.permits;
-        if (!data.permits.length) statusMessage.value = 'Data permohonan izin tidak ditemukan.';
-    } catch (error) { statusMessage.value = error instanceof Error ? error.message : 'Gagal memuat status pengajuan.'; }
-    finally { statusBusy.value = false; }
-};
-const verifyToken = async () => {
-    tokenBusy.value = true;
-    tokenMessage.value = '';
-    try {
-        await permitRequest('cek-token', { token: form.one_time_token });
-        tokenVerified.value = true;
-        tokenMessage.value = 'Token valid. Formulir berhasil dibuka.';
-    } catch (error) { tokenMessage.value = error instanceof Error ? error.message : 'Token tidak valid.'; }
-    finally { tokenBusy.value = false; }
-};
-
-const contactHomeroom = () => {
-    if (homeroomContact.value?.whatsapp_url) window.open(homeroomContact.value.whatsapp_url, '_blank', 'noopener,noreferrer');
-    else tokenMessage.value = selectedStudent.value ? 'Nomor WhatsApp wali kelas belum tersedia. Silakan hubungi Guru Piket.' : 'Klik tombol Cek Siswa terlebih dahulu.';
-};
-
-const form = useForm({
-    student_query: '',
-    student_id: (props.students[0]?.student_id ?? '') as string | number,
-    one_time_token: '',
-    type: 'sick',
-    start_date: props.today,
-    end_date: props.today,
-    title: '',
-    reason: '',
-    contact_name: '',
-    contact_phone: '',
-    contact_relationship: 'father',
-    signature_data: '',
-    attachment: null as File | null,
-    idempotency_key: `izin-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-});
-const durationDays = computed(() => Math.max(0, Math.round((Date.parse(form.end_date) - Date.parse(form.start_date)) / 86400000) + 1));
-const requiresToken = computed(() => form.start_date <= props.today && props.localHour >= '08:00' && props.localHour < '22:00');
-const requiresEvidence = computed(() => ['sick', 'medical'].includes(permitKind.value) && durationDays.value >= 3);
-const datesConflict = computed(() => activePermits.value.some((permit) => permit.start_date <= form.end_date && permit.end_date >= form.start_date));
-watch(studentQuery, () => { selectedStudent.value = null; form.student_id = ''; activePermits.value = []; tokenVerified.value = false; studentLookupMessage.value = ''; });
-watch(() => form.one_time_token, () => { tokenVerified.value = false; tokenMessage.value = ''; });
-const attachmentPreview = ref('');
-const attachmentInput = ref<HTMLInputElement | null>(null);
-const clearAttachment = () => {
-    if (attachmentPreview.value) URL.revokeObjectURL(attachmentPreview.value);
-    attachmentPreview.value = '';
-    form.attachment = null;
-    if (attachmentInput.value) attachmentInput.value.value = '';
-};
-const pickAttachment = async (event: Event) => {
-    const file = (event.target as HTMLInputElement).files?.[0];
-    clearAttachment();
-    if (!file) return;
-    form.clearErrors('attachment');
-    if (!['image/jpeg', 'image/png', 'application/pdf'].includes(file.type)) { form.setError('attachment', 'Format yang didukung: JPG, PNG, JPEG, PDF.'); return; }
-    let upload = file;
-    if (file.type.startsWith('image/')) {
-        try {
-            const bitmap = await createImageBitmap(file);
-            const scale = Math.min(1, 1600 / Math.max(bitmap.width, bitmap.height));
-            const canvas = document.createElement('canvas');
-            canvas.width = Math.round(bitmap.width * scale); canvas.height = Math.round(bitmap.height * scale);
-            canvas.getContext('2d')?.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-            bitmap.close();
-            const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/jpeg', .85));
-            if (blob && blob.size < file.size) upload = new File([blob], file.name.replace(/\.[^.]+$/, '.jpg'), { type: 'image/jpeg' });
-        } catch { /* Preserve the original file when browser image decoding is unavailable. */ }
-    }
-    if (upload.size > 5 * 1024 * 1024) { form.setError('attachment', 'Ukuran file maksimal 5 MB.'); return; }
-    form.attachment = upload;
-    if (upload.type.startsWith('image/')) attachmentPreview.value = URL.createObjectURL(upload);
-};
-onBeforeUnmount(() => { if (attachmentPreview.value) URL.revokeObjectURL(attachmentPreview.value); });
-
-const signatureCanvas = ref<HTMLCanvasElement | null>(null);
-let drawingSignature = false;
-const signaturePoint = (event: PointerEvent) => {
-    const rect = signatureCanvas.value!.getBoundingClientRect();
-    return [(event.clientX - rect.left) * 600 / rect.width, (event.clientY - rect.top) * 180 / rect.height] as const;
-};
-const startSignature = (event: PointerEvent) => {
-    const canvas = signatureCanvas.value;
-    const context = canvas?.getContext('2d');
-    if (!canvas || !context) return;
-    canvas.setPointerCapture(event.pointerId);
-    context.lineWidth = 2;
-    context.lineCap = 'round';
-    context.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || 'CanvasText';
-    context.beginPath();
-    context.moveTo(...signaturePoint(event));
-    drawingSignature = true;
-};
-const moveSignature = (event: PointerEvent) => {
-    if (!drawingSignature) return;
-    const context = signatureCanvas.value?.getContext('2d');
-    context?.lineTo(...signaturePoint(event));
-    context?.stroke();
-};
-const finishSignature = () => {
-    if (!drawingSignature) return;
-    drawingSignature = false;
-    form.signature_data = signatureCanvas.value?.toDataURL('image/png') ?? '';
-};
-const clearSignature = () => {
-    drawingSignature = false;
-    signatureCanvas.value?.getContext('2d')?.clearRect(0, 0, 600, 180);
-    form.signature_data = '';
-};
-
-const revisionForm = useForm({
-    start_date: '',
-    end_date: '',
-    title: '',
-    reason: '',
-    attachment: null as File | null,
-});
-
-const openRevision = (row: PermitRow) => {
-    revisingPermit.value = row;
-    revisionForm.start_date = row.start_date;
-    revisionForm.end_date = row.end_date;
-    revisionForm.title = row.title;
-    revisionForm.reason = row.reason;
-};
-
-const submitPermit = () => {
-    form.student_query = studentQuery.value.trim();
-    const kind = permitKinds.find((kind) => kind.value === permitKind.value)!;
-    form.type = kind.type;
-    form.title = permitKind.value === 'other' ? otherKind.value.trim() : kind.label;
-    if (!selectedStudent.value) { form.setError('student_query', 'Silakan klik Cek Siswa terlebih dahulu.'); return; }
-    if (!form.signature_data) {
-        form.setError('signature_data', 'Silakan bubuhkan tanda tangan.');
-        return;
-    }
-    form.post('/layanan/izin-siswa', {
-        forceFormData: true,
-        preserveScroll: true,
-        onSuccess: () => {
-            form.one_time_token = '';
-            form.idempotency_key = `izin-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-            tokenVerified.value = false;
-            activeTab.value = 'status';
-            statusQuery.value = studentQuery.value;
-            void lookupStatus();
-        },
-    });
-};
-
-const submitRevision = () => {
-    if (!revisingPermit.value) return;
-    revisionForm.post(`/layanan/izin-siswa/${revisingPermit.value.id}/perbaiki`, {
-        forceFormData: true,
-        preserveScroll: true,
-        onSuccess: () => {
-            revisingPermit.value = null;
-        },
-    });
-};
+const {
+    revisingPermit,
+    studentNisn,
+    studentName,
+    studentLookupMessage,
+    selectedStudent,
+    activePermits,
+    lookupBusy,
+    statusQuery,
+    statusName,
+    statusBusy,
+    statusMessage,
+    statusResults,
+    tokenVerified,
+    tokenMessage,
+    tokenBusy,
+    homeroomContact,
+    permitKind,
+    otherKind,
+    selectStudent,
+    lookupStatus,
+    verifyToken,
+    contactHomeroom,
+    form,
+    durationDays,
+    requiresToken,
+    requiresEvidence,
+    datesConflict,
+    attachmentPreview,
+    attachmentInput,
+    clearAttachment,
+    pickAttachment,
+    signatureCanvas,
+    startSignature,
+    moveSignature,
+    finishSignature,
+    clearSignature,
+    revisionForm,
+    openRevision,
+    submitPermit,
+    submitRevision,
+} = useStudentPermit(props, permitKinds, () => openStatus());
 </script>
 
 <template>
@@ -300,7 +114,7 @@ const submitRevision = () => {
                 <aside class="permit-steps">
                     <div class="permit-steps-heading"><strong>{{ publicText("copy.vue_services_studentpermit", "text_005", "Alur 3 Langkah Singkat:") }}</strong></div>
                     <ol>
-                        <li><b>1</b><span><strong>{{ publicText("copy.vue_services_studentpermit", "text_007", "Cek Siswa:") }}</strong> {{ publicText("copy.vue_services_studentpermit", "text_008", "Ketik 10 digit NISN atau Nama Siswa") }}</span></li>
+                        <li><b>1</b><span><strong>{{ publicText("copy.vue_services_studentpermit", "text_007", "Cek Siswa:") }}</strong> {{ publicText("copy.vue_services_studentpermit", "text_008", "Ketik NISN dan nama siswa") }}</span></li>
                         <li><b>2</b><span><strong>{{ publicText("copy.vue_services_studentpermit", "text_009", "Pilih Izin:") }}</strong> {{ publicText("copy.vue_services_studentpermit", "text_010", "Sakit, Izin Keluarga, atau Dispensasi") }}</span></li>
                         <li><b>3</b><span><strong>{{ publicText("copy.vue_services_studentpermit", "text_011", "Goreskan TTD:") }}</strong> {{ publicText("copy.vue_services_studentpermit", "text_012", "Tanda tangan di layar HP & Kirim") }}</span></li>
                     </ol>
@@ -338,24 +152,25 @@ const submitRevision = () => {
                         <label for="izin-student-query">{{ publicText("copy.vue_services_studentpermit", "text_030", "Cari Siswa") }} <span class="text-red-600">*</span></label>
                         <div>
                             <div class="permit-lookup-controls">
-                                <input id="izin-student-query" v-model="studentQuery" type="search" required :placeholder="publicText('copy.vue_services_studentpermit', 'placeholder_115', 'Masukkan 10 digit NISN atau Nama Lengkap Siswa...')" @keydown.enter.prevent="selectStudent" />
+                                <input id="izin-student-query" v-model="studentNisn" type="text" inputmode="numeric" autocomplete="off" required :placeholder="publicText('copy.vue_services_studentpermit', 'placeholder_123', '10 digit NISN')" :aria-label="publicText('copy.vue_services_studentpermit', 'aria_label_124', 'NISN siswa')" @keydown.enter.prevent="selectStudent" />
+                                <input id="izin-student-name" v-model="studentName" type="text" autocomplete="off" required :placeholder="publicText('copy.vue_services_studentpermit', 'placeholder_125', 'Nama siswa')" :aria-label="publicText('copy.vue_services_studentpermit', 'aria_label_126', 'Nama siswa')" @keydown.enter.prevent="selectStudent" />
                                 <button type="button" :disabled="lookupBusy" @click="selectStudent">{{ lookupBusy ? 'Mencari...' : 'Cek Siswa' }}</button>
                             </div>
-                            <small>{{ publicText("copy.vue_services_studentpermit", "text_031", "Ketikkan") }} <b>{{ publicText("copy.vue_services_studentpermit", "text_032", "10 digit NISN") }}</b> {{ publicText("copy.vue_services_studentpermit", "text_033", "atau") }} <b>{{ publicText("copy.vue_services_studentpermit", "text_034", "Nama Lengkap Siswa") }}</b> {{ publicText("copy.vue_services_studentpermit", "text_035", "(huruf besar/kecil bebas) lalu klik") }} <b>{{ publicText("copy.vue_services_studentpermit", "text_036", "Cek Siswa") }}</b>.</small>
+                            <small>{{ publicText("copy.vue_services_studentpermit", "text_127", "Isi NISN dan nama siswa, lalu klik Cek Siswa. Keduanya harus cocok agar data siswa tidak terbuka untuk orang lain.") }}</small>
                             <p v-if="studentLookupMessage" role="status" class="muted">{{ studentLookupMessage }}</p>
-                            <p v-if="form.errors.student_id || form.errors.student_query" role="alert" class="text-red-600">{{ form.errors.student_id || form.errors.student_query }}</p>
+                            <p v-if="form.errors.student_id || form.errors.student_nisn" role="alert" class="text-red-600">{{ form.errors.student_id || form.errors.student_nisn }}</p>
                         </div>
                     </div>
 
                     <div v-if="selectedStudent" class="permit-student-info full-span" role="status">
                         <strong>{{ selectedStudent.name }}</strong>
-                        <div>{{ publicText("copy.vue_services_studentpermit", "text_9002", "NISN:") }} {{ selectedStudent.nisn || '-' }} <span>{{ publicText("copy.vue_services_studentpermit", "text_9003", "Kelas:") }} {{ selectedStudent.class_group_name || '-' }}</span></div>
+                        <div><span>{{ publicText("copy.vue_services_studentpermit", "text_9003", "Kelas:") }} {{ selectedStudent.class_group_name || '-' }}</span></div>
                         <aside v-if="activePermits.length" class="permit-active-warning">
                             <strong>{{ publicText("copy.vue_services_studentpermit", "text_037", "Perhatian: Siswa Memiliki Permohonan Izin Terdaftar") }}</strong>
                             <p>{{ publicText("copy.vue_services_studentpermit", "text_038", "Ananda sudah memiliki permohonan izin dalam proses / disetujui. Mohon tidak mengirim formulir ulang untuk tanggal yang sama:") }}</p>
                             <div class="permit-table-scroll"><table class="app-table"><thead><tr><th>{{ publicText("copy.vue_services_studentpermit", "text_039", "No. Registrasi") }}</th><th>{{ publicText("copy.vue_services_studentpermit", "text_040", "Kategori") }}</th><th>{{ publicText("copy.vue_services_studentpermit", "text_041", "Periode") }}</th><th>{{ publicText("copy.vue_services_studentpermit", "text_042", "Status") }}</th></tr></thead><tbody><tr v-for="permit in activePermits" :key="permit.ticket_code || permit.start_date"><td>{{ permit.ticket_code }}</td><td>{{ permit.type_label }}</td><td>{{ permit.start_date }} {{ publicText("copy.vue_services_studentpermit", "text_9004", "s.d.") }} {{ permit.end_date }}</td><td>{{ permit.status_label }}</td></tr></tbody></table></div>
                             <small>{{ publicText("copy.vue_services_studentpermit", "text_043", "Untuk perubahan izin, silakan konfirmasi langsung ke Wali Kelas.") }}</small>
-                            <button type="button" @click="activeTab = 'status'; statusQuery = studentQuery; lookupStatus()">{{ publicText("copy.vue_services_studentpermit", "text_044", "Buka Menu Lacak Status") }}</button>
+                            <button type="button" @click="openStatus">{{ publicText("copy.vue_services_studentpermit", "text_044", "Buka Menu Lacak Status") }}</button>
                         </aside>
                     </div>
 
@@ -444,7 +259,7 @@ const submitRevision = () => {
 
             <section v-if="activeTab === 'rules'" class="portal-card permit-secondary-card permit-rules">
                 <h2>{{ publicText("copy.vue_services_studentpermit", "text_079", "Alur & Tata Cara Pengajuan Izin") }}</h2>
-                <article class="permit-rule-step"><span>1</span><div><h3>{{ publicText("copy.vue_services_studentpermit", "text_080", "1. Masukkan NISN Siswa") }}</h3><p>{{ publicText("copy.vue_services_studentpermit", "text_081", "Orang tua memasukkan NISN siswa pada formulir untuk memuat nama, kelas, dan identitas siswa secara valid.") }}</p></div></article>
+                <article class="permit-rule-step"><span>1</span><div><h3>{{ publicText("copy.vue_services_studentpermit", "text_080", "1. Masukkan NISN Siswa") }}</h3><p>{{ publicText("copy.vue_services_studentpermit", "text_081", "Orang tua memasukkan NISN dan nama siswa pada formulir untuk memuat nama, kelas, dan identitas siswa secara valid.") }}</p></div></article>
                 <article class="permit-rule-step"><span>2</span><div><h3>{{ publicText("copy.vue_services_studentpermit", "text_082", "2. Lengkapi Data & Unggah Bukti") }}</h3><p>{{ publicText("copy.vue_services_studentpermit", "text_083", "Pilih jenis izin (Sakit/Izin), tentukan tanggal tidak masuk, tuliskan alasan, dan unggah foto surat keterangan dokter (jika sakit) atau surat izin.") }}</p></div></article>
                 <article class="permit-rule-step"><span>3</span><div><h3>{{ publicText("copy.vue_services_studentpermit", "text_084", "3. Pengajuan Diterima Sekolah") }}</h3><p>{{ publicText("copy.vue_services_studentpermit", "text_085", "Setelah formulir dikirim, sistem akan menerbitkan") }} <b>{{ publicText("copy.vue_services_studentpermit", "text_086", "Nomor Registrasi Pengajuan") }}</b> {{ publicText("copy.vue_services_studentpermit", "text_087", "resmi.") }}</p></div></article>
                 <article class="permit-rule-step"><span>4</span><div><h3>{{ publicText("copy.vue_services_studentpermit", "text_088", "4. Verifikasi Guru / Wali Kelas") }}</h3><p>{{ publicText("copy.vue_services_studentpermit", "text_089", "Wali kelas atau pihak sekolah akan memeriksa permohonan. Orang tua dapat mengecek status secara berkala di tab Cek Status serta mencetak Bukti Izin Digital.") }}</p></div></article>
@@ -458,7 +273,7 @@ const submitRevision = () => {
             <section v-if="activeTab === 'status'" class="portal-card permit-secondary-card permit-status">
                 <div class="permit-status-heading"><span aria-hidden="true">⌕</span><div><h2>{{ publicText("copy.vue_services_studentpermit", "text_100", "Cek Status Permohonan Izin") }}</h2><p>{{ publicText("copy.vue_services_studentpermit", "text_101", "Lihat status verifikasi permohonan izin siswa oleh wali kelas atau guru.") }}</p></div></div>
                 <hr />
-                <form @submit.prevent="lookupStatus"><label for="permit-status-query">{{ publicText("copy.vue_services_studentpermit", "text_102", "Masukkan NISN Siswa, No. Pengajuan, atau Nama Siswa:") }}</label><div class="permit-status-controls"><input id="permit-status-query" v-model="statusQuery" required :placeholder="publicText('copy.vue_services_studentpermit', 'placeholder_122', 'NISN atau nomor pengajuan (IZN-YYYYMMDD-XXXX)')" /><button type="submit" :disabled="statusBusy">{{ statusBusy ? 'Mencari...' : 'Cari Data' }}</button></div><small>{{ publicText("copy.vue_services_studentpermit", "text_103", "Masukkan") }} <b>{{ publicText("copy.vue_services_studentpermit", "text_032", "10 digit NISN") }}</b>, <b>{{ publicText("copy.vue_services_studentpermit", "text_104", "Nomor Registrasi") }}</b> {{ publicText("copy.vue_services_studentpermit", "text_105", "(misal:") }} <code>{{ publicText("copy.vue_services_studentpermit", "text_106", "IZN-20260820-0001") }}</code>{{ publicText("copy.vue_services_studentpermit", "text_107", "), atau") }} <b>{{ publicText("copy.vue_services_studentpermit", "text_034", "Nama Lengkap Siswa") }}</b>.</small></form>
+                <form @submit.prevent="lookupStatus"><label for="permit-status-query">{{ publicText("copy.vue_services_studentpermit", "text_128", "Masukkan nomor pengajuan, atau NISN beserta nama siswa:") }}</label><div class="permit-status-controls"><input id="permit-status-query" v-model="statusQuery" required :placeholder="publicText('copy.vue_services_studentpermit', 'placeholder_122', 'NISN atau nomor pengajuan')" /><input v-model="statusName" :placeholder="publicText('copy.vue_services_studentpermit', 'placeholder_129', 'Nama siswa, bila memakai NISN')" :aria-label="publicText('copy.vue_services_studentpermit', 'aria_label_126', 'Nama siswa')" /><button type="submit" :disabled="statusBusy">{{ statusBusy ? 'Mencari...' : 'Cari Data' }}</button></div></form>
                 <p v-if="statusMessage" role="status">{{ statusMessage }}</p>
                 <div v-if="statusResults.length" class="permit-table-scroll"><table class="app-table"><thead><tr><th>{{ publicText("copy.vue_services_studentpermit", "text_039", "No. Registrasi") }}</th><th>{{ publicText("copy.vue_services_studentpermit", "text_040", "Kategori") }}</th><th>{{ publicText("copy.vue_services_studentpermit", "text_041", "Periode") }}</th><th>{{ publicText("copy.vue_services_studentpermit", "text_042", "Status") }}</th></tr></thead><tbody><tr v-for="permit in statusResults" :key="permit.ticket_code || permit.start_date"><td>{{ permit.ticket_code }}</td><td>{{ permit.type_label }}</td><td>{{ permit.start_date }} {{ publicText("copy.vue_services_studentpermit", "text_9004", "s.d.") }} {{ permit.end_date }}</td><td>{{ permit.status_label }}</td></tr></tbody></table></div>
             </section>

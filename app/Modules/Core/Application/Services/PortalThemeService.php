@@ -277,7 +277,7 @@ class PortalThemeService
     }
 
     /** @return array<string, string> */
-    private function contact(School $school): array
+    public function contact(School $school): array
     {
         $phone = self::text($school->phone);
         $setting = static fn (string $key): ?string => self::text(data_get($school->settings, $key));

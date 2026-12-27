@@ -654,23 +654,27 @@ class AcademicQueryService
         return $map;
     }
 
-    public function resolveActivePermitStudentId(int $schoolId, string $query): ?int
+    /**
+     * Mencari siswa aktif untuk formulir publik. NISN dan nama harus cocok bersama-sama,
+     * supaya data siswa tidak terbuka hanya dengan mengetik nama.
+     */
+    public function resolveActivePermitStudentId(int $schoolId, string $nisn, string $name): ?int
     {
-        $query = trim($query);
-        if ($query === '') {
+        $cleanNisn = preg_replace('/\D+/', '', $nisn) ?? '';
+        $cleanName = mb_strtolower(trim($name));
+        if ($cleanNisn === '' || mb_strlen($cleanName) < 3) {
             return null;
         }
 
-        $ids = Student::query()
+        $matches = Student::query()
             ->where('school_id', $schoolId)
             ->where('status', 'active')
-            ->where(fn ($builder) => $builder
-                ->where('nisn', $query)
-                ->orWhereRaw('LOWER(name) = ?', [mb_strtolower($query)]))
+            ->where('nisn', $cleanNisn)
             ->limit(2)
-            ->pluck('id');
+            ->get(['id', 'name'])
+            ->filter(static fn (Student $student): bool => str_contains(mb_strtolower((string) $student->name), $cleanName));
 
-        return $ids->count() === 1 ? (int) $ids->first() : null;
+        return $matches->count() === 1 ? (int) $matches->first()->id : null;
     }
 
     public function resolveActiveStudentIdByNumber(int $schoolId, string $identifier): ?int

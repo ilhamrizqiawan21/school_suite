@@ -7,6 +7,7 @@ namespace App\Modules\Homeroom\Interface\Http\Controllers;
 use App\Http\Controllers\Controller;
 use App\Modules\Academic\Application\Services\AcademicQueryService;
 use App\Modules\Core\Application\Services\AccessScopeService;
+use App\Modules\Core\Application\Services\PortalPageService;
 use App\Modules\Core\Application\Services\SchoolScopeService;
 use App\Modules\Core\Application\Services\ServiceDocumentService;
 use App\Modules\Core\Domain\RoleEnum;
@@ -26,12 +27,15 @@ use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 class StudentPermitController extends Controller
 {
+    private const STUDENT_NOT_MATCHED = 'NISN dan nama tidak cocok dengan data siswa aktif. Periksa kembali, atau hubungi wali kelas.';
+
     public function __construct(
         private readonly PermitWorkflowService $permitService,
         private readonly AcademicQueryService $academicQuery,
         private readonly AccessScopeService $accessScope,
         private readonly SchoolScopeService $schoolScope,
         private readonly ServiceDocumentService $documentService,
+        private readonly PortalPageService $portalPages,
     ) {}
 
     public function publicIndex(Request $request): Response
@@ -48,7 +52,10 @@ class StudentPermitController extends Controller
             ? $this->permitService->listPermitsForApplicant($schoolId, $user)
             : [];
 
-        return Inertia::render('Public/Services/StudentPermit', [
+        $portal = $this->portalPages->enabled();
+
+        return Inertia::render($portal ? 'Public/Services/PortalStudentPermit' : 'Public/Services/StudentPermit', [
+            'tabs' => $portal ? $this->portalPages->tabs($request, 'layanan') : [],
             'school' => [
                 'name' => $school['name'],
                 'logo_url' => $school['logo_url'] ?? null,
@@ -74,11 +81,17 @@ class StudentPermitController extends Controller
         $school = $this->schoolScope->getPrimaryPublicSnapshot();
         $schoolId = (int) $school['id'];
 
-        $request->validate(['student_query' => ['nullable', 'string', 'max:200']]);
-        if ($request->filled('student_query')) {
-            $request->merge([
-                'student_id' => $this->academicQuery->resolveActivePermitStudentId($schoolId, (string) $request->input('student_query')),
-            ]);
+        $request->validate([
+            'student_nisn' => ['nullable', 'string', 'max:30'],
+            'student_name' => ['nullable', 'string', 'max:120'],
+        ]);
+        $usesLookup = $request->filled('student_nisn');
+        if ($usesLookup) {
+            $studentId = $this->academicQuery->resolveActivePermitStudentId($schoolId, (string) $request->input('student_nisn'), (string) $request->input('student_name'));
+            if ($studentId === null) {
+                throw ValidationException::withMessages(['student_nisn' => self::STUDENT_NOT_MATCHED]);
+            }
+            $request->merge(['student_id' => $studentId]);
         }
 
         $validated = $request->validate([
@@ -97,13 +110,13 @@ class StudentPermitController extends Controller
             'idempotency_key' => ['nullable', 'string', 'max:80'],
         ]);
 
-        $publicSubmission = $request->filled('student_query')
+        $publicSubmission = $usesLookup
             && (int) $request->session()->get('permit_lookup.student_id') === (int) $validated['student_id']
             && (int) $request->session()->get('permit_lookup.school_id') === $schoolId
             && (int) $request->session()->get('permit_lookup.expires_at') > now()->timestamp;
 
-        if ($request->filled('student_query') && ! $publicSubmission) {
-            throw ValidationException::withMessages(['student_query' => 'Silakan klik Cek Siswa terlebih dahulu.']);
+        if ($usesLookup && ! $publicSubmission) {
+            throw ValidationException::withMessages(['student_nisn' => 'Silakan klik Cek Siswa terlebih dahulu.']);
         }
 
         if ($publicSubmission) {
@@ -138,16 +151,19 @@ class StudentPermitController extends Controller
 
     public function lookupStudent(Request $request): JsonResponse
     {
-        $data = $request->validate(['query' => ['required', 'string', 'min:3', 'max:200']]);
+        $data = $request->validate([
+            'nisn' => ['required', 'string', 'max:30'],
+            'name' => ['required', 'string', 'min:3', 'max:120'],
+        ]);
         $schoolId = (int) $this->schoolScope->getPrimaryPublicSnapshot()['id'];
         $request->session()->forget('permit_lookup');
-        $id = $this->academicQuery->resolveActivePermitStudentId($schoolId, $data['query']);
-        abort_if($id === null, 404, 'Siswa tidak ditemukan atau nama tidak unik. Gunakan 10 digit NISN.');
+        $id = $this->academicQuery->resolveActivePermitStudentId($schoolId, $data['nisn'], $data['name']);
+        abort_if($id === null, 404, self::STUDENT_NOT_MATCHED);
         $student = $this->academicQuery->getStudentIdentitySnapshot($schoolId, $id);
         $request->session()->put('permit_lookup', ['student_id' => $id, 'school_id' => $schoolId, 'expires_at' => now()->addMinutes(30)->timestamp]);
 
         return response()->json([
-            'student' => ['student_id' => $id, 'name' => $student['name'], 'nisn' => $student['nisn'], 'class_group_name' => $student['class_group_name']],
+            'student' => ['student_id' => $id, 'name' => $student['name'], 'class_group_name' => $student['class_group_name']],
             'permits' => $this->permitService->publicPermitStatuses($schoolId, $id),
             'homeroom_contact' => $this->academicQuery->permitHomeroomContact($schoolId, $id),
         ]);
@@ -155,9 +171,12 @@ class StudentPermitController extends Controller
 
     public function lookupStatus(Request $request): JsonResponse
     {
-        $data = $request->validate(['query' => ['required', 'string', 'min:3', 'max:200']]);
+        $data = $request->validate([
+            'query' => ['required', 'string', 'min:3', 'max:40'],
+            'name' => ['nullable', 'string', 'max:120'],
+        ]);
         $schoolId = (int) $this->schoolScope->getPrimaryPublicSnapshot()['id'];
-        $id = $this->academicQuery->resolveActivePermitStudentId($schoolId, $data['query']);
+        $id = $this->academicQuery->resolveActivePermitStudentId($schoolId, $data['query'], (string) ($data['name'] ?? ''));
 
         return response()->json(['permits' => $this->permitService->publicPermitStatuses($schoolId, $id, $data['query'])]);
     }

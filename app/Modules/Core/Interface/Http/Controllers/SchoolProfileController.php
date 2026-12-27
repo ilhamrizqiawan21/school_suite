@@ -154,9 +154,13 @@ class SchoolProfileController extends Controller
         ]);
     }
 
-    public function contact(): Response
+    public function contact(Request $request): Response|HttpResponse
     {
         $school = School::query()->firstOrFail();
+
+        if ($this->portalPages->enabled()) {
+            return $this->portalPages->render($request, $school, 'contact', ['contact' => $this->portalTheme->contact($school)]);
+        }
 
         return Inertia::render('Public/School/Contact', [
             'school' => $this->publicData()['school'],

@@ -6,12 +6,15 @@ namespace App\Modules\Core\Interface\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Modules\Core\Application\Services\ExternalApplicantAuthService;
+use App\Modules\Core\Application\Services\PortalPageService;
+use App\Modules\Core\Application\Services\PortalServicePageService;
 use App\Modules\Core\Application\Services\SchoolScopeService;
 use App\Modules\Core\Application\Services\UnifiedTrackingService;
 use App\Modules\Core\Infrastructure\Models\School;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
+use Symfony\Component\HttpFoundation\Response as HttpResponse;
 
 class UnifiedTrackingController extends Controller
 {
@@ -19,9 +22,11 @@ class UnifiedTrackingController extends Controller
         private readonly UnifiedTrackingService $tracking,
         private readonly ExternalApplicantAuthService $applicantAuth,
         private readonly SchoolScopeService $schoolScope,
+        private readonly PortalPageService $portalPages,
+        private readonly PortalServicePageService $portalServices,
     ) {}
 
-    public function index(Request $request): Response
+    public function index(Request $request): Response|HttpResponse
     {
         $school = School::query()->firstOrFail();
         $code = trim((string) $request->query('code', ''));
@@ -41,6 +46,10 @@ class UnifiedTrackingController extends Controller
             );
         }
 
+        if ($this->portalPages->enabled()) {
+            return $this->portalPages->render($request, $school, 'tracking', $this->portalServices->tracking($school, $code, $result, $secret !== ''));
+        }
+
         $snapshot = $this->schoolScope->getPrimaryPublicSnapshot();
 
         return Inertia::render('Public/Tracking/Index', [
@@ -58,7 +67,7 @@ class UnifiedTrackingController extends Controller
         ]);
     }
 
-    public function lookup(Request $request): Response
+    public function lookup(Request $request): Response|HttpResponse
     {
         $school = School::query()->firstOrFail();
 
@@ -79,6 +88,10 @@ class UnifiedTrackingController extends Controller
             viewer: $request->user(),
             externalApplicantId: $applicant ? (int) $applicant['id'] : null,
         );
+
+        if ($this->portalPages->enabled()) {
+            return $this->portalPages->render($request, $school, 'tracking', $this->portalServices->tracking($school, $validated['code'], $result, trim((string) ($validated['verification_secret'] ?? '')) !== ''));
+        }
 
         $snapshot = $this->schoolScope->getPrimaryPublicSnapshot();
 

@@ -4,6 +4,9 @@
 
     $usesPortalShell = str_starts_with($page['component'] ?? '', 'Public/') && ($page['props']['publicPortalTheme'] ?? null) === 'portal';
 
+    // Halaman Vue yang sudah didesain untuk tema portal bernama Portal*; sisanya masih memakai gaya lama.
+    $isPortalPage = $usesPortalShell && str_starts_with(basename($page['component']), 'Portal');
+
     if ($usesPortalShell) {
         $portalShell = app(\App\Modules\Core\Application\Services\PortalThemeService::class)
             ->shellData(\App\Modules\Core\Infrastructure\Models\School::query()->orderBy('id')->firstOrFail());
@@ -87,7 +90,7 @@
         @endif
         @inertiaHead
     </head>
-    <body data-portal-shell="{{ $usesPortalShell ? 'portal' : ($usesMadrasahShell ? 'madrasah' : '') }}" data-portal-path="{{ request()->path() }}" data-portal-layout="{{ request()->is('profil-sekolah', 'direktori-gtk', 'berita*', 'prestasi', 'galeri*') ? 'catalogue' : (request()->path() === '/' ? 'home' : 'service') }}" @style($usesMadrasahShell ? '--portal-primary: '.($portalPrimary ?? '#3157a4').';' : null) @class(['font-sans antialiased bg-slate-50 text-slate-900', 'madrasah-inertia-shell' => $usesMadrasahShell])>
+    <body data-portal-shell="{{ $usesPortalShell ? 'portal' : ($usesMadrasahShell ? 'madrasah' : '') }}" data-portal-path="{{ request()->path() }}" data-portal-layout="{{ request()->is('profil-sekolah', 'direktori-gtk', 'berita*', 'prestasi', 'galeri*') ? 'catalogue' : (request()->path() === '/' ? 'home' : 'service') }}" @style($usesMadrasahShell ? '--portal-primary: '.($portalPrimary ?? '#3157a4').';' : null) @class(['font-sans antialiased bg-slate-50 text-slate-900', 'madrasah-inertia-shell' => $usesMadrasahShell, 'pt-body pt-inner' => $isPortalPage])>
         @if ($usesPortalShell)
             @include('public.portal.navigation', $portalShell)
             <div id="isi" tabindex="-1">

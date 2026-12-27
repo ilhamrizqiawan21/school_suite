@@ -7,8 +7,10 @@ namespace Tests\Feature;
 use App\Modules\Academic\Infrastructure\Models\Teacher;
 use App\Modules\Admissions\Infrastructure\Models\AdmissionPeriod;
 use App\Modules\Core\Application\Services\PortalPageService;
+use App\Modules\Core\Application\Services\PortalServicePageService;
 use App\Modules\Core\Application\Services\PortalThemeService;
 use App\Modules\Core\Application\Services\SchoolScopeService;
+use App\Modules\Core\Application\Services\ServiceTicketService;
 use App\Modules\Core\Infrastructure\Models\School;
 use App\Modules\Core\Infrastructure\Models\SchoolNews;
 use App\Modules\Core\Infrastructure\Models\SchoolOrganizationMember;
@@ -141,7 +143,7 @@ class PortalPublicThemeTest extends TestCase
 
     public function test_inertia_public_pages_use_the_portal_shell(): void
     {
-        $this->get('/kontak')
+        $this->get('/pusat-unduh')
             ->assertOk()
             ->assertSee('data-portal-shell="portal"', false)
             ->assertSee('data-pt-header', false)
@@ -303,5 +305,89 @@ class PortalPublicThemeTest extends TestCase
             'status' => $status,
             'published_at' => $publishedAt,
         ]);
+    }
+
+    public function test_service_pages_render_for_a_school_without_data(): void
+    {
+        foreach (['/e-layanan' => 'Ajukan izin siswa', '/lacak' => 'Nomor pengajuan', '/verifikasi' => 'Periksa dokumen', '/kontak' => 'belum diterbitkan'] as $path => $text) {
+            $html = (string) $this->get($path)->assertOk()->assertSee($text)->getContent();
+            $this->assertSame(1, substr_count($html, '<h1'), $path);
+            $this->get($path, ['X-Inertia' => 'true'])->assertStatus(409);
+        }
+    }
+
+    public function test_service_list_is_searchable_and_marks_closed_services(): void
+    {
+        $this->school->update(['settings' => ['service_catalog' => ['legalisir' => ['available' => false, 'maintenance_message' => 'Dibuka lagi bulan depan.']]]]);
+
+        $this->get('/e-layanan?q=ijazah')->assertOk()
+            ->assertSee('Dibuka lagi bulan depan.')
+            ->assertSee('Periksa keaslian dokumen')
+            ->assertDontSee('Isi buku tamu');
+        $this->get('/e-layanan?q=zzz')->assertSee('Tidak ada layanan yang cocok');
+    }
+
+    public function test_service_catalogue_matches_the_other_themes(): void
+    {
+        preg_match_all("/ id: '([a-z-]+)'.*?href: '([^']+)'/s", (string) file_get_contents(resource_path('js/composables/usePublicServicesCatalog.ts')), $matches);
+        $expected = array_combine($matches[1], $matches[2]);
+        unset($expected['lacak']); // Punya tab sendiri di tema portal.
+        $groups = (new \ReflectionClassConstant(PortalServicePageService::class, 'CATALOG'))->getValue();
+        $actual = array_map(static fn (array $service): string => $service[2], array_merge(...array_values($groups)));
+        ksort($expected);
+        ksort($actual);
+
+        $this->assertSame($expected, $actual);
+    }
+
+    public function test_tracking_needs_the_ticket_pin(): void
+    {
+        $code = app(ServiceTicketService::class)->issueTicket((int) $this->school->id, [
+            'service_type' => 'ptsp',
+            'verification_secret' => '482913',
+            'applicant_snapshot' => ['service_name' => 'Surat keterangan aktif', 'applicant_name' => 'Rahasia Pemohon'],
+        ])->ticket_code;
+
+        $this->post('/lacak', ['code' => 'TIDAK-ADA'])->assertOk()->assertSee('tidak ditemukan');
+        $this->post('/lacak', ['code' => $code])->assertSee('Isi juga PIN')->assertDontSee('Surat keterangan aktif');
+        $this->post('/lacak', ['code' => $code, 'verification_secret' => 'salah'])->assertSee('PIN tidak cocok')->assertDontSee('Surat keterangan aktif');
+        $this->post('/lacak', ['code' => $code, 'verification_secret' => '482913'])
+            ->assertSee('Surat keterangan aktif')->assertSee('Perjalanan berkas')->assertSee('Diterima')->assertSee('Lihat tanda terima')
+            ->assertDontSee('Rahasia Pemohon');
+        $this->from('/lacak')->post('/lacak', [])->assertRedirect('/lacak')->assertSessionHasErrors('code');
+    }
+
+    public function test_verification_explains_the_result(): void
+    {
+        $this->post('/verifikasi', ['mode' => 'document', 'code' => 'ABC'])->assertOk()->assertSee('Dokumen tidak ditemukan');
+        $this->get('/verifikasi?kode=ABC')->assertSee('Dokumen tidak ditemukan');
+        $this->post('/verifikasi', ['mode' => 'student', 'nisn' => '1', 'name' => 'Budi'])->assertSee('Data siswa tidak ditemukan');
+
+        $page = app(PortalServicePageService::class)->verification('X', ['found' => true, 'status' => 'revoked', 'document' => [
+            'document_kind_label' => 'Legalisir', 'document_number' => '12', 'revoked_at' => '2026-05-02', 'revocation_reason' => 'Salah nama',
+        ]], null);
+        $this->assertFalse($page['documentResult']['ok']);
+        $this->assertSame('2 Mei 2026', $page['documentResult']['rows']['Dicabut']);
+        $this->assertSame('Salah nama', $page['documentResult']['rows']['Alasan']);
+    }
+
+    public function test_contact_lists_only_known_channels(): void
+    {
+        $this->school->update(['phone' => '021-555 0199', 'settings' => ['service_hours' => 'Senin sampai Jumat']]);
+
+        $this->get('/kontak')->assertOk()->assertSee('tel:0215550199', false)->assertSee('Senin sampai Jumat')
+            ->assertDontSee('<dt>WhatsApp</dt>', false)->assertDontSee('<dt>Alamat</dt>', false);
+    }
+
+    public function test_permit_form_uses_the_portal_page_only_in_this_theme(): void
+    {
+        $this->get('/layanan/izin-siswa')->assertOk()->assertSee('pt-body pt-inner', false)
+            ->assertInertia(fn ($page) => $page->component('Public/Services/PortalStudentPermit')->where('tabs.Izin siswa.current', true));
+
+        config(['public_portal.theme' => null]);
+        $this->get('/layanan/izin-siswa')->assertInertia(fn ($page) => $page->component('Public/Services/StudentPermit'));
+        foreach (['/e-layanan' => 'Services/Index', '/lacak' => 'Tracking/Index', '/verifikasi' => 'Verification/Index', '/kontak' => 'School/Contact'] as $path => $component) {
+            $this->get($path)->assertInertia(fn ($page) => $page->component('Public/'.$component));
+        }
     }
 }
