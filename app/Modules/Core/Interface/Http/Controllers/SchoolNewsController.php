@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Core\Interface\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\Modules\Core\Application\Services\PortalPageService;
 use App\Modules\Core\Application\Services\PublicPortalService;
 use App\Modules\Core\Application\Services\SchoolScopeService;
 use App\Modules\Core\Infrastructure\Models\School;
@@ -28,10 +29,13 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class SchoolNewsController extends Controller
 {
+    private const RELATED_NEWS_LIMIT = 3;
+
     public function __construct(
         private readonly AuditLogger $auditLogger,
         private readonly PublicPortalService $portalService,
         private readonly SchoolScopeService $schoolScope,
+        private readonly PortalPageService $portalPages,
     ) {}
 
     public function index(Request $request): Response
@@ -170,6 +174,13 @@ class SchoolNewsController extends Controller
     public function publicIndex(Request $request): Response|HttpResponse
     {
         $school = School::query()->orderBy('id')->firstOrFail();
+
+        if ($this->portalPages->enabled()) {
+            $page = $this->portalNewsQuery($school)->paginate(PortalPageService::NEWS_PER_PAGE);
+
+            return $this->portalPages->render($request, $school, 'news', $this->portalPages->newsList($school, $page));
+        }
+
         $news = $this->publishedQuery($school)->with('photos')->get()->map(fn (SchoolNews $item): array => $this->present($item))->values();
 
         if ($this->schoolScope->usesMadrasahPublicTheme((string) $school->npsn)) {
@@ -198,10 +209,16 @@ class SchoolNewsController extends Controller
         ]);
     }
 
-    public function publicShow(string $slug): Response
+    public function publicShow(Request $request, string $slug): Response|HttpResponse
     {
-        $school = School::query()->firstOrFail();
+        $school = School::query()->orderBy('id')->firstOrFail();
         $item = $this->publishedQuery($school)->with('photos')->where('slug', $slug)->firstOrFail();
+
+        if ($this->portalPages->enabled()) {
+            $others = $this->portalNewsQuery($school)->whereKeyNot($item->id)->limit(self::RELATED_NEWS_LIMIT)->get();
+
+            return $this->portalPages->render($request, $school, 'article', $this->portalPages->newsArticle($school, $item, $others));
+        }
 
         return Inertia::render('Public/News/Show', [
             'school' => [
@@ -317,6 +334,11 @@ class SchoolNewsController extends Controller
             ->whereNotNull('published_at')
             ->where('published_at', '<=', now())
             ->latest('published_at');
+    }
+
+    private function portalNewsQuery(School $school)
+    {
+        return $this->publishedQuery($school)->with('photos')->whereNotIn('category', PortalPageService::ALUMNI_CATEGORIES);
     }
 
     /** @return array<string, mixed> */

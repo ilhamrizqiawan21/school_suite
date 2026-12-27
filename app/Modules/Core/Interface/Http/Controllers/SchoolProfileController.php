@@ -6,6 +6,7 @@ namespace App\Modules\Core\Interface\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Modules\Academic\Application\Services\AcademicQueryService;
+use App\Modules\Core\Application\Services\PortalPageService;
 use App\Modules\Core\Application\Services\PortalThemeService;
 use App\Modules\Core\Application\Services\PublicPortalService;
 use App\Modules\Core\Application\Services\SchoolOrganizationTreeService;
@@ -31,11 +32,16 @@ class SchoolProfileController extends Controller
         private readonly SchoolScopeService $schoolScope,
         private readonly AcademicQueryService $academicQuery,
         private readonly PortalThemeService $portalTheme,
+        private readonly PortalPageService $portalPages,
     ) {}
 
     public function index(Request $request): Response|HttpResponse
     {
         $school = School::query()->orderBy('id')->firstOrFail();
+
+        if ($this->portalPages->enabled()) {
+            return $this->portalPages->render($request, $school, 'profile', $this->portalPages->profile($school));
+        }
 
         if ($this->schoolScope->usesMadrasahPublicTheme((string) $school->npsn)) {
             if ($request->header('X-Inertia')) {

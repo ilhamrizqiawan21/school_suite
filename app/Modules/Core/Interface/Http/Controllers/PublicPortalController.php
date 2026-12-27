@@ -6,6 +6,7 @@ namespace App\Modules\Core\Interface\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Modules\Academic\Application\Services\AcademicQueryService;
+use App\Modules\Core\Application\Services\PortalPageService;
 use App\Modules\Core\Application\Services\PublicPortalService;
 use App\Modules\Core\Application\Services\SchoolScopeService;
 use App\Modules\Core\Infrastructure\Models\PublicDownload;
@@ -25,6 +26,7 @@ class PublicPortalController extends Controller
         private readonly AcademicQueryService $academicQuery,
         private readonly PrivateStorageService $storage,
         private readonly SchoolScopeService $schoolScope,
+        private readonly PortalPageService $portalPages,
     ) {}
 
     public function services(Request $request): Response
@@ -43,6 +45,14 @@ class PublicPortalController extends Controller
         $school = School::query()->orderBy('id')->firstOrFail();
         $search = trim((string) $request->query('q', ''));
         $position = trim((string) $request->query('mapel', ''));
+
+        if ($this->portalPages->enabled()) {
+            return $this->portalPages->render($request, $school, 'teachers', $this->portalPages->teachers(
+                $this->academicQuery->getPublicDirectoryTeachers((int) $school->id),
+                $search,
+            ));
+        }
+
         $allTeachers = $this->academicQuery->getPublicDirectoryTeachers((int) $school->id);
         $teachers = $this->academicQuery->getPublicDirectoryTeachers((int) $school->id, $search, $position);
         $shell = $this->portalService->madrasahShellData($school);

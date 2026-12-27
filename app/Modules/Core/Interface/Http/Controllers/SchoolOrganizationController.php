@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Core\Interface\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\Modules\Core\Application\Services\PortalPageService;
 use App\Modules\Core\Application\Services\SchoolOrganizationTreeService;
 use App\Modules\Core\Infrastructure\Models\School;
 use App\Modules\Core\Infrastructure\Models\SchoolOrganizationMember;
@@ -19,6 +20,7 @@ use Illuminate\Validation\Rules\File;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
+use Symfony\Component\HttpFoundation\Response as HttpResponse;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class SchoolOrganizationController extends Controller
@@ -26,6 +28,7 @@ class SchoolOrganizationController extends Controller
     public function __construct(
         private readonly SchoolOrganizationTreeService $tree,
         private readonly AuditLogger $auditLogger,
+        private readonly PortalPageService $portalPages,
     ) {}
 
     public function index(Request $request): Response
@@ -37,9 +40,15 @@ class SchoolOrganizationController extends Controller
         ]);
     }
 
-    public function publicIndex(): Response
+    public function publicIndex(Request $request): Response|HttpResponse
     {
-        $school = School::query()->firstOrFail();
+        $school = School::query()->orderBy('id')->firstOrFail();
+
+        if ($this->portalPages->enabled()) {
+            return $this->portalPages->render($request, $school, 'organization', [
+                'people' => $this->portalPages->organizationTree($this->presentMembers((int) $school->id, false)),
+            ]);
+        }
 
         return Inertia::render('Public/Organization/Index', [
             'school' => [

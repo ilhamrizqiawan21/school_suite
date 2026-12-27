@@ -109,6 +109,97 @@
 .pt-welcome blockquote { max-width: 38em; font-family: var(--pt-display); font-size: 1.5rem; font-weight: 500; line-height: 1.35; }
 .pt-welcome p { margin-top: 18px; color: var(--pt-muted); }
 
+/* Halaman dalam: kepala menampilkan tempatnya di peta sekolah. */
+.pt-inner .pt-header { border-bottom-color: transparent; background: var(--pt-sky); }
+.pt-inner .pt-mobile-menu { background: #fff; }
+.pt-place-head { position: relative; overflow: hidden; background: var(--pt-sky); }
+.pt-place-head h1 { padding-block: 16px 20px; font-size: 2.5rem; font-weight: 800; line-height: 1.02; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.pt-place-head .pt-map-art { width: 100%; height: 190px; margin: 0; }
+.pt-tabs { display: flex; flex-wrap: wrap; gap: 0 22px; margin-bottom: 8px; }
+.pt-tabs a { display: flex; align-items: center; min-height: 48px; border-bottom: 3px solid transparent; color: var(--pt-ink); font-weight: 500; text-decoration: none; }
+.pt-tabs a:hover { text-decoration: underline; }
+.pt-tabs a[aria-current] { border-color: var(--pt-ink); font-weight: 700; }
+.pt-empty { padding-block: 44px; }
+
+/* Profil */
+.pt-about p { font-size: 1.25rem; line-height: 1.5; }
+.pt-about p + p { margin-top: 1em; }
+.pt-identity > div { padding-block: 10px; border-top: 1px solid var(--pt-line); }
+.pt-identity dt { color: var(--pt-muted); font-size: .9375rem; }
+.pt-identity dd { font-weight: 600; overflow-wrap: anywhere; }
+.pt-direction { background: var(--pt-deep); color: #fff; }
+.pt-direction .pt-wrap { display: grid; gap: 40px; }
+.pt-vision { font-family: var(--pt-display); font-size: 1.625rem; font-weight: 600; line-height: 1.25; text-wrap: balance; }
+.pt-mission { margin: 0; padding: 0; list-style: none; counter-reset: misi; }
+.pt-mission li { display: grid; grid-template-columns: 2.25rem 1fr; padding-block: 14px; border-top: 1px solid #ffffff38; counter-increment: misi; }
+.pt-mission li::before { content: counter(misi); font-family: var(--pt-display); font-size: 1.25rem; font-weight: 700; line-height: 1.3; }
+
+/* Struktur organisasi: garis menunjukkan siapa membawahi siapa. */
+.pt-org + .pt-org { margin-top: 56px; }
+.pt-org img { flex: none; border-radius: 50%; object-fit: cover; }
+.pt-org-top img { margin-bottom: 14px; }
+.pt-section .pt-org-top h2 { margin: 0; }
+.pt-org-top p, .pt-org-person span { color: var(--pt-muted); }
+.pt-org-top p { font-size: 1.1875rem; }
+.pt-org-groups { display: grid; gap: 32px; margin-top: 20px; padding: 12px 0 0 20px; border-left: 2px solid var(--pt-ink); }
+.pt-org-groups h3 { margin-bottom: 6px; font-size: 1.375rem; font-weight: 600; }
+.pt-org-groups li { position: relative; }
+.pt-org-groups > section > ul > li::before { content: ""; position: absolute; top: 26px; left: -20px; width: 12px; height: 2px; background: var(--pt-ink); }
+.pt-org-person { display: flex; align-items: center; gap: 14px; padding-block: 12px; }
+.pt-org-person b, .pt-org-person span { display: block; }
+.pt-org-sub { margin: 0 0 8px 8px; padding-left: 16px; border-left: 2px solid var(--pt-line-strong); }
+
+/* Guru: daftar nama, dibaca seperti buku absen. */
+.pt-search label { display: block; margin-bottom: 6px; font-weight: 600; }
+.pt-search > div { display: flex; gap: 8px; max-width: 480px; }
+.pt-search input { flex: 1; min-width: 0; min-height: 48px; padding: 8px 12px; border: 1px solid var(--pt-line-strong); border-radius: var(--pt-radius); background: #fff; color: inherit; font: inherit; }
+.pt-count { margin-block: 14px 20px; color: var(--pt-muted); }
+.pt-count a { display: inline-block; padding-block: 9px; }
+.pt-register li { padding-block: 14px; border-top: 1px solid var(--pt-line); break-inside: avoid; }
+.pt-register b { display: block; font-family: var(--pt-display); font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
+.pt-register span { color: var(--pt-muted); }
+
+/* Berita */
+.pt-news-lead { display: grid; gap: 18px; margin-bottom: 48px; }
+.pt-news-lead img { width: 100%; aspect-ratio: 3 / 2; border-radius: var(--pt-radius); object-fit: cover; }
+.pt-section .pt-news-lead h2 { margin-block: 4px 10px; font-size: 2rem; }
+.pt-news-lead h2 a, .pt-month h3 a { color: inherit; text-decoration: none; }
+.pt-news-lead h2 a:hover, .pt-month h3 a:hover { text-decoration: underline; }
+.pt-news-lead time, .pt-month time, .pt-month p { color: var(--pt-muted); }
+.pt-month { border-top: 2px solid var(--pt-ink); }
+.pt-month + .pt-month { margin-top: 28px; }
+.pt-section .pt-month h2 { margin-block: 14px 4px; font-size: 1.375rem; }
+.pt-month li { display: grid; gap: 14px; padding-block: 18px; }
+.pt-month li + li { border-top: 1px solid var(--pt-line); }
+.pt-month h3 { margin-block: 2px 4px; font-size: 1.375rem; font-weight: 600; }
+.pt-month li.pt-has-photo { grid-template-columns: 1fr 96px; }
+.pt-month img { width: 100%; aspect-ratio: 1; border-radius: var(--pt-radius); object-fit: cover; }
+.pt-pages { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-top: 28px; padding-top: 14px; border-top: 2px solid var(--pt-ink); }
+.pt-pages a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+
+/* Isi berita */
+.pt-article { padding-bottom: 52px; }
+.pt-article-head { padding-block: 12px 28px; }
+.pt-article-head a { display: inline-flex; align-items: center; min-height: 48px; }
+.pt-article h1 { max-width: 20ch; margin-block: 8px 14px; font-size: 2.375rem; font-weight: 800; line-height: 1.05; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.pt-article time, .pt-article figcaption { color: var(--pt-muted); }
+.pt-article figure { margin-block: 0 28px; }
+.pt-article figure img { width: 100%; max-height: 620px; border-radius: var(--pt-radius); object-fit: cover; }
+.pt-article figcaption { margin-top: 8px; font-size: .9375rem; }
+.pt-prose { margin-bottom: 36px; font-size: 1.1875rem; line-height: 1.65; }
+.pt-prose p { max-width: 36em; overflow-wrap: anywhere; }
+.pt-prose p + p { margin-top: 1.1em; }
+
+/* Galeri */
+.pt-album { padding-block: 36px; }
+.pt-album + .pt-album .pt-wrap::before { content: ""; display: block; margin-bottom: 36px; border-top: 1px solid var(--pt-line-strong); }
+.pt-album h2 { margin-bottom: 6px; font-size: 1.75rem; font-weight: 700; }
+.pt-album-text { margin-bottom: 18px; }
+.pt-album-text p { color: var(--pt-muted); }
+.pt-photos { display: grid; gap: 8px; }
+.pt-photos a { display: block; height: 100%; }
+.pt-photos img { width: 100%; height: 100%; aspect-ratio: 3 / 2; border-radius: var(--pt-radius); object-fit: cover; }
+
 /* Kaki */
 .pt-footer { padding-block: 36px 28px; background: var(--pt-deep); color: #fff; }
 .pt-footer a { display: inline-block; padding-block: 9px; color: #fff; }
@@ -131,6 +222,12 @@ body[data-portal-shell='portal'] :is(.public-section-page > .section-footer, .pu
     .pt-place a { height: 100%; padding-inline: 32px; }
     .pt-news li { grid-template-columns: 8.5rem 1fr; }
     .pt-tasks { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; }
+    .pt-month li.pt-has-photo { grid-template-columns: 1fr 200px; gap: 28px; }
+    .pt-month img { aspect-ratio: 3 / 2; }
+    .pt-register { columns: 2; column-gap: 40px; }
+    .pt-photos-2, .pt-photos-4 { grid-template-columns: 1fr 1fr; }
+    .pt-photos-3 { grid-template-columns: 2fr 1fr; }
+    .pt-photos-3 li:first-child { grid-row: span 2; }
     .pt-footer-columns { grid-template-columns: repeat(3, 1fr); }
     .pt-footer-columns > div { grid-column: 1 / -1; }
 }
@@ -143,6 +240,26 @@ body[data-portal-shell='portal'] :is(.public-section-page > .section-footer, .pu
     .pt-places { grid-template-columns: repeat(3, 1fr); }
     .pt-section h2 { font-size: 2.125rem; }
     .pt-columns { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 56px; }
+    .pt-place-head .pt-wrap { display: flex; flex-direction: column; justify-content: space-between; min-height: 300px; }
+    .pt-place-head h1 { max-width: 12ch; padding-block: 28px; font-size: 3.5rem; }
+    .pt-place-head nav { position: relative; z-index: 1; width: 50%; }
+    /* Sisi kiri miring searah atap agar potongan peta tidak tampak terpenggal. */
+    .pt-place-head .pt-map-art { position: absolute; inset: 0 0 0 auto; width: 54%; height: 100%; clip-path: polygon(174px 0, 100% 0, 100% 100%, 0 100%); }
+    .pt-tabs { margin: 0; }
+    .pt-about p { font-size: 1.5rem; line-height: 1.45; }
+    .pt-direction .pt-wrap { grid-template-columns: 1fr 1fr; gap: 72px; }
+    .pt-vision { font-size: 2.125rem; }
+    .pt-org-groups { grid-template-columns: 1fr 1fr; gap: 40px 56px; padding: 0; border: 0; }
+    .pt-org-groups > section { padding-top: 14px; border-top: 2px solid var(--pt-ink); }
+    .pt-org-groups > section > ul > li::before { display: none; }
+    .pt-news-lead { grid-template-columns: 1.6fr 1fr; gap: 40px; align-items: end; margin-bottom: 64px; }
+    .pt-section .pt-news-lead h2 { font-size: 2.75rem; line-height: 1.05; }
+    .pt-month { display: grid; grid-template-columns: 13rem 1fr; }
+    .pt-register { columns: 3; }
+    .pt-article h1 { font-size: 3.75rem; }
+    .pt-album { padding-block: 48px; }
+    .pt-album .pt-wrap { display: grid; grid-template-columns: 17rem 1fr; gap: 0 40px; }
+    .pt-album + .pt-album .pt-wrap::before { grid-column: 1 / -1; }
     .pt-footer-columns { grid-template-columns: 1.5fr 1fr 1fr 1fr; }
     .pt-footer-columns > div { grid-column: auto; }
 }

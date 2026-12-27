@@ -4,11 +4,14 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
+use App\Modules\Academic\Infrastructure\Models\Teacher;
 use App\Modules\Admissions\Infrastructure\Models\AdmissionPeriod;
+use App\Modules\Core\Application\Services\PortalPageService;
 use App\Modules\Core\Application\Services\PortalThemeService;
 use App\Modules\Core\Application\Services\SchoolScopeService;
 use App\Modules\Core\Infrastructure\Models\School;
 use App\Modules\Core\Infrastructure\Models\SchoolNews;
+use App\Modules\Core\Infrastructure\Models\SchoolOrganizationMember;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -138,7 +141,7 @@ class PortalPublicThemeTest extends TestCase
 
     public function test_inertia_public_pages_use_the_portal_shell(): void
     {
-        $this->get('/profil-sekolah')
+        $this->get('/kontak')
             ->assertOk()
             ->assertSee('data-portal-shell="portal"', false)
             ->assertSee('data-pt-header', false)
@@ -176,6 +179,106 @@ class PortalPublicThemeTest extends TestCase
         $this->assertGreaterThanOrEqual(4.5, PortalThemeService::contrastWithWhite($adjusted));
     }
 
+    public function test_empty_school_pages_do_not_invent_content(): void
+    {
+        $this->get('/profil-sekolah')
+            ->assertOk()
+            ->assertSee('Sekolah belum menulis profilnya.')
+            ->assertSee('30990001')
+            ->assertDontSee('id="h-visi"', false)
+            ->assertDontSee('id="h-misi"', false)
+            ->assertDontSee('id="h-sambutan"', false);
+        $this->get('/struktur-organisasi')->assertOk()->assertSee('Struktur organisasi belum diterbitkan.');
+        $this->get('/direktori-gtk')->assertOk()->assertSee('Daftar guru dan staf belum diterbitkan.');
+        $this->get('/berita')->assertOk()->assertSee('Belum ada kabar yang diterbitkan.');
+        $this->get('/galeri')->assertOk()->assertSee('Belum ada foto yang diterbitkan.')->assertDontSee('id="video"', false);
+        $this->get('/galeri/video')->assertRedirect(route('core.gallery.public.index').'#video');
+    }
+
+    public function test_profile_shows_vision_and_numbered_mission(): void
+    {
+        $this->school->update([
+            'about' => "Paragraf satu.\n\nParagraf dua.",
+            'vision' => 'Belajar dengan gembira.',
+            'mission' => "1. Membaca setiap pagi\n- Merawat kebun <b>sekolah</b>\n",
+        ]);
+
+        $this->get('/profil-sekolah')
+            ->assertSee('<p>Paragraf satu.</p>', false)
+            ->assertSee('<p>Paragraf dua.</p>', false)
+            ->assertSee('Belajar dengan gembira.')
+            ->assertSee('<li>Membaca setiap pagi</li>', false)
+            ->assertSee('<li>Merawat kebun &lt;b&gt;sekolah&lt;/b&gt;</li>', false);
+    }
+
+    public function test_organization_groups_reports_under_their_superior(): void
+    {
+        $member = fn (string $name, ?int $parent, bool $published = true): int => (int) SchoolOrganizationMember::query()->forceCreate([
+            'school_id' => $this->school->id, 'name' => $name, 'position' => 'Jabatan '.$name,
+            'department' => $parent === null ? null : 'Kurikulum', 'parent_id' => $parent, 'sort_order' => 0, 'is_published' => $published,
+        ])->id;
+        $head = $member('Ratna', null);
+        $deputy = $member('Bagas', $head);
+        $member('Citra', $deputy);
+        $hidden = $member('Tersembunyi', $head, false);
+        $member('Dimas', $hidden);
+
+        $this->get('/struktur-organisasi')
+            ->assertOk()
+            ->assertSeeInOrder(['<h2>Ratna</h2>', '<h3>Kurikulum</h3>', '<b>Bagas</b>', 'pt-org-sub', '<b>Citra</b>', '<h2>Dimas</h2>'], false)
+            ->assertDontSee('Tersembunyi');
+    }
+
+    public function test_teacher_directory_is_searchable_and_hides_the_placeholder_subject(): void
+    {
+        foreach (['Agus Setiawan', 'Dewi Lestari'] as $name) {
+            Teacher::query()->forceCreate(['school_id' => $this->school->id, 'name' => $name, 'is_active' => true]);
+        }
+
+        $this->get('/direktori-gtk')->assertSee('2 orang')->assertSee('Agus Setiawan')->assertDontSee('Guru Mata Pelajaran');
+        $this->get('/direktori-gtk?q=dewi')->assertSee('1 dari 2 orang')->assertSee('Dewi Lestari')->assertDontSee('Agus Setiawan');
+        $this->get('/direktori-gtk?q=%3Cb%3E')->assertSee('Tidak ada yang cocok dengan “&lt;b&gt;”', false);
+    }
+
+    public function test_news_list_and_article_leave_alumni_openings_to_the_alumni_page(): void
+    {
+        $this->news('Kabar pertama', 'published', now()->subDays(2));
+        $this->news('Kabar kedua', 'published', now()->subDay());
+        $this->news('Lowongan staf', 'published', now()->subHour(), 'karir-alumni');
+        $this->news('Kabar draf', 'draft', null);
+
+        $this->get('/berita')->assertOk()->assertSeeInOrder(['Kabar kedua', 'Kabar pertama'])->assertDontSee('Lowongan staf')->assertDontSee('Kabar draf');
+        $this->get('/berita/kabar-pertama')->assertOk()->assertSee('Isi.')->assertSee('Kabar lain')->assertSee('Kabar kedua')->assertDontSee('Lowongan staf');
+        $this->get('/berita/lowongan-staf')->assertOk();
+        $this->get('/berita/kabar-draf')->assertNotFound();
+    }
+
+    public function test_news_is_paginated(): void
+    {
+        foreach (range(1, PortalPageService::NEWS_PER_PAGE + 1) as $number) {
+            $this->news('Kabar nomor '.$number.'.', 'published', now()->subDays($number));
+        }
+
+        $this->get('/berita')->assertSee('Halaman 1 dari 2')->assertSee('Lebih lama')->assertDontSee('Kabar nomor 21.');
+        $this->get('/berita?page=2')->assertSee('Kabar nomor 21.')->assertSee('Lebih baru');
+    }
+
+    public function test_inertia_visits_to_portal_pages_reload_the_document(): void
+    {
+        foreach (['/profil-sekolah', '/struktur-organisasi', '/direktori-gtk', '/berita', '/galeri'] as $path) {
+            $this->get($path, ['X-Inertia' => 'true'])->assertStatus(409)->assertHeader('X-Inertia-Location', url($path));
+        }
+    }
+
+    public function test_other_themes_keep_their_vue_pages(): void
+    {
+        config(['public_portal.theme' => null]);
+
+        $this->get('/profil-sekolah')->assertInertia(fn ($page) => $page->component('Public/School/Profile'));
+        $this->get('/struktur-organisasi')->assertInertia(fn ($page) => $page->component('Public/Organization/Index'));
+        $this->get('/berita')->assertInertia(fn ($page) => $page->component('Public/News/Index'));
+    }
+
     private function admissionPeriod(string $status, string $start, string $end): AdmissionPeriod
     {
         return AdmissionPeriod::query()->forceCreate([
@@ -188,7 +291,7 @@ class PortalPublicThemeTest extends TestCase
         ]);
     }
 
-    private function news(string $title, string $status, mixed $publishedAt): void
+    private function news(string $title, string $status, mixed $publishedAt, string $category = 'berita'): void
     {
         SchoolNews::query()->forceCreate([
             'school_id' => $this->school->id,
@@ -196,7 +299,7 @@ class PortalPublicThemeTest extends TestCase
             'slug' => str($title)->slug()->toString(),
             'excerpt' => 'Ringkasan.',
             'body' => 'Isi.',
-            'category' => 'berita',
+            'category' => $category,
             'status' => $status,
             'published_at' => $publishedAt,
         ]);

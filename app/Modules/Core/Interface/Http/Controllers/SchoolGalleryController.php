@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Core\Interface\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\Modules\Core\Application\Services\PortalPageService;
 use App\Modules\Core\Application\Services\PublicPortalService;
 use App\Modules\Core\Application\Services\SchoolScopeService;
 use App\Modules\Core\Infrastructure\Models\School;
@@ -35,6 +36,7 @@ class SchoolGalleryController extends Controller
         private readonly AuditLogger $auditLogger,
         private readonly PublicPortalService $portalService,
         private readonly SchoolScopeService $schoolScope,
+        private readonly PortalPageService $portalPages,
     ) {}
 
     public function index(Request $request): Response
@@ -140,6 +142,13 @@ class SchoolGalleryController extends Controller
             ->map(fn (SchoolGalleryAlbum $album): array => $this->presentAlbum($album))
             ->values();
 
+        if ($this->portalPages->enabled()) {
+            return $this->portalPages->render($request, $school, 'gallery', [
+                'albums' => $albums->filter(static fn (array $album): bool => $album['photos'] !== [])->values()->all(),
+                'videos' => $this->portalPages->videos($school),
+            ]);
+        }
+
         if ($this->schoolScope->usesMadrasahPublicTheme((string) $school->npsn)) {
             if ($request->header('X-Inertia')) {
                 return Inertia::location($request->fullUrl());
@@ -169,6 +178,11 @@ class SchoolGalleryController extends Controller
     public function publicVideos(Request $request): HttpResponse
     {
         $school = School::query()->orderBy('id')->firstOrFail();
+
+        if ($this->portalPages->enabled()) {
+            return redirect()->to(route('core.gallery.public.index').'#video');
+        }
+
         abort_unless($this->schoolScope->usesMadrasahPublicTheme((string) $school->npsn), 404);
 
         if ($request->header('X-Inertia')) {

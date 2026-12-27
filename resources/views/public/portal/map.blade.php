@@ -1,5 +1,5 @@
 {{-- Ilustrasi umum, bukan denah asli. Dibuat oleh docs/mockup/beranda-ulang/bangun.py; warna atap mengikuti warna sekolah. --}}
-<svg class="pt-map-art" viewBox="20 10 1240 760" aria-hidden="true" focusable="false">
+<svg class="pt-map-art" viewBox="{{ $mapView ?? '20 10 1240 760' }}"@isset($mapView) preserveAspectRatio="xMidYMid {{ $mapFit ?? 'slice' }}"@endisset aria-hidden="true" focusable="false">
 <polygon points="640.0,147.0 1190.8,465.0 743.9,723.0 193.1,405.0" fill="#7fae7a" />
 <polygon points="193.1,390.0 743.9,708.0 743.9,726.0 193.1,408.0" fill="#8a6b4c" />
 <polygon points="1190.8,450.0 743.9,708.0 743.9,726.0 1190.8,468.0" fill="#6f543a" />

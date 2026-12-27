@@ -262,7 +262,7 @@ class PortalThemeService
     }
 
     /** @return ?array{message: string, name: ?string, role: string} */
-    private function welcome(School $school): ?array
+    public function welcome(School $school): ?array
     {
         $message = self::text($school->principal_message);
         if ($message === null) {
@@ -295,7 +295,7 @@ class PortalThemeService
         ], static fn (?string $value): bool => $value !== null);
     }
 
-    private static function kind(School $school): string
+    public static function kind(School $school): string
     {
         return in_array(strtoupper((string) $school->level), ['MI', 'MTS', 'MA', 'MAK'], true) ? 'Madrasah' : 'Sekolah';
     }
