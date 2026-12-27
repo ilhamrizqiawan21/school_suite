@@ -6,6 +6,9 @@ use App\Modules\Admissions\Interface\Http\Controllers\AdmissionsController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/ppdb', [AdmissionsController::class, 'publicIndex'])->name('public.admissions');
+Route::get('/ppdb/daftar', [AdmissionsController::class, 'candidateForm'])->name('public.admissions.form');
+Route::get('/ppdb/status', [AdmissionsController::class, 'candidateStatus'])->name('public.admissions.status');
+Route::post('/ppdb/status/selesai', [AdmissionsController::class, 'candidateFinish'])->name('public.admissions.finish');
 Route::post('/ppdb/daftar', [AdmissionsController::class, 'candidateRegister'])->middleware('throttle:uploads')->name('public.admissions.register');
 Route::post('/ppdb/cek-hasil', [AdmissionsController::class, 'candidateLookup'])->middleware('throttle:sensitive')->name('public.admissions.lookup');
 Route::post('/ppdb/perbaiki/{applicant}', [AdmissionsController::class, 'candidateResubmit'])->whereNumber('applicant')->middleware('throttle:uploads')->name('public.admissions.resubmit');

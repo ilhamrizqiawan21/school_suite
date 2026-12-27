@@ -488,7 +488,7 @@ class CandidatePortalService
             return false;
         }
 
-        if (! in_array($period->status, ['announcement', 're_registration', 'closed'], true)) {
+        if (! in_array($period->status, ['announcement', 're_registration', 'completed', 'archived'], true)) {
             return false;
         }
 
@@ -500,6 +500,25 @@ class CandidatePortalService
         }
 
         return true;
+    }
+
+    /** @return 'open'|'upcoming'|'closed' */
+    public function registrationState(int $schoolId, AdmissionPeriod $period): string
+    {
+        $today = $this->schoolScope->localNow($schoolId)->toDateString();
+        $start = $period->registration_start?->toDateString();
+        $end = $period->registration_end?->toDateString();
+
+        if ($start !== null && $today < $start) {
+            return 'upcoming';
+        }
+
+        return $period->status === 'registration_open' && ($end === null || $today <= $end) ? 'open' : 'closed';
+    }
+
+    public function isRegistrationOpen(int $schoolId, AdmissionPeriod $period): bool
+    {
+        return $this->registrationState($schoolId, $period) === 'open';
     }
 
     public function isReRegistrationWindowOpen(int $schoolId, ?AdmissionPeriod $period): bool
@@ -539,23 +558,11 @@ class CandidatePortalService
             return ['status' => 'closed', 'title' => null, 'registration_start' => null, 'registration_end' => null];
         }
 
-        $todayLocal = $this->schoolScope->localNow($schoolId)->startOfDay();
-        $start = $period->registration_start ? CarbonImmutable::parse($period->registration_start->toDateString())->startOfDay() : null;
-        $end = $period->registration_end ? CarbonImmutable::parse($period->registration_end->toDateString())->startOfDay() : null;
-
-        $isOpen = $period->status === 'registration_open'
-            && ($start === null || $todayLocal->gte($start))
-            && ($end === null || $todayLocal->lte($end));
-
-        $status = $isOpen
-            ? 'open'
-            : ($start !== null && $todayLocal->lt($start) ? 'upcoming' : 'closed');
-
         return [
-            'status' => $status,
+            'status' => $this->registrationState($schoolId, $period),
             'title' => $period->title ?? $period->name ?? null,
-            'registration_start' => $start?->toDateString(),
-            'registration_end' => $end?->toDateString(),
+            'registration_start' => $period->registration_start?->toDateString(),
+            'registration_end' => $period->registration_end?->toDateString(),
         ];
     }
 }

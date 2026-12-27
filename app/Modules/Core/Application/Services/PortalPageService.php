@@ -30,6 +30,7 @@ class PortalPageService
         'profil' => ['Tentang sekolah' => '/profil-sekolah', 'Struktur organisasi' => '/struktur-organisasi', 'Guru dan staf' => '/direktori-gtk'],
         'kabar' => ['Berita' => '/berita', 'Galeri' => '/galeri'],
         'layanan' => ['Semua layanan' => '/e-layanan', 'Izin siswa' => '/layanan/izin-siswa', 'Lacak berkas' => '/lacak', 'Verifikasi' => '/verifikasi'],
+        'spmb' => ['Jadwal dan syarat' => '/ppdb', 'Isi formulir' => '/ppdb/daftar', 'Cek status' => '/ppdb/status'],
     ];
 
     public function __construct(

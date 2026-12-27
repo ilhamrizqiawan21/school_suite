@@ -10,6 +10,7 @@ use App\Modules\Academic\Application\Services\TeacherDirectoryService;
 use App\Modules\Admissions\Application\Policies\AdmissionsPolicy;
 use App\Modules\Admissions\Application\Services\AdmissionWorkflowService;
 use App\Modules\Admissions\Application\Services\CandidatePortalService;
+use App\Modules\Admissions\Application\Services\PublicAdmissionPageService;
 use App\Modules\Admissions\Infrastructure\Models\AdmissionApplicant;
 use App\Modules\Admissions\Infrastructure\Models\AdmissionApplicantDocument;
 use App\Modules\Admissions\Infrastructure\Models\AdmissionApplicantScore;
@@ -18,6 +19,7 @@ use App\Modules\Admissions\Infrastructure\Models\AdmissionPeriod;
 use App\Modules\Admissions\Infrastructure\Models\AdmissionSelectionCriterion;
 use App\Modules\Admissions\Infrastructure\Models\AdmissionTrack;
 use App\Modules\Core\Application\Services\ExternalApplicantAuthService;
+use App\Modules\Core\Application\Services\PortalPageService;
 use App\Modules\Core\Application\Services\SchoolScopeService;
 use App\Modules\Core\Application\Services\ServiceTicketService;
 use App\Modules\Core\Domain\ServiceWorkflowMap;
@@ -34,6 +36,7 @@ use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
 use InvalidArgumentException;
+use Symfony\Component\HttpFoundation\Response as SymfonyResponse;
 
 class AdmissionsController extends Controller
 {
@@ -45,6 +48,8 @@ class AdmissionsController extends Controller
         private readonly ServiceTicketService $ticketService,
         private readonly SchoolScopeService $schoolScope,
         private readonly AuditLogger $auditLogger,
+        private readonly PublicAdmissionPageService $admissionPages,
+        private readonly PortalPageService $portalPages,
     ) {}
 
     public function index(Request $request, AdmissionsPolicy $policy): Response
@@ -52,10 +57,18 @@ class AdmissionsController extends Controller
         return $this->render($request, $policy, 'dashboard');
     }
 
-    public function publicIndex(Request $request): Response
+    public function publicIndex(Request $request): Response|SymfonyResponse
     {
         $school = $this->schoolScope->getPrimaryPublicSnapshot();
         $schoolId = (int) $school['id'];
+
+        if ($this->portalPages->enabled()) {
+            return $this->portalPages->renderPrimary($request, 'admissions', [
+                'periods' => $this->admissionPages->periods($schoolId),
+                'closed' => $this->portalPages->closedMessage($this->portalPages->primarySchool(), 'ppdb'),
+            ]);
+        }
+
         $periods = AdmissionPeriod::query()
             ->where('school_id', $schoolId)
             ->whereIn('status', ['registration_open', 'verification', 'selection', 'announcement', 're_registration'])
@@ -124,6 +137,41 @@ class AdmissionsController extends Controller
         ]);
     }
 
+    /** Formulir pendaftaran tema portal. Tema lain memuatnya di halaman SPMB. */
+    public function candidateForm(Request $request): Response|RedirectResponse
+    {
+        if (! $this->portalPages->enabled()) {
+            return redirect()->route('public.admissions');
+        }
+
+        return Inertia::render('Public/Admissions/PortalAdmissionForm', [
+            'tabs' => $this->portalPages->tabs($request, 'spmb'),
+            'closed' => $this->portalPages->closedMessage($this->portalPages->primarySchool(), 'ppdb'),
+            'tracks' => $this->admissionPages->openTracks((int) $this->schoolScope->getPrimaryPublicSnapshot()['id']),
+            'issuedReceipt' => $request->session()->get('issued_ppdb_receipt'),
+        ]);
+    }
+
+    public function candidateStatus(Request $request): Response|RedirectResponse
+    {
+        if (! $this->portalPages->enabled()) {
+            return redirect()->route('public.admissions');
+        }
+
+        return Inertia::render('Public/Admissions/PortalAdmissionStatus', [
+            'tabs' => $this->portalPages->tabs($request, 'spmb'),
+            'applications' => $this->admissionPages->applications($request, (int) $this->schoolScope->getPrimaryPublicSnapshot()['id']),
+        ]);
+    }
+
+    /** Menutup data pendaftaran di perangkat bersama. */
+    public function candidateFinish(Request $request): RedirectResponse
+    {
+        $request->session()->forget(PublicAdmissionPageService::SESSION_ACCESS);
+
+        return redirect()->route('public.admissions.status');
+    }
+
     public function candidateRegister(Request $request): RedirectResponse
     {
         $school = $this->schoolScope->getPrimaryPublicSnapshot();
@@ -160,7 +208,7 @@ class AdmissionsController extends Controller
         $applicant = $result['applicant'];
         $request->session()->put("ppdb_candidate_access.{$applicant->id}", true);
 
-        return redirect()->route('public.admissions')
+        return redirect()->route($this->portalPages->enabled() ? 'public.admissions.form' : 'public.admissions')
             ->with('message', "Pendaftaran PPDB berhasil ({$applicant->registration_no}). Simpan nomor pendaftaran dan PIN Anda.")
             ->with('issued_ppdb_receipt', [
                 'id' => (int) $applicant->id,
@@ -183,6 +231,12 @@ class AdmissionsController extends Controller
         $res = $this->candidatePortal->lookupStatus($schoolId, $validated['registration_no'], $validated['pin']);
         if (! empty($res['authorized']) && ! empty($res['applicant']['id'])) {
             $request->session()->put("ppdb_candidate_access.{$res['applicant']['id']}", true);
+        }
+
+        if ($this->portalPages->enabled()) {
+            return empty($res['authorized'])
+                ? back()->withErrors(['pin' => $res['message']])
+                : redirect()->route('public.admissions.status');
         }
 
         return redirect()->route('public.admissions')

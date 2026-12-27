@@ -330,6 +330,7 @@ main.pt { width: 100%; max-width: none; padding: 0; }
 .pt-table thead th { border-color: var(--pt-ink); color: var(--pt-muted); font-size: .9375rem; }
 .pt-table :is(th, td):not(:first-child) { width: 5.5rem; text-align: right; font-variant-numeric: tabular-nums; }
 .pt-table td { font-weight: 600; }
+.pt-table-note { display: block; color: var(--pt-muted); }
 .pt-more { margin-top: 28px; border-top: 1px solid var(--pt-line-strong); }
 .pt-more summary { display: flex; align-items: center; min-height: 48px; color: var(--pt-link); font-weight: 600; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
 .pt-more .pt-form { padding-top: 8px; }

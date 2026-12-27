@@ -10,11 +10,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class AdmissionReRegistration extends Model
 {
-    protected $fillable = ['applicant_id', 'status', 'notes', 'student_id', 'confirmed_by', 'confirmed_at'];
+    protected $fillable = ['applicant_id', 'status', 'notes', 'student_id', 'confirmed_by', 'confirmed_at', 'submitted_by_candidate_at'];
 
     protected function casts(): array
     {
-        return ['applicant_id' => 'integer', 'student_id' => 'integer', 'confirmed_by' => 'integer', 'confirmed_at' => 'datetime'];
+        return ['applicant_id' => 'integer', 'student_id' => 'integer', 'confirmed_by' => 'integer', 'confirmed_at' => 'datetime', 'submitted_by_candidate_at' => 'datetime'];
     }
 
     /** @return BelongsTo<AdmissionApplicant, $this> */
