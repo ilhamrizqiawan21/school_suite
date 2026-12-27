@@ -237,7 +237,7 @@ class LegalizationService
                 ? 'administration.power-of-attorney'
                 : 'administration.sptjm';
 
-            $qrDataUri = $this->buildQrDataUri(url('/verifikasi?code='.urlencode($docNumberHint)));
+            $qrDataUri = $this->buildQrDataUri(url('/verifikasi?code='.urlencode($verificationToken)));
 
             $bytes = Pdf::loadView($view, [
                 'school' => $school,

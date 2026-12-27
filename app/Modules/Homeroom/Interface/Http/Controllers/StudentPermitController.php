@@ -55,7 +55,8 @@ class StudentPermitController extends Controller
         $portal = $this->portalPages->enabled();
 
         return Inertia::render($portal ? 'Public/Services/PortalStudentPermit' : 'Public/Services/StudentPermit', [
-            'tabs' => $portal ? $this->portalPages->tabs($request, 'layanan') : [],
+            'tabs' => [],
+            ...$this->portalPages->serviceProps($request, 'izin-siswa'),
             'school' => [
                 'name' => $school['name'],
                 'logo_url' => $school['logo_url'] ?? null,

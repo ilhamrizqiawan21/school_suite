@@ -9,6 +9,7 @@ use App\Modules\Administration\Application\Services\LegalizationService;
 use App\Modules\Administration\Infrastructure\Models\LegalizationRequest;
 use App\Modules\Core\Application\Services\AccessScopeService;
 use App\Modules\Core\Application\Services\ExternalApplicantAuthService;
+use App\Modules\Core\Application\Services\PortalPageService;
 use App\Modules\Core\Application\Services\SchoolScopeService;
 use App\Modules\Core\Application\Services\ServiceDocumentService;
 use App\Modules\Core\Domain\RoleEnum;
@@ -28,6 +29,7 @@ class LegalizationController extends Controller
         private readonly SchoolScopeService $schoolScope,
         private readonly ServiceDocumentService $documentService,
         private readonly AccessScopeService $accessScope,
+        private readonly PortalPageService $portalPages,
     ) {}
 
     public function publicIndex(Request $request): Response
@@ -53,7 +55,7 @@ class LegalizationController extends Controller
             ->values()
             ->all();
 
-        return Inertia::render('Public/Services/Legalization', [
+        return Inertia::render($this->portalPages->component('Legalization'), [
             'school' => [
                 'name' => $school['name'],
                 'address' => $school['address'] ?? null,
@@ -63,6 +65,7 @@ class LegalizationController extends Controller
             'myRequests' => $myRequests,
             'issuedReceipt' => $request->session()->get('issued_legalization_receipt'),
             'contentBlocks' => $school['content_blocks'] ?? [],
+            ...$this->portalPages->serviceProps($request, 'legalisir'),
         ]);
     }
 
@@ -126,7 +129,7 @@ class LegalizationController extends Controller
     {
         $school = $this->schoolScope->getPrimaryPublicSnapshot();
 
-        return Inertia::render('Public/Services/PowerOfAttorney', [
+        return Inertia::render($this->portalPages->component('PowerOfAttorney'), [
             'school' => [
                 'name' => $school['name'],
                 'logo_url' => $school['logo_url'] ?? null,
@@ -134,6 +137,7 @@ class LegalizationController extends Controller
             ],
             'legalizationCode' => trim((string) $request->query('kode', '')),
             'generatedDocument' => $request->session()->get('generated_auth_document'),
+            ...$this->portalPages->serviceProps($request, 'legalisir'),
         ]);
     }
 

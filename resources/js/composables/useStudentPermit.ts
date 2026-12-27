@@ -1,4 +1,7 @@
+import { failureHandlers } from '@/composables/usePortalForm';
+import { useSignaturePad } from '@/composables/useSignaturePad';
 import { appUrl } from '@/lib/appUrl';
+import { compressImage, MAX_UPLOAD_BYTES } from '@/lib/uploadFile';
 import { useForm } from '@inertiajs/vue3';
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
 
@@ -35,7 +38,8 @@ export interface StudentPermitProps {
 export type PublicPermit = Pick<PermitRow, 'ticket_code' | 'type_label' | 'start_date' | 'end_date' | 'status' | 'status_label'>;
 
 /** Logika formulir izin siswa, dipakai bersama oleh tampilan bawaan dan tema portal. */
-export function useStudentPermit(props: StudentPermitProps, permitKinds: PermitKind[], onSubmitted: () => void) {
+export function useStudentPermit(props: StudentPermitProps, permitKinds: PermitKind[], onSubmitted: () => void, onFailure?: (message: string) => void) {
+    const failure = onFailure ? failureHandlers(onFailure) : {};
     const revisingPermit = ref<PermitRow | null>(null);
     const studentNisn = ref('');
     const studentName = ref('');
@@ -147,59 +151,14 @@ export function useStudentPermit(props: StudentPermitProps, permitKinds: PermitK
         if (!file) return;
         form.clearErrors('attachment');
         if (!['image/jpeg', 'image/png', 'application/pdf'].includes(file.type)) { form.setError('attachment', 'Format yang didukung: JPG, PNG, JPEG, PDF.'); return; }
-        let upload = file;
-        if (file.type.startsWith('image/')) {
-            try {
-                const bitmap = await createImageBitmap(file);
-                const scale = Math.min(1, 1600 / Math.max(bitmap.width, bitmap.height));
-                const canvas = document.createElement('canvas');
-                canvas.width = Math.round(bitmap.width * scale); canvas.height = Math.round(bitmap.height * scale);
-                canvas.getContext('2d')?.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-                bitmap.close();
-                const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/jpeg', .85));
-                if (blob && blob.size < file.size) upload = new File([blob], file.name.replace(/\.[^.]+$/, '.jpg'), { type: 'image/jpeg' });
-            } catch { /* Preserve the original file when browser image decoding is unavailable. */ }
-        }
-        if (upload.size > 5 * 1024 * 1024) { form.setError('attachment', 'Ukuran file maksimal 5 MB.'); return; }
+        const upload = await compressImage(file);
+        if (upload.size > MAX_UPLOAD_BYTES) { form.setError('attachment', 'Ukuran file maksimal 5 MB.'); return; }
         form.attachment = upload;
         if (upload.type.startsWith('image/')) attachmentPreview.value = URL.createObjectURL(upload);
     };
     onBeforeUnmount(() => { if (attachmentPreview.value) URL.revokeObjectURL(attachmentPreview.value); });
 
-    const signatureCanvas = ref<HTMLCanvasElement | null>(null);
-    let drawingSignature = false;
-    const signaturePoint = (event: PointerEvent) => {
-        const rect = signatureCanvas.value!.getBoundingClientRect();
-        return [(event.clientX - rect.left) * 600 / rect.width, (event.clientY - rect.top) * 180 / rect.height] as const;
-    };
-    const startSignature = (event: PointerEvent) => {
-        const canvas = signatureCanvas.value;
-        const context = canvas?.getContext('2d');
-        if (!canvas || !context) return;
-        canvas.setPointerCapture(event.pointerId);
-        context.lineWidth = 2;
-        context.lineCap = 'round';
-        context.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || 'CanvasText';
-        context.beginPath();
-        context.moveTo(...signaturePoint(event));
-        drawingSignature = true;
-    };
-    const moveSignature = (event: PointerEvent) => {
-        if (!drawingSignature) return;
-        const context = signatureCanvas.value?.getContext('2d');
-        context?.lineTo(...signaturePoint(event));
-        context?.stroke();
-    };
-    const finishSignature = () => {
-        if (!drawingSignature) return;
-        drawingSignature = false;
-        form.signature_data = signatureCanvas.value?.toDataURL('image/png') ?? '';
-    };
-    const clearSignature = () => {
-        drawingSignature = false;
-        signatureCanvas.value?.getContext('2d')?.clearRect(0, 0, 600, 180);
-        form.signature_data = '';
-    };
+    const { signatureCanvas, startSignature, moveSignature, finishSignature, clearSignature } = useSignaturePad((data) => { form.signature_data = data; });
 
     const revisionForm = useForm({
         start_date: '',
@@ -231,6 +190,7 @@ export function useStudentPermit(props: StudentPermitProps, permitKinds: PermitK
         form.post('/layanan/izin-siswa', {
             forceFormData: true,
             preserveScroll: true,
+            ...failure,
             onSuccess: () => {
                 form.one_time_token = '';
                 form.idempotency_key = `izin-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
@@ -245,6 +205,7 @@ export function useStudentPermit(props: StudentPermitProps, permitKinds: PermitK
         revisionForm.post(`/layanan/izin-siswa/${revisingPermit.value.id}/perbaiki`, {
             forceFormData: true,
             preserveScroll: true,
+            ...failure,
             onSuccess: () => {
                 revisingPermit.value = null;
             },

@@ -6,6 +6,7 @@ namespace App\Modules\Core\Interface\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Modules\Core\Application\Services\ExternalApplicantAuthService;
+use App\Modules\Core\Application\Services\PortalPageService;
 use App\Modules\Core\Application\Services\SchoolScopeService;
 use App\Modules\Core\Infrastructure\Models\School;
 use Illuminate\Http\RedirectResponse;
@@ -13,6 +14,7 @@ use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Inertia\Response;
+use Symfony\Component\HttpFoundation\Response as BaseResponse;
 
 class ExternalApplicantAuthController extends Controller
 {
@@ -28,9 +30,10 @@ class ExternalApplicantAuthController extends Controller
     public function __construct(
         private readonly ExternalApplicantAuthService $applicantAuth,
         private readonly SchoolScopeService $schoolScope,
+        private readonly PortalPageService $portalPages,
     ) {}
 
-    public function show(Request $request): Response
+    public function show(Request $request): Response|BaseResponse
     {
         $school = School::query()->firstOrFail();
         $requestedReturn = trim((string) $request->query('return_to', ''));
@@ -38,6 +41,15 @@ class ExternalApplicantAuthController extends Controller
         $returnToTracer = $safeReturnPath === '/layanan/tracer-alumni';
         $request->session()->put('tracer_alumni_return', $returnToTracer);
         $request->session()->put('external_applicant_return_to', $safeReturnPath);
+
+        if ($this->portalPages->enabled()) {
+            return $this->portalPages->render($request, $school, 'applicant-account', [
+                'applicant' => $this->applicantAuth->currentFromSession($request, (int) $school->id),
+                'applicantTypes' => ['alumni' => 'Alumni', 'external_agency' => 'Instansi', 'guardian' => 'Orang tua atau wali', 'student' => 'Siswa', 'general' => 'Warga umum'],
+                'returnToTracer' => $returnToTracer,
+                'message' => session('message'),
+            ]);
+        }
 
         return Inertia::render('Public/Services/PtspAccount', [
             'school' => $this->schoolPayload($school),

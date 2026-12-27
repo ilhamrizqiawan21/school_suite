@@ -8,6 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Modules\Academic\Application\Services\AcademicQueryService;
 use App\Modules\Administration\Application\Services\GuestbookService;
 use App\Modules\Administration\Infrastructure\Models\GuestbookVisit;
+use App\Modules\Core\Application\Services\PortalPageService;
 use App\Modules\Core\Application\Services\SchoolScopeService;
 use App\Shared\Files\PrivateStorageService;
 use Illuminate\Http\RedirectResponse;
@@ -30,6 +31,7 @@ class GuestbookController extends Controller
         private readonly AcademicQueryService $academicQuery,
         private readonly SchoolScopeService $schoolScope,
         private readonly PrivateStorageService $storage,
+        private readonly PortalPageService $portalPages,
     ) {}
 
     /**
@@ -41,7 +43,7 @@ class GuestbookController extends Controller
         $school = $this->schoolScope->getPrimaryPublicSnapshot();
         $schoolId = (int) $school['id'];
 
-        return Inertia::render('Public/Services/Guestbook', [
+        return Inertia::render($this->portalPages->component('Guestbook'), [
             'school' => [
                 'name' => $school['name'],
                 'logo_url' => $school['logo_url'] ?? null,
@@ -55,6 +57,7 @@ class GuestbookController extends Controller
                 ->all(),
             'hosts' => $this->academicQuery->getPublicDirectoryTeachers($schoolId),
             'confirmationSlip' => $request->session()->get('guestbook_confirmation_slip'),
+            ...$this->portalPages->serviceProps($request, 'buku-tamu'),
         ]);
     }
 

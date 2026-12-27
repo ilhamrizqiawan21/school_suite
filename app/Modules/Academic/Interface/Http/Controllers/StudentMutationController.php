@@ -11,6 +11,7 @@ use App\Modules\Academic\Infrastructure\Models\ClassGroup;
 use App\Modules\Academic\Infrastructure\Models\StudentMutation;
 use App\Modules\Academic\Infrastructure\Models\Term;
 use App\Modules\Core\Application\Services\AccessScopeService;
+use App\Modules\Core\Application\Services\PortalPageService;
 use App\Modules\Core\Application\Services\SchoolScopeService;
 use App\Modules\Core\Application\Services\ServiceDocumentService;
 use App\Modules\Core\Domain\RoleEnum;
@@ -30,6 +31,7 @@ class StudentMutationController extends Controller
         private readonly AccessScopeService $accessScope,
         private readonly SchoolScopeService $schoolScope,
         private readonly ServiceDocumentService $documentService,
+        private readonly PortalPageService $portalPages,
     ) {}
 
     public function publicIndex(Request $request): Response
@@ -69,7 +71,7 @@ class StudentMutationController extends Controller
             ->orderBy('name')
             ->get(['id', 'name', 'grade_level']);
 
-        return Inertia::render('Public/Services/Mutation', [
+        return Inertia::render($this->portalPages->component('Mutation'), [
             'school' => [
                 'name' => $school['name'],
                 'logo_url' => $school['logo_url'] ?? null,
@@ -82,6 +84,7 @@ class StudentMutationController extends Controller
             'classes' => $classes,
             'myMutations' => $myMutations,
             'issuedReceipt' => $request->session()->get('issued_mutation_receipt'),
+            ...$this->portalPages->serviceProps($request, 'mutasi-siswa'),
         ]);
     }
 

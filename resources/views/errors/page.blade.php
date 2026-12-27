@@ -2,6 +2,8 @@
     $copy = match ($status) {
         403 => ['403 — Akses tidak diizinkan', 'Akun Anda tidak memiliki izin untuk membuka halaman ini. Hubungi administrator sekolah bila diperlukan.'],
         404 => ['404 — Halaman tidak ditemukan', 'Halaman yang Anda cari mungkin telah dipindahkan, dihapus, atau alamatnya tidak sesuai.'],
+        419 => ['Halaman terlalu lama terbuka', 'Kembali ke halaman sebelumnya, muat ulang, lalu kirim lagi.'],
+        429 => ['Terlalu banyak permintaan', 'Tunggu satu menit, lalu coba lagi.'],
         503 => ['503 — Sistem sedang pemeliharaan', 'Layanan sedang tidak tersedia untuk sementara. Silakan periksa kembali beberapa saat lagi.'],
         default => [$status.' — Terjadi kesalahan sistem', 'Sistem gagal memproses permintaan Anda. Silakan coba kembali beberapa saat lagi.'],
     };

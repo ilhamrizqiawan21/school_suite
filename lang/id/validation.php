@@ -104,7 +104,9 @@ return [
     'uploaded' => ':attribute gagal diunggah.',
     'url' => 'Format URL :attribute tidak sah.',
 
-    'custom' => [],
+    'custom' => [
+        'password' => ['confirmed' => 'Kedua kata sandi tidak sama.'],
+    ],
 
     'attributes' => [
         'nis' => 'NIS',
@@ -136,5 +138,26 @@ return [
         'subject' => 'Perihal',
         'file' => 'Berkas',
         'nip' => 'NIP',
+        'visitor_name' => 'Nama',
+        'visitor_phone' => 'Nomor telepon',
+        'visitor_organization' => 'Asal instansi',
+        'applicant_name' => 'Nama',
+        'applicant_phone' => 'Nomor WhatsApp',
+        'applicant_email' => 'Email',
+        'applicant_type' => 'Jenis pemohon',
+        'full_name' => 'Nama',
+        'contact_email' => 'Email',
+        'purpose' => 'Keperluan',
+        'graduation_year' => 'Tahun lulus',
+        'copy_count' => 'Jumlah lembar',
+        'certificate_number' => 'Nomor dokumen',
+        'letter_number' => 'Nomor surat',
+        'letter_date' => 'Tanggal surat',
+        'primary_pdf' => 'Berkas surat',
+        'attachments.*' => 'Berkas',
+        'supporting_files.*' => 'Lampiran',
+        'evidence_files.*' => 'Bukti',
+        'agreement_accepted' => 'Pernyataan',
+        'statement_accepted' => 'Pernyataan',
     ],
 ];

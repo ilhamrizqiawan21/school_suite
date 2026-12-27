@@ -8,6 +8,8 @@ use App\Http\Controllers\Controller;
 use App\Modules\Administration\Application\Services\PtspWorkflowService;
 use App\Modules\Administration\Infrastructure\Models\PtspRequest;
 use App\Modules\Core\Application\Services\ExternalApplicantAuthService;
+use App\Modules\Core\Application\Services\PortalPageService;
+use App\Modules\Core\Application\Services\PortalServicePageService;
 use App\Modules\Core\Application\Services\SchoolScopeService;
 use App\Modules\Core\Application\Services\ServiceDocumentService;
 use App\Modules\Core\Application\Services\ServiceTicketService;
@@ -19,9 +21,11 @@ use Illuminate\Http\Response as HttpResponse;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
+use Symfony\Component\HttpFoundation\Response as BaseResponse;
 
 class PtspPublicController extends Controller
 {
@@ -31,6 +35,8 @@ class PtspPublicController extends Controller
         private readonly ServiceTicketService $ticketService,
         private readonly ServiceDocumentService $documentService,
         private readonly SchoolScopeService $schoolScope,
+        private readonly PortalPageService $portalPages,
+        private readonly PortalServicePageService $portalServices,
     ) {}
 
     public function index(Request $request): Response
@@ -56,7 +62,7 @@ class PtspPublicController extends Controller
             );
         }
 
-        return Inertia::render('Public/Services/Ptsp', [
+        return Inertia::render($this->portalPages->component('Ptsp'), [
             'school' => $this->schoolPayload($school),
             'contentBlocks' => $school['content_blocks'] ?? [],
             'catalog' => $this->ptsp->listCatalogForPublic($schoolId),
@@ -81,6 +87,7 @@ class PtspPublicController extends Controller
                 ['value' => 'alumni', 'label' => 'Alumni'],
                 ['value' => 'external_agency', 'label' => 'Instansi / Mitra'],
             ],
+            ...$this->portalPages->serviceProps($request, 'ptsp'),
         ]);
     }
 
@@ -222,7 +229,7 @@ class PtspPublicController extends Controller
             ->with('message', 'Permohonan PTSP berhasil diajukan dan resi diterbitkan.');
     }
 
-    public function receipt(Request $request, string $ticketCode): Response
+    public function receipt(Request $request, string $ticketCode): Response|BaseResponse
     {
         $school = $this->schoolScope->getPrimaryPublicSnapshot();
         $schoolId = (int) $school['id'];
@@ -230,6 +237,12 @@ class PtspPublicController extends Controller
 
         abort_if($found === null, 404);
         $this->authorizeApplicantOrVerified($request, $schoolId, $found['model'], $ticketCode);
+
+        if ($this->portalPages->enabled()) {
+            $primary = $this->portalPages->primarySchool();
+
+            return $this->portalPages->render($request, $primary, 'ptsp-receipt', $this->portalServices->ptspReceipt($primary, $found['serialized'], $request->session()->get('ptsp_issued_secret')));
+        }
 
         return Inertia::render('Public/Services/PtspReceipt', [
             'school' => $this->schoolPayload($school),
@@ -267,10 +280,12 @@ class PtspPublicController extends Controller
         abort_if($found === null, 404);
         $this->authorizeApplicantOrVerified($request, $schoolId, $found['model'], $ticketCode);
 
-        return Inertia::render('Public/Services/PtspRevision', [
+        return Inertia::render($this->portalPages->component('PtspRevision'), [
             'school' => $this->schoolPayload($school),
             'ptspRequest' => $found['serialized'],
             'verificationSecret' => trim((string) $request->query('secret', '')),
+            ...$this->portalPages->serviceProps($request, 'ptsp'),
+            ...($this->portalPages->enabled() ? ['needsPin' => $this->revisionNeedsPin($request, $schoolId, $found['model'], $ticketCode)] : []),
         ]);
     }
 
@@ -295,6 +310,15 @@ class PtspPublicController extends Controller
         $secret = trim((string) ($validated['verification_secret'] ?? ''));
         if ($secret === '' && $request->session()->get("ptsp_verified_secret.{$ticketCode}")) {
             $secret = (string) $request->session()->get("ptsp_verified_secret.{$ticketCode}");
+        }
+
+        // Di tema portal PIN yang salah menjadi pesan di isiannya, bukan halaman 403 yang menghapus isian.
+        if (
+            $this->portalPages->enabled()
+            && $this->revisionNeedsPin($request, $schoolId, $found['model'], $ticketCode)
+            && ! ($secret !== '' && $this->ticketService->verifyTicketSecret($schoolId, $ticketCode, $secret))
+        ) {
+            throw ValidationException::withMessages(['verification_secret' => 'PIN tidak cocok dengan nomor pengajuan ini.']);
         }
 
         $this->ptsp->resubmitRevision(
@@ -367,6 +391,15 @@ class PtspPublicController extends Controller
         $response->headers->set('X-Content-Type-Options', 'nosniff');
 
         return $response;
+    }
+
+    /** Pemilik permohonan dan pemegang PIN yang sudah diperiksa tidak perlu menulis PIN lagi. */
+    private function revisionNeedsPin(Request $request, int $schoolId, PtspRequest $ptspRequest, string $ticketCode): bool
+    {
+        $applicant = $this->applicantAuth->currentFromSession($request, $schoolId);
+
+        return ! $this->ptsp->isRequestOwner($ptspRequest, $request->user(), $applicant ? (int) $applicant['id'] : null, null)
+            && ! $request->session()->has("ptsp_verified_secret.{$ticketCode}");
     }
 
     private function authorizeApplicantOrVerified(Request $request, int $schoolId, PtspRequest $ptspRequest, string $ticketCode): void

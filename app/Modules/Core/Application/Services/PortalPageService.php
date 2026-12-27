@@ -47,7 +47,12 @@ class PortalPageService
     public function render(Request $request, School $school, string $view, array $data): Response
     {
         // Kunjungan Inertia dari halaman Vue harus memuat dokumen Blade secara utuh.
+        // Pesan sekali tampil (PIN, tanda terima) harus bertahan sampai dokumen itu dimuat.
         if ($request->header('X-Inertia')) {
+            if ($request->hasSession()) {
+                $request->session()->reflash();
+            }
+
             return Inertia::location($request->fullUrl());
         }
 
@@ -62,6 +67,50 @@ class PortalPageService
             ]),
             $isDraftPreview,
         );
+    }
+
+    /** @param array<string, mixed> $data */
+    public function renderPrimary(Request $request, string $view, array $data): Response
+    {
+        return $this->render($request, $this->primarySchool(), $view, $data);
+    }
+
+    /**
+     * Prop tambahan untuk halaman layanan Vue. Kosong pada tema lain.
+     *
+     * @return array<string, mixed>
+     */
+    public function serviceProps(Request $request, string $serviceCode): array
+    {
+        if (! $this->enabled()) {
+            return [];
+        }
+
+        return [
+            'tabs' => $this->tabs($request, 'layanan'),
+            'closed' => $this->closedMessage($this->primarySchool(), $serviceCode),
+            'statusLabels' => PortalServicePageService::STATUS_LABELS,
+        ];
+    }
+
+    /** Nama komponen Vue: versi portal memakai awalan `Portal` di folder yang sama. */
+    public function component(string $name): string
+    {
+        return 'Public/Services/'.($this->enabled() ? 'Portal' : '').$name;
+    }
+
+    public function closedMessage(School $school, string $serviceCode): ?string
+    {
+        $override = $this->portalService->serviceCatalogOverrides($school)[$serviceCode] ?? null;
+
+        return ($override['available'] ?? true) === false
+            ? (string) ($override['maintenance_message'] ?? PortalServicePageService::CLOSED_MESSAGE)
+            : null;
+    }
+
+    public function primarySchool(): School
+    {
+        return School::query()->findOrFail((int) $this->schoolScope->getPrimaryPublicSnapshot()['id']);
     }
 
     /** @return array<string, array{href: string, current: bool}> Tab untuk halaman Vue. */

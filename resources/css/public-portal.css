@@ -299,6 +299,43 @@ main.pt { width: 100%; max-width: none; padding: 0; }
 .pt-footer .pt-footer-end { margin-top: 24px; padding-top: 16px; border-top: 1px solid #ffffff40; font-size: .875rem; }
 .pt-footer :focus-visible { outline-color: #fff; }
 
+/* Tambahan formulir dan tanda terima layanan */
+.pt-below { margin-top: 18px; }
+.pt-below-wide { margin-top: 32px; }
+.pt-gap { margin-bottom: 14px; }
+.pt-actions + .pt-help { margin-top: 14px; }
+.pt-help + .pt-field { margin-top: 22px; }
+.pt-narrow { max-width: 640px; }
+.pt-choices label > span { padding-block: 8px; }
+.pt-choices small { display: block; color: var(--pt-muted); font-size: .9375rem; }
+.pt-check { display: flex; align-items: center; gap: 12px; min-height: 48px; cursor: pointer; }
+.pt-check input { width: 20px; height: 20px; flex: none; margin: 0; accent-color: var(--pt-primary); }
+.pt-urgent { margin-bottom: 20px; padding: 12px 14px; border-radius: var(--pt-radius); background: #fff3d6; color: #4d3200; }
+.pt-urgent a { color: inherit; font-weight: 600; }
+.pt-picked { margin-top: 10px; }
+.pt-picked li { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.pt-picked button { flex: none; }
+.pt-bullets { padding-left: 1.2em; list-style: disc; }
+.pt-bullets li { padding-block: 3px; }
+.pt-guest { max-width: 720px; }
+.pt-guest .pt-lead { margin-bottom: 24px; }
+.pt-back { padding-top: 20px; }
+.pt-back a, .pt-file-link { display: inline-flex; align-items: center; min-height: 44px; overflow-wrap: anywhere; }
+.pt-back + .pt-section { padding-top: 20px; }
+.pt-section .pt-statement { max-width: 24ch; font-size: 2rem; line-height: 1.15; }
+.pt-directory .pt-directory-title { margin-block: 14px 4px; font-size: 1.375rem; font-weight: 700; }
+.pt-directory-closed { display: grid; gap: 0 28px; padding-block: 14px; color: var(--pt-muted); }
+.pt-table { width: 100%; max-width: 640px; border-collapse: collapse; }
+.pt-table :is(th, td) { padding: 12px 0; border-bottom: 1px solid var(--pt-line); text-align: left; font-weight: 400; }
+.pt-table thead th { border-color: var(--pt-ink); color: var(--pt-muted); font-size: .9375rem; }
+.pt-table :is(th, td):not(:first-child) { width: 5.5rem; text-align: right; font-variant-numeric: tabular-nums; }
+.pt-table td { font-weight: 600; }
+.pt-more { margin-top: 28px; border-top: 1px solid var(--pt-line-strong); }
+.pt-more summary { display: flex; align-items: center; min-height: 48px; color: var(--pt-link); font-weight: 600; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.pt-more .pt-form { padding-top: 8px; }
+.pt-more h3 { margin-bottom: 12px; font-size: 1.25rem; font-weight: 600; }
+.pt-more .pt-form p:first-of-type { margin-bottom: 14px; }
+
 /* Kepala dan kaki lama di halaman Vue sudah diganti kerangka ini. */
 body[data-portal-shell='portal'] :is(.public-section-page > .section-footer, .public-organization > footer, .public-gallery > footer, .public-admissions > .public-footer, .surat-footer) { display: none !important; }
 
@@ -321,6 +358,8 @@ body[data-portal-shell='portal'] :is(.public-section-page > .section-footer, .pu
     .pt-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; align-items: end; }
     .pt-pair:has(.pt-error) { align-items: start; }
     .pt-choices { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; }
+    .pt-choices-wide { grid-template-columns: 1fr; }
+    .pt-stub-single { grid-template-columns: 1fr; }
     .pt-stub { grid-template-columns: 1.6fr 1fr; }
     .pt-stub > div + div { border-top: 0; border-left: 2px dashed var(--pt-line-strong); }
     .pt-reach > div { display: grid; grid-template-columns: 10rem 1fr; align-items: baseline; gap: 20px; }
@@ -354,7 +393,8 @@ body[data-portal-shell='portal'] :is(.public-section-page > .section-footer, .pu
     .pt-register { columns: 3; }
     .pt-article h1 { font-size: 3.75rem; }
     .pt-directory > section, .pt-step { display: grid; grid-template-columns: 17rem 1fr; gap: 0 40px; }
-    .pt-directory a { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: baseline; }
+    .pt-directory a, .pt-directory-closed { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: baseline; }
+    .pt-section .pt-statement { font-size: 2.75rem; }
     .pt-step > div { padding-top: 18px; }
     .pt-halves { grid-template-columns: 1fr 1fr; gap: 72px; }
     .pt-section.pt-ticket h2 { font-size: 4rem; }

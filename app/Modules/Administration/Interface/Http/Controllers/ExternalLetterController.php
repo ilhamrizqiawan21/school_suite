@@ -6,6 +6,8 @@ namespace App\Modules\Administration\Interface\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Modules\Administration\Application\Services\CorrespondenceService;
+use App\Modules\Core\Application\Services\PortalPageService;
+use App\Modules\Core\Application\Services\PortalServicePageService;
 use App\Modules\Core\Application\Services\SchoolScopeService;
 use App\Modules\Core\Application\Services\ServiceTicketService;
 use App\Modules\Core\Domain\RoleEnum;
@@ -16,6 +18,7 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Inertia\Response;
+use Symfony\Component\HttpFoundation\Response as BaseResponse;
 
 class ExternalLetterController extends Controller
 {
@@ -23,13 +26,15 @@ class ExternalLetterController extends Controller
         private readonly CorrespondenceService $correspondence,
         private readonly ServiceTicketService $ticketService,
         private readonly SchoolScopeService $schoolScope,
+        private readonly PortalPageService $portalPages,
+        private readonly PortalServicePageService $portalServices,
     ) {}
 
-    public function create(): Response
+    public function create(Request $request): Response
     {
         $school = $this->schoolScope->getPrimaryPublicSnapshot();
 
-        return Inertia::render('Public/Services/ExternalLetter', [
+        return Inertia::render($this->portalPages->component('ExternalLetter'), [
             'school' => [
                 'name' => $school['name'],
                 'logo_url' => $school['logo_url'] ?? null,
@@ -42,6 +47,7 @@ class ExternalLetterController extends Controller
                 ['value' => 'urgent', 'label' => 'Segera'],
                 ['value' => 'confidential', 'label' => 'Terbatas / Rahasia'],
             ],
+            ...$this->portalPages->serviceProps($request, 'surat-eksternal'),
         ]);
     }
 
@@ -94,7 +100,7 @@ class ExternalLetterController extends Controller
             ->with('message', 'Surat dinas eksternal berhasil diterima dan dicatat dalam agenda Tata Usaha.');
     }
 
-    public function receipt(Request $request, string $ticketCode): Response
+    public function receipt(Request $request, string $ticketCode): Response|BaseResponse
     {
         $school = $this->schoolScope->getPrimaryPublicSnapshot();
         $schoolId = (int) $school['id'];
@@ -102,6 +108,10 @@ class ExternalLetterController extends Controller
 
         abort_if($receipt === null, 404);
         $this->authorizeReceiptViewer($request, $schoolId, $ticketCode);
+
+        if ($this->portalPages->enabled()) {
+            return $this->portalPages->renderPrimary($request, 'letter-receipt', $this->portalServices->letterReceipt($receipt, $request->session()->get('external_letter_secret')));
+        }
 
         return Inertia::render('Public/Services/ExternalLetterReceipt', [
             'school' => [

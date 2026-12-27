@@ -35,7 +35,7 @@ class PortalServicePageService
         'Surat dan kunjungan' => [
             'ptsp' => ['Minta surat keterangan', 'Surat aktif, rekomendasi, dan urusan administrasi lain.', '/layanan/ptsp', 'ptsp tata usaha administrasi permohonan'],
             'surat-eksternal' => ['Kirim surat dinas', 'Untuk instansi, dengan tanda terima dari tata usaha.', '/layanan/surat-dinas', 'instansi surat masuk eksternal agenda'],
-            'buku-tamu' => ['Isi buku tamu', 'Catat rencana kunjungan sebelum datang.', '/layanan/buku-tamu', 'tamu kunjungan bertemu pegawai'],
+            'buku-tamu' => ['Isi buku tamu', 'Diisi saat Anda tiba di sekolah.', '/layanan/buku-tamu', 'tamu kunjungan bertemu pegawai'],
         ],
         'Pengaduan' => [
             'siap-lapor' => ['Lapor atau mengadu', 'Boleh dengan nama sendiri atau tanpa nama.', '/layanan/lapor', 'aduan pengaduan perundungan bullying satgas anonim'],
@@ -49,7 +49,7 @@ class PortalServicePageService
         ],
     ];
 
-    private const STATUS_LABELS = [
+    public const STATUS_LABELS = [
         ServiceWorkflowMap::STATUS_SUBMITTED => 'Diterima',
         ServiceWorkflowMap::STATUS_IN_REVIEW => 'Sedang diperiksa',
         ServiceWorkflowMap::STATUS_NEEDS_REVISION => 'Perlu diperbaiki',
@@ -59,6 +59,18 @@ class PortalServicePageService
         ServiceWorkflowMap::STATUS_CANCELLED => 'Dibatalkan',
         ServiceWorkflowMap::STATUS_EXPIRED => 'Kedaluwarsa',
     ];
+
+    /** Kunci sama dengan ComplaintReportService::CATEGORIES; labelnya dipendekkan untuk pelapor. */
+    private const COMPLAINT_LABELS = [
+        'perundungan' => 'Perundungan atau kekerasan',
+        'keselamatan' => 'Keamanan di sekolah',
+        'staf' => 'Sikap guru atau staf',
+        'akademik' => 'Pelajaran dan nilai',
+        'fasilitas' => 'Gedung dan fasilitas',
+        'lainnya' => 'Hal lain',
+    ];
+
+    private const URGENCY_LABELS = ['ordinary' => 'Biasa', 'important' => 'Penting', 'urgent' => 'Segera', 'confidential' => 'Rahasia'];
 
     private const SERVICE_LABELS = [
         'ptsp' => 'Surat dan administrasi',
@@ -125,7 +137,10 @@ class PortalServicePageService
                 'service' => $ticket['meta']['service_name'] ?? self::SERVICE_LABELS[$ticket['service_type']] ?? $ticket['service_label'],
                 'agenda' => $ticket['meta']['agenda_number'] ?? null,
                 'status' => self::statusLabel((string) $ticket['public_status']),
-                'summary' => trim((string) $ticket['public_summary']) ?: null,
+                // Ringkasan awal dari tiap modul memuat istilah dan kode internal.
+                'summary' => $ticket['public_status'] === ServiceWorkflowMap::STATUS_SUBMITTED
+                    ? 'Sudah masuk dan menunggu diperiksa.'
+                    : (trim((string) $ticket['public_summary']) ?: null),
                 'receipt_url' => $ticket['actions']['receipt_url'] ?? null,
                 'revision_url' => $ticket['actions']['revision_url'] ?? null,
                 'documents' => array_map(static fn (array $document): array => [
@@ -176,6 +191,146 @@ class PortalServicePageService
                 ]) : [],
             ],
         ];
+    }
+
+    /** @return list<array{value: string, label: string}> */
+    public static function complaintCategories(): array
+    {
+        return array_map(
+            static fn (string $value, string $label): array => ['value' => $value, 'label' => $label],
+            array_keys(self::COMPLAINT_LABELS),
+            self::COMPLAINT_LABELS,
+        );
+    }
+
+    /**
+     * @param  array<string, mixed>  $summary  Hasil ComplaintReportService::publicTransparencySummary()
+     * @return array<string, mixed>
+     */
+    public function complaintSummary(array $summary): array
+    {
+        return [
+            'totals' => $summary['totals'],
+            'categories' => array_values(array_map(static fn (array $row): array => [
+                'label' => self::COMPLAINT_LABELS[$row['category']] ?? $row['label'],
+                'total' => $row['total'],
+                'resolved' => $row['resolved'],
+            ], array_filter($summary['by_category'], static fn (array $row): bool => $row['total'] > 0))),
+            'stories' => array_map(static fn (array $row): array => [
+                'category' => self::COMPLAINT_LABELS[$row['category']] ?? $row['category_label'],
+                'summary' => $row['summary'],
+                'closed_at' => self::date($row['resolved_at']),
+            ], $summary['published_summaries']),
+        ];
+    }
+
+    /**
+     * @param  array{released: bool, release_at: ?string, title: ?string}  $schedule
+     * @param  array<string, mixed>|null  $result  Hasil GraduationService::checkPortalResult()
+     * @return array<string, mixed>
+     */
+    public function graduation(School $school, array $schedule, ?array $result): array
+    {
+        $record = ($result['released'] ?? false) ? ($result['record'] ?? null) : null;
+
+        return [
+            'title' => $schedule['title'],
+            'open' => $schedule['released'],
+            'releaseAt' => self::localTime($school, $schedule['release_at']),
+            'problem' => match (true) {
+                $result === null, $record !== null => null,
+                ($result['found'] ?? false) => 'Hasil untuk siswa ini belum dibuka.',
+                default => 'NISN dan PIN tidak cocok. Periksa lagi, atau tanyakan kepada wali kelas.',
+            },
+            'record' => $record === null ? null : [
+                'id' => $record['id'],
+                'name' => $record['student_name'],
+                'passed' => $record['decision'] === 'graduated',
+                'batch' => $record['batch_title'],
+                'has_letter' => $record['has_skl_pdf'],
+                'rows' => self::filledRows([
+                    'NISN' => $record['nisn'],
+                    'Nomor surat keterangan lulus' => $record['skl_number'],
+                    'Nilai rata-rata' => $record['average_score'] === null ? null : number_format($record['average_score'], 2, ',', '.'),
+                ]),
+            ],
+        ];
+    }
+
+    /**
+     * @param  array<string, mixed>  $receipt  Hasil CorrespondenceService::findExternalReceiptByTicketCode()
+     * @return array<string, mixed>
+     */
+    public function letterReceipt(array $receipt, ?string $secret): array
+    {
+        $record = $receipt['record'];
+
+        return [
+            'ticketCode' => $receipt['ticket']['ticket_code'],
+            'status' => self::statusLabel((string) $receipt['ticket']['public_status']),
+            'secret' => $secret,
+            'rows' => self::filledRows([
+                'Nomor agenda' => $record['agenda_number'],
+                'Diterima' => self::date($record['received_at']),
+                'Dari' => $record['agency_name'],
+                'Nomor surat' => $record['letter_number'],
+                'Tanggal surat' => self::date($record['letter_date']),
+                'Sifat' => self::URGENCY_LABELS[$record['urgency']] ?? null,
+                'Perihal' => $record['subject'],
+                'Penghubung' => implode(', ', array_filter([$record['contact_person'], $record['contact_position']])),
+                'Diteruskan ke' => $record['disposition'],
+            ]),
+        ];
+    }
+
+    /**
+     * @param  array<string, mixed>  $request  Hasil PtspWorkflowService::findByTicketCode()['serialized']
+     * @return array<string, mixed>
+     */
+    public function ptspReceipt(School $school, array $request, ?string $secret): array
+    {
+        $status = (string) $request['status'];
+
+        return [
+            'ticketCode' => $request['ticket_code'],
+            'service' => $request['service_snapshot']['name'] ?? 'Permohonan surat',
+            'status' => self::statusLabel($status),
+            'secret' => $secret,
+            'note' => match ($status) {
+                ServiceWorkflowMap::STATUS_NEEDS_REVISION => $request['revision_note'],
+                ServiceWorkflowMap::STATUS_REJECTED => $request['rejection_reason'],
+                default => null,
+            },
+            'canRevise' => $status === ServiceWorkflowMap::STATUS_NEEDS_REVISION,
+            'canCancel' => in_array($status, [ServiceWorkflowMap::STATUS_SUBMITTED, ServiceWorkflowMap::STATUS_NEEDS_REVISION], true),
+            'rows' => self::filledRows([
+                'Pemohon' => $request['applicant_name'],
+                'Instansi' => $request['applicant_organization'],
+                'Keperluan' => $request['purpose'],
+                'Dikirim' => self::localTime($school, $request['submitted_at']),
+                'Perkiraan selesai' => $request['service_snapshot']['estimated_duration'] ?? null,
+                'Diambil oleh' => $request['physical_pickup_name'],
+                'Waktu pengambilan' => self::localTime($school, $request['physical_pickup_at']),
+            ]),
+            'results' => self::ptspDocuments($request['documents'], true),
+            'attachments' => self::ptspDocuments($request['documents'], false),
+            'timeline' => array_map(static fn (array $step): array => [
+                'status' => self::statusLabel((string) $step['public_status']),
+                'at' => self::localTime($school, $step['created_at'] ?? null),
+            ], $request['transitions']),
+        ];
+    }
+
+    /**
+     * @param  list<array<string, mixed>>  $documents
+     * @return list<array{id: int, name: string, number: ?string}>
+     */
+    private static function ptspDocuments(array $documents, bool $issued): array
+    {
+        return array_values(array_map(
+            static fn (array $document): array => ['id' => (int) $document['id'], 'name' => $document['original_name'], 'number' => $document['document_number'] ?? null],
+            array_filter($documents, static fn (array $document): bool => ($document['document_kind'] !== 'attachment') === $issued),
+        ));
     }
 
     public static function statusLabel(string $status): string

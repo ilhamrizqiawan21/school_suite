@@ -6,6 +6,8 @@ namespace App\Modules\Homeroom\Interface\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Modules\Core\Application\Services\PortalPageService;
+use App\Modules\Core\Application\Services\PortalServicePageService;
 use App\Modules\Core\Application\Services\SchoolScopeService;
 use App\Modules\Core\Application\Services\ServiceDocumentService;
 use App\Modules\Core\Domain\RoleEnum;
@@ -18,6 +20,7 @@ use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Inertia\Response;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
+use Symfony\Component\HttpFoundation\Response as BaseResponse;
 
 class ComplaintController extends Controller
 {
@@ -25,13 +28,15 @@ class ComplaintController extends Controller
         private readonly ComplaintReportService $complaintService,
         private readonly SchoolScopeService $schoolScope,
         private readonly ServiceDocumentService $documentService,
+        private readonly PortalPageService $portalPages,
+        private readonly PortalServicePageService $portalServices,
     ) {}
 
     public function publicCreate(Request $request): Response
     {
         $school = $this->schoolScope->getPrimaryPublicSnapshot();
 
-        return Inertia::render('Public/Services/Complaint', [
+        return Inertia::render($this->portalPages->component('Complaint'), [
             'school' => [
                 'name' => $school['name'],
                 'logo_url' => $school['logo_url'] ?? null,
@@ -44,6 +49,8 @@ class ComplaintController extends Controller
             'issuedReceipt' => $request->session()->get('issued_complaint_receipt'),
             'transparency' => $this->complaintService->publicTransparencySummary((int) $school['id']),
             'contentBlocks' => $school['content_blocks'] ?? [],
+            ...$this->portalPages->serviceProps($request, 'siap-lapor'),
+            ...($this->portalPages->enabled() ? ['categories' => PortalServicePageService::complaintCategories()] : []),
         ]);
     }
 
@@ -91,10 +98,14 @@ class ComplaintController extends Controller
             ]);
     }
 
-    public function transparencyIndex(): Response
+    public function transparencyIndex(Request $request): Response|BaseResponse
     {
         $school = $this->schoolScope->getPrimaryPublicSnapshot();
         $schoolId = (int) $school['id'];
+
+        if ($this->portalPages->enabled()) {
+            return $this->portalPages->renderPrimary($request, 'complaints', $this->portalServices->complaintSummary($this->complaintService->publicTransparencySummary($schoolId)));
+        }
 
         return Inertia::render('Public/Services/ComplaintTransparency', [
             'school' => [

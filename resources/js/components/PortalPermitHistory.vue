@@ -5,6 +5,7 @@ import { appUrl } from '@/lib/appUrl';
 /** Izin milik orang tua atau siswa yang sudah masuk, beserta formulir perbaikannya. */
 const props = defineProps<{
     permits: PermitRow[];
+    failure: string;
     permit: ReturnType<typeof useStudentPermit>;
     period: (start: string, end: string) => string;
 }>();
@@ -36,6 +37,7 @@ const pickFile = (event: Event) => { revisionForm.attachment = (event.target as 
                         <div class="pt-field"><label for="revisi-judul">Izin untuk apa?</label><input id="revisi-judul" v-model="revisionForm.title" required maxlength="200"><p v-if="revisionForm.errors.title" class="pt-error">{{ revisionForm.errors.title }}</p></div>
                         <div class="pt-field"><label for="revisi-alasan">Keterangan untuk wali kelas</label><textarea id="revisi-alasan" v-model="revisionForm.reason" rows="3" required maxlength="3000"></textarea><p v-if="revisionForm.errors.reason" class="pt-error">{{ revisionForm.errors.reason }}</p></div>
                         <div class="pt-field"><label for="revisi-bukti">Bukti baru (bila perlu diganti)</label><input id="revisi-bukti" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp" @change="pickFile"><p v-if="revisionForm.errors.attachment" class="pt-error">{{ revisionForm.errors.attachment }}</p></div>
+                        <p v-if="failure" class="pt-problem" role="alert">{{ failure }}</p>
                         <p class="pt-actions">
                             <button class="pt-button" type="submit" :disabled="revisionForm.processing">Kirim perbaikan</button>
                             <button class="pt-button pt-button-secondary" type="button" @click="revisingPermit = null">Batal</button>

@@ -11,6 +11,8 @@ use App\Modules\Academic\Infrastructure\Models\AcademicYear;
 use App\Modules\Academic\Infrastructure\Models\GraduationBatch;
 use App\Modules\Academic\Infrastructure\Models\GraduationRecord;
 use App\Modules\Core\Application\Services\AccessScopeService;
+use App\Modules\Core\Application\Services\PortalPageService;
+use App\Modules\Core\Application\Services\PortalServicePageService;
 use App\Modules\Core\Application\Services\SchoolScopeService;
 use App\Modules\Core\Application\Services\ServiceDocumentService;
 use Illuminate\Http\RedirectResponse;
@@ -18,6 +20,7 @@ use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
+use Symfony\Component\HttpFoundation\Response as BaseResponse;
 
 class GraduationController extends Controller
 {
@@ -27,9 +30,11 @@ class GraduationController extends Controller
         private readonly SchoolScopeService $schoolScope,
         private readonly ServiceDocumentService $documentService,
         private readonly AccessScopeService $accessScope,
+        private readonly PortalPageService $portalPages,
+        private readonly PortalServicePageService $portalServices,
     ) {}
 
-    public function publicIndex(Request $request): Response
+    public function publicIndex(Request $request): Response|BaseResponse
     {
         $school = $this->schoolScope->getPrimaryPublicSnapshot();
 
@@ -40,6 +45,24 @@ class GraduationController extends Controller
             ->latest('id')
             ->first();
 
+        $schedule = [
+            'released' => $batch?->isReleased() ?? false,
+            'release_at' => $batch?->release_at?->toIso8601String(),
+            'title' => $batch?->title,
+            'academic_year' => $batch?->academicYear?->name,
+            'timezone' => $this->schoolScope->getTimezone((int) $school['id']),
+        ];
+        $result = $request->session()->get('graduation_lookup_result');
+
+        if ($this->portalPages->enabled()) {
+            $primary = $this->portalPages->primarySchool();
+
+            return $this->portalPages->render($request, $primary, 'graduation', [
+                ...$this->portalServices->graduation($primary, $schedule, $result),
+                'closed' => $this->portalPages->closedMessage($primary, 'kelulusan-skl'),
+            ]);
+        }
+
         return Inertia::render('Public/Services/Graduation', [
             'school' => [
                 'name' => $school['name'],
@@ -47,14 +70,8 @@ class GraduationController extends Controller
                 'theme' => $school['theme'] ?? [],
             ],
             'contentBlocks' => $school['content_blocks'] ?? [],
-            'result' => $request->session()->get('graduation_lookup_result'),
-            'schedule' => [
-                'released' => $batch?->isReleased() ?? false,
-                'release_at' => $batch?->release_at?->toIso8601String(),
-                'title' => $batch?->title,
-                'academic_year' => $batch?->academicYear?->name,
-                'timezone' => $this->schoolScope->getTimezone((int) $school['id']),
-            ],
+            'result' => $result,
+            'schedule' => $schedule,
         ]);
     }
 

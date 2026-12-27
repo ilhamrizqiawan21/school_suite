@@ -9,6 +9,7 @@ import { formatDate } from '@/lib/format';
 
 const props = defineProps<{
     tabs: Record<string, { href: string; current: boolean }>;
+    closed?: string | null;
     students: StudentOption[];
     myPermits: PermitRow[];
     today: string;
@@ -32,7 +33,8 @@ const focusReceipt = () => { if (props.issuedReceipt) void nextTick(() => receip
 onMounted(focusReceipt);
 watch(() => props.issuedReceipt, focusReceipt);
 
-const permit = useStudentPermit(props, permitKinds, () => window.scrollTo({ top: 0 }));
+const failure = ref('');
+const permit = useStudentPermit(props, permitKinds, () => window.scrollTo({ top: 0 }), (message) => { failure.value = message; });
 const {
     studentNisn, studentName, studentLookupMessage, selectedStudent, recordedPermits, lookupBusy, selectStudent,
     homeroomContact, tokenVerified, tokenMessage, tokenBusy, verifyToken,
@@ -53,6 +55,7 @@ const blockers = computed(() => [
 ].filter((reason): reason is string => Boolean(reason)));
 const showBlockers = ref(false);
 const send = () => {
+    failure.value = '';
     showBlockers.value = blockers.value.length > 0;
     if (!showBlockers.value) submitPermit();
 };
@@ -77,6 +80,8 @@ const send = () => {
                 </p>
             </div>
         </section>
+
+        <div v-else-if="closed" class="pt-section"><div class="pt-wrap"><p class="pt-lead">Layanan ini sedang ditutup.</p><p>{{ closed }}</p></div></div>
 
         <div v-else class="pt-section">
             <div class="pt-wrap pt-steps">
@@ -215,6 +220,7 @@ const send = () => {
                                 <p>Izin belum bisa dikirim.</p>
                                 <ul><li v-for="reason in blockers" :key="reason">{{ reason }}</li></ul>
                             </div>
+                            <p v-else-if="failure" class="pt-problem" role="alert">{{ failure }}</p>
                             <p class="pt-actions"><button class="pt-button" type="submit" :disabled="form.processing">{{ form.processing ? 'Mengirim…' : 'Kirim izin' }}</button></p>
                         </div>
                     </section>
@@ -222,6 +228,6 @@ const send = () => {
             </div>
         </div>
 
-        <PortalPermitHistory v-if="myPermits.length" :permits="myPermits" :permit="permit" :period="period" />
+        <PortalPermitHistory v-if="myPermits.length" :failure="failure" :permits="myPermits" :permit="permit" :period="period" />
     </main>
 </template>
