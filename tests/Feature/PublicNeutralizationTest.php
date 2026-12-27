@@ -105,6 +105,7 @@ class PublicNeutralizationTest extends TestCase
                 'parent_agency' => 'Kementerian Pendidikan',
                 'prayer_location' => 'Kota Baru',
                 'prayer_city' => 'Kota Baru',
+                'prayer_times' => [['name' => 'Subuh', 'time' => '04:40'], ['name' => 'Dzuhur', 'time' => '12:05']],
             ],
         ]);
 

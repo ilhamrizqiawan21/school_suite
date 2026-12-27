@@ -24,7 +24,7 @@ interface LegalizationItem {
 }
 
 const props = defineProps<{
-    school: { name: string; address?: string | null; logo_url?: string | null; theme?: { primary?: string | null } };
+    school: { name: string; address?: string | null; service_hours?: string | null; logo_url?: string | null; theme?: { primary?: string | null } };
     myRequests: LegalizationItem[];
     issuedReceipt?: { id: number; legalization_code: string; ticket_code?: string | null; verification_secret: string } | null;
     contentBlocks?: Record<string, Record<string, any>>;
@@ -226,26 +226,7 @@ const publicText = usePublicContentText();
                             <span>{{ publicText("copy.vue_services_legalization", "text_019", "Jadwal Pelayanan TU") }}</span>
                         </div>
                         <div class="sidebar-card-body">
-                            <table class="app-table table-jam">
-                                <tbody>
-                                    <tr>
-                                        <td><strong>{{ publicText("copy.vue_services_legalization", "text_020", "Senin - Kamis") }}</strong></td>
-                                        <td class="text-right text-primary font-bold">{{ publicText("copy.vue_services_legalization", "text_021", "08.00 - 14.00 WITA") }}</td>
-                                    </tr>
-                                    <tr>
-                                        <td><strong>{{ publicText("copy.vue_services_legalization", "text_022", "Jumat") }}</strong></td>
-                                        <td class="text-right text-primary font-bold">{{ publicText("copy.vue_services_legalization", "text_023", "08.00 - 11.00 WITA") }}</td>
-                                    </tr>
-                                    <tr>
-                                        <td><strong>{{ publicText("copy.vue_services_legalization", "text_024", "Sabtu - Minggu") }}</strong></td>
-                                        <td class="text-right text-danger font-bold">{{ publicText("copy.vue_services_legalization", "text_025", "Tutup / Libur") }}</td>
-                                    </tr>
-                                    <tr>
-                                        <td><strong>{{ publicText("copy.vue_services_legalization", "text_026", "Hari Libur Nasional") }}</strong></td>
-                                        <td class="text-right text-danger font-bold">{{ publicText("copy.vue_services_legalization", "text_025", "Tutup / Libur") }}</td>
-                                    </tr>
-                                </tbody>
-                            </table>
+                            <p>{{ school.service_hours || 'Jam layanan belum diisi sekolah.' }}</p>
                         </div>
                     </div>
 

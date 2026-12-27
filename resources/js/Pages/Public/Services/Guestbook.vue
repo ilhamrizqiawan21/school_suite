@@ -173,7 +173,7 @@ const publicText = usePublicContentText();
                 </div>
                 <p>{{ contentBlocks?.['guestbook.hero']?.description ?? 'Silakan isi data kunjungan Anda untuk dicatat oleh resepsionis. Data pengunjung bersifat privat dan hanya dapat dilihat oleh petugas berwenang.' }}</p>
                 <ul class="guestbook-highlights">
-                    <li><i class="fa-solid fa-clock" aria-hidden="true"></i> {{ publicText("copy.vue_services_guestbook", "text_9001", "Jam Resepsionis:") }} {{ contentBlocks?.['guestbook.hero']?.reception_hours ?? school.service_hours ?? 'Senin–Jumat, 07.30–15.00' }}</li>
+                    <li v-if="contentBlocks?.['guestbook.hero']?.reception_hours || school.service_hours"><i class="fa-solid fa-clock" aria-hidden="true"></i> {{ publicText("copy.vue_services_guestbook", "text_9001", "Jam Resepsionis:") }} {{ contentBlocks?.['guestbook.hero']?.reception_hours || school.service_hours }}</li>
                     <li><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> {{ publicText("copy.vue_services_guestbook", "text_002", "Data kunjungan terjaga kerahasiaannya") }}</li>
                     <li><i class="fa-solid fa-ticket" aria-hidden="true"></i> {{ publicText("copy.vue_services_guestbook", "text_003", "Dapatkan bukti registrasi kunjungan instan") }}</li>
                 </ul>

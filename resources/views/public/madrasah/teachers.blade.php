@@ -70,7 +70,7 @@
             {{ $heroTitle }}
           </h1>
           <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
-            Mengenal lebih dekat tenaga pendidik dan kependidikan profesional {{ $schoolName }} yang berdedikasi membimbing peserta didik berakhlak mulia, berprestasi, dan siap menghadapi masa depan.
+            Guru dan tenaga kependidikan {{ $schoolName }}.
           </p>
 
           <form action="{{ $safeUrl('/direktori-gtk') }}" method="GET" class="mt-6 flex flex-col sm:flex-row gap-2 max-w-2xl">

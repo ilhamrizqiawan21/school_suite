@@ -11,18 +11,6 @@
   $emptyText = $collectionSection['options']['empty_message'] ?? ($useTables ? __('public.gallery.empty') : ($contentBlocks['copy.blade_gallery']['text_005'] ?? __('public.gallery.empty')));
   $resetHref = $useTables ? $safeUrl('/galeri', '/galeri') : $safeUrl($contentBlocks['copy.blade_gallery']['href_006'] ?? '/galeri', '/galeri');
 
-  $dummyGallery = [
-      ['title' => 'Eksperimen Laboratorium Kimia & Riset Terapan', 'caption' => 'Pembinaan tim riset ilmiah siswa di laboratorium IPA.', 'category' => 'Riset & Sains', 'url' => '/madrasah-theme/images/lab.webp'],
-      ['title' => 'Pembelajaran Aktif di Kelas Digital', 'caption' => 'Suasana belajar interaktif berbasis proyek.', 'category' => 'Riset & Akademik', 'url' => '/madrasah-theme/images/classroom.webp'],
-      ['title' => 'Upacara & Pembiasaan Karakter Kebangsaan', 'caption' => 'Apel pagi dan penguatan karakter disiplin siswa.', 'category' => 'Upacara & Hari Besar', 'url' => '/madrasah-theme/images/ceremony.webp'],
-      ['title' => 'Aksi Kader Adiwiyata & Madrasah Hijau', 'caption' => 'Gotong royong pelestarian lingkungan kampus madrasah.', 'category' => 'Adiwiyata', 'url' => '/madrasah-theme/images/volunteer.webp'],
-      ['title' => 'Penganugerahan Juara Olimpiade Sains & Bahasa', 'caption' => 'Apresiasi prestasi peserta didik berprestasi.', 'category' => 'Prestasi Sains', 'url' => '/madrasah-theme/images/award.webp'],
-      ['title' => 'Pojok Baca & Literasi E-Perpustakaan', 'caption' => 'Kegiatan literasi harian siswa di perpustakaan madrasah.', 'category' => 'Literasi', 'url' => '/madrasah-theme/images/library.webp'],
-      ['title' => 'Ekstrakurikuler Robotik & Karya IoT', 'caption' => 'Pengembangan teknologi terapan oleh klub robotik siswa.', 'category' => 'Riset & Sains', 'url' => '/madrasah-theme/images/robotics.webp'],
-      ['title' => 'Pekan Olahraga & Kebugaran Santri', 'caption' => 'Kompetisi olahraga antarkelas membangun sportivitas.', 'category' => 'Olahraga', 'url' => '/madrasah-theme/images/sports.webp'],
-  ];
-
-  $hideDemo = (bool) ($hideDemoFallbacks ?? true);
   $items = count($albums ?? []) > 0
       ? collect($albums)->map(fn ($album) => [
           'title' => $album['title'],
@@ -30,7 +18,7 @@
           'category' => 'Dokumentasi',
           'url' => $album['photos'][0]['url'] ?? '/madrasah-theme/images/campus.webp',
       ])->all()
-      : ($hideDemo ? [] : $dummyGallery);
+      : [];
 
   $categories = array_values(array_unique(array_column($items, 'category')));
 
@@ -54,7 +42,7 @@
           {{ $heroTitle }}
         </h1>
         <p class="text-sm sm:text-base text-emerald-100 leading-relaxed">
-          Kilas balik visual momen pembelajaran, halaqah religius, upacara kemerdekaan, pembinaan riset sains, dan kreasi santri {{ $schoolName }}.
+          Foto kegiatan yang diterbitkan {{ $schoolName }}.
         </p>
       </div>
     </div>

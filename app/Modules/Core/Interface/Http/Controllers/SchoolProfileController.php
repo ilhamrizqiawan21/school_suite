@@ -6,6 +6,7 @@ namespace App\Modules\Core\Interface\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Modules\Academic\Application\Services\AcademicQueryService;
+use App\Modules\Core\Application\Services\PortalThemeService;
 use App\Modules\Core\Application\Services\PublicPortalService;
 use App\Modules\Core\Application\Services\SchoolOrganizationTreeService;
 use App\Modules\Core\Application\Services\SchoolScopeService;
@@ -19,11 +20,17 @@ use Symfony\Component\HttpFoundation\Response as HttpResponse;
 
 class SchoolProfileController extends Controller
 {
+    private const HOME_NEWS_LIMIT = 3;
+
+    /** Tema portal: satu kabar utama dan tiga kabar lain. */
+    private const PORTAL_HOME_NEWS_LIMIT = 4;
+
     public function __construct(
         private readonly SchoolOrganizationTreeService $organizationTree,
         private readonly PublicPortalService $portalService,
         private readonly SchoolScopeService $schoolScope,
         private readonly AcademicQueryService $academicQuery,
+        private readonly PortalThemeService $portalTheme,
     ) {}
 
     public function index(Request $request): Response|HttpResponse
@@ -58,6 +65,21 @@ class SchoolProfileController extends Controller
         $school = School::query()->orderBy('id')->firstOrFail();
 
         $npsn = (string) $school->npsn;
+
+        if ($this->schoolScope->usesPortalPublicTheme()) {
+            if ($request->header('X-Inertia')) {
+                return Inertia::location(route('public.home'));
+            }
+
+            $data = $this->publicData($school, self::PORTAL_HOME_NEWS_LIMIT);
+            $home = $this->portalTheme->homeData($school, $data['news']);
+            $this->portalService->recordAnonymousVisit((int) $school->id);
+
+            return $this->portalService->applyPreviewResponseHeaders(
+                response()->view('public.portal.home', $home),
+                $home['isDraftPreview'],
+            );
+        }
 
         if ($this->schoolScope->usesMadrasahPublicTheme($npsn)) {
             if ($request->header('X-Inertia')) {
@@ -132,13 +154,13 @@ class SchoolProfileController extends Controller
 
         return Inertia::render('Public/School/Contact', [
             'school' => $this->publicData()['school'],
-            'serviceHours' => data_get($school->settings, 'service_hours', 'Senin – Jumat, 07.30 – 15.00'),
+            'serviceHours' => data_get($school->settings, 'service_hours'),
             'mapUrl' => data_get($school->settings, 'map_url'),
         ]);
     }
 
     /** @return array<string, mixed> */
-    private function publicData(?School $school = null): array
+    private function publicData(?School $school = null, int $newsLimit = self::HOME_NEWS_LIMIT): array
     {
         $school ??= School::query()->firstOrFail();
         $news = SchoolNews::query()
@@ -150,7 +172,7 @@ class SchoolProfileController extends Controller
             ->whereNotNull('published_at')
             ->where('published_at', '<=', now())
             ->latest('published_at')
-            ->limit(3)
+            ->limit($newsLimit)
             ->get()
             ->map(fn (SchoolNews $item): array => [
                 'id' => $item->id,

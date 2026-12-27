@@ -6,9 +6,6 @@
   $selectedLevel = trim((string) request()->query('tingkat', ''));
   $selectedYear = trim((string) request()->query('tahun', ''));
 
-  $dummyAchievements = [];
-
-  $hideDemo = (bool) ($hideDemoFallbacks ?? true);
   $list = count($items ?? []) > 0
       ? collect($items)->map(function ($item): array {
           $excerpt = trim((string) ($item['excerpt'] ?? ''));
@@ -26,7 +23,7 @@
               'image' => ($item['photo_url'] ?? null) ?: '/madrasah-theme/images/award.webp',
           ];
       })->all()
-      : ($hideDemo ? [] : $dummyAchievements);
+      : [];
 
   $levels = array_values(array_unique(array_column($list, 'level')));
   $years = array_values(array_unique(array_column($list, 'year')));
@@ -42,7 +39,7 @@
   }
 @endphp
 
-@section('title', 'Rekam Jejak Prestasi & Tradisi Juara | ' . $schoolName)
+@section('title', 'Prestasi Siswa | ' . $schoolName)
 
 @php
   $useTables = (bool) ($usesPublicTables ?? false);
@@ -67,7 +64,7 @@
           {{ $heroTitle }}
         </h1>
         <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-          Koleksi piala, medali, dan penghargaan yang diraih santri dan siswa {{ $schoolName }} dalam ajang riset sains, keagamaan, seni, dan olahraga.
+          Prestasi siswa yang diterbitkan {{ $schoolName }}.
         </p>
 
         <form action="{{ $safeUrl('/prestasi') }}" method="GET" class="mt-6 flex flex-col sm:flex-row gap-2 max-w-2xl">
@@ -107,7 +104,7 @@
         @endforeach
       </div>
       <div class="text-xs text-slate-500">
-        {{ ($contentBlocks['copy.blade_achievements']['text_005'] ?? 'Total') }} <b>{{ count($list) }}</b> {{ ($contentBlocks['copy.blade_achievements']['text_006'] ?? 'rekam jejak juara') }}
+        {{ ($contentBlocks['copy.blade_achievements']['text_005'] ?? 'Total') }} <b>{{ count($list) }}</b> {{ ($contentBlocks['copy.blade_achievements']['text_006'] ?? 'prestasi') }}
       </div>
     </div>
 
@@ -141,7 +138,7 @@
               <i class="fa-solid fa-user-graduate" aria-hidden="true"></i>
             </div>
             <div class="overflow-hidden">
-              <span class="text-[10px] text-slate-400 block font-medium">{{ ($contentBlocks['copy.blade_achievements']['text_007'] ?? 'Peraih Juara:') }}</span>
+              <span class="text-[10px] text-slate-400 block font-medium">{{ ($contentBlocks['copy.blade_achievements']['text_007'] ?? 'Peraih:') }}</span>
               <strong class="text-xs text-slate-800 font-bold truncate block">{{ $item['winner'] }}</strong>
             </div>
           </div>

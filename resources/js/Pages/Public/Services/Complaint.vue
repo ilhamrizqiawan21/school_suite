@@ -173,8 +173,10 @@ const publicText = usePublicContentText();
                         <div class="parity-lapor-trust-pill">
                             <span class="parity-lapor-pill-dot" aria-hidden="true"></span>
                             <span>{{ heroBlock.pill_label || 'Whistleblowing & Layanan Aspirasi Terpadu' }}</span>
-                            <span class="parity-lapor-pill-sep">|</span>
-                            <span class="parity-lapor-pill-accent">{{ heroBlock.pill_accent || '100% Bebas Intimidasi' }}</span>
+                            <template v-if="heroBlock.pill_accent">
+                                <span class="parity-lapor-pill-sep">|</span>
+                                <span class="parity-lapor-pill-accent">{{ heroBlock.pill_accent }}</span>
+                            </template>
                         </div>
 
                         <div>
@@ -227,7 +229,7 @@ const publicText = usePublicContentText();
                                 </div>
                                 <div class="parity-lapor-progress-legend">
                                     <span><i class="parity-dot-emerald"></i> {{ publicText("copy.vue_services_complaint", "text_008", "Selesai") }}</span>
-                                    <span><i class="parity-dot-amber"></i> {{ publicText("copy.vue_services_complaint", "text_009", "Ditangani Satgas") }}</span>
+                                    <span><i class="parity-dot-amber"></i> {{ publicText("copy.vue_services_complaint", "text_009", "Sedang ditangani") }}</span>
                                     <span><i class="parity-dot-sky"></i> {{ publicText("copy.vue_services_complaint", "text_010", "Verifikasi Awal") }}</span>
                                 </div>
                             </div>
@@ -239,17 +241,8 @@ const publicText = usePublicContentText();
                                     <i class="fa-solid fa-user-secret" aria-hidden="true"></i>
                                 </span>
                                 <div>
-                                    <strong>{{ publicText("copy.vue_services_complaint", "text_011", "100% Anonim") }}</strong>
-                                    <span>{{ publicText("copy.vue_services_complaint", "text_012", "Identitas tersimpan rahasia") }}</span>
-                                </div>
-                            </div>
-                            <div class="parity-lapor-pillar">
-                                <span class="parity-lapor-pillar-icon parity-lapor-pillar-icon--amber">
-                                    <i class="fa-solid fa-bolt" aria-hidden="true"></i>
-                                </span>
-                                <div>
-                                    <strong>{{ publicText("copy.vue_services_complaint", "text_013", "Respon Cepat") }}</strong>
-                                    <span>{{ publicText("copy.vue_services_complaint", "text_014", "Maks. 3×24 jam kerja") }}</span>
+                                    <strong>{{ publicText("copy.vue_services_complaint", "text_011", "Bisa Anonim") }}</strong>
+                                    <span>{{ publicText("copy.vue_services_complaint", "text_012", "Nama tidak disimpan bila Anda memilih anonim") }}</span>
                                 </div>
                             </div>
                             <div class="parity-lapor-pillar">
@@ -258,7 +251,7 @@ const publicText = usePublicContentText();
                                 </span>
                                 <div>
                                     <strong>{{ publicText("copy.vue_services_complaint", "text_015", "Lacak Tiket") }}</strong>
-                                    <span>{{ publicText("copy.vue_services_complaint", "text_016", "Pantau progres real-time") }}</span>
+                                    <span>{{ publicText("copy.vue_services_complaint", "text_016", "Pantau dengan nomor tiket") }}</span>
                                 </div>
                             </div>
                         </div>
@@ -405,7 +398,6 @@ const publicText = usePublicContentText();
                         </div>
 
                         <div class="parity-lapor-steps-foot">
-                            <span><i class="fa-solid fa-clock" aria-hidden="true"></i> {{ publicText("copy.vue_services_complaint", "text_049", "Standar respon awal:") }} <strong>{{ publicText("copy.vue_services_complaint", "text_050", "< 24 Jam") }}</strong></span>
                             <a :href="publicText('copy.vue_services_complaint', 'href_075', '#form-lapor')">{{ publicText("copy.vue_services_complaint", "text_051", "Mulai Lapor →") }}</a>
                         </div>
                     </div>
@@ -414,14 +406,13 @@ const publicText = usePublicContentText();
                         <div>
                             <span class="parity-lapor-security-badge">
                                 <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
-                                <span>{{ publicText("copy.vue_services_complaint", "text_052", "Jaminan Whistleblower & Ramah Anak") }}</span>
+                                <span>{{ publicText("copy.vue_services_complaint", "text_052", "Laporan anonim") }}</span>
                             </span>
-                            <h3>{{ publicText("copy.vue_services_complaint", "text_053", "Kerahasiaan Anda Terlindungi Penuh") }}</h3>
-                            <p>{{ publicText("copy.vue_services_complaint", "text_054", "Mode laporan anonim tidak menyimpan nama, akun, maupun kontak pelapor. Seluruh bukti unggahan hanya dapat diakses oleh Satgas TPPK dan BK yang berwenang.") }}</p>
+                            <h3>{{ publicText("copy.vue_services_complaint", "text_053", "Anda dapat melapor tanpa nama") }}</h3>
+                            <p>{{ publicText("copy.vue_services_complaint", "text_054", "Mode laporan anonim tidak menyimpan nama, akun, maupun kontak pelapor. Bukti unggahan hanya dapat dibuka petugas berwenang.") }}</p>
                             <ul class="parity-lapor-security-list">
                                 <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> {{ publicText("copy.vue_services_complaint", "text_055", "Opsi Anonim menyamarkan nama dari pandangan publik.") }}</li>
-                                <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> {{ publicText("copy.vue_services_complaint", "text_056", "Data hanya dapat diakses Tim Satgas & Kepala Madrasah.") }}</li>
-                                <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> {{ publicText("copy.vue_services_complaint", "text_057", "Pendampingan konseling khusus dari Guru BK terlatih.") }}</li>
+                                <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> {{ publicText("copy.vue_services_complaint", "text_056", "Data laporan hanya dapat dibuka petugas berwenang.") }}</li>
                             </ul>
                         </div>
                         <div class="parity-lapor-security-foot">
@@ -429,7 +420,7 @@ const publicText = usePublicContentText();
                                 <span class="parity-lapor-security-icon"><i class="fa-solid fa-user-shield" aria-hidden="true"></i></span>
                                 <div>
                                     <small>{{ publicText("copy.vue_services_complaint", "text_058", "KANAL RESMI MADRASAH") }}</small>
-                                    <strong>{{ publicText("copy.vue_services_complaint", "text_059", "Bebas Pelacakan Identitas") }}</strong>
+                                    <strong>{{ publicText("copy.vue_services_complaint", "text_059", "Tanpa nama, akun, dan kontak") }}</strong>
                                 </div>
                             </div>
                             <button type="button" class="parity-lapor-security-btn" @click="openReportModal()">

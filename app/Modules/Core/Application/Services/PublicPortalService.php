@@ -122,7 +122,7 @@ class PublicPortalService
             ]),
             'logo_url' => $school->publicBrandingUrl('logo'),
             'favicon_url' => $school->publicBrandingUrl('favicon'),
-            'service_hours' => data_get($school->settings, 'service_hours', 'Senin – Jumat, 07.30 – 15.00'),
+            'service_hours' => data_get($school->settings, 'service_hours'),
             'holiday_notice' => data_get($school->settings, 'holiday_notice'),
             'emergency_contact' => data_get($school->settings, 'emergency_contact'),
             'map_url' => data_get($school->settings, 'map_url'),
@@ -133,6 +133,31 @@ class PublicPortalService
             'theme' => $school->publicTheme(),
         ];
 
+        $content = $this->contentContext($school);
+
+        return [
+            'profile' => $profile,
+            ...$content,
+            'safeUrl' => static fn (?string $url, string $fallback = '#'): string => SafePublicUrl::forApplication($url, $fallback),
+            'gtkCount' => $this->academicQuery->countPublicDirectoryTeachers($schoolId),
+            'spmbSummary' => $this->candidatePortal->publicPeriodSummary($schoolId),
+            'hideDemoFallbacks' => (bool) ($content['contentBlocks']['shell.options']['hide_demo_fallbacks'] ?? true),
+            'visits' => $visits,
+            'prayer' => $this->prayerTimesForSchool($school),
+            'downloads' => $this->publishedDownloads($schoolId),
+            'ikm' => $this->ikmSummary($schoolId),
+            'integrityZone' => $this->integrityZoneConfig($school),
+            'serviceCatalogOverrides' => $this->serviceCatalogOverrides($school),
+        ];
+    }
+
+    /**
+     * Konten yang diedit admin untuk permintaan ini: terbit, atau draf bila pratinjau diizinkan.
+     *
+     * @return array<string, mixed>
+     */
+    public function contentContext(School $school): array
+    {
         $isDraftPreview = $this->isDraftPreviewRequested(request(), $school);
         $contentBlocks = $this->schoolScope->publicContentForRequest($school, $isDraftPreview);
         $sourceFlag = (string) config('public_content.source', 'tables');
@@ -140,26 +165,14 @@ class PublicPortalService
         $hasDraftTableRows = $isDraftPreview && PublicSection::query()->where('school_id', $school->id)->exists();
         $usesTables = $sourceFlag === 'tables' && ($hasPublishedRevision || $hasDraftTableRows);
         $tableSections = $usesTables ? $this->contentService->visibleSectionsByPage($school, $isDraftPreview) : [];
-        $seoFromTable = $usesTables ? $this->resolveSeoFromTable($tableSections, request()->path(), $profile) : [];
 
         return [
-            'profile' => $profile,
             'contentBlocks' => $contentBlocks,
             'usesPublicTables' => $usesTables,
             'tableSections' => $tableSections,
             'publicSection' => static fn (string $page, string $key): ?array => $tableSections[$page][$key] ?? null,
-            'safeUrl' => static fn (?string $url, string $fallback = '#'): string => SafePublicUrl::forApplication($url, $fallback),
-            'seoCurrent' => $seoFromTable,
-            'gtkCount' => $this->academicQuery->countPublicDirectoryTeachers($schoolId),
-            'spmbSummary' => $this->candidatePortal->publicPeriodSummary($schoolId),
+            'seoCurrent' => $usesTables ? $this->resolveSeoFromTable($tableSections, request()->path(), ['about' => $school->about]) : [],
             'isDraftPreview' => $isDraftPreview,
-            'hideDemoFallbacks' => (bool) ($contentBlocks['shell.options']['hide_demo_fallbacks'] ?? true),
-            'visits' => $visits,
-            'prayer' => $this->prayerTimesForSchool($school),
-            'downloads' => $this->publishedDownloads($schoolId),
-            'ikm' => $this->ikmSummary($schoolId),
-            'integrityZone' => $this->integrityZoneConfig($school),
-            'serviceCatalogOverrides' => $this->serviceCatalogOverrides($school),
         ];
     }
 
@@ -713,7 +726,7 @@ class PublicPortalService
             ],
             [
                 'id' => 'madrasah-hijau',
-                'title' => 'Program Madrasah Hijau & Gerakan Adiwiyata Mandiri',
+                'title' => 'Program Sekolah Hijau',
                 'category' => 'Kegiatan',
                 'category_label' => 'Kegiatan Santri & Siswa',
                 'date' => '10 Sep 2026',
@@ -861,7 +874,7 @@ class PublicPortalService
         return [
             'declaration' => isset($configured['declaration']) && trim((string) $configured['declaration']) !== ''
                 ? trim((string) $configured['declaration'])
-                : 'Kami berkomitmen menyelenggarakan pelayanan pendidikan dan tata usaha yang cepat, transparan, akuntabel, bebas pungutan liar, dan berorientasi kepuasan masyarakat.',
+                : '',
             'sop_category' => isset($configured['sop_category']) && array_key_exists((string) $configured['sop_category'], self::DOWNLOAD_CATEGORIES)
                 ? (string) $configured['sop_category']
                 : 'sop',

@@ -152,6 +152,7 @@ class PublicEditableContentTest extends TestCase
     public function test_blade_home_uses_managed_text_and_the_real_school_identity(): void
     {
         config(['public_portal.theme' => 'madrasah']);
+        $this->school->update(['accreditation' => 'Baik']);
         $this->save('publish', ['copy.blade_home' => ['text_001' => 'Status Akreditasi Resmi Sekolah']])->assertSessionHasNoErrors();
         $this->get('/')->assertOk()->assertSee('Status Akreditasi Resmi Sekolah')->assertSee($this->school->name);
         $this->get('/perpustakaan')->assertOk()->assertSee($this->school->name)->assertDontSee('MADRASAH ALIYAH NEGERI 4 BANJAR');

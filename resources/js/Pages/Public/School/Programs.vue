@@ -78,7 +78,7 @@ const facilityGallery = computed(() => props.gallery.length
             <section v-if="facilityGallery.length" class="facility-gallery" aria-labelledby="facility-gallery-title">
                 <div class="gallery-heading">
                     <div>
-                        <span class="section-label">{{ publicText("copy.vue_school_programs", "text_001", "Fasilitas unggulan") }}</span>
+                        <span class="section-label">{{ publicText("copy.vue_school_programs", "text_001", "Fasilitas sekolah") }}</span>
                         <h2 id="facility-gallery-title">{{ publicText("copy.vue_school_programs", "text_002", "Sarana & Prasarana") }}</h2>
                     </div>
                     <p>{{ gallery.length ? 'Dokumentasi ruang dan kegiatan yang diterbitkan sekolah.' : 'Pratinjau visual fasilitas sekolah. Foto resmi dapat diterbitkan melalui galeri.' }}</p>

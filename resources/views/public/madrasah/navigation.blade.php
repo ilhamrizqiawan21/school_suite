@@ -21,7 +21,7 @@
         @endif
         <span>•</span>
         <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_208'] ?? '/#zona-integritas', '/#zona-integritas') }}" class="hover:text-accent-yellow transition flex items-center gap-1">
-          <i class="fa-solid fa-shield-heart text-accent-yellow"></i> {{ ($contentBlocks['copy.blade_navigation']['text_008'] ?? 'Zona Integritas (WBK)') }}
+          <i class="fa-solid fa-shield-heart text-accent-yellow"></i> {{ ($contentBlocks['copy.blade_navigation']['text_008'] ?? 'Survei & Pengaduan') }}
         </a>
       </div>
     </div>
@@ -44,7 +44,7 @@
           <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_206'] ?? '/profil-sekolah', '/profil-sekolah') }}" class="{{ request()->is('profil-sekolah') ? 'text-kemenag-700 font-extrabold border-b-2 border-kemenag-700 pb-1' : 'hover:text-kemenag-700 transition' }}" @if (request()->is('profil-sekolah')) aria-current="page" @endif>{{ ($contentBlocks['copy.blade_navigation']['text_006'] ?? 'Visi & Misi') }}</a>
           <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_207'] ?? '/direktori-gtk', '/direktori-gtk') }}" class="{{ request()->is('direktori-gtk') ? 'text-kemenag-700 font-extrabold border-b-2 border-kemenag-700 pb-1' : 'hover:text-kemenag-700 transition' }}" @if (request()->is('direktori-gtk')) aria-current="page" @endif>{{ ($contentBlocks['copy.blade_navigation']['text_011'] ?? 'Guru & GTK') }}</a>
           <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_208'] ?? '/#zona-integritas', '/#zona-integritas') }}" class="hover:text-kemenag-700 transition flex items-center gap-1">
-            <i class="fa-solid fa-shield-heart text-amber-500 text-xs"></i> {{ ($contentBlocks['copy.blade_navigation']['text_012'] ?? 'ZI-WBK') }}
+            <i class="fa-solid fa-shield-heart text-amber-500 text-xs"></i> {{ ($contentBlocks['copy.blade_navigation']['text_012'] ?? 'Survei') }}
           </a>
           <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_210'] ?? '/layanan/ptsp', '/layanan/ptsp') }}" class="hover:text-kemenag-700 transition">{{ ($contentBlocks['copy.blade_navigation']['text_013'] ?? 'PTSP Digital') }}</a>
           <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_211'] ?? '/perpustakaan', '/perpustakaan') }}" class="hover:text-kemenag-700 transition">{{ ($contentBlocks['copy.blade_navigation']['text_014'] ?? 'Perpustakaan') }}</a>
@@ -126,7 +126,7 @@
     <div class="db-nav-container flex items-center justify-between gap-4 flex-wrap">
       <div class="flex items-center gap-2 font-bold text-[12px]">
         <i class="fa-solid fa-graduation-cap text-amber-400"></i>
-        <span>{{ strtoupper($schoolName) }} • TA 2026/2027</span>
+        <span>{{ strtoupper($schoolName) }}</span>
       </div>
       <div class="flex items-center gap-2">
         <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_224'] ?? '/login?portal=siswa', '/login?portal=siswa') }}" class="inline-flex items-center gap-1.5 bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold px-3 py-1 rounded-full text-[12px] shadow-sm transition">
@@ -185,7 +185,7 @@
         <img src="{{ $safeUrl($schoolLogo) }}" alt="Logo {{ $schoolName }}" class="w-10 h-10 object-contain shrink-0">
         <div class="min-w-0">
           <div class="flex items-center gap-2 min-w-0">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-200 truncate">{{ ($contentBlocks['copy.blade_navigation']['text_049'] ?? 'KEMENTERIAN AGAMA REPUBLIK INDONESIA') }}</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-200 truncate">{{ $profile['parent_agency'] ?? '' }}</span>
             <span class="hidden sm:inline-block shrink-0 bg-emerald-700 text-emerald-100 text-[9px] font-extrabold px-2 py-0.5 rounded-full border border-emerald-500/40">{{ ($contentBlocks['copy.blade_navigation']['text_050'] ?? 'PORTAL PERSURATAN RESMI') }}</span>
           </div>
           <span class="block font-extrabold text-base sm:text-lg text-white leading-tight truncate">{{ strtoupper($schoolName) }}</span>
@@ -216,7 +216,7 @@
       <span class="parity-gb-ticker-label"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i> {{ ($contentBlocks['copy.blade_navigation']['text_056'] ?? 'STATUS TAMU HARI INI :') }}</span>
       <div class="parity-gb-marquee-wrap">
         <span class="inline-block animate-marquee-slow parity-gb-ticker-text">
-          {{ ($contentBlocks['copy.blade_navigation']['text_057'] ?? 'Resepsionis Digital Aktif   |   Silakan Lakukan Registrasi Tamu pada Formulir Kunjungan   |   Data Pengunjung Bersifat Privat & Terjaga Kerahasiaannya') }}
+          {{ ($contentBlocks['copy.blade_navigation']['text_057'] ?? 'Silakan isi formulir kunjungan. Data pengunjung hanya dapat dilihat petugas.') }}
         </span>
       </div>
     </div>
@@ -249,7 +249,7 @@
         <i class="fa-solid fa-circle-info" aria-hidden="true"></i> {{ ($contentBlocks['copy.blade_navigation']['text_060'] ?? 'INFORMASI') }}
       </span>
       <div class="parity-gb-marquee-wrap">
-        <span class="inline-block animate-marquee-slow parity-gb-info-text">Jam Layanan {{ $schoolName }} : Senin - Kamis (07.30 - 15.00), Jumat (07.30 - 11.30). Terima kasih atas kerjasama Anda.</span>
+        <span class="inline-block animate-marquee-slow parity-gb-info-text">Jam Layanan {{ $schoolName }} : {{ ($profile['service_hours'] ?? null) ?: 'belum tersedia' }}</span>
       </div>
     </div>
   </div>
@@ -314,45 +314,39 @@
         <div class="parity-lapor-ticker-track">
           <span class="parity-lapor-ticker-item">
             <span class="parity-lapor-tag parity-lapor-tag--amber"><i class="fa-solid fa-bullhorn"></i> {{ ($contentBlocks['copy.blade_navigation']['text_071'] ?? 'PENGUMUMAN') }}</span>
-            <strong class="parity-lapor-ticker-hl">{{ ($contentBlocks['copy.blade_navigation']['text_072'] ?? 'Deklarasi Madrasah Ramah Anak & Bebas Bullying:') }}</strong>
-            <span>{{ $schoolName }} berkomitmen penuh memberantas segala bentuk intimidasi dan perundungan. Setiap laporan ditangani secara rahasia oleh Tim Satgas.</span>
+            <strong class="parity-lapor-ticker-hl">{{ ($contentBlocks['copy.blade_navigation']['text_072'] ?? 'Kanal pengaduan sekolah:') }}</strong>
+            <span>Laporkan perundungan, kendala sarana, atau masalah layanan di {{ $schoolName }} melalui formulir ini.</span>
             <span class="parity-lapor-sep">◆</span>
           </span>
           <span class="parity-lapor-ticker-item">
-            <span class="parity-lapor-tag parity-lapor-tag--emerald"><i class="fa-solid fa-user-shield"></i> {{ ($contentBlocks['copy.blade_navigation']['text_073'] ?? 'JAMINAN WHISTLEBLOWER') }}</span>
-            <strong class="parity-lapor-ticker-hl">{{ ($contentBlocks['copy.blade_navigation']['text_074'] ?? 'Identitas 100% Terlindungi:') }}</strong>
-            <span>{{ ($contentBlocks['copy.blade_navigation']['text_075'] ?? 'Gunakan opsi "Kirim Sebagai Anonim" agar nama dan data pribadi Anda aman terlindungi.') }}</span>
-            <span class="parity-lapor-sep">◆</span>
-          </span>
-          <span class="parity-lapor-ticker-item">
-            <span class="parity-lapor-tag parity-lapor-tag--sky"><i class="fa-solid fa-stopwatch"></i> {{ ($contentBlocks['copy.blade_navigation']['text_076'] ?? 'RESPON SATGAS') }}</span>
-            <strong class="parity-lapor-ticker-hl">{{ ($contentBlocks['copy.blade_navigation']['text_077'] ?? 'SOP Tindak Lanjut < 24 Jam:') }}</strong>
-            <span>{{ ($contentBlocks['copy.blade_navigation']['text_078'] ?? 'Setiap aduan yang masuk diverifikasi maksimal 1 hari kerja untuk penanganan terukur.') }}</span>
+            <span class="parity-lapor-tag parity-lapor-tag--emerald"><i class="fa-solid fa-user-shield"></i> {{ ($contentBlocks['copy.blade_navigation']['text_073'] ?? 'ANONIM') }}</span>
+            <strong class="parity-lapor-ticker-hl">{{ ($contentBlocks['copy.blade_navigation']['text_074'] ?? 'Kirim tanpa nama:') }}</strong>
+            <span>{{ ($contentBlocks['copy.blade_navigation']['text_075'] ?? 'Gunakan opsi "Kirim Sebagai Anonim" bila tidak ingin mencantumkan nama.') }}</span>
             <span class="parity-lapor-sep">◆</span>
           </span>
           <span class="parity-lapor-ticker-item">
             <span class="parity-lapor-tag parity-lapor-tag--purple"><i class="fa-solid fa-ticket"></i> {{ ($contentBlocks['copy.blade_navigation']['text_079'] ?? 'LACAK STATUS') }}</span>
             <strong class="parity-lapor-ticker-hl">{{ ($contentBlocks['copy.blade_navigation']['text_080'] ?? 'Pantau Progres Tiket:') }}</strong>
-            <span>{{ ($contentBlocks['copy.blade_navigation']['text_081'] ?? 'Simpan nomor tiket untuk memeriksa status perkembangan penanganan petugas secara real-time.') }}</span>
+            <span>{{ ($contentBlocks['copy.blade_navigation']['text_081'] ?? 'Simpan nomor tiket untuk memeriksa perkembangan pengaduan.') }}</span>
             <span class="parity-lapor-sep">◆</span>
           </span>
           <span class="parity-lapor-ticker-item" aria-hidden="true">
             <span class="parity-lapor-tag parity-lapor-tag--amber"><i class="fa-solid fa-bullhorn"></i> {{ ($contentBlocks['copy.blade_navigation']['text_071'] ?? 'PENGUMUMAN') }}</span>
-            <strong class="parity-lapor-ticker-hl">{{ ($contentBlocks['copy.blade_navigation']['text_072'] ?? 'Deklarasi Madrasah Ramah Anak & Bebas Bullying:') }}</strong>
-            <span>{{ $schoolName }} berkomitmen penuh memberantas segala bentuk intimidasi dan perundungan. Setiap laporan ditangani secara rahasia oleh Tim Satgas.</span>
+            <strong class="parity-lapor-ticker-hl">{{ ($contentBlocks['copy.blade_navigation']['text_072'] ?? 'Kanal pengaduan sekolah:') }}</strong>
+            <span>Laporkan perundungan, kendala sarana, atau masalah layanan di {{ $schoolName }} melalui formulir ini.</span>
             <span class="parity-lapor-sep">◆</span>
           </span>
           <span class="parity-lapor-ticker-item" aria-hidden="true">
-            <span class="parity-lapor-tag parity-lapor-tag--emerald"><i class="fa-solid fa-user-shield"></i> {{ ($contentBlocks['copy.blade_navigation']['text_073'] ?? 'JAMINAN WHISTLEBLOWER') }}</span>
-            <strong class="parity-lapor-ticker-hl">{{ ($contentBlocks['copy.blade_navigation']['text_074'] ?? 'Identitas 100% Terlindungi:') }}</strong>
-            <span>{{ ($contentBlocks['copy.blade_navigation']['text_075'] ?? 'Gunakan opsi "Kirim Sebagai Anonim" agar nama dan data pribadi Anda aman terlindungi.') }}</span>
+            <span class="parity-lapor-tag parity-lapor-tag--emerald"><i class="fa-solid fa-user-shield"></i> {{ ($contentBlocks['copy.blade_navigation']['text_073'] ?? 'ANONIM') }}</span>
+            <strong class="parity-lapor-ticker-hl">{{ ($contentBlocks['copy.blade_navigation']['text_074'] ?? 'Kirim tanpa nama:') }}</strong>
+            <span>{{ ($contentBlocks['copy.blade_navigation']['text_075'] ?? 'Gunakan opsi "Kirim Sebagai Anonim" bila tidak ingin mencantumkan nama.') }}</span>
             <span class="parity-lapor-sep">◆</span>
           </span>
         </div>
       </div>
       <div class="parity-lapor-ticker-right">
         <i class="fa-solid fa-lock" aria-hidden="true"></i>
-        <span>{{ ($contentBlocks['copy.blade_navigation']['text_082'] ?? '100% Terlindungi & Anonim') }}</span>
+        <span>{{ ($contentBlocks['copy.blade_navigation']['text_082'] ?? 'Bisa tanpa nama') }}</span>
       </div>
     </div>
   </div>
@@ -370,19 +364,15 @@
         <span class="flex items-center gap-1.5 text-theme-100">
           <i class="fa-solid fa-phone text-accent-yellow"></i> {{ $schoolPhone }}
         </span>
-        <span class="hidden lg:inline-flex items-center gap-1.5 bg-slate-950/80 px-2.5 py-0.5 rounded-full border border-white/15 text-[11px] text-theme-100 font-semibold shadow-inner" title="{{ ($contentBlocks['copy.blade_navigation']['title_244'] ?? 'Pengunjung online di portal saat ini') }}">
+        <span class="hidden lg:inline-flex items-center gap-1.5 bg-slate-950/80 px-2.5 py-0.5 rounded-full border border-white/15 text-[11px] text-theme-100 font-semibold shadow-inner" title="{{ ($contentBlocks['copy.blade_navigation']['title_244'] ?? 'Kunjungan portal hari ini') }}">
           <span class="relative flex h-2 w-2">
             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
             <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
           </span>
-          <span>{{ ($contentBlocks['copy.blade_navigation']['text_084'] ?? 'Online:') }} <strong id="topbarLiveVisitors" class="text-accent-yellow font-bold">{{ number_format($visits['today'] ?? 1, 0, ',', '.') }}</strong> {{ ($contentBlocks['copy.blade_navigation']['text_085'] ?? 'User') }}</span>
+          <span>{{ ($contentBlocks['copy.blade_navigation']['text_084'] ?? 'Hari ini:') }} <strong id="topbarLiveVisitors" class="text-accent-yellow font-bold">{{ number_format($visits['today'] ?? 1, 0, ',', '.') }}</strong> {{ ($contentBlocks['copy.blade_navigation']['text_085'] ?? 'kunjungan') }}</span>
         </span>
       </div>
       <div class="flex items-center space-x-4">
-        <div class="flex items-center gap-1.5 text-theme-100 bg-white/10 px-3 py-1 rounded-full border border-white/15">
-          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          <span>{{ ($contentBlocks['copy.blade_navigation']['text_086'] ?? 'Layanan IKA:') }} <strong class="text-emerald-300">{{ ($contentBlocks['copy.blade_navigation']['text_087'] ?? 'Aktif') }}</strong></span>
-        </div>
         <span class="ika-theme-picker"><i class="fa-solid fa-palette"></i> {{ ($contentBlocks['copy.blade_navigation']['text_088'] ?? 'TEMA:') }} <button type="button" data-ika-theme="blue" aria-label="{{ ($contentBlocks['copy.blade_navigation']['aria_label_245'] ?? 'Tema biru') }}" aria-pressed="true"></button><button type="button" data-ika-theme="red" aria-label="{{ ($contentBlocks['copy.blade_navigation']['aria_label_246'] ?? 'Tema merah') }}" aria-pressed="false"></button><button type="button" data-ika-theme="green" aria-label="{{ ($contentBlocks['copy.blade_navigation']['aria_label_247'] ?? 'Tema hijau') }}" aria-pressed="false"></button></span>
         <div class="flex items-center space-x-3 text-slate-300">
           <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_248'] ?? '/kontak', '/kontak') }}" class="hover:text-accent-yellow transition" title="{{ ($contentBlocks['copy.blade_navigation']['title_249'] ?? 'Instagram Alumni') }}"><i class="fa-brands fa-instagram"></i></a>
@@ -407,19 +397,19 @@
               </span>
               <span class="inline-flex items-center text-slate-100 font-medium tracking-wide">
                 <span class="w-1.5 h-1.5 rounded-full bg-amber-400 mr-2"></span>
-                {{ ($contentBlocks['copy.blade_navigation']['text_090'] ?? 'Pengisian Tracer Study Mandiri Lulusan Terbuka Untuk Seluruh Angkatan') }}
+                {{ ($contentBlocks['copy.blade_navigation']['text_090'] ?? 'Pengisian tracer study untuk lulusan') }}
               </span>
               <span class="inline-flex items-center text-slate-100 font-medium tracking-wide">
                 <span class="w-1.5 h-1.5 rounded-full bg-amber-400 mr-2"></span>
-                {{ ($contentBlocks['copy.blade_navigation']['text_091'] ?? 'Tersedia Info Lowongan Karir Aktif & Peluang Beasiswa Terverifikasi') }}
+                {{ ($contentBlocks['copy.blade_navigation']['text_091'] ?? 'Info lowongan dan beasiswa yang diterbitkan pengelola') }}
               </span>
               <span class="inline-flex items-center text-slate-100 font-medium tracking-wide">
                 <span class="w-1.5 h-1.5 rounded-full bg-amber-400 mr-2"></span>
-                {{ ($contentBlocks['copy.blade_navigation']['text_092'] ?? 'Layanan Pengajuan Legalisir Ijazah & Transkrip Nilai Online Buka 24 Jam') }}
+                {{ ($contentBlocks['copy.blade_navigation']['text_092'] ?? 'Pengajuan legalisir ijazah dan transkrip nilai secara daring') }}
               </span>
               <span class="inline-flex items-center text-slate-100 font-medium tracking-wide">
                 <span class="w-1.5 h-1.5 rounded-full bg-amber-400 mr-2"></span>
-                {{ ($contentBlocks['copy.blade_navigation']['text_093'] ?? 'Dapatkan E-KTA (Kartu Tanda Anggota) Digital Resmi Ber-QR Code Secara Mandiri') }}
+                {{ ($contentBlocks['copy.blade_navigation']['text_093'] ?? 'Kartu anggota digital dengan kode QR untuk alumni yang disetujui') }}
               </span>
             </div>
           @endfor
@@ -497,10 +487,12 @@
       <div class="flex items-center gap-5">
         <span class="font-bold">{{ strtoupper($schoolName) }} • E-LIBRARY</span>
         <span>{{ now($schoolTimezone ?? 'Asia/Jakarta')->locale('id')->translatedFormat('j F Y') }}</span>
-        <span class="bg-kemenag-950/70 px-2.5 py-0.5 rounded-full border border-emerald-500/30">{{ ($contentBlocks['copy.blade_navigation']['text_084'] ?? 'Online:') }} <strong>{{ number_format($visits['today'] ?? 1, 0, ',', '.') }}</strong></span>
+        <span class="bg-kemenag-950/70 px-2.5 py-0.5 rounded-full border border-emerald-500/30">{{ ($contentBlocks['copy.blade_navigation']['text_084'] ?? 'Hari ini:') }} <strong>{{ number_format($visits['today'] ?? 1, 0, ',', '.') }}</strong></span>
       </div>
       <div class="flex items-center gap-4">
+        @if (($prayer['has_location'] ?? false) && ! ($prayer['is_fallback'] ?? true))
         <span>{{ ($contentBlocks['copy.blade_navigation']['text_109'] ?? 'Waktu Sholat:') }} <strong class="text-accent-yellow">{{ $prayer['next_prayer']['name'] }} {{ $prayer['next_prayer']['time'] }}</strong></span>
+        @endif
         <a href="{{ $safeUrl($contentBlocks['copy.blade_navigation']['href_209'] ?? '/', '/') }}" class="hover:text-accent-yellow transition">{{ ($contentBlocks['copy.blade_navigation']['text_110'] ?? 'Beranda Utama') }}</a>
       </div>
     </div>
@@ -508,7 +500,7 @@
   <div class="bg-kemenag-950 text-white py-2 px-4 sm:px-8 lg:px-12 border-b border-emerald-800/60 hidden md:block">
     <div class="max-w-[1600px] mx-auto flex items-center gap-3 text-xs">
       <span class="bg-amber-400 text-slate-950 font-black px-2.5 py-0.5 rounded-lg text-[10px] shrink-0">{{ ($contentBlocks['copy.blade_navigation']['text_111'] ?? 'WARTA PUSTAKA') }}</span>
-      <span class="text-emerald-100 truncate">{{ ($contentBlocks['copy.blade_navigation']['text_112'] ?? 'E-Library 24 Jam: Tersedia koleksi buku teks, referensi keislaman, dan modul digital bebas akses untuk warga madrasah.') }}</span>
+      <span class="text-emerald-100 truncate">{{ ($contentBlocks['copy.blade_navigation']['text_112'] ?? 'Koleksi buku dan e-book yang tersedia dapat dicari di katalog.') }}</span>
     </div>
   </div>
   <header data-madrasah-navigation class="sticky top-0 z-40 bg-white border-b border-slate-200 shadow-sm">
@@ -573,14 +565,14 @@
 
       <div class="flex items-center space-x-4">
         <!-- Widget Sholat Dinamis setempat -->
-        @if ($prayer['has_location'] ?? false)
+        @if (($prayer['has_location'] ?? false) && ! ($prayer['is_fallback'] ?? true))
         <div class="flex items-center gap-2 bg-kemenag-800/90 px-3 py-1 rounded-full border border-kemenag-600/50 cursor-pointer hover:bg-kemenag-700 transition" role="button" tabindex="0" data-open-dialog="prayerModal" aria-haspopup="dialog" title="{{ ($contentBlocks['copy.blade_navigation']['title_268'] ?? 'Klik untuk lihat jadwal lengkap hari ini') }}">
           <i class="fa-solid fa-mosque text-accent-yellow"></i>
           <span class="text-emerald-100">{{ ($contentBlocks['copy.blade_navigation']['text_109'] ?? 'Waktu Sholat:') }}</span>
           <span id="activePrayerDisplay" class="font-bold text-accent-yellow">{{ $prayer['next_prayer']['name'] }} {{ $prayer['next_prayer']['time'] }}</span>
           <i class="fa-solid fa-chevron-down text-[10px] text-emerald-300"></i>
         </div>
-        @elseif (auth()->check() && auth()->user()?->can('manage-school-settings'))
+        @elseif (! ($prayer['has_location'] ?? false) && auth()->check() && auth()->user()?->can('manage-school-settings'))
         <a href="{{ $safeUrl('/sekolah/edit') }}" class="flex items-center gap-2 bg-kemenag-800/90 px-3 py-1 rounded-full border border-amber-400/50 text-amber-200 hover:bg-kemenag-700 transition">
           <i class="fa-solid fa-mosque text-accent-yellow"></i>
           <span>Atur lokasi jadwal sholat di pengaturan</span>
@@ -616,111 +608,50 @@
       <div class="ticker-wrap flex-1 overflow-hidden relative">
         <div class="flex animate-marquee-slow hover:pause-on-hover whitespace-nowrap items-center will-change-transform" style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;">
                       <div class="inline-flex items-center gap-2.5 mx-6 text-[13px] sm:text-[14px] text-white cursor-default">
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-[10px] sm:text-[11px] font-bold uppercase tracking-wider shrink-0 shadow-xs bg-rose-400 text-slate-950">
-                <i class="fa-solid fa-shield-halved text-[10px]"></i>
-                {{ ($contentBlocks['copy.blade_navigation']['text_123'] ?? 'TOLAK GRATIFIKASI') }}              </span>
-              <span class="text-white font-normal tracking-wide">{{ ($contentBlocks['copy.blade_navigation']['text_124'] ?? 'Maklumat ZI: Kami Menolak Segala Bentuk Gratifikasi & Pungli | Seluruh Layanan PTSP Bebas Biaya (Rp 0,-)') }}</span>
-              <span class="text-emerald-400/50 font-medium ml-4 text-xs select-none">◆</span>
-            </div>
-                      <div class="inline-flex items-center gap-2.5 mx-6 text-[13px] sm:text-[14px] text-white cursor-default">
               <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-[10px] sm:text-[11px] font-bold uppercase tracking-wider shrink-0 shadow-xs bg-amber-300 text-slate-950">
                 <i class="fa-solid fa-bullhorn text-[10px]"></i>
                 {{ ($contentBlocks['copy.blade_navigation']['text_125'] ?? 'INFO UTAMA') }}              </span>
-              <span class="text-white font-normal tracking-wide">{{ ($contentBlocks['copy.blade_navigation']['text_126'] ?? 'Selamat Datang di Portal Resmi Madrasah') }}</span>
+              <span class="text-white font-normal tracking-wide">{{ ($contentBlocks['copy.blade_navigation']['text_126'] ?? 'Selamat datang di situs sekolah') }}</span>
               <span class="text-emerald-400/50 font-medium ml-4 text-xs select-none">◆</span>
             </div>
                       <div class="inline-flex items-center gap-2.5 mx-6 text-[13px] sm:text-[14px] text-white cursor-default">
               <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-[10px] sm:text-[11px] font-bold uppercase tracking-wider shrink-0 shadow-xs bg-emerald-300 text-slate-950">
                 <i class="fa-solid fa-graduation-cap text-[10px]"></i>
                 {{ ($contentBlocks['copy.blade_navigation']['text_127'] ?? 'PPDB ONLINE') }}              </span>
-              <span class="text-white font-normal tracking-wide">{{ ($contentBlocks['copy.blade_navigation']['text_128'] ?? 'Layanan PTSP Aktif') }}</span>
+              <span class="text-white font-normal tracking-wide">{{ ($contentBlocks['copy.blade_navigation']['text_128'] ?? 'Jadwal dan jalur tersedia di portal PPDB') }}</span>
               <span class="text-emerald-400/50 font-medium ml-4 text-xs select-none">◆</span>
             </div>
                       <div class="inline-flex items-center gap-2.5 mx-6 text-[13px] sm:text-[14px] text-white cursor-default">
               <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-[10px] sm:text-[11px] font-bold uppercase tracking-wider shrink-0 shadow-xs bg-sky-200 text-slate-950">
                 <i class="fa-solid fa-stamp text-[10px]"></i>
                 {{ ($contentBlocks['copy.blade_navigation']['text_026'] ?? 'PTSP DIGITAL') }}              </span>
-              <span class="text-white font-normal tracking-wide">{{ ($contentBlocks['copy.blade_navigation']['text_129'] ?? 'Informasi jalur dan jadwal Penerimaan Peserta Didik Baru (PPDB) tersedia di portal PPDB') }}</span>
-              <span class="text-emerald-400/50 font-medium ml-4 text-xs select-none">◆</span>
-            </div>
-                      <div class="inline-flex items-center gap-2.5 mx-6 text-[13px] sm:text-[14px] text-white cursor-default">
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-[10px] sm:text-[11px] font-bold uppercase tracking-wider shrink-0 shadow-xs bg-yellow-200 text-slate-950">
-                <i class="fa-solid fa-award text-[10px]"></i>
-                {{ ($contentBlocks['copy.blade_navigation']['text_130'] ?? 'PRESTASI') }}              </span>
-              <span class="text-white font-normal tracking-wide">{{ ($contentBlocks['copy.blade_navigation']['text_131'] ?? 'Layanan Administrasi PTSP Mandiri Buka Senin - Jumat Bebas Biaya (Rp 0,-)') }}</span>
-              <span class="text-emerald-400/50 font-medium ml-4 text-xs select-none">◆</span>
-            </div>
-                      <div class="inline-flex items-center gap-2.5 mx-6 text-[13px] sm:text-[14px] text-white cursor-default">
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-[10px] sm:text-[11px] font-bold uppercase tracking-wider shrink-0 shadow-xs bg-purple-200 text-slate-950">
-                <i class="fa-solid fa-calendar-check text-[10px]"></i>
-                {{ ($contentBlocks['copy.blade_navigation']['text_132'] ?? 'AGENDA') }}              </span>
-              <span class="text-white font-normal tracking-wide">{{ ($contentBlocks['copy.blade_navigation']['text_133'] ?? 'Sekolah Unggul & Berintegritas: Meneguhkan Tradisi Prestasi & Akhlakul Karimah') }}</span>
-              <span class="text-emerald-400/50 font-medium ml-4 text-xs select-none">◆</span>
-            </div>
-                      <div class="inline-flex items-center gap-2.5 mx-6 text-[13px] sm:text-[14px] text-white cursor-default">
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-[10px] sm:text-[11px] font-bold uppercase tracking-wider shrink-0 shadow-xs bg-rose-400 text-slate-950">
-                <i class="fa-solid fa-shield-halved text-[10px]"></i>
-                {{ ($contentBlocks['copy.blade_navigation']['text_123'] ?? 'TOLAK GRATIFIKASI') }}              </span>
-              <span class="text-white font-normal tracking-wide">{{ ($contentBlocks['copy.blade_navigation']['text_134'] ?? 'Konsultasi & Layanan Cepat Tersedia Melalui Fitur Bantuan di Pojok Kanan Bawah') }}</span>
-              <span class="text-emerald-400/50 font-medium ml-4 text-xs select-none">◆</span>
-            </div>
-                      <div class="inline-flex items-center gap-2.5 mx-6 text-[13px] sm:text-[14px] text-white cursor-default">
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-[10px] sm:text-[11px] font-bold uppercase tracking-wider shrink-0 shadow-xs bg-rose-400 text-slate-950">
-                <i class="fa-solid fa-shield-halved text-[10px]"></i>
-                {{ ($contentBlocks['copy.blade_navigation']['text_123'] ?? 'TOLAK GRATIFIKASI') }}              </span>
-              <span class="text-white font-normal tracking-wide">{{ ($contentBlocks['copy.blade_navigation']['text_124'] ?? 'Maklumat ZI: Kami Menolak Segala Bentuk Gratifikasi & Pungli | Seluruh Layanan PTSP Bebas Biaya (Rp 0,-)') }}</span>
+              <span class="text-white font-normal tracking-wide">{{ ($contentBlocks['copy.blade_navigation']['text_129'] ?? 'Ajukan surat, legalisir, dan mutasi melalui PTSP') }}</span>
               <span class="text-emerald-400/50 font-medium ml-4 text-xs select-none">◆</span>
             </div>
                       <div class="inline-flex items-center gap-2.5 mx-6 text-[13px] sm:text-[14px] text-white cursor-default">
               <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-[10px] sm:text-[11px] font-bold uppercase tracking-wider shrink-0 shadow-xs bg-amber-300 text-slate-950">
                 <i class="fa-solid fa-bullhorn text-[10px]"></i>
                 {{ ($contentBlocks['copy.blade_navigation']['text_125'] ?? 'INFO UTAMA') }}              </span>
-              <span class="text-white font-normal tracking-wide">{{ ($contentBlocks['copy.blade_navigation']['text_126'] ?? 'Selamat Datang di Portal Resmi Madrasah') }}</span>
+              <span class="text-white font-normal tracking-wide">{{ ($contentBlocks['copy.blade_navigation']['text_126'] ?? 'Selamat datang di situs sekolah') }}</span>
               <span class="text-emerald-400/50 font-medium ml-4 text-xs select-none">◆</span>
             </div>
                       <div class="inline-flex items-center gap-2.5 mx-6 text-[13px] sm:text-[14px] text-white cursor-default">
               <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-[10px] sm:text-[11px] font-bold uppercase tracking-wider shrink-0 shadow-xs bg-emerald-300 text-slate-950">
                 <i class="fa-solid fa-graduation-cap text-[10px]"></i>
                 {{ ($contentBlocks['copy.blade_navigation']['text_127'] ?? 'PPDB ONLINE') }}              </span>
-              <span class="text-white font-normal tracking-wide">{{ ($contentBlocks['copy.blade_navigation']['text_128'] ?? 'Layanan PTSP Aktif') }}</span>
+              <span class="text-white font-normal tracking-wide">{{ ($contentBlocks['copy.blade_navigation']['text_128'] ?? 'Jadwal dan jalur tersedia di portal PPDB') }}</span>
               <span class="text-emerald-400/50 font-medium ml-4 text-xs select-none">◆</span>
             </div>
                       <div class="inline-flex items-center gap-2.5 mx-6 text-[13px] sm:text-[14px] text-white cursor-default">
               <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-[10px] sm:text-[11px] font-bold uppercase tracking-wider shrink-0 shadow-xs bg-sky-200 text-slate-950">
                 <i class="fa-solid fa-stamp text-[10px]"></i>
                 {{ ($contentBlocks['copy.blade_navigation']['text_026'] ?? 'PTSP DIGITAL') }}              </span>
-              <span class="text-white font-normal tracking-wide">{{ ($contentBlocks['copy.blade_navigation']['text_129'] ?? 'Informasi jalur dan jadwal Penerimaan Peserta Didik Baru (PPDB) tersedia di portal PPDB') }}</span>
-              <span class="text-emerald-400/50 font-medium ml-4 text-xs select-none">◆</span>
-            </div>
-                      <div class="inline-flex items-center gap-2.5 mx-6 text-[13px] sm:text-[14px] text-white cursor-default">
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-[10px] sm:text-[11px] font-bold uppercase tracking-wider shrink-0 shadow-xs bg-yellow-200 text-slate-950">
-                <i class="fa-solid fa-award text-[10px]"></i>
-                {{ ($contentBlocks['copy.blade_navigation']['text_130'] ?? 'PRESTASI') }}              </span>
-              <span class="text-white font-normal tracking-wide">{{ ($contentBlocks['copy.blade_navigation']['text_131'] ?? 'Layanan Administrasi PTSP Mandiri Buka Senin - Jumat Bebas Biaya (Rp 0,-)') }}</span>
-              <span class="text-emerald-400/50 font-medium ml-4 text-xs select-none">◆</span>
-            </div>
-                      <div class="inline-flex items-center gap-2.5 mx-6 text-[13px] sm:text-[14px] text-white cursor-default">
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-[10px] sm:text-[11px] font-bold uppercase tracking-wider shrink-0 shadow-xs bg-purple-200 text-slate-950">
-                <i class="fa-solid fa-calendar-check text-[10px]"></i>
-                {{ ($contentBlocks['copy.blade_navigation']['text_132'] ?? 'AGENDA') }}              </span>
-              <span class="text-white font-normal tracking-wide">{{ ($contentBlocks['copy.blade_navigation']['text_133'] ?? 'Sekolah Unggul & Berintegritas: Meneguhkan Tradisi Prestasi & Akhlakul Karimah') }}</span>
-              <span class="text-emerald-400/50 font-medium ml-4 text-xs select-none">◆</span>
-            </div>
-                      <div class="inline-flex items-center gap-2.5 mx-6 text-[13px] sm:text-[14px] text-white cursor-default">
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-[10px] sm:text-[11px] font-bold uppercase tracking-wider shrink-0 shadow-xs bg-rose-400 text-slate-950">
-                <i class="fa-solid fa-shield-halved text-[10px]"></i>
-                {{ ($contentBlocks['copy.blade_navigation']['text_123'] ?? 'TOLAK GRATIFIKASI') }}              </span>
-              <span class="text-white font-normal tracking-wide">{{ ($contentBlocks['copy.blade_navigation']['text_134'] ?? 'Konsultasi & Layanan Cepat Tersedia Melalui Fitur Bantuan di Pojok Kanan Bawah') }}</span>
+              <span class="text-white font-normal tracking-wide">{{ ($contentBlocks['copy.blade_navigation']['text_129'] ?? 'Ajukan surat, legalisir, dan mutasi melalui PTSP') }}</span>
               <span class="text-emerald-400/50 font-medium ml-4 text-xs select-none">◆</span>
             </div>
                   </div>
       </div>
 
-      <!-- Quick Date & Live Status on the Right -->
-      <div class="hidden xl:flex items-center gap-2 text-xs text-emerald-200 shrink-0 font-medium z-10 bg-kemenag-950/80 border border-emerald-500/30 px-3 py-1.5 rounded-xl shadow-xs">
-        <i class="fa-regular fa-clock text-accent-yellow text-xs"></i>
-        <span>{{ ($contentBlocks['copy.blade_navigation']['text_135'] ?? 'Layanan Digital Aktif 24 Jam') }}</span>
-      </div>
 
     </div>
   </div>
@@ -830,9 +761,6 @@
                       <p class="text-[10px] text-slate-500">{{ ($contentBlocks['copy.blade_navigation']['text_141'] ?? 'Pilih kategori layanan terpadu secara mandiri dan cepat') }}</p>
                     </div>
                   </div>
-                  <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
-                    {{ ($contentBlocks['copy.blade_navigation']['text_142'] ?? '16 Layanan Aktif') }}
-                  </span>
                 </div>
 
                 <!-- 3 Kolom Tematik -->
@@ -1235,7 +1163,7 @@
                 <i class="fa-solid fa-cloud-arrow-down text-emerald-600"></i> {{ ($contentBlocks['copy.blade_navigation']['text_197'] ?? 'Pusat Unduh Berkas (PDF)') }}
               </button>
               <button data-open-dialog="ziModal" aria-haspopup="dialog" class="w-full text-left p-2 hover:bg-emerald-50 rounded-xl hover:text-kemenag-700 flex items-center gap-2 text-xs">
-                <i class="fa-solid fa-shield-halved text-accent-gold"></i> {{ ($contentBlocks['copy.blade_navigation']['text_008'] ?? 'Zona Integritas (WBK)') }}
+                <i class="fa-solid fa-shield-halved text-accent-gold"></i> {{ ($contentBlocks['copy.blade_navigation']['text_008'] ?? 'Survei & Pengaduan') }}
               </button>
             </div>
           </div>

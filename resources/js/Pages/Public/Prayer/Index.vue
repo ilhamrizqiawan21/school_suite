@@ -37,22 +37,23 @@ const publicText = usePublicContentText();
 
             <article class="prayer-card">
                 <div class="prayer-card__head">
-                    <div>
+                    <div v-if="!prayerSchedule.is_fallback">
                         <small>{{ publicText("copy.vue_prayer_index", "text_002", "Waktu berikutnya") }}</small>
                         <h2>{{ prayerSchedule.next_prayer.name }} · {{ prayerSchedule.next_prayer.time }}</h2>
                     </div>
                     <StatusBadge
                         :status="prayerSchedule.is_fallback ? 'warning' : 'active'"
-                        :label="prayerSchedule.is_fallback ? 'Jadwal cadangan lokal' : 'Jadwal sekolah aktif'"
+                        :label="prayerSchedule.is_fallback ? 'Jadwal belum diisi' : 'Jadwal sekolah aktif'"
                     />
                 </div>
 
-                <div class="prayer-grid">
+                <div v-if="!prayerSchedule.is_fallback" class="prayer-grid">
                     <div v-for="slot in prayerSchedule.times" :key="slot.name" class="prayer-slot">
                         <span>{{ slot.name }}</span>
                         <strong>{{ slot.time }}</strong>
                     </div>
                 </div>
+                <p v-else class="stats-note">Sekolah belum mengisi jadwal salat.</p>
             </article>
 
             <article class="prayer-card">

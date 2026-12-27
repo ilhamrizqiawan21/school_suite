@@ -3,7 +3,7 @@
   <footer class="bg-kemenag-950 text-white pt-8 pb-6 border-t border-kemenag-800">
     <div class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12">
       <div class="flex flex-col sm:flex-row items-center justify-between text-xs text-emerald-200 gap-3 font-medium">
-        <p>© 2026 {{ $schoolName }}. Hak Cipta Dilindungi Undang-Undang.</p>
+        <p>© {{ now()->year }} {{ $schoolName }}. Hak Cipta Dilindungi Undang-Undang.</p>
         <div class="flex items-center gap-4">
           @if (request()->is('direktori-gtk'))
             <a href="{{ $safeUrl($contentBlocks['copy.blade_footer']['href_122'] ?? '/profil-sekolah', '/profil-sekolah') }}" class="hover:text-accent-yellow">{{ ($contentBlocks['copy.blade_footer']['text_003'] ?? 'Visi & Misi') }}</a>
@@ -42,7 +42,7 @@
         </div>
       </div>
       <div class="parity-lapor-footer-bottom">
-        <p>© 2026 {{ strtoupper($schoolName) }}. Hak Cipta Dilindungi Undang-Undang.</p>
+        <p>© {{ now()->year }} {{ strtoupper($schoolName) }}. Hak Cipta Dilindungi Undang-Undang.</p>
         <p>{{ ($contentBlocks['copy.blade_footer']['text_014'] ?? 'Portal Pengaduan & Aspirasi Digital Terpadu.') }}</p>
       </div>
     </div>
@@ -80,7 +80,7 @@
             <span class="text-xs text-slate-400">{{ strtoupper($schoolName) }}</span>
           </div>
         </div>
-        <p class="text-xs text-slate-400 leading-relaxed">{{ ($contentBlocks['copy.blade_footer']['text_028'] ?? 'Wadah pemersatu seluruh alumni lintas angkatan, mendukung kemajuan almamater, karir profesional lulusan, dan kontribusi nyata bagi masyarakat serta bangsa.') }}</p>
+        <p class="text-xs text-slate-400 leading-relaxed">{{ ($contentBlocks['copy.blade_footer']['text_028'] ?? 'Wadah komunikasi alumni lintas angkatan.') }}</p>
         <div class="flex items-center space-x-2.5 text-slate-400 pt-1">
           <a href="{{ $safeUrl($contentBlocks['copy.blade_footer']['href_130'] ?? '/kontak', '/kontak') }}" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-blue-700 hover:text-white flex items-center justify-center transition !mb-0" aria-label="{{ ($contentBlocks['copy.blade_footer']['aria_label_131'] ?? 'Facebook') }}"><i class="fa-brands fa-facebook-f"></i></a>
           <a href="{{ $safeUrl($contentBlocks['copy.blade_footer']['href_130'] ?? '/kontak', '/kontak') }}" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-blue-700 hover:text-white flex items-center justify-center transition !mb-0" aria-label="{{ ($contentBlocks['copy.blade_footer']['aria_label_132'] ?? 'Instagram') }}"><i class="fa-brands fa-instagram"></i></a>
@@ -93,7 +93,7 @@
         <a href="{{ $safeUrl($contentBlocks['copy.blade_footer']['href_136'] ?? '/alumni#direktori-alumni', '/alumni#direktori-alumni') }}" data-ika-tab="directory"><i class="fa-solid fa-angle-right text-blue-500 mr-1.5"></i> {{ ($contentBlocks['copy.blade_footer']['text_031'] ?? 'Direktori Temu Alumni') }}</a>
         <a href="{{ $safeUrl($contentBlocks['copy.blade_footer']['href_137'] ?? '/layanan/tracer-alumni', '/layanan/tracer-alumni') }}" data-ika-tab="tracer"><i class="fa-solid fa-angle-right text-blue-500 mr-1.5"></i> {{ ($contentBlocks['copy.blade_footer']['text_032'] ?? 'Form Tracer Study Mandiri') }}</a>
         <a href="{{ $safeUrl($contentBlocks['copy.blade_footer']['href_138'] ?? '/alumni?section=careers#ika-portal-tabs', '/alumni?section=careers#ika-portal-tabs') }}" data-ika-tab="careers"><i class="fa-solid fa-angle-right text-blue-500 mr-1.5"></i> {{ ($contentBlocks['copy.blade_footer']['text_033'] ?? 'Bursa Karir & Magang') }}</a>
-        <a href="{{ $safeUrl($contentBlocks['copy.blade_footer']['href_139'] ?? '/alumni?section=scholarships#ika-portal-tabs', '/alumni?section=scholarships#ika-portal-tabs') }}" data-ika-tab="scholarships"><i class="fa-solid fa-angle-right text-blue-500 mr-1.5"></i> {{ ($contentBlocks['copy.blade_footer']['text_034'] ?? 'Info Beasiswa Aktif') }}</a>
+        <a href="{{ $safeUrl($contentBlocks['copy.blade_footer']['href_139'] ?? '/alumni?section=scholarships#ika-portal-tabs', '/alumni?section=scholarships#ika-portal-tabs') }}" data-ika-tab="scholarships"><i class="fa-solid fa-angle-right text-blue-500 mr-1.5"></i> {{ ($contentBlocks['copy.blade_footer']['text_034'] ?? 'Info Beasiswa') }}</a>
         <a href="{{ $safeUrl($contentBlocks['copy.blade_footer']['href_140'] ?? '/layanan/tracer-alumni#alumni-kta', '/layanan/tracer-alumni#alumni-kta') }}" data-ika-tab="kta"><i class="fa-solid fa-angle-right text-blue-500 mr-1.5"></i> {{ ($contentBlocks['copy.blade_footer']['text_035'] ?? 'Cetak KTA Digital Ber-QR') }}</a>
       </div>
       <div>
@@ -109,7 +109,7 @@
         <p class="flex items-start gap-2.5 text-xs"><i class="fa-solid fa-location-dot text-rose-500 mt-1"></i> <span>{{ $schoolAddress }}</span></p>
         @if ($schoolPhone)<p class="flex items-center gap-2.5 text-xs"><i class="fa-solid fa-phone text-emerald-500"></i> <span>{{ $schoolPhone }}</span></p>@endif
         @if ($schoolEmail)<p class="flex items-center gap-2.5 text-xs"><i class="fa-solid fa-envelope text-blue-400"></i> <span>{{ $schoolEmail }}</span></p>@endif
-        <p class="flex items-center gap-2.5 text-xs pt-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span> <strong class="text-white">{{ ($contentBlocks['copy.blade_footer']['text_043'] ?? 'Layanan IKA: Aktif') }}</strong></p>
+        <p class="flex items-center gap-2.5 text-xs pt-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span> <strong class="text-white">{{ ($contentBlocks['copy.blade_footer']['text_043'] ?? 'Layanan alumni') }}</strong></p>
       </div>
     </div>
     <div class="ika-footer-bottom">
@@ -153,7 +153,7 @@
         @php
           $footerBlock = $contentBlocks['shell.footer'] ?? [];
           $footerSection = isset($publicSection) ? $publicSection('shell', 'footer') : null;
-          $footerTagline = $footerSection['body'] ?? ($footerSection['subtitle'] ?? ($footerBlock['tagline'] ?? 'Madrasah Aliyah Negeri unggulan yang mengedepankan pendidikan berbasis adiwiyata, karakter islami, dan riset sains teknologi modern.'));
+          $footerTagline = $footerSection['body'] ?? ($footerSection['subtitle'] ?? ($footerBlock['tagline'] ?? ''));
           $socialLinks = $profile['social_links'] ?? [];
         @endphp
         <div class="space-y-3">
@@ -234,7 +234,7 @@
               <div class="flex items-center gap-2">
                 <h4 class="text-xs font-bold text-white uppercase tracking-wider">{{ ($contentBlocks['copy.blade_footer']['text_065'] ?? 'Statistik Kunjungan Web') }}</h4>
                 <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
-                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span> {{ ($contentBlocks['copy.blade_footer']['text_066'] ?? 'Real-Time') }}
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span> {{ ($contentBlocks['copy.blade_footer']['text_066'] ?? 'Terbaru') }}
                 </span>
               </div>
               <p class="text-[11px] text-emerald-200">Total tayangan portal {{ $schoolName }}.</p>
@@ -267,8 +267,10 @@
       </div>
 
       <div class="pt-5 flex flex-col sm:flex-row items-center justify-between text-xs text-emerald-200 gap-3 font-medium">
-        <p>© 2026 {{ $schoolName }}. Hak Cipta Dilindungi Undang-Undang.</p>
-        <p>{{ ($contentBlocks['copy.blade_footer']['text_071'] ?? 'Kementerian Agama Republik Indonesia.') }}</p>
+        <p>© {{ now()->year }} {{ $schoolName }}. Hak Cipta Dilindungi Undang-Undang.</p>
+        @if (!empty($profile['parent_agency']))
+          <p>{{ $profile['parent_agency'] }}</p>
+        @endif
       </div>
 
     </div>
@@ -288,6 +290,7 @@
   <!-- ================= MODAL WINDOWS ================= -->
 
   <!-- 1. Modal Jadwal Sholat -->
+  @if (! ($prayer['is_fallback'] ?? true))
   <div id="prayerModal" role="dialog" aria-modal="true" aria-label="{{ ($contentBlocks['copy.blade_footer']['aria_label_153'] ?? 'Jadwal salat') }}" tabindex="-1" class="fixed inset-0 bg-slate-900/60 z-50 hidden backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl relative">
       <button data-close-dialog aria-label="{{ ($contentBlocks['copy.blade_footer']['aria_label_154'] ?? 'Tutup dialog') }}" class="absolute right-4 top-4 w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 flex items-center justify-center">
@@ -299,7 +302,7 @@
           <i class="fa-solid fa-mosque"></i>
         </div>
         <h3 class="text-lg font-bold text-slate-900">Jadwal Sholat {{ $schoolName }}</h3>
-        <p class="text-xs text-slate-500">{{ $prayer['timezone'] }} · {{ $prayer['is_fallback'] ? 'Jadwal perkiraan' : 'Jadwal madrasah' }}</p>
+        <p class="text-xs text-slate-500">{{ $prayer['timezone'] }} · Jadwal sekolah</p>
       </div>
 
       <div class="space-y-2.5 text-xs">
@@ -312,6 +315,7 @@
       </div>
     </div>
   </div>
+  @endif
 
   <!-- 2. Modal Pusat Unduhan (Download Center) -->
   <div id="downloadModal" role="dialog" aria-modal="true" aria-label="{{ ($contentBlocks['copy.blade_footer']['aria_label_155'] ?? 'Pusat unduh') }}" tabindex="-1" class="fixed inset-0 bg-slate-900/60 z-50 hidden backdrop-blur-sm flex items-center justify-center p-4">
@@ -362,13 +366,12 @@
           <i class="fa-solid fa-shield-halved text-accent-gold"></i>
         </div>
         <div>
-          <span class="bg-emerald-100 text-kemenag-800 text-[10px] font-extrabold px-2 py-0.5 rounded uppercase">{{ ($contentBlocks['copy.blade_footer']['text_078'] ?? 'Wilayah Bebas dari Korupsi (WBK)') }}</span>
-          <h3 class="text-base font-bold text-slate-900 mt-1">{{ ($contentBlocks['copy.blade_footer']['text_079'] ?? 'Zona Integritas & Survei IKM') }}</h3>
+          <h3 class="text-base font-bold text-slate-900 mt-1">{{ ($contentBlocks['copy.blade_footer']['text_079'] ?? 'Survei Kepuasan Layanan') }}</h3>
         </div>
       </div>
 
       <p class="text-slate-600 text-xs leading-relaxed mb-4">
-        {{ $schoolName }} berkomitmen memberikan pelayanan prima tanpa gratifikasi, tanpa pungutan liar, dan transparan. Dukung mutu pelayanan kami melalui penilaian berikut:
+        Nilai layanan administrasi {{ $schoolName }} yang Anda terima.
       </p>
 
       <form method="post" action="{{ route('core.public.ikm.store') }}" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-center">
@@ -387,125 +390,8 @@
       </form>
 
       <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px]">
-        <button type="button" data-open-dialog="ziAreaModal" aria-haspopup="dialog" class="text-kemenag-700 hover:text-kemenag-800 font-bold flex items-center gap-1">
-          <i class="fa-solid fa-cubes-stacked text-amber-500"></i> {{ ($contentBlocks['copy.blade_footer']['text_081'] ?? 'Pelajari 6 Area ZI →') }}
-        </button>
         <a href="{{ $safeUrl($contentBlocks['copy.blade_footer']['href_125'] ?? '/layanan/lapor', '/layanan/lapor') }}" class="text-rose-600 hover:text-rose-700 font-bold flex items-center gap-1">
           <i class="fa-solid fa-bullhorn"></i> {{ ($contentBlocks['copy.blade_footer']['text_082'] ?? 'Kanal Pengaduan') }}
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal 6 Area Perubahan Zona Integritas (WBK & WBBM) -->
-  <div id="ziAreaModal" role="dialog" aria-modal="true" aria-label="{{ ($contentBlocks['copy.blade_footer']['aria_label_163'] ?? 'Enam area Zona Integritas') }}" tabindex="-1" class="fixed inset-0 bg-slate-950/75 z-50 hidden backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-7 shadow-2xl relative max-h-[90vh] overflow-y-auto">
-      <button data-close-dialog aria-label="{{ ($contentBlocks['copy.blade_footer']['aria_label_154'] ?? 'Tutup dialog') }}" class="absolute right-4 top-4 w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 flex items-center justify-center transition">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-
-      <div class="flex items-center gap-3.5 mb-5 pb-4 border-b border-slate-100">
-        <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-xl shrink-0 shadow-xs">
-          <i class="fa-solid fa-cubes-stacked text-accent-gold"></i>
-        </div>
-        <div>
-          <span class="bg-emerald-100 text-emerald-800 text-[10px] font-black px-2 py-0.5 rounded uppercase tracking-wider">{{ ($contentBlocks['copy.blade_footer']['text_083'] ?? 'Reformasi Birokrasi') }}</span>
-          <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5 leading-snug">{{ ($contentBlocks['copy.blade_footer']['text_084'] ?? '6 Area Perubahan Zona Integritas') }}</h3>
-          <p class="text-xs text-slate-500">Peta jalan pembangunan integritas &amp; pelayanan prima di {{ $schoolName }}</p>
-        </div>
-      </div>
-
-      <div class="space-y-3 text-xs">
-        <!-- Area 1 -->
-        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-emerald-400 transition flex items-start gap-3">
-          <span class="w-7 h-7 rounded-xl bg-emerald-700 text-white flex items-center justify-center text-xs font-black shrink-0 shadow-xs">1</span>
-          <div>
-            <div class="flex items-center justify-between">
-              <strong class="text-slate-900 text-xs font-extrabold">{{ ($contentBlocks['copy.blade_footer']['text_085'] ?? 'Manajemen Perubahan') }}</strong>
-              <span class="text-[9.5px] font-bold text-emerald-700 bg-emerald-100/70 px-2 py-0.2 rounded-full">{{ ($contentBlocks['copy.blade_footer']['text_086'] ?? 'Pondasi Sikap') }}</span>
-            </div>
-            <p class="text-slate-600 text-[11.5px] mt-1 leading-relaxed">
-              {{ ($contentBlocks['copy.blade_footer']['text_087'] ?? 'Internalisasi budaya kerja 5 Nilai Budaya Kerja Kemenag, pembentukan Tim Kerja ZI, penetapan Agen Perubahan (Agent of Change), dan penandatanganan Pakta Integritas seluruh GTK.') }}
-            </p>
-          </div>
-        </div>
-
-        <!-- Area 2 -->
-        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-emerald-400 transition flex items-start gap-3">
-          <span class="w-7 h-7 rounded-xl bg-emerald-700 text-white flex items-center justify-center text-xs font-black shrink-0 shadow-xs">2</span>
-          <div>
-            <div class="flex items-center justify-between">
-              <strong class="text-slate-900 text-xs font-extrabold">{{ ($contentBlocks['copy.blade_footer']['text_088'] ?? 'Penataan Tatalaksana (SPBE Digital)') }}</strong>
-              <span class="text-[9.5px] font-bold text-emerald-700 bg-emerald-100/70 px-2 py-0.2 rounded-full">{{ ($contentBlocks['copy.blade_footer']['text_089'] ?? 'Digitalisasi') }}</span>
-            </div>
-            <p class="text-slate-600 text-[11.5px] mt-1 leading-relaxed">
-              {{ ($contentBlocks['copy.blade_footer']['text_090'] ?? 'Standard Operating Procedure (SOP) terstandar, implementasi PTSP Digital, persuratan elektronik, buku tamu digital, keterbukaan informasi publik, dan integrasi EMIS 4.0.') }}
-            </p>
-          </div>
-        </div>
-
-        <!-- Area 3 -->
-        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-emerald-400 transition flex items-start gap-3">
-          <span class="w-7 h-7 rounded-xl bg-emerald-700 text-white flex items-center justify-center text-xs font-black shrink-0 shadow-xs">3</span>
-          <div>
-            <div class="flex items-center justify-between">
-              <strong class="text-slate-900 text-xs font-extrabold">{{ ($contentBlocks['copy.blade_footer']['text_091'] ?? 'Penataan Sistem Manajemen SDM') }}</strong>
-              <span class="text-[9.5px] font-bold text-emerald-700 bg-emerald-100/70 px-2 py-0.2 rounded-full">{{ ($contentBlocks['copy.blade_footer']['text_092'] ?? 'Profesionalisme') }}</span>
-            </div>
-            <p class="text-slate-600 text-[11.5px] mt-1 leading-relaxed">
-              {{ ($contentBlocks['copy.blade_footer']['text_093'] ?? 'Peningkatan kompetensi berkelanjutan guru & tendik, penegakan disiplin kehadiran presensi digital, pembinaan berkala, serta reward bagi GTK berprestasi.') }}
-            </p>
-          </div>
-        </div>
-
-        <!-- Area 4 -->
-        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-emerald-400 transition flex items-start gap-3">
-          <span class="w-7 h-7 rounded-xl bg-emerald-700 text-white flex items-center justify-center text-xs font-black shrink-0 shadow-xs">4</span>
-          <div>
-            <div class="flex items-center justify-between">
-              <strong class="text-slate-900 text-xs font-extrabold">{{ ($contentBlocks['copy.blade_footer']['text_094'] ?? 'Penguatan Akuntabilitas Kinerja') }}</strong>
-              <span class="text-[9.5px] font-bold text-emerald-700 bg-emerald-100/70 px-2 py-0.2 rounded-full">{{ ($contentBlocks['copy.blade_footer']['text_095'] ?? 'Transparansi') }}</span>
-            </div>
-            <p class="text-slate-600 text-[11.5px] mt-1 leading-relaxed">
-              {{ ($contentBlocks['copy.blade_footer']['text_096'] ?? 'Keterlibatan pimpinan dalam penyusunan Rencana Kinerja Tahunan (RKT), Perjanjian Kinerja (PK), LAKIP/LKjIP, serta publikasi realisasi anggaran DIPA & BOS madrasah.') }}
-            </p>
-          </div>
-        </div>
-
-        <!-- Area 5 -->
-        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-emerald-400 transition flex items-start gap-3">
-          <span class="w-7 h-7 rounded-xl bg-emerald-700 text-white flex items-center justify-center text-xs font-black shrink-0 shadow-xs">5</span>
-          <div>
-            <div class="flex items-center justify-between">
-              <strong class="text-slate-900 text-xs font-extrabold">{{ ($contentBlocks['copy.blade_footer']['text_097'] ?? 'Penguatan Pengawasan & WBS') }}</strong>
-              <span class="text-[9.5px] font-bold text-emerald-700 bg-emerald-100/70 px-2 py-0.2 rounded-full">{{ ($contentBlocks['copy.blade_footer']['text_098'] ?? 'Anti Korupsi') }}</span>
-            </div>
-            <p class="text-slate-600 text-[11.5px] mt-1 leading-relaxed">
-              {{ ($contentBlocks['copy.blade_footer']['text_099'] ?? 'Unit Pengendalian Gratifikasi (UPG), penanganan Benturan Kepentingan (Conflict of Interest), Whistleblowing System mandiri (Siap Lapor), serta kanal SP4N LAPOR.') }}
-            </p>
-          </div>
-        </div>
-
-        <!-- Area 6 -->
-        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-emerald-400 transition flex items-start gap-3">
-          <span class="w-7 h-7 rounded-xl bg-emerald-700 text-white flex items-center justify-center text-xs font-black shrink-0 shadow-xs">6</span>
-          <div>
-            <div class="flex items-center justify-between">
-              <strong class="text-slate-900 text-xs font-extrabold">{{ ($contentBlocks['copy.blade_footer']['text_100'] ?? 'Peningkatan Kualitas Pelayanan Publik') }}</strong>
-              <span class="text-[9.5px] font-bold text-emerald-700 bg-emerald-100/70 px-2 py-0.2 rounded-full">{{ ($contentBlocks['copy.blade_footer']['text_101'] ?? 'Pelayanan Prima') }}</span>
-            </div>
-            <p class="text-slate-600 text-[11.5px] mt-1 leading-relaxed">
-              {{ ($contentBlocks['copy.blade_footer']['text_102'] ?? 'Maklumat Pelayanan, ruang tunggu PTSP ramah disabilitas, kepastian standar operasional, inovasi layanan digital bebas antrean, dan Survei Kepuasan Masyarakat (IKM).') }}
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <div class="mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-between text-xs">
-        <span class="text-slate-500 text-[11px]">{{ ($contentBlocks['copy.blade_footer']['text_103'] ?? 'Ada indikasi penyimpangan?') }}</span>
-        <a href="{{ $safeUrl($contentBlocks['copy.blade_footer']['href_125'] ?? '/layanan/lapor', '/layanan/lapor') }}" class="bg-rose-600 hover:bg-rose-700 text-white font-bold px-3 py-1.5 rounded-xl transition flex items-center gap-1.5 shadow-sm">
-          <i class="fa-solid fa-shield-heart"></i>
-          <span>{{ ($contentBlocks['copy.blade_footer']['text_104'] ?? 'Kirim Laporan Pengaduan') }}</span>
         </a>
       </div>
     </div>

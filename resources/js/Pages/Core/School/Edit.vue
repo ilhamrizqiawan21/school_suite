@@ -105,11 +105,11 @@ const initialDraftBlocks = () => JSON.parse(JSON.stringify(props.publicContentRe
     'home.hero': {
         id: 'home.hero',
         visible: true,
-        badge_primary: 'Madrasah Aliyah Negeri Riset & Adiwiyata Mandiri',
-        badge_secondary: 'Zona Integritas (WBK)',
-        headline_prefix: 'Mencetak Generasi',
-        headline_highlight: 'Qur’ani, Unggul Riset',
-        headline_suffix: ', dan Berintegritas',
+        badge_primary: '',
+        badge_secondary: '',
+        headline_prefix: '',
+        headline_highlight: '',
+        headline_suffix: '',
         description: '',
         cta_ppdb_label: 'Daftar PPDB',
         cta_ptsp_label: 'PTSP Online',
@@ -162,7 +162,7 @@ const initialDraftBlocks = () => JSON.parse(JSON.stringify(props.publicContentRe
         visible: true,
         badge: 'Layanan Resmi Perizinan Siswa',
         title: 'Surat Izin Siswa Online',
-        academic_year_label: 'TA 2026/2027',
+        academic_year_label: '',
         description: '',
     },
 }));
@@ -201,11 +201,11 @@ const form = useForm({
     prayer_location: props.school.settings?.prayer_location ?? props.school.settings?.prayer_city ?? '',
     parent_agency: props.school.settings?.parent_agency ?? '',
     prayer_times: (props.school.settings?.prayer_times?.length ? props.school.settings.prayer_times : [
-        { name: 'Subuh', time: '04:45' },
-        { name: 'Dzuhur', time: '12:10' },
-        { name: 'Ashar', time: '15:25' },
-        { name: 'Maghrib', time: '18:15' },
-        { name: 'Isya', time: '19:25' },
+        { name: 'Subuh', time: '' },
+        { name: 'Dzuhur', time: '' },
+        { name: 'Ashar', time: '' },
+        { name: 'Maghrib', time: '' },
+        { name: 'Isya', time: '' },
     ]).map((slot) => ({ name: slot.name, time: slot.time })),
     service_catalog: {
         ptsp: {
@@ -389,7 +389,8 @@ onMounted(() => window.addEventListener('beforeunload', beforeUnload));
 onBeforeUnmount(() => { stopLeaveGuard(); window.removeEventListener('beforeunload', beforeUnload); });
 const submit = () => {
     form.transform((data) => {
-        const { public_content_mode, public_content_expected_revision, public_content_restore_version, public_content_publish_at, public_content_blocks, ...profile } = data;
+        const { public_content_mode, public_content_expected_revision, public_content_restore_version, public_content_publish_at, public_content_blocks, ...rest } = data;
+        const profile = { ...rest, prayer_times: rest.prayer_times.filter((slot) => slot.time) };
         const initial = initialDraftBlocks();
         const changedBlocks = Object.fromEntries(Object.entries(public_content_blocks).filter(([key, block]) => JSON.stringify(block) !== JSON.stringify(initial[key])));
         const contentChanged = Object.keys(changedBlocks).length > 0;
@@ -461,8 +462,9 @@ const submit = () => {
                             <label class="wide"><span>Lokasi jadwal salat</span><input v-model="form.prayer_location" maxlength="120" placeholder="Kota/Kabupaten, Provinsi" @input="form.prayer_city = form.prayer_location" /><em v-if="form.errors.prayer_location || form.errors.prayer_city">{{ form.errors.prayer_location || form.errors.prayer_city }}</em></label>
                             <label v-for="(slot, idx) in form.prayer_times" :key="slot.name">
                                 <span>Waktu {{ slot.name }} (JJ:MM)</span>
-                                <input v-model="form.prayer_times[idx].time" type="time" required />
+                                <input v-model="form.prayer_times[idx].time" type="time" :required="form.prayer_times.some((item) => item.time)" />
                             </label>
+                            <p class="wide">Kosongkan semua waktu bila jadwal belum ada. Widget jadwal salat tidak akan tampil di halaman publik.</p>
                         </div>
                     </section>
                     <section v-if="!isPublicEditor" v-mobile-section class="panel settings-section">

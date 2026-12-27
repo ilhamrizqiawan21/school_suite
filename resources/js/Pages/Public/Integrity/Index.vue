@@ -37,7 +37,7 @@ const props = defineProps<{
 }>();
 
 const themeStyle = computed(() => publicThemeStyle(props.school.theme));
-const declarationText = computed(() => props.integrityConfig?.declaration || 'Kami berkomitmen menyelenggarakan pelayanan pendidikan dan tata usaha yang cepat, transparan, akuntabel, bebas pungutan liar, dan berorientasi kepuasan masyarakat.');
+const declarationText = computed(() => props.integrityConfig?.declaration || 'Maklumat pelayanan belum diisi sekolah.');
 const sopCategory = computed(() => props.integrityConfig?.sop_category || 'sop');
 const areas = computed(() => props.integrityConfig?.areas?.length ? props.integrityConfig.areas : [
     'Manajemen Perubahan',
@@ -103,7 +103,7 @@ const submit = () => {
                         </div>
                         <div>
                             <strong>{{ ikm.total_responses }}</strong>
-                            <span>{{ publicText("copy.vue_integrity_index", "text_008", "Responden Terverifikasi") }}</span>
+                            <span>{{ publicText("copy.vue_integrity_index", "text_008", "Responden") }}</span>
                         </div>
                     </div>
 

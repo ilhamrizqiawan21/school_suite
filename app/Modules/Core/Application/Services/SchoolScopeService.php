@@ -14,14 +14,28 @@ class SchoolScopeService
 {
     public function usesMadrasahPublicTheme(string $npsn): bool
     {
-        return config('public_portal.theme') === 'madrasah' || (app()->isLocal() && $npsn === '20109988');
+        return $this->publicThemeFor($npsn) === 'madrasah';
+    }
+
+    public function usesPortalPublicTheme(): bool
+    {
+        return config('public_portal.theme') === 'portal';
     }
 
     public function primaryPublicTheme(): ?string
     {
-        $npsn = (string) School::query()->orderBy('id')->value('npsn');
+        return $this->publicThemeFor((string) School::query()->orderBy('id')->value('npsn'));
+    }
 
-        return $this->usesMadrasahPublicTheme($npsn) ? 'madrasah' : null;
+    /** Tema yang ditulis di konfigurasi selalu menang atas aturan NPSN untuk lingkungan lokal. */
+    private function publicThemeFor(string $npsn): ?string
+    {
+        $configured = config('public_portal.theme');
+        if (in_array($configured, ['madrasah', 'portal'], true)) {
+            return $configured;
+        }
+
+        return app()->isLocal() && $npsn === '20109988' ? 'madrasah' : null;
     }
 
     /** @return ?array{id:int, name:?string, level:?string, address:?string, phone:?string, email:?string, logo_path:?string, service_hours:?string, content_blocks:array<string, mixed>, theme:array<string, mixed>} */

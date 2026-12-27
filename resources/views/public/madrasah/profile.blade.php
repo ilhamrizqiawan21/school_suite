@@ -2,7 +2,7 @@
 
 @php
   $schoolName = ($profile['name'] ?? null) ?: 'Sekolah';
-  $accreditation = ($profile['accreditation'] ?? null) ?: 'A (Unggul)';
+  $accreditation = ($profile['accreditation'] ?? null) ?: '';
   $useTables = (bool) ($usesPublicTables ?? false);
   $heroSection = $useTables ? ($publicSection('profile', 'hero') ?? $publicSection('profile', 'main')) : null;
   $valuesSection = $useTables ? $publicSection('profile', 'values') : null;
@@ -13,7 +13,7 @@
   $showPillars = $useTables ? ($pillarsSection !== null) : (($pillarsBlock['visible'] ?? true) !== false);
   $valuesTitle = $valuesSection['title'] ?? ($valuesBlock['title'] ?? '5 Nilai Budaya Kerja Kementerian Agama');
   $valuesSubtitle = $valuesSection['subtitle'] ?? ($valuesBlock['subtitle'] ?? ('Pondasi karakter dan integritas seluruh aparatur, pendidik, dan tenaga kependidikan ' . $schoolName . '.'));
-  $pillarsTitle = $pillarsSection['title'] ?? ($pillarsBlock['title'] ?? ('4 Pilar Keunggulan ' . $schoolName));
+  $pillarsTitle = $pillarsSection['title'] ?? ($pillarsBlock['title'] ?? ('Pilar ' . $schoolName));
   $defaultValueItems = [
       ['title' => '1. Integritas', 'subtitle' => 'Keselarasan antara hati, pikiran, perkataan, dan perbuatan yang baik dan benar serta anti-gratifikasi.', 'icon' => 'fa-solid fa-shield-heart', 'tone' => 'bg-emerald-100 text-emerald-800'],
       ['title' => '2. Profesionalitas', 'subtitle' => 'Bekerja secara disiplin, kompeten, tepat waktu, dan memberikan mutu layanan terbaik bagi peserta didik.', 'icon' => 'fa-solid fa-briefcase', 'tone' => 'bg-amber-100 text-amber-800'],
@@ -22,24 +22,13 @@
       ['title' => '5. Keteladanan', 'subtitle' => 'Menjadi contoh yang baik bagi lingkungan madrasah, masyarakat luas, dan generasi muda penerus bangsa.', 'icon' => 'fa-solid fa-hand-holding-heart', 'tone' => 'bg-purple-100 text-purple-800'],
   ];
   $valueItems = ($valuesSection && !empty($valuesSection['items'])) ? $valuesSection['items'] : $defaultValueItems;
-  $defaultPillarItems = [
-      ['title' => 'Program Riset', 'subtitle' => 'Fokus pembimbingan karya tulis ilmiah remaja dan inovasi sains terapan.', 'icon' => 'fa-solid fa-microscope', 'tone' => 'bg-emerald-100 text-emerald-800'],
-      ['title' => 'Program Keagamaan & Literasi', 'subtitle' => 'Pembiasaan sholat berjamaah, tahfidz Al-Qur\'an teruji publik, dan pengkajian kitab kuning.', 'icon' => 'fa-solid fa-book-quran', 'tone' => 'bg-amber-100 text-amber-800'],
-      ['title' => 'Sekolah Adiwiyata', 'subtitle' => 'Ekosistem belajar asri, ramah anak, hijau, bebas asap rokok, serta pembiasaan pilah sampah.', 'icon' => 'fa-solid fa-leaf', 'tone' => 'bg-teal-100 text-teal-800'],
-      ['title' => 'Zona Integritas (WBK)', 'subtitle' => 'Pelayanan terpadu digital tanpa antre, bebas pungli, transparan, dan berakuntabilitas tinggi.', 'icon' => 'fa-solid fa-shield-heart', 'tone' => 'bg-purple-100 text-purple-800'],
-  ];
-  $pillarItems = ($pillarsSection && !empty($pillarsSection['items'])) ? $pillarsSection['items'] : $defaultPillarItems;
-  $visionText = ($profile['vision'] ?? null) ?: 'Terwujudnya Generasi yang Berakhlak Mulia, Unggul dalam Prestasi Akademik & Riset, Berwawasan Lingkungan, serta Mandiri Berlandaskan Iman dan Taqwa.';
+  $pillarItems = $pillarsSection['items'] ?? [];
+  $showPillars = $showPillars && $pillarItems !== [];
+  $visionText = ($profile['vision'] ?? null) ?: '';
   $rawMission = trim((string) ($profile['mission'] ?? ''));
   $missionItems = $rawMission !== ''
       ? array_values(array_filter(array_map('trim', preg_split('/\r\n|\r|\n/', $rawMission) ?: [])))
-      : [
-          'Menyelenggarakan tata kelola madrasah yang akuntabel, transparan, dan berintegritas.',
-          'Meningkatkan kompetensi riset ilmiah siswa melalui program Madrasah Riset & Sains Terapan.',
-          'Membina karakter religius, pembiasaan sholat berjamaah, dan tahfidz Al-Qur\'an.',
-          'Mengembangkan budaya peduli lingkungan, madrasah hijau, dan ramah anak.',
-          'Memperkuat kecakapan digital siswa menyongsong era kecerdasan buatan (AI) & industri 4.0.',
-      ];
+      : [];
 @endphp
 
 @section('title', 'Visi, Misi & Nilai Budaya | ' . $schoolName)
@@ -51,13 +40,13 @@
     <div class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 relative z-10">
       <div class="max-w-3xl">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/20 text-accent-yellow text-xs font-bold uppercase tracking-wider mb-3 border border-amber-400/30">
-          <i class="fa-solid fa-compass"></i> {{ $heroSection['eyebrow'] ?? ($contentBlocks['copy.blade_profile']['text_001'] ?? 'Kompas & Landasan Lembaga') }}
+          <i class="fa-solid fa-compass"></i> {{ $heroSection['eyebrow'] ?? ($contentBlocks['copy.blade_profile']['text_001'] ?? 'Profil sekolah') }}
         </div>
         <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white mb-3 leading-tight">
           {{ $heroSection['title'] ?? ($contentBlocks['copy.blade_profile']['text_002'] ?? 'Visi, Misi & Nilai Budaya Madrasah') }}
         </h1>
         <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-          Arah strategis dan komitmen kelembagaan {{ $schoolName }} dalam mencetak generasi cendekiawan muslim yang unggul, berakhlak mulia, dan siap memimpin peradaban masa depan.
+          Visi, misi, dan nilai yang menjadi pegangan {{ $schoolName }}.
         </p>
       </div>
     </div>
@@ -81,16 +70,17 @@
             Visi {{ $schoolName }}
           </h2>
           <p class="text-emerald-100 text-sm sm:text-base italic leading-relaxed bg-white/5 p-5 rounded-2xl border border-white/10 backdrop-blur-sm">
-            "{{ $visionText }}"
+            {{ $visionText !== '' ? $visionText : 'Visi sekolah belum diisi.' }}
           </p>
         </div>
 
+        @if ($accreditation !== '')
         <div class="pt-6 mt-6 border-t border-emerald-800/80 flex items-center justify-between text-xs text-emerald-200">
           <span class="flex items-center gap-1.5">
             <i class="fa-solid fa-award text-accent-yellow"></i> {{ ($contentBlocks['copy.blade_profile']['text_004'] ?? 'Akreditasi:') }} <strong>{{ $accreditation }}</strong>
           </span>
-          <span class="font-mono">{{ ($contentBlocks['copy.blade_profile']['text_005'] ?? 'BAN-S/M') }}</span>
         </div>
+        @endif
       </div>
 
       <!-- Misi Madrasah (7 Kolom) -->
@@ -100,11 +90,11 @@
             <i class="fa-solid fa-list-check"></i> {{ ($contentBlocks['copy.blade_profile']['text_006'] ?? 'Misi Strategis') }}
           </div>
           <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-4">
-            {{ ($contentBlocks['copy.blade_profile']['text_007'] ?? 'Misi & Program Aksi Utama') }}
+            {{ ($contentBlocks['copy.blade_profile']['text_007'] ?? 'Misi Sekolah') }}
           </h2>
 
           <div class="space-y-3.5">
-            @foreach ($missionItems as $idx => $mission)
+            @forelse ($missionItems as $idx => $mission)
               <div class="flex items-start gap-3.5 p-3 rounded-2xl bg-slate-50 border border-slate-100 hover:border-emerald-200 transition">
                 <span class="w-7 h-7 rounded-xl bg-emerald-700 text-white flex items-center justify-center text-xs font-black shrink-0 shadow-xs mt-0.5">
                   {{ $idx + 1 }}
@@ -113,7 +103,9 @@
                   {{ preg_replace('/^\d+[\.\)]\s*/', '', $mission) }}
                 </p>
               </div>
-            @endforeach
+            @empty
+              <p class="text-xs sm:text-sm text-slate-600">Misi sekolah belum diisi.</p>
+            @endforelse
           </div>
         </div>
 
@@ -158,7 +150,7 @@
     </div>
     @endif
 
-    <!-- Bagian 3: Pilar Keunggulan -->
+    <!-- Bagian 3: Pilar sekolah -->
     @if ($showPillars)
     <div>
       <div class="text-center max-w-2xl mx-auto mb-8">

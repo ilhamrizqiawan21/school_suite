@@ -15,7 +15,7 @@ export default defineConfig(({ mode }) => {
         base: `${basePath === '/' ? '' : basePath}/build/`,
         plugins: [
             laravel({
-                input: ['resources/css/app.css', 'resources/js/app.ts'],
+                input: ['resources/css/app.css', 'resources/js/app.ts', 'resources/css/public-portal.css', 'resources/js/public-portal.ts'],
                 refresh: true,
             }),
             vue({

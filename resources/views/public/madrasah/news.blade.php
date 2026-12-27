@@ -5,50 +5,6 @@
   $q = trim((string) request()->query('q', ''));
   $selectedCategory = trim((string) request()->query('kategori', ''));
 
-  $dummyNews = [
-      [
-          'title' => 'Tim Bahasa Arab Madrasah Raih Medali Emas Olimpiade Nasional',
-          'category' => 'Keagamaan & Tahfidz',
-          'date' => '2026-11-13',
-          'author' => 'Humas Madrasah',
-          'image' => '/madrasah-theme/images/award.webp',
-          'excerpt' => 'Delegasi siswa berhasil meraih prestasi terbaik pada ajang kompetisi bahasa Arab tingkat nasional.',
-          'body' => 'Alhamdulillah, keluarga besar ' . $schoolName . ' bersyukur atas capaian delegasi siswa yang berhasil mempersembahkan medali emas tingkat nasional melalui pembinaan intensif bersama dewan pembimbing madrasah.',
-          'slug' => null,
-      ],
-      [
-          'title' => 'Aksi Bersih Lingkungan & Bank Sampah Santri Wujudkan Madrasah Zero-Waste',
-          'category' => 'Adiwiyata & Lingkungan',
-          'date' => '2026-10-18',
-          'author' => 'Tim Adiwiyata',
-          'image' => '/madrasah-theme/images/volunteer.webp',
-          'excerpt' => 'Komitmen menjaga kelestarian ekosistem sekolah melalui pemilahan sampah organik dan kompos madrasah.',
-          'body' => 'Kader Adiwiyata bersama dewan guru dan OSIM melaksanakan program pemilahan sampah harian serta pengolahan kompos organik untuk menjaga lingkungan belajar yang asri.',
-          'slug' => null,
-      ],
-      [
-          'title' => 'Khatmil Qur\'an & Uji Publik Tahfidz Juz 30 Siswa Kelas X dan XI',
-          'category' => 'Keagamaan & Tahfidz',
-          'date' => '2026-09-25',
-          'author' => 'Pembina Tahfidz',
-          'image' => '/madrasah-theme/images/campus.webp',
-          'excerpt' => 'Sebanyak 64 siswa berhasil menuntaskan tasmi\' bil-ghaib di hadapan dewan asatidz dan orang tua.',
-          'body' => 'Kegiatan uji publik tahfidz berlangsung khidmat di masjid madrasah. Para peserta memperdengarkan hafalan secara langsung di hadapan tim penguji dan wali murid.',
-          'slug' => null,
-      ],
-      [
-          'title' => 'Tim Riset Madrasah Lolos Finalis Karya Ilmiah Sains Terapan',
-          'category' => 'Prestasi Sains',
-          'date' => '2026-09-14',
-          'author' => 'Koordinator Riset',
-          'image' => '/madrasah-theme/images/robotics.webp',
-          'excerpt' => 'Inovasi bio-komposit ramah lingkungan mengantarkan tim riset melaju ke babak penjurian nasional.',
-          'body' => 'Tim riset siswa mempresentasikan penelitian terapan pemanfaatan material ramah lingkungan sebagai solusi berkelanjutan yang dinilai layak oleh dewan juri.',
-          'slug' => null,
-      ],
-  ];
-
-  $hideDemo = (bool) ($hideDemoFallbacks ?? true);
   $articles = count($news ?? []) > 0
       ? collect($news)->map(fn ($item) => [
           'title' => $item['title'],
@@ -60,14 +16,11 @@
           'body' => $item['excerpt'] ?? '',
           'slug' => $item['slug'] ?? null,
       ])->all()
-      : ($hideDemo ? [] : $dummyNews);
+      : [];
 
   $totalArticles = count($articles);
   $categoryLabels = ['berita' => 'Warta Madrasah', 'karir-alumni' => 'Bursa Karir Alumni', 'beasiswa-alumni' => 'Beasiswa Alumni'];
-  $categories = array_values(array_unique(array_merge([
-      'Prestasi Sains', 'Keagamaan & Tahfidz', 'Riset & Akademik', 'Adiwiyata & Lingkungan',
-      'Kesiswaan & Ekskul', 'Upacara Hari Besar', 'Olahraga & Prestasi',
-  ], array_column($articles, 'category'))));
+  $categories = array_values(array_unique(array_column($articles, 'category')));
 
   if ($selectedCategory !== '') {
       $articles = array_values(array_filter($articles, fn ($a) => mb_strtolower((string) $a['category']) === mb_strtolower($selectedCategory)));
@@ -101,7 +54,7 @@
           {{ $heroTitle }}
         </h1>
         <p class="text-sm sm:text-base text-emerald-100 leading-relaxed">
-          Temukan liputan agenda sekolah, prestasi ilmiah, program adiwiyata, serta informasi terkini seputar civitas akademika {{ $schoolName }}.
+          Berita dan kegiatan yang diterbitkan {{ $schoolName }}.
         </p>
 
         <form action="{{ $safeUrl('/berita') }}" method="GET" class="mt-6 flex flex-col sm:flex-row gap-2 max-w-xl">

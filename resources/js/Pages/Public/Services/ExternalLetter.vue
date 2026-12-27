@@ -104,7 +104,7 @@ const publicText = usePublicContentText();
                         </div>
                         <div class="workflow-step">
                             <span class="workflow-step-label">{{ publicText("copy.vue_services_externalletter", "text_009", "Tahap 4") }}</span>
-                            <p><i class="fa-solid fa-magnifying-glass-chart step-icon--emerald" aria-hidden="true"></i> {{ publicText("copy.vue_services_externalletter", "text_010", "Lacak Real-Time") }}</p>
+                            <p><i class="fa-solid fa-magnifying-glass-chart step-icon--emerald" aria-hidden="true"></i> {{ publicText("copy.vue_services_externalletter", "text_010", "Lacak Surat") }}</p>
                         </div>
                     </div>
 
@@ -148,8 +148,8 @@ const publicText = usePublicContentText();
                             <li>
                                 <span class="sidebar-icon sidebar-icon--blue"><i class="fa-solid fa-book-bookmark" aria-hidden="true"></i></span>
                                 <div>
-                                    <strong>{{ publicText("copy.vue_services_externalletter", "text_019", "Tanpa Biaya (Rp 0,-)") }}</strong>
-                                    <span>{{ publicText("copy.vue_services_externalletter", "text_020", "Seluruh layanan penerimaan surat dinas bebas biaya dan diproses oleh Tata Usaha.") }}</span>
+                                    <strong>{{ publicText("copy.vue_services_externalletter", "text_019", "Diproses Tata Usaha") }}</strong>
+                                    <span>{{ publicText("copy.vue_services_externalletter", "text_020", "Surat yang masuk diteruskan ke Tata Usaha sekolah.") }}</span>
                                 </div>
                             </li>
                         </ul>

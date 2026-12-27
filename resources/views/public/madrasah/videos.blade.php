@@ -7,70 +7,7 @@
   $q = trim((string) request()->query('q', ''));
   $selectedCategory = trim((string) request()->query('kategori', ''));
 
-  $defaultVideos = [
-      [
-          'id' => 'tur-kampus',
-          'title' => 'Tur Kampus Madrasah & Lingkungan Belajar Terpadu',
-          'category' => 'Profil',
-          'category_label' => 'Profil Madrasah',
-          'date' => '11 Oct 2026',
-          'description' => 'Klip ilustrasi suasana kampus, sarana pembelajaran, laboratorium, dan ruang terbuka hijau ' . $schoolName . '.',
-          'poster' => '/madrasah-theme/images/videos/tur-kampus.webp',
-          'src' => '/madrasah-theme/images/videos/tur-kampus.webm',
-      ],
-      [
-          'id' => 'praktikum-sains',
-          'title' => 'Praktikum Sains & Pembinaan Riset Ilmiah Siswa',
-          'category' => 'Prestasi',
-          'category_label' => 'Prestasi & Riset Sains',
-          'date' => '06 Oct 2026',
-          'description' => 'Kegiatan eksperimen laboratorium kimia dan fisika terapan oleh tim peneliti muda madrasah.',
-          'poster' => '/madrasah-theme/images/videos/praktikum-sains.webp',
-          'src' => '/madrasah-theme/images/videos/praktikum-sains.webm',
-      ],
-      [
-          'id' => 'kegiatan-literasi',
-          'title' => 'Kegiatan Literasi & Halaqah Keagamaan Santri',
-          'category' => 'Keagamaan',
-          'category_label' => 'Halaqah & Keagamaan',
-          'date' => '28 Sep 2026',
-          'description' => 'Pembiasaan tadarus pagi, kajian kitab, serta pojok literasi di E-Perpustakaan Digital.',
-          'poster' => '/madrasah-theme/images/videos/kegiatan-literasi.webp',
-          'src' => '/madrasah-theme/images/videos/kegiatan-literasi.webm',
-      ],
-      [
-          'id' => 'karya-siswa',
-          'title' => 'Pameran Karya Siswa & Inovasi Teknologi Terapan',
-          'category' => 'Prestasi',
-          'category_label' => 'Prestasi & Riset Sains',
-          'date' => '19 Sep 2026',
-          'description' => 'Gelar karya proyek kreatif, robotik, dan inovasi sains siswa lintas peminatan.',
-          'poster' => '/madrasah-theme/images/videos/karya-siswa.webp',
-          'src' => '/madrasah-theme/images/videos/karya-siswa.webm',
-      ],
-      [
-          'id' => 'madrasah-hijau',
-          'title' => 'Program Madrasah Hijau & Gerakan Adiwiyata Mandiri',
-          'category' => 'Kegiatan',
-          'category_label' => 'Kegiatan Santri & Siswa',
-          'date' => '10 Sep 2026',
-          'description' => 'Aksi pelestarian lingkungan, bank sampah organik, dan perawatan taman belajar asri.',
-          'poster' => '/madrasah-theme/images/videos/madrasah-hijau.webp',
-          'src' => '/madrasah-theme/images/videos/madrasah-hijau.webm',
-      ],
-      [
-          'id' => 'orientasi-siswa',
-          'title' => 'Orientasi Siswa Baru & Pengenalan Budaya Madrasah',
-          'category' => 'Kegiatan',
-          'category_label' => 'Kegiatan Santri & Siswa',
-          'date' => '02 Sep 2026',
-          'description' => 'Penyambutan peserta didik baru dan pengenalan lima nilai budaya kerja madrasah.',
-          'poster' => '/madrasah-theme/images/videos/orientasi-siswa.webp',
-          'src' => '/madrasah-theme/images/videos/orientasi-siswa.webm',
-      ],
-  ];
-
-  $allVideos = isset($videos) && is_array($videos) ? $videos : $defaultVideos;
+  $allVideos = isset($videos) && is_array($videos) ? $videos : [];
 
   $categoryPills = [
       'Profil' => '🏛️ Profil Madrasah',
@@ -300,7 +237,7 @@
           <i class="fa-solid fa-photo-film" aria-hidden="true"></i>
         </div>
         <div>
-          <h3 class="text-lg sm:text-xl font-extrabold">{{ ($contentBlocks['copy.blade_videos']['text_011'] ?? 'Jelajahi Dokumentasi & Publikasi Resmi Madrasah') }}</h3>
+          <h3 class="text-lg sm:text-xl font-extrabold">{{ ($contentBlocks['copy.blade_videos']['text_011'] ?? 'Lihat Dokumentasi Sekolah') }}</h3>
           <p class="text-xs sm:text-sm text-emerald-100 mt-1 max-w-xl">
             Dapatkan pembaruan liputan kegiatan, galeri foto kegiatan, warta berita, dan rekam jejak prestasi siswa {{ $schoolName }}.
           </p>

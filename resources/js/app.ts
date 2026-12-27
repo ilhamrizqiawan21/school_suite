@@ -34,10 +34,9 @@ router.visit = ((url: InertiaVisitUrl, options?: Parameters<typeof router.visit>
 // The portal shell is rendered on the document so it can also be used by Blade pages.
 router.on('navigate', (event) => {
     const page = event.detail.page;
-    const usesDocumentNavigation = page.component.startsWith('Public/')
-        && page.props.publicPortalTheme === 'madrasah';
+    const expectedShell = page.component.startsWith('Public/') ? page.props.publicPortalTheme ?? '' : '';
 
-    if (usesDocumentNavigation !== document.body.classList.contains('madrasah-inertia-shell')) {
+    if (expectedShell !== (document.body.dataset.portalShell ?? '')) {
         window.location.reload();
     }
 });

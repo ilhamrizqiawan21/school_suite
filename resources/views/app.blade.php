@@ -2,7 +2,12 @@
     $isMadrasahTheme = ($page['props']['publicPortalTheme'] ?? null) === 'madrasah';
     $usesMadrasahShell = str_starts_with($page['component'] ?? '', 'Public/') && $isMadrasahTheme;
 
-    if ($usesMadrasahShell) {
+    $usesPortalShell = str_starts_with($page['component'] ?? '', 'Public/') && ($page['props']['publicPortalTheme'] ?? null) === 'portal';
+
+    if ($usesPortalShell) {
+        $portalShell = app(\App\Modules\Core\Application\Services\PortalThemeService::class)
+            ->shellData(\App\Modules\Core\Infrastructure\Models\School::query()->orderBy('id')->firstOrFail());
+    } elseif ($usesMadrasahShell) {
         $portalSchool = \App\Modules\Core\Infrastructure\Models\School::query()->orderBy('id')->firstOrFail();
         $shellData = app(\App\Modules\Core\Application\Services\PublicPortalService::class)->madrasahShellData($portalSchool);
         $profile = $shellData['profile'];
@@ -35,6 +40,9 @@
         @if ($isMadrasahTheme)
             <link rel="icon" href="{{ $madrasahFavicon }}">
             <link rel="apple-touch-icon" href="{{ $madrasahFavicon }}">
+        @elseif ($usesPortalShell && $portalShell['pt']['favicon'])
+            <link rel="icon" href="{{ $portalShell['pt']['favicon'] }}">
+            <link rel="apple-touch-icon" href="{{ $portalShell['pt']['favicon'] }}">
         @else
             <link rel="icon" href="{{ asset('brand/favicon/favicon.ico') }}" sizes="any">
             <link rel="icon" href="{{ asset('brand/favicon/favicon.svg') }}" type="image/svg+xml">
@@ -61,7 +69,9 @@
         </script>
 
         @vite(['resources/css/app.css', 'resources/js/app.ts'])
-        @if ($usesMadrasahShell)
+        @if ($usesPortalShell)
+            @include('public.portal.assets', $portalShell)
+        @elseif ($usesMadrasahShell)
             @include('public.madrasah.assets')
             <style nonce="{{ \Illuminate\Support\Facades\Vite::cspNonce() }}">
                 :root {
@@ -77,8 +87,21 @@
         @endif
         @inertiaHead
     </head>
-    <body data-portal-path="{{ request()->path() }}" data-portal-layout="{{ request()->is('profil-sekolah', 'direktori-gtk', 'berita*', 'prestasi', 'galeri*') ? 'catalogue' : (request()->path() === '/' ? 'home' : 'service') }}" @style($usesMadrasahShell ? '--portal-primary: '.($portalPrimary ?? '#3157a4').';' : null) @class(['font-sans antialiased bg-slate-50 text-slate-900', 'madrasah-inertia-shell' => $usesMadrasahShell])>
-        @if ($usesMadrasahShell)
+    <body data-portal-shell="{{ $usesPortalShell ? 'portal' : ($usesMadrasahShell ? 'madrasah' : '') }}" data-portal-path="{{ request()->path() }}" data-portal-layout="{{ request()->is('profil-sekolah', 'direktori-gtk', 'berita*', 'prestasi', 'galeri*') ? 'catalogue' : (request()->path() === '/' ? 'home' : 'service') }}" @style($usesMadrasahShell ? '--portal-primary: '.($portalPrimary ?? '#3157a4').';' : null) @class(['font-sans antialiased bg-slate-50 text-slate-900', 'madrasah-inertia-shell' => $usesMadrasahShell])>
+        @if ($usesPortalShell)
+            @include('public.portal.navigation', $portalShell)
+            <div id="isi" tabindex="-1">
+                <noscript>
+                    <p class="pt-notice-box">Aktifkan JavaScript untuk membuka formulir dan layanan di halaman ini.</p>
+                </noscript>
+                <div class="pt-notice-box" data-portal-load-error hidden role="alert">
+                    <p>Halaman belum dapat dimuat.</p>
+                    <a href="{{ request()->getRequestUri() }}">Muat ulang halaman</a>
+                </div>
+                @inertia
+            </div>
+            @include('public.portal.footer', $portalShell)
+        @elseif ($usesMadrasahShell)
             @include('public.madrasah.navigation', $shellData)
             <div id="main-content" tabindex="-1">
                 <noscript>

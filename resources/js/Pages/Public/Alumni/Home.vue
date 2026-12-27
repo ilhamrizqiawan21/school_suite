@@ -150,7 +150,7 @@ const services = computed(() => [
     },
     {
         title: publicText("copy.vue_alumni_home", "text_12010", "Pusat Info Beasiswa"),
-        description: publicText("copy.vue_alumni_home", "text_12011", "Informasi lengkap beasiswa KIP Kuliah, beasiswa santri Kemenag, beasiswa prestasi PTN/PTS, serta program beasiswa unggulan S1/S2."),
+        description: publicText("copy.vue_alumni_home", "text_12011", "Informasi beasiswa KIP Kuliah, beasiswa santri Kemenag, beasiswa PTN/PTS, serta program beasiswa S1/S2."),
         href: '/alumni?section=scholarships#ika-portal-tabs',
         tab: 'scholarships',
         icon: 'graduation-cap',
@@ -442,17 +442,6 @@ const initials = (name: string) =>
                             <div>
                                 <span class="ika-badge-eyebrow text-[var(--gold)]">{{ publicText("copy.vue_alumni_home", "text_017", "Jejaring kuat") }}</span>
                                 <strong class="ika-badge-title">{{ publicText("copy.vue_alumni_home", "text_018", "Lintas Angkatan Nusantara") }}</strong>
-                            </div>
-                        </div>
-
-                        <!-- Floating Badge 2 (Bottom Right) -->
-                        <div class="ika-floating-badge ika-floating-badge--right">
-                            <div class="ika-badge-icon ika-badge-icon--emerald">
-                                <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
-                            </div>
-                            <div>
-                                <span class="ika-badge-eyebrow text-[var(--green)]">{{ publicText("copy.vue_alumni_home", "text_019", "Tracer study terintegrasi") }}</span>
-                                <strong class="ika-badge-title">{{ publicText("copy.vue_alumni_home", "text_020", "Akreditasi & Validasi Resmi") }}</strong>
                             </div>
                         </div>
 
@@ -954,7 +943,7 @@ const initials = (name: string) =>
             <!-- ================= PILAR PROGRAM & LAYANAN UNGGULAN ================= -->
             <section id="program-ika" class="ika-program">
                 <div class="ika-program-header">
-                    <span class="ika-program-badge">{{ publicText("copy.vue_alumni_home", "text_079", "Program dan layanan unggulan") }}</span>
+                    <span class="ika-program-badge">{{ publicText("copy.vue_alumni_home", "text_079", "PROGRAM & LAYANAN") }}</span>
                     <h2>{{ publicText("copy.vue_alumni_home", "text_080", "Membangun Jejaring, Memberdayakan Alumni") }}</h2>
                     <p>{{ publicText("copy.vue_alumni_home", "text_081", "Ekosistem terintegrasi yang dirancang untuk mendukung perjalanan karir, silaturahmi, dan kontribusi nyata bagi almamater madrasah tercinta.") }}</p>
                 </div>
@@ -1075,7 +1064,7 @@ const initials = (name: string) =>
                     <i class="fa-solid fa-xmark" aria-hidden="true"></i>
                 </button>
                 <div class="text-center mb-6">
-                    <span class="inline-block bg-[var(--primary-soft)] text-[var(--public-primary)] text-xs font-bold px-3 py-1 rounded-full">{{ publicText("copy.vue_alumni_home", "text_094", "Data realtime") }}</span>
+                    <span class="inline-block bg-[var(--primary-soft)] text-[var(--public-primary)] text-xs font-bold px-3 py-1 rounded-full">{{ publicText("copy.vue_alumni_home", "text_094", "DATA ALUMNI") }}</span>
                     <h3 class="text-xl font-bold text-[var(--public-ink)] mt-1">{{ publicText("copy.vue_alumni_home", "text_095", "Statistik sebaran alumni & tracer study") }}</h3>
                 </div>
                 <div class="ika-statistics-charts">

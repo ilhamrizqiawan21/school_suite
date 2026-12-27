@@ -245,21 +245,19 @@ class School extends Model
     public static function defaultPublicContentBlocks(?self $school = null): array
     {
         $schoolName = $school?->name ?: 'Madrasah';
-        $accreditation = $school?->accreditation ?: 'belum diisi';
 
         $blocks = [
             'home.hero' => [
                 'id' => 'home.hero',
                 'visible' => true,
-                'badge_primary' => 'Sekolah Riset & Adiwiyata',
-                'badge_secondary' => 'Zona Integritas',
+                'badge_primary' => '',
+                'badge_secondary' => '',
                 'headline_prefix' => 'Mencetak Generasi',
                 'headline_highlight' => 'Cerdas, Berkarakter',
                 'headline_suffix' => ', dan Berintegritas',
                 'description' => sprintf(
-                    'Selamat datang di Portal Resmi %s. Lembaga pendidikan Islam modern terakreditasi "%s" yang menghadirkan integrasi kedalaman ilmu syar\'i, sains teknologi abad 21, serta layanan digital terpadu.',
+                    'Selamat datang di situs %s. Temukan informasi sekolah, layanan administrasi, dan penerimaan siswa baru di sini.',
                     $schoolName,
-                    $accreditation,
                 ),
                 'cta_ppdb_label' => 'Daftar PPDB',
                 'cta_ptsp_label' => 'PTSP Online',
@@ -269,33 +267,32 @@ class School extends Model
                 'cta_ptsp_icon' => 'fa-solid fa-stamp',
                 'cta_lapor_icon' => 'fa-solid fa-shield-heart',
                 'cta_lacak_icon' => 'fa-solid fa-magnifying-glass',
-                'integrity_commitment' => '100%',
             ],
             'home.welcome' => [
                 'id' => 'home.welcome',
                 'visible' => true,
                 'badge' => 'Sambutan Kepala Madrasah',
-                'title' => 'Meneguhkan Eksistensi Madrasah Unggul: Berakar pada Nilai Keislaman, Bertumbuh dalam Sains & Teknologi, dan Mendunia dengan Karakter Mulia',
+                'title' => 'Sambutan Kepala Madrasah',
                 'greeting' => 'Assalamu\'alaikum Warahmatullahi Wabarakatuh.',
-                'lead' => 'Selamat datang di portal resmi madrasah.',
+                'lead' => '',
             ],
             'home.zi' => [
                 'id' => 'home.zi',
                 'visible' => true,
-                'badge' => 'MENUJU WILAYAH BEBAS DARI KORUPSI (WBK & WBBM)',
-                'title_prefix' => 'Komitmen Pelayanan Bersih,',
-                'title_highlight' => 'Transparan & Berintegritas',
+                'badge' => 'Pelayanan publik',
+                'title_prefix' => 'Penilaian Layanan',
+                'title_highlight' => 'dan Pengaduan',
                 'subtitle' => sprintf(
-                    '%s berkomitmen menyelenggarakan tata kelola madrasah yang bebas dari korupsi, kolusi, nepotisme, dan gratifikasi serta memberikan pelayanan publik yang prima dan ramah bagi seluruh santri, wali murid, dan masyarakat.',
+                    'Nilai layanan %s yang Anda terima atau sampaikan pengaduan.',
                     $schoolName,
                 ),
             ],
             'home.services' => [
                 'id' => 'home.services',
                 'visible' => true,
-                'eyebrow' => 'TRANSFORMASI DIGITAL KEMENAG',
+                'eyebrow' => 'Layanan daring',
                 'title' => 'Layanan Terpadu Satu Pintu (PTSP)',
-                'subtitle' => 'Permudah pengurusan administrasi siswa, alumni, dan orang tua secara daring tanpa antre.',
+                'subtitle' => 'Ajukan dan pantau urusan administrasi siswa, orang tua, dan alumni secara daring.',
             ],
             'home.notice' => [
                 'id' => 'home.notice',
@@ -313,9 +310,9 @@ class School extends Model
             'home.programs' => [
                 'id' => 'home.programs',
                 'visible' => true,
-                'eyebrow' => 'Pilihan Konsentrasi Belajar',
-                'title' => 'Peminatan & Kurikulum Merdeka',
-                'subtitle' => 'Memberikan ruang eksplorasi bakat, minat, dan proyek penguatan profil pelajar rahmatan lil \'alamin.',
+                'eyebrow' => 'Program belajar',
+                'title' => 'Program Sekolah',
+                'subtitle' => 'Program yang diterbitkan sekolah.',
             ],
             'school.programs' => [
                 'id' => 'school.programs',
@@ -335,7 +332,7 @@ class School extends Model
             'home.facilities' => [
                 'id' => 'home.facilities',
                 'visible' => true,
-                'eyebrow' => 'Lingkungan Belajar Asri',
+                'eyebrow' => 'Fasilitas',
                 'title' => 'Sarana & Prasarana Madrasah',
             ],
             'home.news' => [
@@ -349,22 +346,22 @@ class School extends Model
                 'id' => 'home.achievements',
                 'visible' => true,
                 'empty_message' => 'Belum ada prestasi yang diterbitkan.',
-                'eyebrow' => 'Tradisi Juara Siswa Banua',
-                'title' => 'Prestasi Gemilang Siswa',
-                'subtitle' => 'Capaian membanggakan siswa dalam bidang sains riset, seni kaligrafi, tilawah Al-Qur\'an, olahraga, dan keagamaan.',
+                'eyebrow' => 'Prestasi',
+                'title' => 'Prestasi Siswa',
+                'subtitle' => 'Capaian siswa yang diterbitkan sekolah.',
             ],
             'home.gallery' => [
                 'id' => 'home.gallery',
                 'visible' => true,
-                'eyebrow' => 'Ilustrasi Aktivitas',
+                'eyebrow' => 'Galeri',
                 'title' => 'Galeri & Kegiatan Madrasah',
-                'subtitle' => 'Kilas balik suasana belajar, pembiasaan religius, dan kegiatan kesiswaan santri & siswa.',
+                'subtitle' => 'Foto kegiatan yang diterbitkan sekolah.',
             ],
             'home.ppdb' => [
                 'id' => 'home.ppdb',
                 'visible' => true,
                 'badge' => 'Penerimaan Peserta Didik Baru',
-                'title' => sprintf('Terima Kasih atas Antusiasme & Kepercayaan Menuju %s', $schoolName),
+                'title' => sprintf('Penerimaan Siswa Baru %s', $schoolName),
                 'subtitle' => 'Lihat jadwal dan jalur pendaftaran, pantau hasil seleksi, atau periksa informasi daftar ulang di portal PPDB.',
             ],
             'home.contact' => [
@@ -382,7 +379,7 @@ class School extends Model
             'profile.pillars' => [
                 'id' => 'profile.pillars',
                 'visible' => true,
-                'title' => sprintf('4 Pilar Keunggulan %s', $schoolName),
+                'title' => sprintf('Pilar %s', $schoolName),
             ],
             'shell.options' => [
                 'id' => 'shell.options',
@@ -393,7 +390,7 @@ class School extends Model
             'shell.footer' => [
                 'id' => 'shell.footer',
                 'visible' => true,
-                'tagline' => 'Madrasah Aliyah Negeri unggulan yang mengedepankan pendidikan berbasis adiwiyata, karakter islami, dan riset sains teknologi modern.',
+                'tagline' => '',
                 'copyright_notice' => 'Hak Cipta Dilindungi Undang-Undang.',
             ],
             'ptsp.hero' => [
@@ -419,7 +416,7 @@ class School extends Model
                     'Saluran resmi penyampaian surat dinas, undangan, permohonan kerja sama, maupun pemberitahuan dari instansi pemerintah, swasta, dan mitra masyarakat ke Tata Usaha %s.',
                     $schoolName,
                 ),
-                'standard_badge' => 'Standar Pelayanan: Konfirmasi Penerimaan & Disposisi 1–2 Hari Kerja',
+                'standard_badge' => 'Pantau penerimaan surat dengan kode tiket',
             ],
             'guestbook.hero' => [
                 'id' => 'guestbook.hero',
@@ -428,42 +425,42 @@ class School extends Model
                 'greeting' => 'Ahlan wa Sahlan / Selamat Datang',
                 'title' => sprintf('Buku Tamu Digital %s', $schoolName),
                 'description' => 'Silakan isi formulir registrasi kunjungan di bawah ini sebelum menuju ruang layanan atau menemui pejabat/pendidik di lingkungan sekolah.',
-                'reception_hours' => data_get($school?->settings, 'service_hours') ?: 'Senin–Jumat, 07.30–15.00',
+                'reception_hours' => data_get($school?->settings, 'service_hours') ?: '',
             ],
             'student_permit.hero' => [
                 'id' => 'student_permit.hero',
                 'visible' => true,
                 'badge' => 'Layanan Resmi Perizinan Siswa',
                 'title' => 'Surat Izin Siswa Online',
-                'academic_year_label' => 'TA 2026/2027',
+                'academic_year_label' => '',
                 'description' => 'Layanan permohonan izin tidak masuk sekolah (Sakit / Kepentingan Keluarga) resmi yang diajukan oleh Orang Tua / Wali Siswa secara online, cepat, dan disertai tanda tangan digital sah.',
             ],
             'mutation.hero' => [
                 'id' => 'mutation.hero',
                 'visible' => true,
                 'badge' => 'Layanan Mutasi Siswa Online',
-                'academic_year_label' => 'Tahun Pelajaran 2026/2027',
+                'academic_year_label' => '',
                 'description' => 'Informasi alur prosedur & formulir permohonan mutasi masuk dan mutasi keluar siswa secara online.',
             ],
             'graduation.hero' => [
                 'id' => 'graduation.hero',
                 'visible' => true,
                 'badge' => 'Pengumuman Kelulusan Resmi',
-                'academic_year_label' => '2026/2027',
+                'academic_year_label' => '',
                 'description' => 'Layanan resmi pengecekan status kelulusan peserta didik dan pengunduhan Surat Keterangan Lulus (SKL) digital mandiri secara online.',
             ],
             'legalization.hero' => [
                 'id' => 'legalization.hero',
                 'visible' => true,
                 'badge' => 'Layanan Legalisir Ijazah Online',
-                'academic_year_label' => 'Tahun Pelajaran 2026/2027',
+                'academic_year_label' => '',
                 'description' => 'Formulir Permohonan Legalisir, Pembuatan Surat Kuasa & SPTJM dengan Tanda Tangan Digital Langsung secara online.',
             ],
             'complaint.hero' => [
                 'id' => 'complaint.hero',
                 'visible' => true,
                 'pill_label' => 'Whistleblowing & Layanan Aspirasi Terpadu',
-                'pill_accent' => '100% Bebas Intimidasi',
+                'pill_accent' => '',
                 'headline' => 'Suara Anda Lindungi Madrasah.',
                 'headline_highlight' => 'Laporkan Kendala & Sampaikan Ide.',
                 'lead' => sprintf(
@@ -497,7 +494,7 @@ class School extends Model
                 'visible' => true,
                 'label' => 'PUSAT LAYANAN INFORMASI & PELACAKAN RESMI',
                 'title' => 'Pusat Lacak Status Layanan Terpadu',
-                'subtitle' => 'Lacak progres seluruh permohonan online Anda secara transparan dan realtime dengan memasukkan Nomor Tiket atau Kode Registrasi Pengajuan beserta PIN Verifikasi.',
+                'subtitle' => 'Lacak progres seluruh permohonan online Anda dengan memasukkan Nomor Tiket atau Kode Registrasi Pengajuan beserta PIN Verifikasi.',
                 'keywords_hint' => 'No. Tiket • Kode Resi • PIN Verifikasi',
                 'placeholder' => 'Contoh: PTSP-2026..., IZN-2026..., MUT-2026..., LEG-2026..., ADU-2026...',
             ],

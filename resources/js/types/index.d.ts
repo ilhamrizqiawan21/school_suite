@@ -82,7 +82,7 @@ export interface ClassGroup {
 }
 
 export interface SharedProps {
-    publicPortalTheme?: 'madrasah' | null;
+    publicPortalTheme?: 'madrasah' | 'portal' | null;
     appName?: string;
     auth?: {
         user?: User;

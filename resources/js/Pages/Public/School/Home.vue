@@ -58,7 +58,7 @@ const props = defineProps<{
     gallery: GalleryItem[];
     shortcuts?: ShortcutItem[];
     visitStats?: { today: number; month: number; total: number };
-    prayerSchedule?: { next_prayer: { name: string; time: string }; timezone: string };
+    prayerSchedule?: { is_fallback?: boolean; next_prayer: { name: string; time: string }; timezone: string };
     socialLinks?: Record<string, string>;
 }>();
 const galleryPreview = computed(() => props.gallery.slice(0, 4));
@@ -143,8 +143,8 @@ onMounted(() => {
             </Link>
         </section>
 
-        <section v-if="prayerSchedule || visitStats" class="audience-pathways" :aria-label="publicText('copy.vue_school_home', 'aria_label_069', 'Informasi harian dan direktori')">
-            <Link v-if="prayerSchedule" href="/jadwal-salat" class="pathway-card">
+        <section v-if="(prayerSchedule && !prayerSchedule.is_fallback) || visitStats" class="audience-pathways" :aria-label="publicText('copy.vue_school_home', 'aria_label_069', 'Informasi harian dan direktori')">
+            <Link v-if="prayerSchedule && !prayerSchedule.is_fallback" href="/jadwal-salat" class="pathway-card">
                 <span class="pathway-tag">{{ publicText("copy.vue_school_home", "text_9003", "Jadwal Salat (") }}{{ prayerSchedule.timezone }})</span>
                 <strong>{{ prayerSchedule.next_prayer.name }} · {{ prayerSchedule.next_prayer.time }}</strong>
                 <small v-if="visitStats">{{ publicText("copy.vue_school_home", "text_9004", "Kunjungan portal hari ini:") }} {{ visitStats.today }} {{ publicText("copy.vue_school_home", "text_9005", "· Total:") }} {{ visitStats.total }}</small>
@@ -174,7 +174,7 @@ onMounted(() => {
             </Link>
             <Link href="/program" class="pathway-card">
                 <span class="pathway-tag">{{ publicText("copy.vue_school_home", "text_018", "Akademik & Minat") }}</span>
-                <strong>{{ publicText("copy.vue_school_home", "text_019", "Program Unggulan") }}</strong>
+                <strong>{{ publicText("copy.vue_school_home", "text_019", "Program Sekolah") }}</strong>
                 <small>{{ publicText("copy.vue_school_home", "text_020", "Kurikulum, ekstrakurikuler, dan pembinaan prestasi.") }}</small>
             </Link>
             <Link href="/kehidupan-siswa" class="pathway-card">

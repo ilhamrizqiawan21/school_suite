@@ -80,7 +80,7 @@ return [
         'empty' => 'Belum ada data guru dan tenaga kependidikan yang dipublikasikan.',
     ],
     'achievements' => [
-        'badge' => 'Rekam Jejak Juara',
+        'badge' => 'Prestasi',
         'title' => 'Prestasi Siswa & Sekolah',
         'empty' => 'Belum ada capaian prestasi yang diterbitkan.',
     ],

@@ -63,7 +63,8 @@ class MadrasahPublicThemeTest extends TestCase
             ->assertSee('Warta &amp; Kabar Madrasah', false);
 
         $this->get('/prestasi')
-            ->assertSee('Prestasi &amp; Tradisi Juara', false);
+            ->assertSee('Prestasi Siswa')
+            ->assertDontSee('Tradisi Juara');
 
         $this->get('/galeri')
             ->assertSee('Galeri &amp; Kegiatan Madrasah', false);

@@ -609,29 +609,31 @@
           <i class="fa-solid fa-graduation-cap text-accent-yellow"></i> {{ $school['name'] ?? 'Perpustakaan Sekolah' }}@if (!empty($parentAgency)) • {{ $parentAgency }}@endif
         </span>
         <span class="flex items-center gap-1.5 text-emerald-100 border-l border-kemenag-700/80 pl-5">
-          <i class="fa-solid fa-clock text-accent-yellow"></i> {{ ($contentBlocks['copy.blade_perpustakaan']['text_001'] ?? 'Layanan Hari Ini:') }} <b class="text-white">{{ ($contentBlocks['copy.blade_perpustakaan']['text_002'] ?? 'TUTUP (Buka Besok 07.30 WITA)') }}</b>
+          <i class="fa-solid fa-clock text-accent-yellow"></i> {{ ($contentBlocks['copy.blade_perpustakaan']['text_001'] ?? 'Jam layanan:') }} <b class="text-white">{{ ($profile['service_hours'] ?? null) ?: 'belum tersedia' }}</b>
         </span>
         <span class="flex items-center gap-1.5 text-emerald-100 border-l border-kemenag-700/80 pl-5 hidden lg:inline-flex">
-          <i class="fa-solid fa-calendar-check text-accent-yellow"></i> {{ ($contentBlocks['copy.blade_perpustakaan']['text_003'] ?? '19 November 2026') }}        </span>
+          <i class="fa-solid fa-calendar-check text-accent-yellow"></i> {{ now($school['timezone'] ?? config('app.timezone'))->locale('id')->translatedFormat('j F Y') }}        </span>
 
         <!-- Live Traffic Counter Badge (Top Bar) -->
-        <span class="hidden lg:inline-flex items-center gap-1.5 bg-kemenag-950/80 px-2.5 py-0.5 rounded-full border border-emerald-500/40 text-[11px] text-emerald-100 font-semibold shadow-inner" title="{{ ($contentBlocks['copy.blade_perpustakaan']['title_314'] ?? 'Pengunjung sedang online di perpustakaan saat ini') }}">
+        <span class="hidden lg:inline-flex items-center gap-1.5 bg-kemenag-950/80 px-2.5 py-0.5 rounded-full border border-emerald-500/40 text-[11px] text-emerald-100 font-semibold shadow-inner" title="{{ ($contentBlocks['copy.blade_perpustakaan']['title_314'] ?? 'Kunjungan perpustakaan hari ini') }}">
           <span class="relative flex h-2 w-2">
             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
             <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
           </span>
-          <span>{{ ($contentBlocks['copy.blade_perpustakaan']['text_004'] ?? 'Online:') }} <strong id="topbarLiveVisitors" class="text-accent-yellow font-bold">2</strong> {{ ($contentBlocks['copy.blade_perpustakaan']['text_005'] ?? 'User') }}</span>
+          <span>{{ ($contentBlocks['copy.blade_perpustakaan']['text_004'] ?? 'Hari ini:') }} <strong id="libraryVisitsToday" class="text-accent-yellow font-bold">{{ $stats['visits_today'] ?? 0 }}</strong> {{ ($contentBlocks['copy.blade_perpustakaan']['text_005'] ?? 'kunjungan') }}</span>
         </span>
       </div>
       
       <div class="flex items-center space-x-4">
         <!-- Widget Sholat Dinamis Sekolah -->
+        @if (($prayer['has_location'] ?? false) && ! ($prayer['is_fallback'] ?? true))
         <div class="flex items-center gap-2 bg-kemenag-800/90 px-3 py-1 rounded-full border border-kemenag-600/50 cursor-pointer hover:bg-kemenag-700 transition" onclick="openPrayerModal()" title="{{ ($contentBlocks['copy.blade_perpustakaan']['title_315'] ?? 'Klik untuk lihat jadwal lengkap hari ini') }}">
           <i class="fa-solid fa-mosque text-accent-yellow"></i>
           <span class="text-emerald-100">{{ ($contentBlocks['copy.blade_perpustakaan']['text_006'] ?? 'Waktu Sholat:') }}</span>
-          <span id="activePrayerDisplay" class="font-bold text-accent-yellow">{{ ($contentBlocks['copy.blade_perpustakaan']['text_007'] ?? 'Subuh 05:04 WITA') }}</span>
+          <span id="activePrayerDisplay" class="font-bold text-accent-yellow">{{ $prayer['next_prayer']['name'] }} {{ $prayer['next_prayer']['time'] }}</span>
           <i class="fa-solid fa-chevron-down text-[10px] text-emerald-300"></i>
         </div>
+        @endif
 
         <div class="flex items-center space-x-3 text-emerald-200">
           <a href="{{ isset($safeUrl) ? $safeUrl($contentBlocks['copy.blade_perpustakaan']['href_316'] ?? '/', '/') : ($contentBlocks['copy.blade_perpustakaan']['href_316'] ?? '/') }}" class="hover:text-accent-yellow transition flex items-center gap-1" title="{{ ($contentBlocks['copy.blade_perpustakaan']['title_317'] ?? 'Kembali ke Portal Madrasah') }}"><i class="fa-solid fa-house text-xs"></i> <span>{{ ($contentBlocks['copy.blade_perpustakaan']['text_008'] ?? 'Beranda Utama') }}</span></a>
@@ -655,15 +657,11 @@
             </span>
             <span class="inline-flex items-center gap-2 font-medium tracking-wide">
               <i class="fa-solid fa-circle-dot text-accent-yellow text-[8px]"></i>
-              {{ ($contentBlocks['copy.blade_perpustakaan']['text_011'] ?? 'E-Library 24 Jam: Tersedia ratusan judul e-book & modul Kurikulum Merdeka bebas baca online.') }}
+              {{ ($contentBlocks['copy.blade_perpustakaan']['text_012'] ?? 'Buku tamu: pindai kode QR kartu pelajar atau masukkan NISN.') }}
             </span>
             <span class="inline-flex items-center gap-2 font-medium tracking-wide">
               <i class="fa-solid fa-circle-dot text-accent-yellow text-[8px]"></i>
-              {{ ($contentBlocks['copy.blade_perpustakaan']['text_012'] ?? 'Presensi Mandiri Cepat: Scan QR Code Kartu Pelajar atau masukkan NISN untuk absensi pengunjung.') }}
-            </span>
-            <span class="inline-flex items-center gap-2 font-medium tracking-wide">
-              <i class="fa-solid fa-circle-dot text-accent-yellow text-[8px]"></i>
-              {{ ($contentBlocks['copy.blade_perpustakaan']['text_013'] ?? 'Layanan Bebas Pustaka Online: Cek tanggungan pinjaman buku kelulusan siswa secara mandiri tanpa antre.') }}
+              {{ ($contentBlocks['copy.blade_perpustakaan']['text_013'] ?? 'Cek tanggungan pinjaman buku untuk bebas pustaka.') }}
             </span>
           </div>
           <div class="flex items-center space-x-6 shrink-0 pr-6" aria-hidden="true">
@@ -673,15 +671,11 @@
             </span>
             <span class="inline-flex items-center gap-2 font-medium tracking-wide">
               <i class="fa-solid fa-circle-dot text-accent-yellow text-[8px]"></i>
-              {{ ($contentBlocks['copy.blade_perpustakaan']['text_011'] ?? 'E-Library 24 Jam: Tersedia ratusan judul e-book & modul Kurikulum Merdeka bebas baca online.') }}
+              {{ ($contentBlocks['copy.blade_perpustakaan']['text_012'] ?? 'Buku tamu: pindai kode QR kartu pelajar atau masukkan NISN.') }}
             </span>
             <span class="inline-flex items-center gap-2 font-medium tracking-wide">
               <i class="fa-solid fa-circle-dot text-accent-yellow text-[8px]"></i>
-              {{ ($contentBlocks['copy.blade_perpustakaan']['text_012'] ?? 'Presensi Mandiri Cepat: Scan QR Code Kartu Pelajar atau masukkan NISN untuk absensi pengunjung.') }}
-            </span>
-            <span class="inline-flex items-center gap-2 font-medium tracking-wide">
-              <i class="fa-solid fa-circle-dot text-accent-yellow text-[8px]"></i>
-              {{ ($contentBlocks['copy.blade_perpustakaan']['text_013'] ?? 'Layanan Bebas Pustaka Online: Cek tanggungan pinjaman buku kelulusan siswa secara mandiri tanpa antre.') }}
+              {{ ($contentBlocks['copy.blade_perpustakaan']['text_013'] ?? 'Cek tanggungan pinjaman buku untuk bebas pustaka.') }}
             </span>
           </div>
         </div>
@@ -886,7 +880,7 @@
       <div class="lg:col-span-7 space-y-5">
         <div class="inline-flex items-center gap-2 bg-kemenag-700/80 border border-emerald-400/30 px-3.5 py-1.5 rounded-full text-xs font-semibold text-emerald-200 shadow-sm">
           <span class="w-2 h-2 rounded-full bg-accent-yellow animate-pulse"></span>
-          <span>{{ $libraryHeroSection['eyebrow'] ?? ($contentBlocks['copy.blade_perpustakaan']['text_038'] ?? 'Pusat Sumber Belajar & Khazanah Literasi Digital Madrasah') }}</span>
+          <span>{{ $libraryHeroSection['eyebrow'] ?? ($contentBlocks['copy.blade_perpustakaan']['text_038'] ?? 'Perpustakaan sekolah') }}</span>
         </div>
 
         <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-sans leading-tight tracking-tight text-white">
@@ -898,7 +892,7 @@
         </h1>
 
         <p class="text-sm sm:text-base text-emerald-100 max-w-2xl leading-relaxed">
-          {{ $libraryHeroSection['subtitle'] ?? ($libraryHeroSection['body'] ?? ('Selamat datang di E-Perpustakaan Digital ' . ($school['name'] ?? 'Perpustakaan Sekolah') . '. Akses ribuan buku teks Kurikulum Merdeka, referensi keislaman, ensiklopedia, dan modul digital dengan fitur baca online interaktif, aman, dan terintegrasi 24 jam.')) }}
+          {{ $libraryHeroSection['subtitle'] ?? ($libraryHeroSection['body'] ?? ('Selamat datang di E-Perpustakaan Digital ' . ($school['name'] ?? 'Perpustakaan Sekolah') . '. Cari koleksi, isi buku tamu, atau cek pinjaman di sini.')) }}
         </p>
 
         <!-- FLOATING SEARCH HUB & FILTER -->
@@ -972,34 +966,13 @@
         </div>
       </div>
 
-      <!-- Hero Visual Right (Modern Reading Space & Floating Achievement Badges) -->
+      <!-- Gambar pembuka -->
       <div class="lg:col-span-5 relative">
         <div class="relative mx-auto max-w-md lg:max-w-none">
           <div class="rounded-3xl overflow-hidden shadow-2xl border-4 border-emerald-500/30 bg-kemenag-800 relative group">
-            <img src="{{ $safeUrl(($contentBlocks['copy.blade_perpustakaan']['src_335'] ?? '/madrasah-theme/perpustakaan/photo-1521587760476-6c12a4b040da')) }}" alt="Ruang Baca Modern {{ $school['name'] ?? 'Perpustakaan Sekolah' }}" class="w-full h-80 sm:h-96 object-cover group-hover:scale-105 transition-transform duration-700">
+            <img src="{{ $safeUrl(($contentBlocks['copy.blade_perpustakaan']['src_335'] ?? '/madrasah-theme/perpustakaan/photo-1521587760476-6c12a4b040da')) }}" alt="" class="w-full h-80 sm:h-96 object-cover group-hover:scale-105 transition-transform duration-700">
             <div class="absolute inset-0 bg-gradient-to-t from-kemenag-950 via-kemenag-950/30 to-transparent"></div>
             
-            <!-- Floating Badge 1 (Top Left) -->
-            <div class="absolute top-4 left-4 bg-kemenag-950/90 backdrop-blur-md border border-emerald-500/40 px-3 py-2 rounded-2xl shadow-xl flex items-center gap-2.5">
-              <div class="w-8 h-8 rounded-xl bg-accent-gold text-slate-950 flex items-center justify-center font-bold text-sm">
-                <i class="fa-solid fa-award"></i>
-              </div>
-              <div>
-                <span class="text-[10px] text-emerald-300 font-semibold block uppercase">{{ ($contentBlocks['copy.blade_perpustakaan']['text_062'] ?? 'Akreditasi Pustaka') }}</span>
-                <span class="text-xs font-extrabold text-white">{{ ($contentBlocks['copy.blade_perpustakaan']['text_063'] ?? 'OPAC 4.0 Terakreditasi') }}</span>
-              </div>
-            </div>
-
-            <!-- Floating Badge 2 (Bottom Right) -->
-            <div class="absolute bottom-5 right-4 bg-kemenag-950/90 backdrop-blur-md border border-emerald-500/40 px-3.5 py-2 rounded-2xl shadow-xl flex items-center gap-2.5">
-              <div class="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-sm">
-                <i class="fa-solid fa-shield-halved"></i>
-              </div>
-              <div>
-                <span class="text-[10px] text-emerald-300 font-semibold block uppercase">{{ ($contentBlocks['copy.blade_perpustakaan']['text_064'] ?? 'Keamanan Dokumen') }}</span>
-                <span class="text-xs font-extrabold text-white">{{ ($contentBlocks['copy.blade_perpustakaan']['text_065'] ?? 'E-Reader Anti-Copy 100%') }}</span>
-              </div>
-            </div>
           </div>
         </div>
       </div>
@@ -1020,14 +993,8 @@
             {{ ($contentBlocks['copy.blade_perpustakaan']['text_067'] ?? 'Pusat Layanan Digital Mandiri') }}
           </h2>
           <p class="text-xs sm:text-sm text-slate-500 mt-1 max-w-2xl">
-            {{ ($contentBlocks['copy.blade_perpustakaan']['text_068'] ?? 'Nikmati kemudahan presensi mandiri, pengecekan bebas pustaka kelulusan, dan pengajuan usulan buku baru secara cepat tanpa antre.') }}
+            {{ ($contentBlocks['copy.blade_perpustakaan']['text_068'] ?? 'Isi buku tamu, cek bebas pustaka, atau usulkan buku baru.') }}
           </p>
-        </div>
-        <div class="flex items-center gap-2">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-kemenag-800 text-xs font-bold border border-emerald-200">
-            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            {{ ($contentBlocks['copy.blade_perpustakaan']['text_069'] ?? 'Layanan Aktif 24 Jam') }}
-          </span>
         </div>
       </div>
 
@@ -1101,11 +1068,11 @@
               {{ ($contentBlocks['copy.blade_perpustakaan']['text_078'] ?? 'Statistik Kunjungan') }}
             </h3>
             <p class="text-xs text-slate-500 mt-1 leading-relaxed">
-              {{ ($contentBlocks['copy.blade_perpustakaan']['text_079'] ?? 'Lihat data trafik kunjungan harian, jam sibuk, dan daftar siswa teraktif membaca.') }}
+              {{ ($contentBlocks['copy.blade_perpustakaan']['text_079'] ?? 'Lihat jumlah kunjungan harian dan jam kunjungan.') }}
             </p>
           </div>
           <div class="pt-4 flex items-center justify-between text-xs font-bold text-purple-700">
-            <span>{{ ($contentBlocks['copy.blade_perpustakaan']['text_080'] ?? 'Lihat Grafik Live') }}</span>
+            <span>{{ ($contentBlocks['copy.blade_perpustakaan']['text_080'] ?? 'Lihat Grafik') }}</span>
             <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
           </div>
         </div>
@@ -1135,7 +1102,7 @@
           <div class="lg:col-span-6 space-y-3">
             <div class="flex flex-wrap items-center gap-2">
               <span class="bg-amber-100 text-amber-800 text-[11px] font-extrabold px-3 py-1 rounded-full uppercase flex items-center gap-1.5">
-                <i class="fa-solid fa-star text-amber-500"></i> {{ $librarySpotlightSection['eyebrow'] ?? ($librarySpotlightSection['title'] ?? ($contentBlocks['copy.blade_perpustakaan']['text_081'] ?? 'Rekomendasi Pustakawan Pekan Ini')) }}
+                <i class="fa-solid fa-star text-amber-500"></i> {{ $librarySpotlightSection['eyebrow'] ?? ($librarySpotlightSection['title'] ?? ($contentBlocks['copy.blade_perpustakaan']['text_081'] ?? 'Pilihan pustakawan')) }}
               </span>
               <span class="bg-slate-100 text-slate-700 text-[11px] font-bold px-2.5 py-1 rounded-full border border-slate-200">
                 {{ $featuredCollection['category_label'] }}              </span>
@@ -1151,29 +1118,13 @@
             </div>
 
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed max-h-20 overflow-hidden text-ellipsis line-clamp-3">
-              {{ ($contentBlocks['copy.blade_perpustakaan']['text_085'] ?? 'Koleksi istimewa khazanah madrasah yang sangat direkomendasikan untuk menambah wawasan keislaman, keilmuan, dan pembentukan karakter mulia peserta didik.') }}            </p>
+              {{ $featuredCollection['description'] ?? '' }}            </p>
 
             <div class="pt-2 flex flex-wrap items-center gap-3">
               <button type="button" class="btn-detail-buku bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm flex items-center gap-1.5 transition" data-id="{{ $featuredCollection['id'] }}"><i class="fa-solid fa-circle-info text-slate-500"></i><span>{{ $contentBlocks['copy.blade_perpustakaan']['text_087'] ?? 'Detail Buku' }}</span></button>
               @if ($featuredCollection['available_copies'] > 0 && in_array($featuredCollection['format'], ['physical', 'hybrid'], true))
                 <button type="button" class="btn-book-reserve bg-kemenag-700 hover:bg-kemenag-800 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm flex items-center gap-1.5 transition" data-id="{{ $featuredCollection['id'] }}" data-judul="{{ $featuredCollection['title'] }}"><i class="fa-solid fa-bookmark"></i><span>{{ $contentBlocks['copy.blade_perpustakaan']['text_088'] ?? 'Pinjam Buku' }}</span></button>
               @endif
-            </div>
-          </div>
-
-          <!-- Review Pustakawan Kanan -->
-          <div class="lg:col-span-3 lg:border-l border-slate-100 lg:pl-8">
-            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100 space-y-2.5">
-              <div class="flex items-center gap-2 text-xs font-bold text-slate-800">
-                <i class="fa-solid fa-quote-left text-amber-500"></i> {{ ($contentBlocks['copy.blade_perpustakaan']['text_089'] ?? 'Catatan Pustakawan') }}
-              </div>
-              <p class="text-xs text-slate-500 italic leading-relaxed">
-                {{ ($contentBlocks['copy.blade_perpustakaan']['text_090'] ?? '"Koleksi terpilih dengan bahasa yang mudah dipahami, sangat relevan sebagai penunjang belajar dan pengayaan materi kelas."') }}
-              </p>
-              <div class="pt-2 border-t border-slate-200/60 flex items-center justify-between text-xs">
-                <span class="text-slate-500">{{ ($contentBlocks['copy.blade_perpustakaan']['text_091'] ?? 'Status Akses:') }}</span>
-                <span class="font-bold text-emerald-700 bg-emerald-100/70 px-2 py-0.5 rounded-md">{{ ($contentBlocks['copy.blade_perpustakaan']['text_092'] ?? 'Bebas Akses Siswa') }}</span>
-              </div>
             </div>
           </div>
 
@@ -1210,7 +1161,6 @@
           </div>
           <h4 class="font-bold text-xs text-slate-900 group-hover:text-kemenag-700 transition-colors line-clamp-1">
             {{ ($contentBlocks['copy.blade_perpustakaan']['text_043'] ?? 'AGAMA') }}          </h4>
-          <span class="text-[11px] text-slate-500 font-medium mt-0.5">{{ ($contentBlocks['copy.blade_perpustakaan']['text_095'] ?? '9 Judul') }}</span>
         </a>
                 <a href="{{ isset($safeUrl) ? $safeUrl($contentBlocks['copy.blade_perpustakaan']['href_339'] ?? '/perpustakaan?kat=4', '/perpustakaan?kat=4') : ($contentBlocks['copy.blade_perpustakaan']['href_339'] ?? '/perpustakaan?kat=4') }}" class="bg-slate-50 hover:bg-white p-4 rounded-2xl border border-slate-200 hover:border-emerald-300 hover:shadow-md transition group text-center flex flex-col items-center">
           <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-lg mb-2.5 bg-orange-50 text-orange-700 border-orange-200 border group-hover:scale-110 transition-transform">
@@ -1218,7 +1168,6 @@
           </div>
           <h4 class="font-bold text-xs text-slate-900 group-hover:text-kemenag-700 transition-colors line-clamp-1">
             {{ ($contentBlocks['copy.blade_perpustakaan']['text_045'] ?? 'Fiksi & Sastra') }}          </h4>
-          <span class="text-[11px] text-slate-500 font-medium mt-0.5">{{ ($contentBlocks['copy.blade_perpustakaan']['text_096'] ?? '6 Judul') }}</span>
         </a>
                 <a href="{{ isset($safeUrl) ? $safeUrl($contentBlocks['copy.blade_perpustakaan']['href_340'] ?? '/perpustakaan?kat=2', '/perpustakaan?kat=2') : ($contentBlocks['copy.blade_perpustakaan']['href_340'] ?? '/perpustakaan?kat=2') }}" class="bg-slate-50 hover:bg-white p-4 rounded-2xl border border-slate-200 hover:border-emerald-300 hover:shadow-md transition group text-center flex flex-col items-center">
           <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-lg mb-2.5 bg-blue-50 text-blue-700 border-blue-200 border group-hover:scale-110 transition-transform">
@@ -1226,7 +1175,6 @@
           </div>
           <h4 class="font-bold text-xs text-slate-900 group-hover:text-kemenag-700 transition-colors line-clamp-1">
             {{ ($contentBlocks['copy.blade_perpustakaan']['text_044'] ?? 'Buku Pelajaran Umum') }}          </h4>
-          <span class="text-[11px] text-slate-500 font-medium mt-0.5">{{ ($contentBlocks['copy.blade_perpustakaan']['text_096'] ?? '6 Judul') }}</span>
         </a>
                 <a href="{{ isset($safeUrl) ? $safeUrl($contentBlocks['copy.blade_perpustakaan']['href_341'] ?? '/perpustakaan?kat=5', '/perpustakaan?kat=5') : ($contentBlocks['copy.blade_perpustakaan']['href_341'] ?? '/perpustakaan?kat=5') }}" class="bg-slate-50 hover:bg-white p-4 rounded-2xl border border-slate-200 hover:border-emerald-300 hover:shadow-md transition group text-center flex flex-col items-center">
           <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-lg mb-2.5 bg-teal-50 text-teal-700 border-teal-200 border group-hover:scale-110 transition-transform">
@@ -1234,7 +1182,6 @@
           </div>
           <h4 class="font-bold text-xs text-slate-900 group-hover:text-kemenag-700 transition-colors line-clamp-1">
             {{ ($contentBlocks['copy.blade_perpustakaan']['text_048'] ?? 'Teknologi & Komputer') }}          </h4>
-          <span class="text-[11px] text-slate-500 font-medium mt-0.5">{{ ($contentBlocks['copy.blade_perpustakaan']['text_097'] ?? '4 Judul') }}</span>
         </a>
                 <a href="{{ isset($safeUrl) ? $safeUrl($contentBlocks['copy.blade_perpustakaan']['href_342'] ?? '/perpustakaan?kat=6', '/perpustakaan?kat=6') : ($contentBlocks['copy.blade_perpustakaan']['href_342'] ?? '/perpustakaan?kat=6') }}" class="bg-slate-50 hover:bg-white p-4 rounded-2xl border border-slate-200 hover:border-emerald-300 hover:shadow-md transition group text-center flex flex-col items-center">
           <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-lg mb-2.5 bg-rose-50 text-rose-700 border-rose-200 border group-hover:scale-110 transition-transform">
@@ -1242,7 +1189,6 @@
           </div>
           <h4 class="font-bold text-xs text-slate-900 group-hover:text-kemenag-700 transition-colors line-clamp-1">
             {{ ($contentBlocks['copy.blade_perpustakaan']['text_047'] ?? 'Karya Tulis & Majalah') }}          </h4>
-          <span class="text-[11px] text-slate-500 font-medium mt-0.5">{{ ($contentBlocks['copy.blade_perpustakaan']['text_098'] ?? '3 Judul') }}</span>
         </a>
                 <a href="{{ isset($safeUrl) ? $safeUrl($contentBlocks['copy.blade_perpustakaan']['href_343'] ?? '/perpustakaan?kat=3', '/perpustakaan?kat=3') : ($contentBlocks['copy.blade_perpustakaan']['href_343'] ?? '/perpustakaan?kat=3') }}" class="bg-slate-50 hover:bg-white p-4 rounded-2xl border border-slate-200 hover:border-emerald-300 hover:shadow-md transition group text-center flex flex-col items-center">
           <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-lg mb-2.5 bg-purple-50 text-purple-700 border-purple-200 border group-hover:scale-110 transition-transform">
@@ -1250,7 +1196,6 @@
           </div>
           <h4 class="font-bold text-xs text-slate-900 group-hover:text-kemenag-700 transition-colors line-clamp-1">
             {{ ($contentBlocks['copy.blade_perpustakaan']['text_046'] ?? 'Kamus & Ensiklopedia') }}          </h4>
-          <span class="text-[11px] text-slate-500 font-medium mt-0.5">{{ ($contentBlocks['copy.blade_perpustakaan']['text_098'] ?? '3 Judul') }}</span>
         </a>
               </div>
 
@@ -1271,7 +1216,7 @@
               {{ ($contentBlocks['copy.blade_perpustakaan']['text_100'] ?? 'Koleksi Buku & E-Book Terpadu') }}
             </h2>
             <p class="text-xs sm:text-sm text-slate-500 mt-1">
-              {{ ($contentBlocks['copy.blade_perpustakaan']['text_101'] ?? 'Rekomendasi bahan pustaka paling banyak dibaca, koleksi terbaru masuk, dan modul e-book digital bebas akses.') }}
+              {{ ($contentBlocks['copy.blade_perpustakaan']['text_101'] ?? 'Koleksi buku dan e-book yang tersedia di perpustakaan.') }}
             </p>
           </div>
 
@@ -1335,10 +1280,10 @@
             <i class="fa-solid fa-graduation-cap"></i> {{ ($contentBlocks['copy.blade_perpustakaan']['text_108'] ?? 'Budaya Literasi Madrasah') }}
           </span>
           <h2 class="text-2xl sm:text-3xl font-extrabold font-sans text-slate-900 tracking-tight">
-            {{ ($contentBlocks['copy.blade_perpustakaan']['text_109'] ?? 'Membangun Generasi Emas Melalui Kegemaran Membaca') }}
+            {{ ($contentBlocks['copy.blade_perpustakaan']['text_109'] ?? 'Membaca di Perpustakaan Sekolah') }}
           </h2>
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Perpustakaan {{ $school['name'] ?? 'Perpustakaan Sekolah' }} bertransformasi menjadi pusat pembelajaran yang adaptif, menyediakan ribuan koleksi cetak maupun e-book digital yang dapat diakses secara mandiri oleh seluruh peserta didik dan tenaga kependidikan.
+            Perpustakaan {{ $school['name'] ?? 'Perpustakaan Sekolah' }} menyediakan koleksi cetak dan digital untuk warga sekolah. Ketersediaan setiap judul tercantum di katalog.
           </p>
 
           <!-- 3 Poin Tata Tertib & Layanan -->
@@ -1347,13 +1292,13 @@
               <div class="font-bold text-xs text-slate-900 flex items-center gap-2 mb-1">
                 <i class="fa-solid fa-circle-check text-kemenag-600"></i> {{ ($contentBlocks['copy.blade_perpustakaan']['text_110'] ?? 'Ketentuan Peminjaman') }}
               </div>
-              <p class="text-[11px] text-slate-500 leading-relaxed">{{ ($contentBlocks['copy.blade_perpustakaan']['text_111'] ?? 'Maksimal pinjam 3 buku selama 7 hari kalender, dapat diperpanjang online melalui portal siswa.') }}</p>
+              <p class="text-[11px] text-slate-500 leading-relaxed">{{ ($contentBlocks['copy.blade_perpustakaan']['text_111'] ?? 'Lama pinjam bawaan 7 hari. Tanyakan batas jumlah buku kepada petugas perpustakaan.') }}</p>
             </div>
             <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
               <div class="font-bold text-xs text-slate-900 flex items-center gap-2 mb-1">
                 <i class="fa-solid fa-shield-halved text-amber-600"></i> {{ ($contentBlocks['copy.blade_perpustakaan']['text_112'] ?? 'Hak Cipta E-Book') }}
               </div>
-              <p class="text-[11px] text-slate-500 leading-relaxed">{{ ($contentBlocks['copy.blade_perpustakaan']['text_113'] ?? 'Modul dan karya ilmiah dilindungi sistem pembaca digital aman anti-copy dan anti-download.') }}</p>
+              <p class="text-[11px] text-slate-500 leading-relaxed">{{ ($contentBlocks['copy.blade_perpustakaan']['text_113'] ?? 'E-book dibaca di pembaca daring. Hormati hak cipta penulis dan penerbit.') }}</p>
             </div>
           </div>
 
@@ -1377,7 +1322,7 @@
       <div class="space-y-1 text-center md:text-left">
         <span class="text-accent-yellow text-xs font-extrabold uppercase tracking-wider block">{{ ($contentBlocks['copy.blade_perpustakaan']['text_116'] ?? 'Gerakan Literasi Madrasah (GLM)') }}</span>
         <h3 class="text-xl sm:text-2xl font-extrabold font-sans text-white">{{ ($contentBlocks['copy.blade_perpustakaan']['text_117'] ?? '"Iqra\' — Membaca untuk Berakhlak, Berkarya, dan Memimpin"') }}</h3>
-        <p class="text-xs text-emerald-200">{{ ($contentBlocks['copy.blade_perpustakaan']['text_118'] ?? 'Perpustakaan Digital Terakreditasi siap mendampingi perjalanan akademik Anda.') }}</p>
+        <p class="text-xs text-emerald-200">{{ ($contentBlocks['copy.blade_perpustakaan']['text_118'] ?? 'Cari buku yang Anda perlukan di katalog.') }}</p>
       </div>
       <div class="shrink-0 flex items-center gap-3">
         <a href="{{ isset($safeUrl) ? $safeUrl($contentBlocks['copy.blade_perpustakaan']['href_326'] ?? '/perpustakaan?ebook=1', '/perpustakaan?ebook=1') : ($contentBlocks['copy.blade_perpustakaan']['href_326'] ?? '/perpustakaan?ebook=1') }}" class="bg-accent-gold hover:bg-amber-400 text-slate-950 font-extrabold px-6 py-3 rounded-xl shadow-lg transition text-xs sm:text-sm flex items-center gap-2">
@@ -1444,27 +1389,10 @@
         </ul>
       </div>
 
-      <!-- Jam Layanan & Akreditasi -->
+      <!-- Jam layanan -->
       <div class="lg:col-span-3 space-y-3">
         <h4 class="font-bold text-white text-sm uppercase tracking-wider border-b border-slate-800 pb-2">{{ ($contentBlocks['copy.blade_perpustakaan']['text_130'] ?? 'Jam Layanan') }}</h4>
-        <div class="bg-slate-800/80 p-3.5 rounded-2xl border border-slate-700/60 space-y-2">
-          <div class="flex items-center justify-between text-xs pb-2 border-b border-slate-700">
-            <span class="text-slate-400 font-semibold">{{ ($contentBlocks['copy.blade_perpustakaan']['text_131'] ?? 'Status Hari Ini:') }}</span>
-            <span class="font-extrabold text-amber-400">{{ ($contentBlocks['copy.blade_perpustakaan']['text_132'] ?? 'TUTUP') }}</span>
-          </div>
-          <div class="flex items-center justify-between text-xs text-slate-300">
-            <span>{{ ($contentBlocks['copy.blade_perpustakaan']['text_133'] ?? 'Senin – Kamis') }}</span>
-            <span class="font-bold text-white">{{ ($contentBlocks['copy.blade_perpustakaan']['text_134'] ?? '07.30 – 15.00 WITA') }}</span>
-          </div>
-          <div class="flex items-center justify-between text-xs text-slate-300">
-            <span>{{ ($contentBlocks['copy.blade_perpustakaan']['text_135'] ?? 'Jum\'at') }}</span>
-            <span class="font-bold text-white">{{ ($contentBlocks['copy.blade_perpustakaan']['text_136'] ?? '07.30 – 11.30 WITA') }}</span>
-          </div>
-          <div class="flex items-center justify-between text-xs text-slate-300">
-            <span>{{ ($contentBlocks['copy.blade_perpustakaan']['text_137'] ?? 'Sabtu – Minggu') }}</span>
-            <span class="font-bold text-rose-400">{{ ($contentBlocks['copy.blade_perpustakaan']['text_138'] ?? 'Libur') }}</span>
-          </div>
-        </div>
+        <p class="text-xs text-slate-300">{{ ($profile['service_hours'] ?? null) ?: 'Jam layanan belum tersedia' }}</p>
       </div>
 
     </div>
@@ -1475,7 +1403,7 @@
         © {{ now($school['timezone'] ?? config('app.timezone'))->year }} <b>E-Perpustakaan {{ $school['name'] ?? 'Perpustakaan Sekolah' }}</b>{{ ($contentBlocks['copy.blade_perpustakaan']['text_139'] ?? '. Seluruh hak cipta dilindungi.') }}
       </div>
       <div>
-        {{ ($contentBlocks['copy.blade_perpustakaan']['text_140'] ?? 'Kementerian Agama Republik Indonesia • Gerakan Literasi Madrasah (GLM)') }}
+        {{ $parentAgency ?? '' }}
       </div>
     </div>
   </footer>
@@ -1504,6 +1432,7 @@
   </div>
 
   <!-- 2. Jadwal Sholat Modal (Identik index.php) -->
+  @if (($prayer['has_location'] ?? false) && ! ($prayer['is_fallback'] ?? true))
   <div id="prayerModal" class="fixed inset-0 bg-slate-900/60 z-50 hidden backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl relative">
       <button onclick="closePrayerModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600">
@@ -1519,30 +1448,12 @@
         </div>
       </div>
       <div class="py-4 space-y-2 text-xs">
-        <div id="prayer-subuh" class="flex items-center justify-between p-2.5 rounded-xl bg-emerald-50 border-2 border-emerald-500 font-bold text-kemenag-800">
-          <span class="font-semibold text-slate-700">{{ ($contentBlocks['copy.blade_perpustakaan']['text_147'] ?? 'Subuh') }}</span>
-          <span class="font-bold text-slate-900">{{ ($contentBlocks['copy.blade_perpustakaan']['text_148'] ?? '05:04 WITA') }}</span>
-        </div>
-        <div id="prayer-terbit" class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200">
-          <span class="font-semibold text-slate-700">{{ ($contentBlocks['copy.blade_perpustakaan']['text_149'] ?? 'Terbit') }}</span>
-          <span class="font-bold text-slate-900">{{ ($contentBlocks['copy.blade_perpustakaan']['text_150'] ?? '06:14 WITA') }}</span>
-        </div>
-        <div id="prayer-dzuhur" class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200">
-          <span class="font-semibold text-slate-700">{{ ($contentBlocks['copy.blade_perpustakaan']['text_151'] ?? 'Dzuhur') }}</span>
-          <span class="font-bold text-slate-900">{{ ($contentBlocks['copy.blade_perpustakaan']['text_152'] ?? '12:28 WITA') }}</span>
-        </div>
-        <div id="prayer-ashar" class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200">
-          <span class="font-semibold text-slate-700">{{ ($contentBlocks['copy.blade_perpustakaan']['text_153'] ?? 'Ashar') }}</span>
-          <span class="font-bold text-slate-900">{{ ($contentBlocks['copy.blade_perpustakaan']['text_154'] ?? '15:37 WITA') }}</span>
-        </div>
-        <div id="prayer-maghrib" class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200">
-          <span class="font-semibold text-slate-700">{{ ($contentBlocks['copy.blade_perpustakaan']['text_155'] ?? 'Maghrib') }}</span>
-          <span class="font-bold text-slate-900">{{ ($contentBlocks['copy.blade_perpustakaan']['text_156'] ?? '18:31 WITA') }}</span>
-        </div>
-        <div id="prayer-isya" class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200">
-          <span class="font-semibold text-slate-700">{{ ($contentBlocks['copy.blade_perpustakaan']['text_157'] ?? 'Isya') }}</span>
-          <span class="font-bold text-slate-900">{{ ($contentBlocks['copy.blade_perpustakaan']['text_158'] ?? '19:39 WITA') }}</span>
-        </div>
+        @foreach ($prayer['times'] as $slot)
+          <div class="flex items-center justify-between p-2.5 rounded-xl bg-emerald-50 border-2 border-emerald-500 font-bold text-kemenag-800">
+            <span class="font-semibold text-slate-700">{{ $slot['name'] }}</span>
+            <span class="font-bold text-slate-900">{{ $slot['time'] }}</span>
+          </div>
+        @endforeach
       </div>
       <div class="pt-2">
         <button onclick="closePrayerModal()" class="w-full bg-kemenag-700 text-white font-bold py-2.5 rounded-xl text-xs hover:bg-kemenag-800 transition">
@@ -1551,6 +1462,7 @@
       </div>
     </div>
   </div>
+  @endif
 
   <!-- 3. Back to Top Button -->
   <button id="backToTopBtn" onclick="scrollToTop()" class="fixed bottom-6 right-6 z-40 bg-kemenag-700 text-white w-10 h-10 rounded-full shadow-lg flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300 hover:bg-kemenag-800">
@@ -1967,11 +1879,9 @@
                 <!-- TOP BAR: KATEGORI, ISBN, BOOKMARK & CLOSE -->
                 <div class="px-5 sm:px-6 pt-4 pb-2 flex items-center justify-between gap-2.5">
                     <div class="flex items-center flex-wrap gap-2 sm:gap-2.5">
-                        <span id="detail-kategori-badge" class="font-extrabold uppercase px-2.5 py-1 rounded-full text-emerald-800 bg-emerald-100 text-[10.5px] tracking-wider">
-                            {{ ($contentBlocks['copy.blade_perpustakaan']['text_221'] ?? 'KEISLAMAN & KITAB') }}
-                        </span>
+                        <span id="detail-kategori-badge" class="font-extrabold uppercase px-2.5 py-1 rounded-full text-emerald-800 bg-emerald-100 text-[10.5px] tracking-wider">-</span>
                         <span class="text-slate-400 font-medium text-[11.5px]">
-                            {{ ($contentBlocks['copy.blade_perpustakaan']['text_222'] ?? 'ISBN:') }} <span id="detail-isbn-text" class="text-slate-600 font-mono font-semibold">978-979-245-812-1</span>
+                            {{ ($contentBlocks['copy.blade_perpustakaan']['text_222'] ?? 'ISBN:') }} <span id="detail-isbn-text" class="text-slate-600 font-mono font-semibold">-</span>
                         </span>
                     </div>
                     <div class="flex items-center gap-1 ml-auto">
@@ -1995,7 +1905,7 @@
                                 <img id="detail-cover" src="{{ $safeUrl(($contentBlocks['copy.blade_perpustakaan']['src_361'] ?? '/madrasah-theme/perpustakaan/database.png')) }}" alt="{{ ($contentBlocks['copy.blade_perpustakaan']['alt_362'] ?? 'Cover Buku') }}" class="w-100 h-100" style="object-fit: contain; padding: 14px; transition: all 0.2s;">
                                 <div id="detail-ebook-badge" class="position-absolute" style="top: 7px; left: 7px; z-index: 5;">
                                     <span class="bg-emerald-700 text-white font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded shadow-sm d-inline-flex align-items-center" style="font-size: 8.5px;">
-                                        <i class="fa fa-file-text-o mr-1"></i> {{ ($contentBlocks['copy.blade_perpustakaan']['text_223'] ?? 'E-BOOK RESMI') }}
+                                        <i class="fa fa-file-text-o mr-1"></i> {{ ($contentBlocks['copy.blade_perpustakaan']['text_223'] ?? 'E-BOOK') }}
                                     </span>
                                 </div>
                             </div>
@@ -2004,29 +1914,21 @@
                         <!-- RIGHT COLUMN: INFO, STATS, SINOPSIS, BUTTONS & SPESIFIKASI -->
                         <div class="detail-buku-right-col d-flex flex-column" style="flex: 1; min-width: 0;">
                             <div>
-                                <h3 id="detail-judul" class="font-weight-bold text-slate-900 mb-1.5 tracking-tight" style="font-size: 17px; line-height: 1.35;">
-                                    {{ ($contentBlocks['copy.blade_perpustakaan']['text_224'] ?? 'Ringkasan Ihya\' Ulumuddin') }}
-                                </h3>
+                                <h3 id="detail-judul" class="font-weight-bold text-slate-900 mb-1.5 tracking-tight" style="font-size: 17px; line-height: 1.35;">-</h3>
                                 <div class="text-slate-500 mb-0.5" style="font-size: 11.5px;">
-                                    {{ ($contentBlocks['copy.blade_perpustakaan']['text_225'] ?? 'Penulis:') }} <strong id="detail-penulis" class="text-slate-800 font-weight-bold">{{ ($contentBlocks['copy.blade_perpustakaan']['text_226'] ?? 'Hujjatul Islam Imam Al-Ghazali') }}</strong>
+                                    {{ ($contentBlocks['copy.blade_perpustakaan']['text_225'] ?? 'Penulis:') }} <strong id="detail-penulis" class="text-slate-800 font-weight-bold">-</strong>
                                 </div>
                                 <div class="text-slate-500 mb-2.5" style="font-size: 11.5px;">
-                                    {{ ($contentBlocks['copy.blade_perpustakaan']['text_227'] ?? 'Penerbit:') }} <span id="detail-penerbit" class="text-slate-700 font-weight-bold">{{ ($contentBlocks['copy.blade_perpustakaan']['text_228'] ?? 'Marja Publisher (2022)') }}</span>
+                                    {{ ($contentBlocks['copy.blade_perpustakaan']['text_227'] ?? 'Penerbit:') }} <span id="detail-penerbit" class="text-slate-700 font-weight-bold">-</span>
                                 </div>
 
                                 <!-- STATS ROW: RATING, HALAMAN, READ COUNT, STOCK -->
                                 <div class="d-flex align-items-center flex-wrap pb-2 mb-2 border-bottom" style="gap: 8px 12px; font-size: 11px; border-color: #f1f5f9 !important;">
-                                    <span class="d-inline-flex align-items-center font-weight-bold" style="color: #f59e0b;">
-                                        <i class="fa fa-star text-warning mr-1"></i> <span id="detail-rating">5 / 5.0</span>
-                                    </span>
                                     <span class="text-slate-500">
-                                        <strong id="detail-halaman" class="text-slate-800">612</strong> {{ ($contentBlocks['copy.blade_perpustakaan']['text_229'] ?? 'Hal') }}
-                                    </span>
-                                    <span class="text-slate-500">
-                                        <strong id="detail-dibaca" class="text-slate-800">1420</strong>{{ ($contentBlocks['copy.blade_perpustakaan']['text_230'] ?? 'x Dibaca') }}
+                                        <strong id="detail-halaman" class="text-slate-800">-</strong> {{ ($contentBlocks['copy.blade_perpustakaan']['text_229'] ?? 'Hal') }}
                                     </span>
                                     <span id="detail-stok-badge" class="d-inline-flex align-items-center font-weight-bold text-emerald-700 px-2 py-0.5 rounded-pill" style="background: #ecfdf5; font-size: 10.5px;">
-                                        <i class="fa fa-check-circle text-emerald-600 mr-1"></i> <span id="detail-stok-text">{{ ($contentBlocks['copy.blade_perpustakaan']['text_231'] ?? 'Tersedia 9 dari 16 eks') }}</span>
+                                        <i class="fa fa-check-circle text-emerald-600 mr-1"></i> <span id="detail-stok-text">-</span>
                                     </span>
                                 </div>
 
@@ -2034,9 +1936,7 @@
                                 <div class="text-uppercase text-slate-400 font-weight-bold mb-1" style="font-size: 9.5px; letter-spacing: 0.6px;">
                                     {{ ($contentBlocks['copy.blade_perpustakaan']['text_232'] ?? 'SINOPSIS & DESKRIPSI BUKU') }}
                                 </div>
-                                <p id="detail-deskripsi" class="text-slate-600 mb-2.5" style="font-size: 11.5px; line-height: 1.55; max-height: 80px; overflow-y: auto;">
-                                    {{ ($contentBlocks['copy.blade_perpustakaan']['text_233'] ?? 'Intisari dari karya agung Imam Al-Ghazali mengenai penyucian jiwa (tazkiyatun nafs), adab menuntut ilmu, rahasia ibadah shalat dan puasa, serta pengendalian nafsu.') }}
-                                </p>
+                                <p id="detail-deskripsi" class="text-slate-600 mb-2.5" style="font-size: 11.5px; line-height: 1.55; max-height: 80px; overflow-y: auto;">-</p>
                             </div>
 
                             <!-- CTA ACTION BUTTONS (TETAP DI TEMPATNYA SETELAH SINOPSIS) -->
@@ -2058,12 +1958,10 @@
                                             <i class="fa fa-map-marker"></i>
                                         </span>
                                         <span class="text-slate-500 mr-1">{{ ($contentBlocks['copy.blade_perpustakaan']['text_236'] ?? 'Lokasi Rak:') }}</span>
-                                        <strong class="text-emerald-800 font-weight-bold truncate" id="detail-lokasi-rak">{{ ($contentBlocks['copy.blade_perpustakaan']['text_237'] ?? 'Rak 03-A (Tasawuf & Akhlak)') }}</strong>
+                                        <strong class="text-emerald-800 font-weight-bold truncate" id="detail-lokasi-rak">-</strong>
                                     </div>
                                     <div class="d-flex align-items-center flex-shrink-0" style="gap: 6px;">
-                                        <span id="detail-kode-panggil" class="font-weight-bold text-slate-700 font-mono tracking-wider px-1.5 py-0.5 rounded bg-white border border-slate-200" style="font-size: 10px;">
-                                            {{ ($contentBlocks['copy.blade_perpustakaan']['text_238'] ?? '2X5.1 GHA r') }}
-                                        </span>
+                                        <span id="detail-kode-panggil" class="font-weight-bold text-slate-700 font-mono tracking-wider px-1.5 py-0.5 rounded bg-white border border-slate-200" style="font-size: 10px;">-</span>
                                         <button type="button" onclick="salinKodePanggil()" class="btn btn-link p-0 text-emerald-700 hover:text-emerald-900 font-weight-bold text-decoration-none d-inline-flex align-items-center" style="font-size: 10.5px;" title="{{ ($contentBlocks['copy.blade_perpustakaan']['title_363'] ?? 'Salin Kode Panggil') }}">
                                             <i class="fa fa-clone mr-1"></i> {{ ($contentBlocks['copy.blade_perpustakaan']['text_239'] ?? 'Salin') }}
                                         </button>
@@ -2075,22 +1973,22 @@
                                     <div class="d-flex align-items-center text-slate-600 truncate">
                                         <span class="mr-1.5 flex-shrink-0">📅</span>
                                         <span class="text-slate-500 mr-1">{{ ($contentBlocks['copy.blade_perpustakaan']['text_240'] ?? 'Tahun Terbit:') }}</span>
-                                        <strong id="detail-spec-tahun" class="text-slate-800 font-weight-bold">2024</strong>
+                                        <strong id="detail-spec-tahun" class="text-slate-800 font-weight-bold">-</strong>
                                     </div>
                                     <div class="d-flex align-items-center text-slate-600 truncate">
                                         <span class="mr-1.5 flex-shrink-0">🌐</span>
                                         <span class="text-slate-500 mr-1">{{ ($contentBlocks['copy.blade_perpustakaan']['text_241'] ?? 'Bahasa:') }}</span>
-                                        <strong id="detail-spec-bahasa" class="text-slate-800 font-weight-bold">{{ ($contentBlocks['copy.blade_perpustakaan']['text_242'] ?? 'Indonesia') }}</strong>
+                                        <strong id="detail-spec-bahasa" class="text-slate-800 font-weight-bold">-</strong>
                                     </div>
                                     <div class="d-flex align-items-center text-slate-600 truncate">
                                         <span class="mr-1.5 flex-shrink-0">🏷️</span>
                                         <span class="text-slate-500 mr-1">{{ ($contentBlocks['copy.blade_perpustakaan']['text_243'] ?? 'Kode Buku:') }}</span>
-                                        <strong id="detail-spec-kode" class="text-slate-800 font-mono font-weight-bold" style="font-size: 10.5px;">{{ ($contentBlocks['copy.blade_perpustakaan']['text_244'] ?? 'BK-2026-013') }}</strong>
+                                        <strong id="detail-spec-kode" class="text-slate-800 font-mono font-weight-bold" style="font-size: 10.5px;">-</strong>
                                     </div>
                                     <div class="d-flex align-items-center text-slate-600 truncate">
                                         <span class="mr-1.5 flex-shrink-0">📦</span>
                                         <span class="text-slate-500 mr-1">{{ ($contentBlocks['copy.blade_perpustakaan']['text_245'] ?? 'Format:') }}</span>
-                                        <strong id="detail-spec-format" class="text-slate-800 font-weight-bold">{{ ($contentBlocks['copy.blade_perpustakaan']['text_246'] ?? 'Buku Fisik & PDF Digital') }}</strong>
+                                        <strong id="detail-spec-format" class="text-slate-800 font-weight-bold">-</strong>
                                     </div>
                                 </div>
                             </div>
@@ -2115,7 +2013,7 @@
                                 </span>
                                 <div style="min-width: 0;">
                                     <div class="font-weight-bold text-slate-800" style="font-size: 11px;">{{ ($contentBlocks['copy.blade_perpustakaan']['text_249'] ?? 'Masa Pinjam 7 Hari') }}</div>
-                                    <div class="text-slate-500" style="font-size: 10px; line-height: 1.3;">{{ ($contentBlocks['copy.blade_perpustakaan']['text_250'] ?? 'Pinjam buku fisik maksimal 7 hari, dapat diperpanjang 1x') }}</div>
+                                    <div class="text-slate-500" style="font-size: 10px; line-height: 1.3;">{{ ($contentBlocks['copy.blade_perpustakaan']['text_250'] ?? 'Tanggal pengembalian tercantum pada data pinjaman') }}</div>
                                 </div>
                             </div>
                             <div class="d-flex align-items-start" style="gap: 8px;">
@@ -2123,8 +2021,8 @@
                                     <i class="fa fa-book"></i>
                                 </span>
                                 <div style="min-width: 0;">
-                                    <div class="font-weight-bold text-slate-800" style="font-size: 11px;">{{ ($contentBlocks['copy.blade_perpustakaan']['text_251'] ?? 'Batas Maksimal 2 Buku') }}</div>
-                                    <div class="text-slate-500" style="font-size: 10px; line-height: 1.3;">{{ ($contentBlocks['copy.blade_perpustakaan']['text_252'] ?? 'Setiap siswa dapat meminjam hingga 2 judul buku aktif') }}</div>
+                                    <div class="font-weight-bold text-slate-800" style="font-size: 11px;">{{ ($contentBlocks['copy.blade_perpustakaan']['text_251'] ?? 'Batas Jumlah Buku') }}</div>
+                                    <div class="text-slate-500" style="font-size: 10px; line-height: 1.3;">{{ ($contentBlocks['copy.blade_perpustakaan']['text_252'] ?? 'Mengikuti ketentuan petugas perpustakaan') }}</div>
                                 </div>
                             </div>
                             <div class="d-flex align-items-start" style="gap: 8px;">
@@ -2307,7 +2205,7 @@
                         </button>
                         <div class="text-truncate">
                             <div class="font-weight-bold text-truncate text-white" id="ebook-modal-title" style="font-size: 13px;" title="">{{ ($contentBlocks['copy.blade_perpustakaan']['text_280'] ?? 'Baca E-Book Digital') }}</div>
-                            <div class="text-muted text-truncate d-none d-sm-block" style="font-size: 9.5px;"><i class="fa fa-lock text-warning mr-1"></i> {{ ($contentBlocks['copy.blade_perpustakaan']['text_281'] ?? 'Mode Baca Aman • Hanya Online (Anti-Unduh & Cetak)') }}</div>
+                            <div class="text-muted text-truncate d-none d-sm-block" style="font-size: 9.5px;"><i class="fa fa-lock text-warning mr-1"></i> {{ ($contentBlocks['copy.blade_perpustakaan']['text_281'] ?? 'Hanya dibaca daring') }}</div>
                         </div>
                     </div>
 
@@ -2377,7 +2275,7 @@
                         <div id="pdf-loading-spinner" class="text-center text-white py-5 my-auto">
                             <i class="fa fa-spinner fa-spin fa-3x mb-3 text-warning"></i>
                             <h6 class="font-weight-bold">{{ ($contentBlocks['copy.blade_perpustakaan']['text_282'] ?? 'Memuat Dokumen E-Book...') }}</h6>
-                            <small class="text-muted">{{ ($contentBlocks['copy.blade_perpustakaan']['text_283'] ?? 'Menyiapkan tampilan pembaca Chrome aman (Anti-Unduh/Cetak)') }}</small>
+                            <small class="text-muted">{{ ($contentBlocks['copy.blade_perpustakaan']['text_283'] ?? 'Menyiapkan pembaca e-book') }}</small>
                         </div>
 
                         <!-- Pages dynamically stacked here -->
@@ -2387,7 +2285,7 @@
 
                 <!-- BOTTOM STATUS BAR -->
                 <div class="py-1 px-3 bg-dark text-muted d-flex justify-content-between align-items-center border-top border-secondary" style="font-size: 11px; user-select: none;">
-                    <span><i class="fa fa-shield text-success mr-1"></i> {{ ($contentBlocks['copy.blade_perpustakaan']['text_284'] ?? 'Dokumen resmi perpustakaan • Fitur copy, print & unduh dinonaktifkan') }}</span>
+                    <span><i class="fa fa-shield text-success mr-1"></i> {{ ($contentBlocks['copy.blade_perpustakaan']['text_284'] ?? 'Tombol salin, cetak, dan unduh tidak disediakan di pembaca ini') }}</span>
                     <span class="d-none d-md-inline"><i class="fa fa-mouse-pointer text-warning mr-1"></i> {{ ($contentBlocks['copy.blade_perpustakaan']['text_285'] ?? 'Klik thumbnail di samping kiri untuk loncat halaman • Scroll bebas ke bawah') }}</span>
                 </div>
             </div>
@@ -2405,12 +2303,12 @@
                         </div>
                         <div>
                             <h5 class="modal-title font-weight-bold mb-0 text-white" style="font-size: 17px;">{{ ($contentBlocks['copy.blade_perpustakaan']['text_286'] ?? 'Statistik & Analisis Kunjungan Perpustakaan') }}</h5>
-                            <small class="text-white-50">{{ ($contentBlocks['copy.blade_perpustakaan']['text_287'] ?? 'Visualisasi data presensi literasi dan aktivitas pemustaka secara real-time') }}</small>
+                            <small class="text-white-50">{{ ($contentBlocks['copy.blade_perpustakaan']['text_287'] ?? 'Ringkasan kunjungan dari buku tamu perpustakaan') }}</small>
                         </div>
                     </div>
                     <div class="d-flex align-items-center">
                         <span class="badge badge-success px-3 py-1 mr-3 font-weight-bold d-none d-sm-inline-block" style="border-radius: 20px; font-size: 11px;">
-                            <i class="fa fa-circle text-white mr-1" style="font-size: 8px;"></i> {{ ($contentBlocks['copy.blade_perpustakaan']['text_288'] ?? 'Live Data') }}
+                            <i class="fa fa-circle text-white mr-1" style="font-size: 8px;"></i> {{ ($contentBlocks['copy.blade_perpustakaan']['text_288'] ?? 'Data kunjungan') }}
                         </span>
                         <button type="button" class="btn btn-sm btn-outline-light font-weight-bold px-2 py-1 mr-2" onclick="loadStatistikKunjungan()" title="{{ ($contentBlocks['copy.blade_perpustakaan']['title_383'] ?? 'Muat Ulang Data') }}">
                             <i class="fa fa-refresh"></i> {{ ($contentBlocks['copy.blade_perpustakaan']['text_289'] ?? 'Refresh') }}
@@ -2442,7 +2340,7 @@
                                             <span class="text-white-50 font-weight-bold text-uppercase d-block" style="font-size: 11px; letter-spacing: 0.8px;">{{ ($contentBlocks['copy.blade_perpustakaan']['text_292'] ?? 'Hari Ini') }}</span>
                                             <h3 class="font-weight-bold text-white mb-2 mt-1" id="stat-kpi-today" style="font-size: 28px; text-shadow: 0 2px 4px rgba(0,0,0,0.12);">0</h3>
                                             <div class="stat-badge-translucent">
-                                                <i class="fa fa-circle text-warning mr-1" style="font-size: 8px;"></i> {{ ($contentBlocks['copy.blade_perpustakaan']['text_293'] ?? 'Real-time') }}
+                                                <i class="fa fa-circle text-warning mr-1" style="font-size: 8px;"></i> {{ ($contentBlocks['copy.blade_perpustakaan']['text_293'] ?? 'Hari ini') }}
                                             </div>
                                         </div>
                                         <div class="stat-icon-glow">
@@ -2482,7 +2380,7 @@
                                             <span class="text-white-50 font-weight-bold text-uppercase d-block" style="font-size: 11px; letter-spacing: 0.8px;">{{ ($contentBlocks['copy.blade_perpustakaan']['text_296'] ?? 'Bulan Ini') }}</span>
                                             <h3 class="font-weight-bold text-white mb-2 mt-1" id="stat-kpi-month" style="font-size: 28px; text-shadow: 0 2px 4px rgba(0,0,0,0.12);">0</h3>
                                             <div class="stat-badge-translucent">
-                                                <i class="fa fa-calendar-o mr-1"></i> {{ ($contentBlocks['copy.blade_perpustakaan']['text_297'] ?? 'Bulan November') }}                                            </div>
+                                                <i class="fa fa-calendar-o mr-1"></i> {{ now($school['timezone'] ?? config('app.timezone'))->locale('id')->translatedFormat('F Y') }}                                            </div>
                                         </div>
                                         <div class="stat-icon-glow">
                                             <i class="fa fa-pie-chart"></i>
@@ -2604,7 +2502,7 @@
                                             <h6 class="font-weight-bold text-dark mb-0">
                                                 <i class="fa fa-trophy text-warning mr-2"></i> {{ ($contentBlocks['copy.blade_perpustakaan']['text_310'] ?? 'Top 5 Pengunjung Teraktif') }}
                                             </h6>
-                                            <small class="text-muted">{{ ($contentBlocks['copy.blade_perpustakaan']['text_311'] ?? 'Bulan November 2026') }}</small>
+                                            <small class="text-muted">{{ now($school['timezone'] ?? config('app.timezone'))->locale('id')->translatedFormat('F Y') }}</small>
                                         </div>
                                         <span class="badge badge-warning text-dark font-weight-bold" style="border-radius: 6px;">{{ ($contentBlocks['copy.blade_perpustakaan']['text_312'] ?? '⭐ Terajin') }}</span>
                                     </div>
@@ -3204,16 +3102,16 @@
                     $('#detail-cover').attr('src', @json(asset('madrasah-theme/perpustakaan/database.png'))).css({'object-fit': 'contain', 'padding': '14px'});
                 }
                 if (res.ebook_url) {
-                    $('#detail-ebook-badge').html('<span class="bg-emerald-700 text-white font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded shadow-sm d-inline-flex align-items-center" style="font-size: 8px;"><i class="fa fa-file-text-o mr-1"></i> E-BOOK RESMI</span>');
+                    $('#detail-ebook-badge').html('<span class="bg-emerald-700 text-white font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded shadow-sm d-inline-flex align-items-center" style="font-size: 8px;"><i class="fa fa-file-text-o mr-1"></i> E-BOOK</span>');
                 } else {
                     $('#detail-ebook-badge').html('<span class="bg-slate-700 text-white font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded shadow-sm d-inline-flex align-items-center" style="font-size: 8px;"><i class="fa fa-book mr-1"></i> BUKU FISIK</span>');
                 }
 
                 // 3. Lokasi Rak & Kode Panggil (Call Number Standar Perpusnas / SLiMS)
-                $('#detail-lokasi-rak').text(res.lokasi_rak && res.lokasi_rak !== '-' ? res.lokasi_rak : 'Rak Utama');
+                $('#detail-lokasi-rak').text(res.lokasi_rak && res.lokasi_rak !== '-' ? res.lokasi_rak : '-');
                 var kodePanggil = res.call_number && res.call_number.trim() !== '' 
                     ? res.call_number 
-                    : (res.kode_buku ? res.kode_buku : ('2X' + (res.id_buku % 9 + 1) + '.1 ' + (res.penulis ? res.penulis.substring(0,3).toUpperCase() : 'BUK') + ' b'));
+                    : (res.kode_buku ? res.kode_buku : '-');
                 $('#detail-kode-panggil').text(kodePanggil);
 
                 // 4. Judul, Penulis, Penerbit
@@ -3222,28 +3120,23 @@
                     judulDisplay += ' (Ed. ' + res.edisi + ')';
                 }
                 $('#detail-judul').text(judulDisplay);
-                $('#detail-penulis').text(res.penulis && res.penulis !== '-' ? res.penulis : 'Penulis Koleksi');
+                $('#detail-penulis').text(res.penulis && res.penulis !== '-' ? res.penulis : '-');
                 var penerbitText = '';
                 if (res.kota_terbit && res.kota_terbit.trim() !== '') {
                     penerbitText += res.kota_terbit + ' : ';
                 }
-                penerbitText += (res.penerbit && res.penerbit !== '-' ? res.penerbit : 'Penerbit Madrasah');
+                penerbitText += (res.penerbit && res.penerbit !== '-' ? res.penerbit : '-');
                 if (res.tahun_terbit && res.tahun_terbit !== '-') {
                     penerbitText += ' (' + res.tahun_terbit + ')';
                 }
                 $('#detail-penerbit').text(penerbitText);
 
                 // 5. Stats Row (Rating, Halaman, Dibaca, Stok)
-                var ratingVal = (4.8 + ((res.id_buku * 3) % 3) * 0.1).toFixed(1);
-                $('#detail-rating').text(ratingVal + ' / 5.0');
-
                 var jmlHal = (res.kolasi && res.kolasi.trim() !== '') 
                     ? res.kolasi 
-                    : (180 + ((res.id_buku * 67) % 460) + ' hlm.');
+                    : '-';
                 $('#detail-halaman').text(jmlHal);
 
-                var jmlBaca = 450 + ((res.id_buku * 193) % 1800);
-                $('#detail-dibaca').text(jmlBaca);
 
                 var sAvail = parseInt(res.jumlah_tersedia) || 0;
                 var sTotal = parseInt(res.jumlah_total) || 1;
@@ -3258,7 +3151,7 @@
                 }
 
                 // 6. Sinopsis & Deskripsi
-                var deskripsi = res.deskripsi && res.deskripsi !== '-' ? res.deskripsi : 'Koleksi perpustakaan madrasah terakreditasi Perpustakaan Nasional RI.';
+                var deskripsi = res.deskripsi && res.deskripsi !== '-' ? res.deskripsi : 'Deskripsi belum tersedia.';
                 if (res.subjek && res.subjek.trim() !== '') {
                     deskripsi += '\n\nSubjek / Tajuk Subjek: ' + res.subjek;
                 }
@@ -4108,43 +4001,6 @@
         document.getElementById('prayerModal').classList.add('hidden');
     }
 
-    function updateDynamicPrayerTimes() {
-        var now = new Date();
-        var currentMinutes = now.getHours() * 60 + now.getMinutes();
-
-        var prayerTimes = [
-            { name: 'Subuh', minutes: 5 * 60 + 4, timeStr: '05:04 WITA', id: 'prayer-subuh' },
-            { name: 'Terbit', minutes: 6 * 60 + 14, timeStr: '06:14 WITA', id: 'prayer-terbit' },
-            { name: 'Dzuhur', minutes: 12 * 60 + 28, timeStr: '12:28 WITA', id: 'prayer-dzuhur' },
-            { name: 'Ashar', minutes: 15 * 60 + 37, timeStr: '15:37 WITA', id: 'prayer-ashar' },
-            { name: 'Maghrib', minutes: 18 * 60 + 31, timeStr: '18:31 WITA', id: 'prayer-maghrib' },
-            { name: 'Isya', minutes: 19 * 60 + 39, timeStr: '19:39 WITA', id: 'prayer-isya' }
-        ];
-
-        prayerTimes.forEach(function(p) {
-            var el = document.getElementById(p.id);
-            if (el) el.className = 'flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200';
-        });
-
-        var nextPrayer = prayerTimes[0];
-        for (var i = 0; i < prayerTimes.length; i++) {
-            if (currentMinutes < prayerTimes[i].minutes) {
-                nextPrayer = prayerTimes[i];
-                break;
-            }
-        }
-
-        var activeEl = document.getElementById(nextPrayer.id);
-        if (activeEl) {
-            activeEl.className = 'flex items-center justify-between p-2.5 rounded-xl bg-emerald-50 border-2 border-emerald-500 font-bold text-kemenag-800';
-        }
-
-        var displayEl = document.getElementById('activePrayerDisplay');
-        if (displayEl) {
-            displayEl.innerText = nextPrayer.name + ' ' + nextPrayer.timeStr;
-        }
-    }
-
     // 5. Back to Top Scroll Listener
     window.addEventListener('scroll', function() {
         var btn = document.getElementById('backToTopBtn');
@@ -4163,36 +4019,6 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // 6. Live Traffic Counter Sync
-    function initLiveTraffic() {
-        function updateStatsUI(data) {
-            var liveOnlineEl = document.getElementById('topbarLiveVisitors');
-            if (liveOnlineEl && data.online !== undefined) liveOnlineEl.innerText = data.online.toLocaleString('id-ID');
-        }
-
-        function fetchLiveTraffic() {
-            fetch('{{ $safeUrl('/perpustakaan/aksi') }}?pg=traffic&t=' + Date.now())
-                .then(function(res) {
-                    if (!res.ok) throw new Error('HTTP ' + res.status);
-                    return res.json();
-                })
-                .then(function(data) {
-                    if (data && data.status === 'success') {
-                        updateStatsUI(data);
-                    }
-                })
-                .catch(function() {});
-        }
-
-        setInterval(fetchLiveTraffic, 15000);
-    }
-
-    // Initializer
-    window.addEventListener('DOMContentLoaded', function() {
-        updateDynamicPrayerTimes();
-        setInterval(updateDynamicPrayerTimes, 60000);
-        initLiveTraffic();
-    });
     </script>
 
 

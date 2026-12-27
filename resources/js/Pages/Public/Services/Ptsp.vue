@@ -261,8 +261,8 @@ const publicText = usePublicContentText();
             <section class="parity-ptsp-benefits-band" aria-labelledby="ptsp-benefits-title">
                 <div class="parity-ptsp-container">
                     <div class="parity-ptsp-benefits__head">
-                        <span class="parity-ptsp-pill">{{ publicText("copy.vue_services_ptsp", "text_014", "KEUNGGULAN SISTEM") }}</span>
-                        <h2 id="ptsp-benefits-title">{{ publicText("copy.vue_services_ptsp", "text_015", "Keunggulan Layanan PTSP Online") }}</h2>
+                        <span class="parity-ptsp-pill">{{ publicText("copy.vue_services_ptsp", "text_014", "CARA KERJA") }}</span>
+                        <h2 id="ptsp-benefits-title">{{ publicText("copy.vue_services_ptsp", "text_015", "Yang Dapat Dilakukan di PTSP Online") }}</h2>
                         <p class="parity-ptsp-benefits__desc">{{ publicText("copy.vue_services_ptsp", "text_016", "Pelayanan Terpadu dalam Satu Pintu Online memberikan kemudahan administrasi bagi guru, siswa, alumni, dan masyarakat umum dalam pengajuan permohonan berbagai macam kebutuhan sekolah dalam satu portal resmi.") }}</p>
                     </div>
                     <div class="parity-ptsp-benefit-grid">

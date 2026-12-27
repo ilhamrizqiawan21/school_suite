@@ -20,7 +20,7 @@ const props = withDefaults(defineProps<{
 });
 
 const page = usePage<SharedProps>();
-const hasDocumentNavigation = document.body.classList.contains('madrasah-inertia-shell');
+const hasDocumentNavigation = Boolean(document.body.dataset.portalShell);
 const brand = computed(() => props.school);
 const initial = computed(() => brand.value.name.trim().charAt(0).toUpperCase() || 'S');
 const currentPath = computed(() => page.url.split(/[?#]/, 1)[0]);

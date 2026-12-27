@@ -148,10 +148,6 @@ const publicText = usePublicContentText();
                 <div class="parity-hero-visual lg:col-span-5 relative">
                     <div class="relative">
                         <img :src="publicText('copy.vue_library_index', 'src_047', '/madrasah-theme/images/library.webp')" :alt="publicText('copy.vue_library_index', 'alt_048', 'Ilustrasi ruang perpustakaan')" />
-                        <div class="absolute top-3 left-3 rounded-xl bg-kemenag-950/90 border border-emerald-400/30 px-3 py-1.5 text-xs">
-                            <span class="block text-[9px] font-bold uppercase text-amber-300">{{ publicText("copy.vue_library_index", "text_015", "Akreditasi Pustaka") }}</span>
-                            <strong class="text-white">{{ publicText("copy.vue_library_index", "text_016", "OPAC 4.0 Terakreditasi") }}</strong>
-                        </div>
                     </div>
                     <div class="parity-hero-metrics">
                         <span><strong>{{ stats.collections_count }}</strong> {{ publicText("copy.vue_library_index", "text_017", "Koleksi") }}</span>
@@ -276,7 +272,7 @@ const publicText = usePublicContentText();
             </div>
 
             <section class="rounded-[var(--public-radius-md)] bg-[var(--public-deep)] p-8 text-center text-[var(--public-on-deep)] space-y-2">
-                <h2 class="text-xl font-bold">{{ publicText("copy.vue_library_index", "text_041", "Membangun Generasi Emas Melalui Kegemaran Membaca") }}</h2>
+                <h2 class="text-xl font-bold">{{ publicText("copy.vue_library_index", "text_041", "Membaca di Perpustakaan Sekolah") }}</h2>
                 <h3 class="text-sm font-semibold text-[var(--public-accent)]">{{ publicText("copy.vue_library_index", "text_042", "“Iqra’ — Membaca untuk Berakhlak, Berkarya, dan Memimpin”") }}</h3>
             </section>
         </main>
