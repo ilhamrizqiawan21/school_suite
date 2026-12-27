@@ -137,7 +137,8 @@ class LegalizationController extends Controller
             ],
             'legalizationCode' => trim((string) $request->query('kode', '')),
             'generatedDocument' => $request->session()->get('generated_auth_document'),
-            ...$this->portalPages->serviceProps($request, 'legalisir'),
+            // Tetap terbuka saat legalisir ditutup: permohonan yang sudah masuk masih memerlukan surat ini.
+            ...$this->portalPages->serviceProps($request, null),
         ]);
     }
 

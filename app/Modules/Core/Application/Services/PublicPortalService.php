@@ -903,6 +903,17 @@ class PublicPortalService
         return $instrument;
     }
 
+    /** Pesan penutupan layanan, atau null bila layanan menerima pengajuan baru. */
+    public function closedServiceMessage(string $code, ?School $school = null): ?string
+    {
+        $school ??= School::query()->orderBy('id')->first();
+        $override = $school === null ? null : ($this->serviceCatalogOverrides($school)[$code] ?? null);
+
+        return ($override['available'] ?? true) === false
+            ? (string) ($override['maintenance_message'] ?? PortalServicePageService::CLOSED_MESSAGE)
+            : null;
+    }
+
     /**
      * Return admin-configured E-Layanan catalog overrides keyed by service ID (AP-08.02, AP-08.05).
      *

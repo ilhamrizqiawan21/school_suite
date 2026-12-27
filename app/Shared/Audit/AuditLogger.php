@@ -11,6 +11,29 @@ use Illuminate\Support\Facades\Request;
 
 class AuditLogger
 {
+    private static bool $withoutTrace = false;
+
+    /**
+     * Mencatat peristiwa di dalam $callback tanpa akun, alamat IP, dan peramban.
+     * Dipakai laporan anonim: orang yang sedang masuk pun tidak boleh bisa ditelusuri dari catatan ini.
+     *
+     * @template TResult
+     *
+     * @param  callable(): TResult  $callback
+     * @return TResult
+     */
+    public static function withoutTrace(callable $callback): mixed
+    {
+        $previous = self::$withoutTrace;
+        self::$withoutTrace = true;
+
+        try {
+            return $callback();
+        } finally {
+            self::$withoutTrace = $previous;
+        }
+    }
+
     /**
      * Record a new material audit event with automatic redaction of sensitive data.
      *
@@ -26,11 +49,11 @@ class AuditLogger
         ?User $actor = null,
         ?int $schoolId = null
     ): AuditEvent {
-        $actorId = $actor?->id ?? auth()->id();
+        $actorId = self::$withoutTrace ? null : ($actor?->id ?? auth()->id());
         $resolvedSchoolId = $schoolId ?? $actor?->school_id ?? auth()->user()?->school_id;
 
-        $ipAddress = Request::ip();
-        $userAgent = Request::userAgent();
+        $ipAddress = self::$withoutTrace ? null : Request::ip();
+        $userAgent = self::$withoutTrace ? null : Request::userAgent();
 
         return AuditEvent::create([
             'school_id' => $resolvedSchoolId,

@@ -103,7 +103,7 @@ class ComplaintReportService
             ]);
         }
 
-        return DB::transaction(function () use ($schoolId, $data, $evidenceFiles, $actor, $isAnonymous, $category, $idempotencyKey): array {
+        $submit = fn (): array => DB::transaction(function () use ($schoolId, $data, $evidenceFiles, $actor, $isAnonymous, $category, $idempotencyKey): array {
             $this->schoolScope->lockSchool($schoolId);
 
             if ($idempotencyKey !== null) {
@@ -200,6 +200,8 @@ class ComplaintReportService
                 'plain_verification_secret' => $plainSecret,
             ];
         });
+
+        return $isAnonymous ? AuditLogger::withoutTrace($submit) : $submit();
     }
 
     /**

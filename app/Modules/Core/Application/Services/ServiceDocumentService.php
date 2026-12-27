@@ -81,6 +81,25 @@ class ServiceDocumentService
     }
 
     /**
+     * Nomor yang akan diterima dokumen berikutnya. Panggil di dalam transaksi penerbitan supaya nomor
+     * yang tercetak di PDF sama dengan yang terdaftar: kunci sekolah bertahan sampai transaksi selesai.
+     */
+    public function nextDocumentNumber(int $schoolId, string $kind, string $prefix): string
+    {
+        $this->schoolScope->lockSchool($schoolId);
+
+        $year = $this->schoolScope->localNow($schoolId)->format('Y');
+        $sequence = ServiceDocument::query()
+            ->where('school_id', $schoolId)
+            ->where('document_kind', $kind)
+            ->whereNotNull('document_number')
+            ->whereYear('issued_at', $year)
+            ->count() + 1;
+
+        return sprintf('%s/%d/%s/%04d', strtoupper(preg_replace('/[^A-Za-z0-9]/', '', $prefix) ?: 'DOC'), $schoolId, $year, $sequence);
+    }
+
+    /**
      * Issue an official document with atomic sequential numbering and verification token.
      *
      * @param  array{
@@ -102,19 +121,8 @@ class ServiceDocumentService
     public function issueOfficialDocument(int $schoolId, array $payload, ?User $actor = null): ServiceDocument
     {
         return DB::transaction(function () use ($schoolId, $payload, $actor): ServiceDocument {
-            $this->schoolScope->lockSchool($schoolId);
-
-            $year = $this->schoolScope->localNow($schoolId)->format('Y');
             $kind = $payload['document_kind'];
-            $prefix = strtoupper(preg_replace('/[^A-Za-z0-9]/', '', $payload['number_prefix']) ?: 'DOC');
-            $sequence = ServiceDocument::query()
-                ->where('school_id', $schoolId)
-                ->where('document_kind', $kind)
-                ->whereNotNull('document_number')
-                ->whereYear('issued_at', $year)
-                ->count() + 1;
-
-            $documentNumber = sprintf('%s/%d/%s/%04d', $prefix, $schoolId, $year, $sequence);
+            $documentNumber = $this->nextDocumentNumber($schoolId, $kind, $payload['number_prefix']);
 
             $document = ServiceDocument::query()->create([
                 'school_id' => $schoolId,

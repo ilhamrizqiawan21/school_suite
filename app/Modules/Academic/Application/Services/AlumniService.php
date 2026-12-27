@@ -392,7 +392,7 @@ class AlumniService
                 new SvgImageBackEnd,
             ),
         );
-        $qrDataUri = 'data:image/svg+xml;base64,'.base64_encode($writer->writeString(url('/verifikasi?code='.urlencode($ektaNumber))));
+        $qrDataUri = 'data:image/svg+xml;base64,'.base64_encode($writer->writeString(url('/verifikasi?code='.urlencode($verificationToken))));
 
         $pdfBytes = Pdf::loadView('academic.alumni-ekta', [
             'school' => $school,

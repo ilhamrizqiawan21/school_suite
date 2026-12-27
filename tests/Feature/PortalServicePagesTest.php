@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
+use App\Models\User;
 use App\Modules\Academic\Infrastructure\Models\AcademicYear;
 use App\Modules\Academic\Infrastructure\Models\GraduationBatch;
 use App\Modules\Academic\Infrastructure\Models\GraduationRecord;
@@ -11,10 +12,14 @@ use App\Modules\Academic\Infrastructure\Models\Student;
 use App\Modules\Administration\Application\Services\LegalizationService;
 use App\Modules\Administration\Infrastructure\Models\PtspRequest;
 use App\Modules\Administration\Infrastructure\Models\PtspService;
+use App\Modules\Core\Infrastructure\Models\AuditEvent;
+use App\Modules\Core\Infrastructure\Models\PublicServiceCatalogEntry;
+use App\Modules\Core\Infrastructure\Models\Role;
 use App\Modules\Core\Infrastructure\Models\School;
 use App\Modules\Core\Infrastructure\Models\ServiceTicket;
 use App\Modules\Homeroom\Infrastructure\Models\ComplaintReport;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
@@ -84,6 +89,40 @@ class PortalServicePagesTest extends TestCase
 
         $this->get('/layanan/legalisir')->assertInertia(fn ($page) => $page->where('closed', 'Dibuka lagi 5 Januari.'));
         $this->get('/layanan/mutasi')->assertInertia(fn ($page) => $page->where('closed', null));
+        $this->get('/layanan/surat-kuasa')->assertInertia(fn ($page) => $page->where('closed', null));
+    }
+
+    public function test_service_closed_from_the_catalog_table_is_refused_by_the_server(): void
+    {
+        PublicServiceCatalogEntry::query()->create([
+            'school_id' => $this->school->id, 'code' => 'siap-lapor', 'available' => false, 'visible' => true,
+            'maintenance_message' => 'Dibuka lagi 5 Januari.', 'sort_order' => 1,
+        ]);
+        $report = ['category' => 'perundungan', 'is_anonymous' => true, 'title' => 'Diejek', 'description' => 'Di kantin.'];
+
+        $this->postJson('/layanan/lapor', $report)->assertStatus(503)->assertJsonPath('message', 'Dibuka lagi 5 Januari.');
+        $this->from('/layanan/lapor')->post('/layanan/lapor', $report)->assertRedirect('/layanan/lapor')->assertSessionHasErrors(['service' => 'Dibuka lagi 5 Januari.']);
+        $this->assertDatabaseCount('complaint_reports', 0);
+    }
+
+    public function test_anonymous_report_leaves_no_trace_of_a_signed_in_reporter(): void
+    {
+        $role = Role::query()->create(['name' => 'teacher', 'label' => 'Guru', 'is_system' => true]);
+        $reporter = User::query()->create(['school_id' => $this->school->id, 'role_id' => $role->id, 'name' => 'Guru Contoh', 'email' => 'guru@contoh.test', 'password' => 'rahasia1234', 'is_active' => true]);
+        $report = ['category' => 'perundungan', 'title' => 'Diejek', 'description' => 'Di kantin.', 'evidence_files' => [UploadedFile::fake()->image('bukti.jpg')]];
+        AuditEvent::query()->delete();
+
+        $this->actingAs($reporter)->post('/layanan/lapor', [...$report, 'is_anonymous' => true])->assertSessionHasNoErrors();
+
+        $events = AuditEvent::query()->get();
+        $this->assertEqualsCanonicalizing(['service_ticket.issued', 'service_document.uploaded', 'homeroom.complaint.submitted'], $events->pluck('event_type')->all());
+        foreach (['actor_id', 'ip_address', 'user_agent'] as $column) {
+            $this->assertSame([null], $events->pluck($column)->unique()->values()->all(), $column);
+        }
+        $this->assertSame([$this->school->id], $events->pluck('school_id')->unique()->values()->all());
+
+        $this->post('/layanan/lapor', [...$report, 'is_anonymous' => false, 'reporter_name' => 'Guru Contoh'])->assertSessionHasNoErrors();
+        $this->assertSame($reporter->id, AuditEvent::query()->where('event_type', 'homeroom.complaint.submitted')->latest('id')->value('actor_id'));
     }
 
     public function test_anonymous_report_drops_the_identity_and_can_be_tracked(): void
@@ -160,8 +199,10 @@ class PortalServicePagesTest extends TestCase
     public function test_qr_on_a_power_of_attorney_leads_to_a_registered_document(): void
     {
         $qrUrl = null;
-        $this->app['view']->composer('administration.power-of-attorney', function ($view) use (&$qrUrl): void {
+        $printedNumber = null;
+        $this->app['view']->composer('administration.power-of-attorney', function ($view) use (&$qrUrl, &$printedNumber): void {
             $qrUrl = $view->getData()['verificationToken'];
+            $printedNumber = $view->getData()['documentNumber'];
         });
         $issued = app(LegalizationService::class)->generateAuthorizationDocument((int) $this->school->id, 'power_of_attorney', [
             'grantor_name' => 'Alumni Contoh', 'grantor_nik' => '3174000000001234', 'grantor_phone' => '0812',
@@ -169,6 +210,7 @@ class PortalServicePagesTest extends TestCase
         ], null);
 
         $this->assertSame($issued['verification_token'], $qrUrl);
+        $this->assertSame($issued['document_number'], $printedNumber);
         $this->get('/verifikasi?code='.$issued['verification_token'])->assertOk()->assertSee('Dokumen ini asli');
         $this->get('/verifikasi?kode='.urlencode($issued['document_number']))->assertSee('Dokumen ini asli');
     }

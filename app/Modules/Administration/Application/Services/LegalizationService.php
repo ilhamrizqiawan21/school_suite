@@ -231,7 +231,8 @@ class LegalizationService
             ];
 
             $verificationToken = Str::random(40);
-            $docNumberHint = ($templateType === 'power_of_attorney' ? 'SK' : 'SPTJM').'-'.$this->schoolScope->localNow($schoolId)->format('Y').'-'.Str::upper(Str::random(5));
+            $numberPrefix = $templateType === 'power_of_attorney' ? 'KSA' : 'SPTJM';
+            $documentNumber = $this->documentService->nextDocumentNumber($schoolId, $templateType, $numberPrefix);
 
             $view = $templateType === 'power_of_attorney'
                 ? 'administration.power-of-attorney'
@@ -242,7 +243,7 @@ class LegalizationService
             $bytes = Pdf::loadView($view, [
                 'school' => $school,
                 'payload' => $payload,
-                'documentNumber' => $docNumberHint,
+                'documentNumber' => $documentNumber,
                 'verificationToken' => $verificationToken,
                 'qrDataUri' => $qrDataUri,
             ])->setPaper('a4')->output();
@@ -252,11 +253,11 @@ class LegalizationService
                 bytes: $bytes,
                 payload: [
                     'document_kind' => $templateType,
-                    'number_prefix' => $templateType === 'power_of_attorney' ? 'KSA' : 'SPTJM',
+                    'number_prefix' => $numberPrefix,
                     'template_key' => $templateType,
                     'template_version' => 1,
                     'verification_token' => $verificationToken,
-                    'original_name' => sprintf('%s-%s.pdf', $templateType, strtolower($docNumberHint)),
+                    'original_name' => sprintf('%s-%s.pdf', $templateType, Str::slug(str_replace('/', '-', $documentNumber))),
                     'signatory_name' => $payload['grantor_name'],
                     'signatory_title' => $templateType === 'power_of_attorney' ? 'Pemberi Kuasa' : 'Pembuat Pernyataan',
                     'signature_mode' => 'image',
@@ -353,7 +354,7 @@ class LegalizationService
             $sigName = trim((string) ($signatoryName ?: $actor->name));
             $sigTitle = trim((string) ($signatoryTitle ?: 'Kepala Tata Usaha / Pejabat Legalisir'));
 
-            $qrDataUri = $this->buildQrDataUri(url('/verifikasi?code='.urlencode($locked->legalization_code)));
+            $qrDataUri = $this->buildQrDataUri(url('/verifikasi?code='.urlencode($verificationToken)));
 
             $bytes = Pdf::loadView('administration.legalization-proof', [
                 'school' => $school,

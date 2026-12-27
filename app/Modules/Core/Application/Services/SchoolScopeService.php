@@ -48,15 +48,6 @@ class SchoolScopeService
         return $this->getPrimaryPublicSnapshot();
     }
 
-    public function publicServiceAvailability(string $code): array
-    {
-        $school = School::query()->orderBy('id')->first();
-        $config = data_get($school?->settings, 'service_catalog.'.$code, []);
-
-        return ['available' => (bool) ($config['available'] ?? true),
-            'message' => trim((string) ($config['maintenance_message'] ?? '')) ?: 'Layanan sedang ditutup untuk pengajuan baru. Permohonan yang sudah masuk tetap dapat dilacak dan ditindaklanjuti.'];
-    }
-
     public function publicContentForRequest(School $school, bool $draft = false): array
     {
         if (request()->boolean('preview_draft')) {

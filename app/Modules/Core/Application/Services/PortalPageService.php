@@ -80,7 +80,7 @@ class PortalPageService
      *
      * @return array<string, mixed>
      */
-    public function serviceProps(Request $request, string $serviceCode): array
+    public function serviceProps(Request $request, ?string $serviceCode): array
     {
         if (! $this->enabled()) {
             return [];
@@ -88,7 +88,7 @@ class PortalPageService
 
         return [
             'tabs' => $this->tabs($request, 'layanan'),
-            'closed' => $this->closedMessage($this->primarySchool(), $serviceCode),
+            'closed' => $serviceCode === null ? null : $this->closedMessage($this->primarySchool(), $serviceCode),
             'statusLabels' => PortalServicePageService::STATUS_LABELS,
         ];
     }
@@ -101,11 +101,7 @@ class PortalPageService
 
     public function closedMessage(School $school, string $serviceCode): ?string
     {
-        $override = $this->portalService->serviceCatalogOverrides($school)[$serviceCode] ?? null;
-
-        return ($override['available'] ?? true) === false
-            ? (string) ($override['maintenance_message'] ?? PortalServicePageService::CLOSED_MESSAGE)
-            : null;
+        return $this->portalService->closedServiceMessage($serviceCode, $school);
     }
 
     public function primarySchool(): School

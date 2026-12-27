@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Middleware;
 
-use App\Modules\Core\Application\Services\SchoolScopeService;
+use App\Modules\Core\Application\Services\PublicPortalService;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -30,9 +30,8 @@ class EnsurePublicServiceAvailable
             default => null,
         };
         if ($code !== null) {
-            $availability = app(SchoolScopeService::class)->publicServiceAvailability($code);
-            if (! $availability['available']) {
-                $message = $availability['message'];
+            $message = app(PublicPortalService::class)->closedServiceMessage($code);
+            if ($message !== null) {
                 if ($request->expectsJson()) {
                     return response()->json(['status' => 'error', 'message' => $message, 'errors' => ['service' => [$message]]], 503);
                 }
