@@ -24,7 +24,7 @@ class EnsurePublicServiceAvailable
             'academic.alumni.tracer.save' => 'tracer-alumni',
             'public.admissions.register' => 'ppdb',
             'integration.independent-proposals.store' => 'proposal-mandiri',
-            'library.procurement.store', 'library.clearance.store', 'library.visits.store' => 'perpustakaan',
+            'library.procurement.store', 'library.clearance.store', 'library.visits.store', 'library.book.reserve' => 'perpustakaan',
             'library.replica.action', 'library.replica.legacy_action' => in_array($request->query('pg'), ['booking_pinjam', 'usulkan_buku', 'buku_tamu'], true) && $request->isMethod('post') ? 'perpustakaan' : null,
             'core.public.ikm.store' => 'zona-integritas',
             default => null,

@@ -135,9 +135,10 @@ class AlumniService
                 'opt_in_career' => (bool) ($data['opt_in_career'] ?? false),
                 'opt_in_testimonial' => (bool) ($data['opt_in_testimonial'] ?? false),
                 // Profile edits requiring public display go back to pending moderation cleanly
-                'moderation_status' => $existing?->moderation_status === 'approved' && ! empty($data['opt_in_directory'])
-                    ? 'pending'
-                    : ($existing?->moderation_status ?? 'pending'),
+                // Data yang ditolak lalu diperbaiki juga harus diperiksa lagi.
+                'moderation_status' => $existing?->moderation_status === 'approved' && empty($data['opt_in_directory'])
+                    ? 'approved'
+                    : 'pending',
             ];
 
             foreach (['diploma_serial', 'activity_location', 'residence_city', 'linkedin_url', 'instagram_handle'] as $field) {
@@ -222,6 +223,13 @@ class AlumniService
             ->when(! app()->environment(['local', 'testing']), fn ($q) => $q->where(fn ($email) => $email->whereNull('email')->orWhere('email', 'not like', 'alumni-demo-%@example.test')));
     }
 
+    /** @return list<int> Tahun lulus yang punya alumni di direktori, terbaru dulu. */
+    public function publicYears(int $schoolId): array
+    {
+        return $this->publicProfilesQuery($schoolId)->distinct()->orderByDesc('graduation_year')->pluck('graduation_year')
+            ->map(static fn ($year): int => (int) $year)->all();
+    }
+
     public function publicStatistics(int $schoolId): array
     {
         $base = $this->publicProfilesQuery($schoolId);
@@ -275,6 +283,7 @@ class AlumniService
                 'major_or_class' => $p->major_or_class,
                 'current_status' => $p->current_status,
                 'status_label' => self::STATUS_LABELS[$p->current_status] ?? $p->current_status,
+                'shares_career' => (bool) $p->opt_in_career,
                 'institution_or_company' => $p->opt_in_career ? $p->institution_or_company : null,
                 'position_or_program' => $p->opt_in_career ? $p->position_or_program : null,
                 'scholarship_info' => $p->opt_in_career ? $p->scholarship_info : null,

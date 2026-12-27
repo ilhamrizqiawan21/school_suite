@@ -58,7 +58,8 @@ class PublicUnprovenClaimsTest extends TestCase
             if ($theme !== 'madrasah' && $path === '/galeri/video') {
                 continue; // Halaman video hanya ada di tema madrasah.
             }
-            $html = (string) $this->get($path)->assertOk()->getContent();
+            // Tema portal mengalihkan sebagian alamat lama; isi halaman tujuannya yang diperiksa.
+            $html = (string) $this->followingRedirects()->get($path)->assertOk()->getContent();
             $found = [...$found, ...$this->claimsIn($path, html_entity_decode($html))];
         }
 

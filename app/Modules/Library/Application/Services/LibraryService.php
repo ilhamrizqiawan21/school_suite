@@ -17,7 +17,10 @@ use App\Modules\Library\Infrastructure\Models\LibraryProcurementRequest;
 use App\Modules\Library\Infrastructure\Models\LibraryVisit;
 use App\Shared\Audit\AuditLogger;
 use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -61,12 +64,74 @@ class LibraryService
      */
     public function searchCatalog(int $schoolId, array $filters = [], ?User $viewer = null): array
     {
+        [$items, $missingLocalFiles] = $this->presentCollections(
+            $schoolId,
+            $this->catalogQuery($schoolId, $filters, $viewer)->limit(80)->get(),
+            $viewer,
+        );
+
+        $school = $this->schoolScope->getSchoolDetails($schoolId);
+        $libCfg = is_array(data_get($school, 'settings.library')) ? data_get($school, 'settings.library') : [];
+        $slimsConfigured = ! empty($libCfg['slims_base_url']);
+
+        return [
+            'items' => $items,
+            'source_status' => [
+                'mode' => $slimsConfigured ? 'slims_hybrid' : 'local_fallback',
+                'slims_available' => false,
+                'source_of_truth' => 'school_suite_local_catalog',
+                'provider_configured' => $slimsConfigured,
+                'fallback_active' => true,
+                'missing_local_files' => $missingLocalFiles,
+                'message' => $missingLocalFiles > 0
+                    ? 'Sebagian berkas e-book lokal tidak tersedia; katalog tetap berjalan dan tautan eksternal dipakai bila dikonfigurasi.'
+                    : ($slimsConfigured
+                        ? 'Sinkronisasi SLiMS tidak aktif pada lingkungan saat ini; menampilkan katalog lokal terpadu.'
+                        : 'Menggunakan katalog perpustakaan lokal School Suite (mode fallback SLiMS siap).'),
+            ],
+        ];
+    }
+
+    /**
+     * Katalog berhalaman untuk tema `portal`, dengan aturan akses yang sama.
+     *
+     * @param  array<string, mixed>  $filters
+     * @return LengthAwarePaginator<int, array<string, mixed>>
+     */
+    public function catalogPage(int $schoolId, array $filters, ?User $viewer, int $perPage): LengthAwarePaginator
+    {
+        $page = $this->catalogQuery($schoolId, $filters, $viewer)->paginate($perPage)->withQueryString();
+
+        return $page->setCollection(collect($this->presentCollections($schoolId, $page->getCollection(), $viewer)[0]));
+    }
+
+    /** @return array<string, string> Kategori yang punya koleksi untuk pembaca ini. */
+    public function catalogCategories(int $schoolId, ?User $viewer): array
+    {
+        $used = $this->catalogQuery($schoolId, [], $viewer)->reorder()->distinct()->pluck('category')->all();
+
+        return array_filter(self::CATEGORIES, static fn (string $key): bool => in_array($key, $used, true), ARRAY_FILTER_USE_KEY);
+    }
+
+    /** @return array{bool, bool} [anggota, staf] */
+    private static function viewerRights(int $schoolId, ?User $viewer): array
+    {
+        $isMember = $viewer !== null && $viewer->is_active && (int) $viewer->school_id === $schoolId;
+
+        return [$isMember, $isMember && (RoleEnum::tryFrom((string) $viewer->role?->name)?->isStaff() ?? false)];
+    }
+
+    /**
+     * @param  array<string, mixed>  $filters
+     * @return Builder<LibraryCollection>
+     */
+    private function catalogQuery(int $schoolId, array $filters, ?User $viewer): Builder
+    {
         $search = trim((string) ($filters['search'] ?? ''));
         $category = trim((string) ($filters['category'] ?? ''));
         $format = trim((string) ($filters['format'] ?? ''));
 
-        $isMember = $viewer !== null && $viewer->is_active && (int) $viewer->school_id === $schoolId;
-        $isStaff = $isMember && (RoleEnum::tryFrom((string) $viewer->role?->name)?->isStaff() ?? false);
+        [$isMember, $isStaff] = self::viewerRights($schoolId, $viewer);
 
         $allowedAccess = ['public'];
         if ($isMember) {
@@ -76,7 +141,7 @@ class LibraryService
             $allowedAccess[] = 'staff_only';
         }
 
-        $items = LibraryCollection::query()
+        return LibraryCollection::query()
             ->where('school_id', $schoolId)
             ->where('is_active', true)
             ->when(! $isStaff, fn ($q) => $q->whereIn('access_level', $allowedAccess))
@@ -91,15 +156,23 @@ class LibraryService
                     ->orWhere('publisher', 'like', "%{$search}%")
                     ->orWhere('isbn', 'like', "%{$search}%"));
             })
+            ->when(! empty($filters['available']), fn ($q) => $q->whereIn('format', ['physical', 'hybrid'])->where('available_copies', '>', 0))
             ->orderBy('title')
-            ->limit(80)
-            ->get();
+            ->orderBy('id');
+    }
 
+    /**
+     * @param  Collection<int, LibraryCollection>  $items
+     * @return array{list<array<string, mixed>>, int} [koleksi, jumlah berkas e-book yang hilang]
+     */
+    private function presentCollections(int $schoolId, Collection $items, ?User $viewer): array
+    {
+        [$isMember, $isStaff] = self::viewerRights($schoolId, $viewer);
         $documentIds = $items->pluck('ebook_document_id')->filter()->map(static fn ($id): int => (int) $id)->values();
         $storedDocumentIds = $this->documentService->storedDocumentIds($schoolId, $documentIds->all());
         $missingLocalFiles = 0;
 
-        $items = $items->map(function (LibraryCollection $c) use ($isMember, $isStaff, $storedDocumentIds, &$missingLocalFiles): array {
+        $rows = $items->map(function (LibraryCollection $c) use ($isMember, $isStaff, $storedDocumentIds, &$missingLocalFiles): array {
             $canAccess = match ($c->access_level) {
                 'public' => true,
                 'members_only' => $isMember,
@@ -138,26 +211,7 @@ class LibraryService
             ->values()
             ->all();
 
-        $school = $this->schoolScope->getSchoolDetails($schoolId);
-        $libCfg = is_array(data_get($school, 'settings.library')) ? data_get($school, 'settings.library') : [];
-        $slimsConfigured = ! empty($libCfg['slims_base_url']);
-
-        return [
-            'items' => $items,
-            'source_status' => [
-                'mode' => $slimsConfigured ? 'slims_hybrid' : 'local_fallback',
-                'slims_available' => false,
-                'source_of_truth' => 'school_suite_local_catalog',
-                'provider_configured' => $slimsConfigured,
-                'fallback_active' => true,
-                'missing_local_files' => $missingLocalFiles,
-                'message' => $missingLocalFiles > 0
-                    ? 'Sebagian berkas e-book lokal tidak tersedia; katalog tetap berjalan dan tautan eksternal dipakai bila dikonfigurasi.'
-                    : ($slimsConfigured
-                        ? 'Sinkronisasi SLiMS tidak aktif pada lingkungan saat ini; menampilkan katalog lokal terpadu.'
-                        : 'Menggunakan katalog perpustakaan lokal School Suite (mode fallback SLiMS siap).'),
-            ],
-        ];
+        return [$rows, $missingLocalFiles];
     }
 
     /**

@@ -13,6 +13,7 @@ use App\Modules\Core\Application\Services\SchoolScopeService;
 use App\Modules\Core\Application\Services\ServiceDocumentService;
 use App\Modules\Core\Domain\RoleEnum;
 use App\Modules\Library\Application\Services\LibraryService;
+use App\Modules\Library\Application\Services\PortalLibraryPageService;
 use App\Modules\Library\Infrastructure\Models\LibraryClearanceCertificate;
 use App\Modules\Library\Infrastructure\Models\LibraryCollection;
 use App\Modules\Library\Infrastructure\Models\LibraryLoan;
@@ -29,6 +30,7 @@ use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
+use Symfony\Component\HttpFoundation\Response as BaseResponse;
 
 class LibraryController extends Controller
 {
@@ -39,10 +41,15 @@ class LibraryController extends Controller
         private readonly SchoolScopeService $schoolScope,
         private readonly ServiceDocumentService $documentService,
         private readonly PublicPortalService $publicPortal,
+        private readonly PortalLibraryPageService $portalLibrary,
     ) {}
 
-    public function replica(Request $request): \Illuminate\Http\Response
+    public function replica(Request $request): BaseResponse
     {
+        if ($this->portalLibrary->enabled()) {
+            return $this->portalLibrary->catalog($request);
+        }
+
         $school = $this->schoolScope->findPrimaryPublicSnapshot();
         $schoolId = (int) ($school['id'] ?? 0);
         $shellData = $this->publicPortal->primaryMadrasahShellData();
@@ -296,8 +303,12 @@ class LibraryController extends Controller
         ], 404);
     }
 
-    public function publicIndex(Request $request): Response
+    public function publicIndex(Request $request): Response|RedirectResponse
     {
+        if ($this->portalLibrary->enabled()) {
+            return redirect()->route('library.index', array_filter(['q' => $request->query('search'), 'kategori' => $request->query('category')]));
+        }
+
         $school = $this->schoolScope->getPrimaryPublicSnapshot();
         $schoolId = (int) $school['id'];
         $user = $request->user();

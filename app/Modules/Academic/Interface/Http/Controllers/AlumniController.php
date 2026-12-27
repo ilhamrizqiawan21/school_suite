@@ -6,6 +6,7 @@ namespace App\Modules\Academic\Interface\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Modules\Academic\Application\Services\AlumniService;
+use App\Modules\Academic\Application\Services\PortalAlumniPageService;
 use App\Modules\Academic\Infrastructure\Models\AlumniProfile;
 use App\Modules\Core\Application\Services\ExternalApplicantAuthService;
 use App\Modules\Core\Application\Services\PublicPortalService;
@@ -19,6 +20,7 @@ use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Inertia\Response;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
+use Symfony\Component\HttpFoundation\Response as BaseResponse;
 
 class AlumniController extends Controller
 {
@@ -28,10 +30,15 @@ class AlumniController extends Controller
         private readonly SchoolScopeService $schoolScope,
         private readonly ServiceDocumentService $documentService,
         private readonly PublicPortalService $publicPortal,
+        private readonly PortalAlumniPageService $portalAlumni,
     ) {}
 
-    public function homeIndex(Request $request): Response
+    public function homeIndex(Request $request): BaseResponse|Response
     {
+        if ($this->portalAlumni->enabled()) {
+            return $this->portalAlumni->directory($request);
+        }
+
         $school = $this->schoolScope->getPrimaryPublicSnapshot();
         $filters = $request->validate([
             'search' => ['nullable', 'string', 'max:150'], 'graduation_year' => ['nullable', 'integer', 'between:1970,2100'],
@@ -89,7 +96,8 @@ class AlumniController extends Controller
             ? $this->documentService->getVerificationTokenById($schoolId, (int) $profile->ekta_document_id)
             : null;
 
-        return Inertia::render('Public/Alumni/Portal', [
+        return Inertia::render($this->portalAlumni->enabled() ? 'Public/Alumni/PortalTracer' : 'Public/Alumni/Portal', [
+            ...$this->portalAlumni->tracerProps($request),
             'school' => [
                 'name' => $school['name'],
                 'logo_url' => $school['logo_url'] ?? null,
@@ -145,7 +153,7 @@ class AlumniController extends Controller
             'linkedin_url' => ['nullable', 'url:https', 'max:255'],
             'instagram_handle' => ['nullable', 'string', 'max:50'],
             'photo_file' => ['nullable', 'file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
-        ]);
+        ], ['linkedin_url.url' => 'Tautan LinkedIn harus lengkap dan diawali https://.']);
 
         $this->alumniService->upsertSelfProfile(
             schoolId: $schoolId,
@@ -184,8 +192,12 @@ class AlumniController extends Controller
         return $response;
     }
 
-    public function directoryIndex(Request $request): Response
+    public function directoryIndex(Request $request): Response|RedirectResponse
     {
+        if ($this->portalAlumni->enabled()) {
+            return redirect()->route('academic.alumni.public.portal', array_filter(['q' => $request->query('search'), 'angkatan' => $request->query('graduation_year')]));
+        }
+
         $school = $this->schoolScope->getPrimaryPublicSnapshot();
         $schoolId = (int) $school['id'];
 

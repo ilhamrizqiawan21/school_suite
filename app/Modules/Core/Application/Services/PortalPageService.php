@@ -31,6 +31,8 @@ class PortalPageService
         'kabar' => ['Berita' => '/berita', 'Galeri' => '/galeri'],
         'layanan' => ['Semua layanan' => '/e-layanan', 'Izin siswa' => '/layanan/izin-siswa', 'Lacak berkas' => '/lacak', 'Verifikasi' => '/verifikasi'],
         'spmb' => ['Jadwal dan syarat' => '/ppdb', 'Isi formulir' => '/ppdb/daftar', 'Cek status' => '/ppdb/status'],
+        'perpustakaan' => ['Cari buku' => '/perpustakaan', 'Pinjaman dan bebas pustaka' => '/perpustakaan/pinjaman', 'Usulkan buku' => '/perpustakaan/usulan', 'Buku tamu' => '/perpustakaan/kunjungan'],
+        'alumni' => ['Direktori' => '/alumni', 'Perbarui data' => '/layanan/tracer-alumni', 'Legalisir ijazah' => '/layanan/legalisir'],
     ];
 
     public function __construct(
